@@ -1,30 +1,28 @@
-/// SM-2 / Leitner hybrid scheduler for flashcard review sessions.
-///
-/// Mirrors the algorithm in [SpacedRepetitionService] but operates on
-/// flashcard-specific data. Ratings map to a 4-button bar:
-///   Again → incorrect   (reset interval, bump lapse)
-///   Hard  → correct (hard)  (same interval, small ease penalty)
-///   Good  → correct        (advance interval via ladder/SM-2)
-///   Easy  → correct (easy)  (advance interval, extra ease bonus)
-class FlashcardSchedulerService {
-  static const double initialEaseFactor = 2.5;
-  static const double minEaseFactor = 1.3;
-  static const double maxEaseFactor = 3.0;
-  static const double easeGainGood = 0.1;
-  static const double easeGainEasy = 0.15;
-  static const double easePenaltyHard = 0.15;
-  static const double easePenaltyAgain = 0.32;
-  static const int maxIntervalDays = 60;
-  static const int maxBox = 4;
+import 'dart:convert';
 
-  /// The interval ladder for the first 4 correct repetitions.
-  static const List<int> ladder = [1, 3, 7, 21];
+import 'package:fsrs/fsrs.dart' as fsrs;
+
+/// FSRS-backed review scheduling for flashcards.
+///
+/// The JSON card state is stored with each local flashcard, while the legacy
+/// SM-2 columns remain populated for old app surfaces and older saved decks.
+class FlashcardSchedulerService {
+  static const double desiredRetention = 0.9;
+  static const int maxIntervalDays = 36500;
+
+  static final fsrs.Scheduler _scheduler = fsrs.Scheduler(
+    desiredRetention: desiredRetention,
+    learningSteps: const [Duration(minutes: 1), Duration(minutes: 10)],
+    relearningSteps: const [Duration(minutes: 10)],
+    maximumInterval: maxIntervalDays,
+    enableFuzzing: true,
+  );
 }
 
-/// Rating applied to a flashcard during a review session.
 enum FlashcardRating { again, hard, good, easy }
 
-/// Pure result of scheduling — no I/O, fully testable.
+const int MAX_INTERVAL_DAYS = 60;
+
 class FlashcardScheduleResult {
   const FlashcardScheduleResult({
     required this.box,
@@ -33,6 +31,8 @@ class FlashcardScheduleResult {
     required this.repetitions,
     required this.lapses,
     required this.dueAt,
+    required this.fsrsState,
+    required this.failedReviews,
   });
 
   final int box;
@@ -41,103 +41,102 @@ class FlashcardScheduleResult {
   final int repetitions;
   final int lapses;
   final DateTime dueAt;
-
-  @override
-  String toString() =>
-      'ScheduleResult(box=$box, ease=$easeFactor, interval=${intervalDays}d, due=$dueAt)';
+  final String fsrsState;
+  final int failedReviews;
 }
 
-/// Pure scheduler — no database or network calls.
 class FlashcardScheduler {
-  /// Computes the next card state after [rating].
-  ///
-  /// [box], [easeFactor], [intervalDays], [repetitions], [lapses] are the
-  /// current stored values (all default to 0/2.5 on first review).
+  /// Uses the upstream FSRS scheduler with Anki-compatible 1m/10m learning
+  /// steps, 90% desired retention, and a long interval cap.
   static FlashcardScheduleResult review({
     required FlashcardRating rating,
+    required String cardId,
+    String? fsrsState,
     int box = 0,
-    double easeFactor = FlashcardSchedulerService.initialEaseFactor,
+    double easeFactor = 2.5,
     int intervalDays = 0,
     int repetitions = 0,
     int lapses = 0,
+    int failedReviews = 0,
+    DateTime? lastReviewedAt,
     DateTime? now,
   }) {
-    final t = now ?? DateTime.now();
-    var interval = intervalDays;
-    var reps = repetitions;
-    var b = box;
-    var l = lapses;
-    var ef = easeFactor;
+    final time = (now ?? DateTime.now()).toUtc();
+    final card = _restoreCard(
+      cardId: cardId,
+      serialized: fsrsState,
+      legacyIntervalDays: intervalDays,
+      legacyEaseFactor: easeFactor,
+      lastReviewedAt: lastReviewedAt,
+      now: time,
+    );
 
-    switch (rating) {
-      case FlashcardRating.again:
-        interval = 1;
-        reps = 0;
-        b = 0;
-        l += 1;
-        ef = (ef - FlashcardSchedulerService.easePenaltyAgain).clamp(
-          FlashcardSchedulerService.minEaseFactor,
-          FlashcardSchedulerService.maxEaseFactor,
-        );
-
-      case FlashcardRating.hard:
-        // Keep same interval (minimum 1 day), small ease penalty, don't advance box.
-        interval = interval < 1 ? 1 : interval;
-        reps += 1;
-        ef = (ef - FlashcardSchedulerService.easePenaltyHard).clamp(
-          FlashcardSchedulerService.minEaseFactor,
-          FlashcardSchedulerService.maxEaseFactor,
-        );
-
-      case FlashcardRating.good:
-        if (reps < FlashcardSchedulerService.ladder.length) {
-          interval = FlashcardSchedulerService.ladder[reps];
-        } else {
-          interval = (interval * ef).round().clamp(
-            1,
-            FlashcardSchedulerService.maxIntervalDays,
-          );
-        }
-        reps += 1;
-        b = b < FlashcardSchedulerService.maxBox ? b + 1 : b;
-        ef = (ef + FlashcardSchedulerService.easeGainGood).clamp(
-          FlashcardSchedulerService.minEaseFactor,
-          FlashcardSchedulerService.maxEaseFactor,
-        );
-
-      case FlashcardRating.easy:
-        if (reps < FlashcardSchedulerService.ladder.length) {
-          // Easy skips one step ahead on the ladder.
-          final ladderIdx = (reps + 1).clamp(
-            0,
-            FlashcardSchedulerService.ladder.length - 1,
-          );
-          interval = FlashcardSchedulerService.ladder[ladderIdx];
-        } else {
-          interval = (interval * ef * 1.2).round().clamp(
-            1,
-            FlashcardSchedulerService.maxIntervalDays,
-          );
-        }
-        reps += 1;
-        b = b < FlashcardSchedulerService.maxBox ? b + 1 : b;
-        ef = (ef + FlashcardSchedulerService.easeGainEasy).clamp(
-          FlashcardSchedulerService.minEaseFactor,
-          FlashcardSchedulerService.maxEaseFactor,
-        );
-    }
+    final fsrsRating = switch (rating) {
+      FlashcardRating.again => fsrs.Rating.again,
+      FlashcardRating.hard => fsrs.Rating.hard,
+      FlashcardRating.good => fsrs.Rating.good,
+      FlashcardRating.easy => fsrs.Rating.easy,
+    };
+    
+    final result = FlashcardSchedulerService._scheduler.reviewCard(card, fsrsRating, reviewDateTime: time);
+    final reviewed = result.card;
+    final reviewLog = result.reviewLog;
+    
+    final interval = reviewed.due.difference(time).inSeconds <= 0
+        ? 0
+        : reviewed.due.difference(time).inDays.clamp(0, MAX_INTERVAL_DAYS);
+    final didFail = rating == FlashcardRating.again;
 
     return FlashcardScheduleResult(
-      box: b,
-      easeFactor: ef,
+      box: reviewed.state.value,
+      easeFactor: reviewed.difficulty ?? easeFactor,
       intervalDays: interval,
-      repetitions: reps,
-      lapses: l,
-      dueAt: t.add(Duration(days: interval)),
+      repetitions: repetitions + 1,
+      lapses: lapses + (didFail ? 1 : 0),
+      dueAt: reviewed.due.toLocal(),
+      fsrsState: jsonEncode(reviewed.toMap()),
+      failedReviews: failedReviews + (didFail ? 1 : 0),
     );
   }
 
-  static bool isDue(DateTime dueAt, {DateTime? now}) {
-    return !(dueAt.isAfter(now ?? DateTime.now()));
+  static fsrs.Card _restoreCard({
+    required String cardId,
+    required String? serialized,
+    required int legacyIntervalDays,
+    required double legacyEaseFactor,
+    required DateTime? lastReviewedAt,
+    required DateTime now,
+  }) {
+    if (serialized != null && serialized.isNotEmpty) {
+      try {
+        return fsrs.Card.fromMap(
+          Map<String, dynamic>.from(jsonDecode(serialized) as Map),
+        );
+      } catch (_) {
+        // Recover from malformed state by reconstructing from legacy columns.
+      }
+    }
+
+    final isReview = legacyIntervalDays > 0 || lastReviewedAt != null;
+    final id = cardId.codeUnits.fold<int>(
+      0x811c9dc5,
+      (hash, unit) => ((hash ^ unit) * 0x01000193) & 0x7fffffff,
+    );
+    final fsrsDifficulty =
+        (10 - ((legacyEaseFactor - 1.3) / (3.0 - 1.3) * 9))
+            .clamp(1.0, 10.0)
+            .toDouble();
+
+    return fsrs.Card(
+      cardId: id,
+      state: isReview ? fsrs.State.review : fsrs.State.learning,
+      stability: isReview ? legacyIntervalDays.toDouble().clamp(0.1, 36500) : null,
+      difficulty: isReview ? fsrsDifficulty : null,
+      due: now,
+      lastReview: lastReviewedAt?.toUtc(),
+    );
   }
+
+  static bool isDue(DateTime dueAt, {DateTime? now}) =>
+      !dueAt.isAfter(now ?? DateTime.now());
 }
