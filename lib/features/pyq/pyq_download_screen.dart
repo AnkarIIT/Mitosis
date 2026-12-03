@@ -17,10 +17,7 @@ class _PyqDownloadScreenState extends ConsumerState<PyqDownloadScreen> {
   final Map<String, double> _downloadProgress = {};
 
   final List<String> _subjects = ['All', 'Physics', 'Chemistry', 'Biology'];
-  final List<int> _years = List.generate(
-    19,
-    (i) => 2024 - i,
-  ); // 2024 down to 2006
+  final List<int> _years = List.generate(19, (i) => 2024 - i); // 2024 down to 2006
 
   @override
   Widget build(BuildContext context) {
@@ -74,11 +71,7 @@ class _PyqDownloadScreenState extends ConsumerState<PyqDownloadScreen> {
                   color: theme.colorScheme.primary,
                   borderRadius: BorderRadius.circular(12),
                 ),
-                child: const Icon(
-                  Icons.menu_book_rounded,
-                  color: Colors.white,
-                  size: 28,
-                ),
+                child: const Icon(Icons.menu_book_rounded, color: Colors.white, size: 28),
               ),
               const SizedBox(width: 16),
               Expanded(
@@ -129,9 +122,7 @@ class _PyqDownloadScreenState extends ConsumerState<PyqDownloadScreen> {
           label,
           style: Theme.of(context).textTheme.bodySmall?.copyWith(
             fontWeight: FontWeight.w600,
-            color: Theme.of(
-              context,
-            ).colorScheme.onSurface.withValues(alpha: 0.8),
+            color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.8),
           ),
         ),
       ],
@@ -191,9 +182,7 @@ class _PyqDownloadScreenState extends ConsumerState<PyqDownloadScreen> {
           elevation: 0,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(16),
-            side: BorderSide(
-              color: theme.colorScheme.outline.withValues(alpha: 0.2),
-            ),
+            side: BorderSide(color: theme.colorScheme.outline.withValues(alpha: 0.2)),
           ),
           child: Padding(
             padding: const EdgeInsets.all(16),
@@ -214,9 +203,7 @@ class _PyqDownloadScreenState extends ConsumerState<PyqDownloadScreen> {
                         border: Border.all(
                           color: isDownloaded
                               ? AppColors.success.withValues(alpha: 0.3)
-                              : theme.colorScheme.primary.withValues(
-                                  alpha: 0.3,
-                                ),
+                              : theme.colorScheme.primary.withValues(alpha: 0.3),
                         ),
                       ),
                       child: Center(
@@ -225,9 +212,7 @@ class _PyqDownloadScreenState extends ConsumerState<PyqDownloadScreen> {
                           style: TextStyle(
                             fontWeight: FontWeight.bold,
                             fontSize: 18,
-                            color: isDownloaded
-                                ? AppColors.success
-                                : theme.colorScheme.primary,
+                            color: isDownloaded ? AppColors.success : theme.colorScheme.primary,
                           ),
                         ),
                       ),
@@ -247,9 +232,7 @@ class _PyqDownloadScreenState extends ConsumerState<PyqDownloadScreen> {
                           Text(
                             _getYearDescription(year),
                             style: theme.textTheme.bodySmall?.copyWith(
-                              color: theme.colorScheme.onSurface.withValues(
-                                alpha: 0.6,
-                              ),
+                              color: theme.colorScheme.onSurface.withValues(alpha: 0.6),
                             ),
                           ),
                         ],
@@ -257,10 +240,7 @@ class _PyqDownloadScreenState extends ConsumerState<PyqDownloadScreen> {
                     ),
                     if (isDownloaded)
                       Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 10,
-                          vertical: 4,
-                        ),
+                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                         decoration: BoxDecoration(
                           color: AppColors.success.withValues(alpha: 0.1),
                           borderRadius: BorderRadius.circular(12),
@@ -268,11 +248,7 @@ class _PyqDownloadScreenState extends ConsumerState<PyqDownloadScreen> {
                         child: Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            const Icon(
-                              Icons.check_circle,
-                              size: 14,
-                              color: AppColors.success,
-                            ),
+                            const Icon(Icons.check_circle, size: 14, color: AppColors.success),
                             const SizedBox(width: 4),
                             Text(
                               'Downloaded',
@@ -316,12 +292,8 @@ class _PyqDownloadScreenState extends ConsumerState<PyqDownloadScreen> {
                       const SizedBox(height: 8),
                       LinearProgressIndicator(
                         value: progress,
-                        backgroundColor: theme.colorScheme.primary.withValues(
-                          alpha: 0.1,
-                        ),
-                        valueColor: AlwaysStoppedAnimation(
-                          theme.colorScheme.primary,
-                        ),
+                        backgroundColor: theme.colorScheme.primary.withValues(alpha: 0.1),
+                        valueColor: AlwaysStoppedAnimation(theme.colorScheme.primary),
                         borderRadius: BorderRadius.circular(4),
                         minHeight: 6,
                       ),
@@ -395,8 +367,7 @@ class _PyqDownloadScreenState extends ConsumerState<PyqDownloadScreen> {
                       const SizedBox(width: 8),
                       Expanded(
                         child: OutlinedButton.icon(
-                          onPressed: () =>
-                              _openDownloadedPdf(year, 'chemistry'),
+                          onPressed: () => _openDownloadedPdf(year, 'chemistry'),
                           icon: const Icon(Icons.picture_as_pdf, size: 16),
                           label: const Text('Open Chemistry'),
                           style: OutlinedButton.styleFrom(
@@ -474,10 +445,7 @@ class _PyqDownloadScreenState extends ConsumerState<PyqDownloadScreen> {
     } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text('Failed to download: $e'),
-            backgroundColor: AppColors.error,
-          ),
+          SnackBar(content: Text('Failed to download: $e'), backgroundColor: AppColors.error),
         );
       }
     } finally {
@@ -518,10 +486,7 @@ class _PyqDownloadScreenState extends ConsumerState<PyqDownloadScreen> {
     } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text('Failed to download: $e'),
-            backgroundColor: AppColors.error,
-          ),
+          SnackBar(content: Text('Failed to download: $e'), backgroundColor: AppColors.error),
         );
       }
     } finally {
@@ -548,8 +513,8 @@ class _PyqDownloadScreenState extends ConsumerState<PyqDownloadScreen> {
     setState(() {
       // Refresh download status from local storage
     });
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Refreshing download status...')),
-    );
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(const SnackBar(content: Text('Refreshing download status...')));
   }
 }
