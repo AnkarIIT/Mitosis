@@ -1,3 +1,6 @@
+library ncert_book_catalog;
+
+import 'package:meta/meta.dart';
 import '../models/subject_model.dart';
 
 class NcertBookEntry {
@@ -18,9 +21,6 @@ class NcertBookEntry {
   });
 }
 
-/// Maps app chapters to their official NCERT textbook PDFs bundled under
-/// `assets/ncert_books/`. Each PDF is one NCERT chapter (e.g. `kebo101.pdf`
-/// is Biology Class 11, Chapter 1 — The Living World).
 class NcertBookCatalog {
   static const String _base = 'assets/ncert_books';
 
@@ -49,7 +49,10 @@ class NcertBookCatalog {
     'bio_ch10': '$_base/biology/Biology_Class_11/kebo110.pdf',
     'bio_ch13': '$_base/biology/Biology_Class_11/kebo111.pdf',
     'bio_ch14': '$_base/biology/Biology_Class_11/kebo112.pdf',
+    'bio_ch20': '$_base/biology/Biology_Class_11/kebo113.pdf',
+    'bio_ch21': '$_base/biology/Biology_Class_11/kebo114.pdf',
     'bio_ch15': '$_base/biology/Biology_Class_11/kebo115.pdf',
+    'bio_ch22': '$_base/biology/Biology_Class_11/kebo116.pdf',
     'bio_ch17': '$_base/biology/Biology_Class_11/kebo117.pdf',
     'bio_ch18': '$_base/biology/Biology_Class_11/kebo118.pdf',
     'bio_ch19': '$_base/biology/Biology_Class_11/kebo119.pdf',
@@ -73,17 +76,27 @@ class NcertBookCatalog {
     // ---- Physics Class 11 (rationalised: Physical World removed) ----
     'phys_ch2': '$_base/physics/Physics_Class_11_Part_1/keph101.pdf',
     'phys_ch3': '$_base/physics/Physics_Class_11_Part_1/keph102.pdf',
-    // Intentionally absent (no PDF exists for these chapters):
-    //   bio_ch1_12  Reproduction in Organisms        - removed from syllabus
-    //   bio_ch9_12  Strategies for Enhancement ...    - removed from syllabus
-    //   bio_ch20..22 placeholders, no content yet
   };
+
+  /// NCERT's current textbook terms prohibit bundling textbook files or their
+  /// extracted text in an app without written permission. Keep local catalog
+  /// metadata for development audits, but expose no distributed files by
+  /// default. Re-enable only after permission and approved delivery are in
+  /// place.
+  static bool distributionAuthorized = false;
+
+  /// Test-only override for distribution authorization.
+  /// Set to true in tests to enable catalog functionality.
+  static void setDistributionAuthorizedForTest(bool authorized) {
+    distributionAuthorized = authorized;
+  }
 
   static final List<NcertBookEntry> _entries = _buildEntries();
 
   /// Chapter key -> entry, for UI surfaces that drive grounded AI or PDF
   /// navigation by chapter key (the chat's NCERT ribbon, citation chips).
   static Map<String, NcertBookEntry> get allByChapterKey {
+    if (!distributionAuthorized) return const {};
     final byKey = <String, NcertBookEntry>{};
     for (final entry in _entries) {
       final key = _chapterKeyByAssetPath[entry.assetPath];
@@ -97,10 +110,12 @@ class NcertBookCatalog {
   };
 
   /// All known NCERT book entries in chapter order.
-  static List<NcertBookEntry> get allEntries => List.unmodifiable(_entries);
+  static List<NcertBookEntry> get allEntries =>
+      distributionAuthorized ? List.unmodifiable(_entries) : const <NcertBookEntry>[];
 
   /// Find an entry by its chapter key (e.g., 'bio_ch1', 'chem_ch1', 'phys_ch2').
   static NcertBookEntry? entryByChapterKey(String chapterKey) {
+    if (!distributionAuthorized) return null;
     final path = _appChapterPdf[chapterKey];
     if (path == null) return null;
     try {
@@ -134,38 +149,10 @@ class NcertBookCatalog {
     }
 
     // ---- Biology Class 11 ----
-    add(
-      'Biology',
-      'Class 11',
-      'Biology_Class_11',
-      'kebo101.pdf',
-      1,
-      'The Living World',
-    );
-    add(
-      'Biology',
-      'Class 11',
-      'Biology_Class_11',
-      'kebo102.pdf',
-      2,
-      'Biological Classification',
-    );
-    add(
-      'Biology',
-      'Class 11',
-      'Biology_Class_11',
-      'kebo103.pdf',
-      3,
-      'Plant Kingdom',
-    );
-    add(
-      'Biology',
-      'Class 11',
-      'Biology_Class_11',
-      'kebo104.pdf',
-      4,
-      'Animal Kingdom',
-    );
+    add('Biology', 'Class 11', 'Biology_Class_11', 'kebo101.pdf', 1, 'The Living World');
+    add('Biology', 'Class 11', 'Biology_Class_11', 'kebo102.pdf', 2, 'Biological Classification');
+    add('Biology', 'Class 11', 'Biology_Class_11', 'kebo103.pdf', 3, 'Plant Kingdom');
+    add('Biology', 'Class 11', 'Biology_Class_11', 'kebo104.pdf', 4, 'Animal Kingdom');
     add(
       'Biology',
       'Class 11',
@@ -174,14 +161,7 @@ class NcertBookCatalog {
       5,
       'Morphology of Flowering Plants',
     );
-    add(
-      'Biology',
-      'Class 11',
-      'Biology_Class_11',
-      'kebo106.pdf',
-      6,
-      'Anatomy of Flowering Plants',
-    );
+    add('Biology', 'Class 11', 'Biology_Class_11', 'kebo106.pdf', 6, 'Anatomy of Flowering Plants');
     add(
       'Biology',
       'Class 11',
@@ -190,22 +170,8 @@ class NcertBookCatalog {
       7,
       'Structural Organisation in Animals',
     );
-    add(
-      'Biology',
-      'Class 11',
-      'Biology_Class_11',
-      'kebo108.pdf',
-      8,
-      'Cell: The Unit of Life',
-    );
-    add(
-      'Biology',
-      'Class 11',
-      'Biology_Class_11',
-      'kebo109.pdf',
-      9,
-      'Biomolecules',
-    );
+    add('Biology', 'Class 11', 'Biology_Class_11', 'kebo108.pdf', 8, 'Cell: The Unit of Life');
+    add('Biology', 'Class 11', 'Biology_Class_11', 'kebo109.pdf', 9, 'Biomolecules');
     add(
       'Biology',
       'Class 11',
@@ -222,14 +188,7 @@ class NcertBookCatalog {
       11,
       'Photosynthesis in Higher Plants',
     );
-    add(
-      'Biology',
-      'Class 11',
-      'Biology_Class_11',
-      'kebo112.pdf',
-      12,
-      'Respiration in Plants',
-    );
+    add('Biology', 'Class 11', 'Biology_Class_11', 'kebo112.pdf', 12, 'Respiration in Plants');
     add(
       'Biology',
       'Class 11',
@@ -262,14 +221,7 @@ class NcertBookCatalog {
       16,
       'Excretory Products and their Elimination',
     );
-    add(
-      'Biology',
-      'Class 11',
-      'Biology_Class_11',
-      'kebo117.pdf',
-      17,
-      'Locomotion and Movement',
-    );
+    add('Biology', 'Class 11', 'Biology_Class_11', 'kebo117.pdf', 17, 'Locomotion and Movement');
     add(
       'Biology',
       'Class 11',
@@ -298,22 +250,8 @@ class NcertBookCatalog {
       1,
       'Sexual Reproduction in Flowering Plants',
     );
-    add(
-      'Biology',
-      'Class 12',
-      'Biology_Class_12',
-      'lebo102.pdf',
-      2,
-      'Human Reproduction',
-    );
-    add(
-      'Biology',
-      'Class 12',
-      'Biology_Class_12',
-      'lebo103.pdf',
-      3,
-      'Reproductive Health',
-    );
+    add('Biology', 'Class 12', 'Biology_Class_12', 'lebo102.pdf', 2, 'Human Reproduction');
+    add('Biology', 'Class 12', 'Biology_Class_12', 'lebo103.pdf', 3, 'Reproductive Health');
     add(
       'Biology',
       'Class 12',
@@ -330,30 +268,9 @@ class NcertBookCatalog {
       5,
       'Molecular Basis of Inheritance',
     );
-    add(
-      'Biology',
-      'Class 12',
-      'Biology_Class_12',
-      'lebo106.pdf',
-      6,
-      'Evolution',
-    );
-    add(
-      'Biology',
-      'Class 12',
-      'Biology_Class_12',
-      'lebo107.pdf',
-      7,
-      'Human Health and Disease',
-    );
-    add(
-      'Biology',
-      'Class 12',
-      'Biology_Class_12',
-      'lebo108.pdf',
-      8,
-      'Microbes in Human Welfare',
-    );
+    add('Biology', 'Class 12', 'Biology_Class_12', 'lebo106.pdf', 6, 'Evolution');
+    add('Biology', 'Class 12', 'Biology_Class_12', 'lebo107.pdf', 7, 'Human Health and Disease');
+    add('Biology', 'Class 12', 'Biology_Class_12', 'lebo108.pdf', 8, 'Microbes in Human Welfare');
     add(
       'Biology',
       'Class 12',
@@ -370,22 +287,8 @@ class NcertBookCatalog {
       10,
       'Biotechnology and its Applications',
     );
-    add(
-      'Biology',
-      'Class 12',
-      'Biology_Class_12',
-      'lebo111.pdf',
-      11,
-      'Organisms and Populations',
-    );
-    add(
-      'Biology',
-      'Class 12',
-      'Biology_Class_12',
-      'lebo112.pdf',
-      12,
-      'Ecosystem',
-    );
+    add('Biology', 'Class 12', 'Biology_Class_12', 'lebo111.pdf', 11, 'Organisms and Populations');
+    add('Biology', 'Class 12', 'Biology_Class_12', 'lebo112.pdf', 12, 'Ecosystem');
     add(
       'Biology',
       'Class 12',
@@ -436,64 +339,68 @@ class NcertBookCatalog {
       5,
       'States of Matter',
     );
+    add('Chemistry', 'Class 11', 'Chemistry_Class_11_Part_1', 'kech106.pdf', 6, 'Thermodynamics');
     add(
       'Chemistry',
       'Class 11',
       'Chemistry_Class_11_Part_1',
-      'kech106.pdf',
-      6,
-      'Thermodynamics',
+      'kech107.pdf',
+      7,
+      'Equilibrium',
     );
     add(
       'Chemistry',
       'Class 11',
-      'Chemistry_Class_11_Part_2',
-      'kech201.pdf',
+      'Chemistry_Class_11_Part_1',
+      'kech108.pdf',
       8,
       'Redox Reactions',
     );
     add(
       'Chemistry',
       'Class 11',
-      'Chemistry_Class_11_Part_2',
-      'kech202.pdf',
+      'Chemistry_Class_11_Part_1',
+      'kech109.pdf',
       9,
       'Hydrogen',
     );
     add(
       'Chemistry',
       'Class 11',
-      'Chemistry_Class_11_Part_2',
-      'kech203.pdf',
+      'Chemistry_Class_11_Part_1',
+      'kech110.pdf',
       10,
       'The s-Block Elements',
     );
+    add(
+      'Chemistry',
+      'Class 11',
+      'Chemistry_Class_11_Part_1',
+      'kech111.pdf',
+      11,
+      'The p-Block Elements',
+    );
+    add(
+      'Chemistry',
+      'Class 11',
+      'Chemistry_Class_11_Part_1',
+      'kech112.pdf',
+      12,
+      'Organic Chemistry: Some Basic Principles and Techniques',
+    );
+    add(
+      'Chemistry',
+      'Class 11',
+      'Chemistry_Class_11_Part_1',
+      'kech113.pdf',
+      13,
+      'Hydrocarbons',
+    );
 
     // ---- Chemistry Class 12 ----
-    add(
-      'Chemistry',
-      'Class 12',
-      'Chemistry_Class_12_Part_1',
-      'lech101.pdf',
-      1,
-      'The Solid State',
-    );
-    add(
-      'Chemistry',
-      'Class 12',
-      'Chemistry_Class_12_Part_1',
-      'lech102.pdf',
-      2,
-      'Solutions',
-    );
-    add(
-      'Chemistry',
-      'Class 12',
-      'Chemistry_Class_12_Part_1',
-      'lech103.pdf',
-      3,
-      'Electrochemistry',
-    );
+    add('Chemistry', 'Class 12', 'Chemistry_Class_12_Part_1', 'lech101.pdf', 1, 'The Solid State');
+    add('Chemistry', 'Class 12', 'Chemistry_Class_12_Part_1', 'lech102.pdf', 2, 'Solutions');
+    add('Chemistry', 'Class 12', 'Chemistry_Class_12_Part_1', 'lech103.pdf', 3, 'Electrochemistry');
     add(
       'Chemistry',
       'Class 12',
@@ -570,22 +477,8 @@ class NcertBookCatalog {
       2,
       'Motion in a Straight Line',
     );
-    add(
-      'Physics',
-      'Class 11',
-      'Physics_Class_11_Part_1',
-      'keph103.pdf',
-      3,
-      'Motion in a Plane',
-    );
-    add(
-      'Physics',
-      'Class 11',
-      'Physics_Class_11_Part_1',
-      'keph104.pdf',
-      4,
-      'Laws of Motion',
-    );
+    add('Physics', 'Class 11', 'Physics_Class_11_Part_1', 'keph103.pdf', 3, 'Motion in a Plane');
+    add('Physics', 'Class 11', 'Physics_Class_11_Part_1', 'keph104.pdf', 4, 'Laws of Motion');
     add(
       'Physics',
       'Class 11',
@@ -613,59 +506,45 @@ class NcertBookCatalog {
     add(
       'Physics',
       'Class 11',
-      'Physics_Class_11_Part_2',
-      'keph201.pdf',
+      'Physics_Class_11_Part_1',
+      'keph108.pdf',
       8,
-      'Gravitation',
-    );
-    add(
-      'Physics',
-      'Class 11',
-      'Physics_Class_11_Part_2',
-      'keph202.pdf',
-      9,
       'Mechanical Properties of Solids',
     );
     add(
       'Physics',
       'Class 11',
-      'Physics_Class_11_Part_2',
-      'keph203.pdf',
-      10,
+      'Physics_Class_11_Part_1',
+      'keph109.pdf',
+      9,
       'Mechanical Properties of Fluids',
     );
     add(
       'Physics',
       'Class 11',
-      'Physics_Class_11_Part_2',
-      'keph204.pdf',
-      11,
+      'Physics_Class_11_Part_1',
+      'keph110.pdf',
+      10,
       'Thermal Properties of Matter',
     );
     add(
       'Physics',
       'Class 11',
-      'Physics_Class_11_Part_2',
-      'keph205.pdf',
-      12,
+      'Physics_Class_11_Part_1',
+      'keph111.pdf',
+      11,
       'Thermodynamics',
     );
     add(
       'Physics',
       'Class 11',
-      'Physics_Class_11_Part_2',
-      'keph206.pdf',
-      13,
+      'Physics_Class_11_Part_1',
+      'keph112.pdf',
+      12,
       'Kinetic Theory',
     );
-    add(
-      'Physics',
-      'Class 11',
-      'Physics_Class_11_Part_2',
-      'keph207.pdf',
-      14,
-      'Oscillations',
-    );
+    add('Physics', 'Class 11', 'Physics_Class_11_Part_1', 'keph113.pdf', 13, 'Oscillations');
+    add('Physics', 'Class 11', 'Physics_Class_11_Part_1', 'keph114.pdf', 14, 'Waves');
 
     // ---- Physics Class 12 ----
     add(
@@ -684,14 +563,7 @@ class NcertBookCatalog {
       2,
       'Electrostatic Potential and Capacitance',
     );
-    add(
-      'Physics',
-      'Class 12',
-      'Physics_Class_12_Part_1',
-      'leph103.pdf',
-      3,
-      'Current Electricity',
-    );
+    add('Physics', 'Class 12', 'Physics_Class_12_Part_1', 'leph103.pdf', 3, 'Current Electricity');
     add(
       'Physics',
       'Class 12',
@@ -700,14 +572,7 @@ class NcertBookCatalog {
       4,
       'Moving Charges and Magnetism',
     );
-    add(
-      'Physics',
-      'Class 12',
-      'Physics_Class_12_Part_1',
-      'leph105.pdf',
-      5,
-      'Magnetism and Matter',
-    );
+    add('Physics', 'Class 12', 'Physics_Class_12_Part_1', 'leph105.pdf', 5, 'Magnetism and Matter');
     add(
       'Physics',
       'Class 12',
@@ -716,14 +581,7 @@ class NcertBookCatalog {
       6,
       'Electromagnetic Induction',
     );
-    add(
-      'Physics',
-      'Class 12',
-      'Physics_Class_12_Part_1',
-      'leph107.pdf',
-      7,
-      'Alternating Current',
-    );
+    add('Physics', 'Class 12', 'Physics_Class_12_Part_1', 'leph107.pdf', 7, 'Alternating Current');
     add(
       'Physics',
       'Class 12',
@@ -740,14 +598,7 @@ class NcertBookCatalog {
       9,
       'Ray Optics and Optical Instruments',
     );
-    add(
-      'Physics',
-      'Class 12',
-      'Physics_Class_12_Part_2',
-      'leph203.pdf',
-      10,
-      'Wave Optics',
-    );
+    add('Physics', 'Class 12', 'Physics_Class_12_Part_2', 'leph203.pdf', 10, 'Wave Optics');
     add(
       'Physics',
       'Class 12',
@@ -782,6 +633,7 @@ class NcertBookCatalog {
   /// fallback below would otherwise happily match a same-titled chapter from a
   /// different book and serve the wrong PDF.
   static NcertBookEntry? entryFor(Chapter chapter) {
+    if (!distributionAuthorized) return null;
     if (chapter.isRemovedFromSyllabus) return null;
     final direct = _appChapterPdf[chapter.id];
     if (direct != null) {
@@ -796,9 +648,7 @@ class NcertBookCatalog {
   /// chapter order (used for the in-reader chapter sidebar).
   static List<NcertBookEntry> chaptersOfBook(NcertBookEntry entry) {
     final chapters = _entries
-        .where(
-          (e) => e.subject == entry.subject && e.classLevel == entry.classLevel,
-        )
+        .where((e) => e.subject == entry.subject && e.classLevel == entry.classLevel)
         .toList();
     chapters.sort((a, b) => a.chapterNumber.compareTo(b.chapterNumber));
     return chapters;
@@ -808,15 +658,11 @@ class NcertBookCatalog {
     final appName = _normalize(chapter.name);
     if (appName.length < 5) return null;
     final entries = _entries.where(
-      (e) =>
-          e.subject == subjectNameFor(chapter.subjectId) &&
-          e.classLevel == chapter.classLevel,
+      (e) => e.subject == subjectNameFor(chapter.subjectId) && e.classLevel == chapter.classLevel,
     );
     for (final e in entries) {
       final title = _normalize(e.chapterTitle);
-      if (appName == title ||
-          title.contains(appName) ||
-          appName.contains(title)) {
+      if (appName == title || title.contains(appName) || appName.contains(title)) {
         return e;
       }
     }
@@ -826,6 +672,9 @@ class NcertBookCatalog {
   static String subjectNameFor(String subjectId) {
     switch (subjectId) {
       case 'bio':
+      case 'botany':
+      case 'zoology':
+      case 'general_bio':
         return 'Biology';
       case 'chem':
         return 'Chemistry';
