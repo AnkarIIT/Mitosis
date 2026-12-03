@@ -43,7 +43,11 @@ class _StudyHubScreenState extends ConsumerState<StudyHubScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final subjects = ref.watch(subjectsProvider);
+    final batch = ref.watch(userPreferencesProvider).batch;
+    final visibleBatch = batch == 'Class 11' || batch == 'Class 12'
+        ? batch!
+        : 'Dropper';
+    final subjects = ref.watch(subjectCatalogByBatchProvider(visibleBatch));
 
     return Scaffold(
       backgroundColor: AdaptiveColors.background(context),
@@ -97,7 +101,7 @@ class _StudyHubScreenState extends ConsumerState<StudyHubScreen> {
                     items: const [
                       _StudyItem(
                         'NCERT library',
-                        'Read available chapters offline',
+                        'Read chapter PDFs you add to this device',
                         Icons.library_books_outlined,
                         '/resources',
                       ),
@@ -148,7 +152,7 @@ class _StudyHubScreenState extends ConsumerState<StudyHubScreen> {
                         'Mock tests',
                         'Timed NEET-style practice',
                         Icons.timer_outlined,
-                        '/test-series',
+                        '/tests',
                       ),
                       const _StudyItem(
                         'Mark booster',
@@ -198,6 +202,9 @@ class _StudyHubScreenState extends ConsumerState<StudyHubScreen> {
   IconData _subjectIcon(String id) => switch (id) {
     'phys' => Icons.bolt_outlined,
     'chem' => Icons.science_outlined,
+    'botany' => Icons.eco_outlined,
+    'zoology' => Icons.pets_outlined,
+    'general_bio' => Icons.biotech_outlined,
     _ => Icons.biotech_outlined,
   };
 }
