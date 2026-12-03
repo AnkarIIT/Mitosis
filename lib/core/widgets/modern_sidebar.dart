@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/providers/providers.dart';
+import '../../core/theme/app_theme.dart';
 import '../../core/theme/tokens.dart';
 
 /// Modern sidebar navigation - works as desktop drawer or mobile bottom sheet
@@ -293,6 +294,14 @@ class _ModernSidebarState extends ConsumerState<ModernSidebar> {
         ),
         _buildNavTile(
           context: context,
+          icon: Icons.quiz_outlined,
+          selectedIcon: Icons.quiz_rounded,
+          label: 'Tests',
+          location: '/tests',
+          currentLocation: currentLocation,
+        ),
+        _buildNavTile(
+          context: context,
           icon: Icons.person_outline_rounded,
           selectedIcon: Icons.person_rounded,
           label: 'You',
@@ -412,19 +421,19 @@ class AboutDialog extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text(
-            'Version 1.0.0',
-            style: TextStyle(fontWeight: FontWeight.w600),
-          ),
+          Text('Version 1.0.0', style: TextStyle(fontWeight: FontWeight.w600)),
           const SizedBox(height: 8),
           const Text(
             'AI-Powered NEET Preparation Platform\n'
             'Built with Flutter & Riverpod',
           ),
           const SizedBox(height: 16),
-          const Text(
+          Text(
             '© 2024 NEET Mitos. All rights reserved.',
-            style: TextStyle(fontSize: 12, color: Colors.grey),
+            style: TextStyle(
+              fontSize: 12,
+              color: AdaptiveColors.textSecondary(context),
+            ),
           ),
         ],
       ),
