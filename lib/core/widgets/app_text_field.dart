@@ -38,13 +38,8 @@ class AppTextField extends StatelessWidget {
         hintText: hintText,
         prefixIcon: prefixIcon,
         suffixIcon: suffixIcon,
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(AppRadius.md),
-        ),
-        contentPadding: const EdgeInsets.symmetric(
-          horizontal: AppSpacing.lg,
-          vertical: 16,
-        ),
+        border: OutlineInputBorder(borderRadius: BorderRadius.circular(AppRadius.md)),
+        contentPadding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg, vertical: 16),
       ),
     );
   }
