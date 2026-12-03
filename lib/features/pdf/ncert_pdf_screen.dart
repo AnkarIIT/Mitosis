@@ -40,9 +40,7 @@ class _NcertPdfScreenState extends ConsumerState<NcertPdfScreen> {
   NcertBookEntry? get _resolvedEntry {
     final entry = NcertBookCatalog.entryByChapterKey(widget.entryId);
     if (entry != null) return entry;
-    return NcertBookCatalog.allEntries
-        .where((e) => e.assetPath == widget.entryId)
-        .firstOrNull;
+    return NcertBookCatalog.allEntries.where((e) => e.assetPath == widget.entryId).firstOrNull;
   }
 
   NcertBookEntry get _entry => _resolvedEntry!;
@@ -136,10 +134,7 @@ class _NcertPdfScreenState extends ConsumerState<NcertPdfScreen> {
       return;
     }
     setState(() => _scanningChapter = _entry.chapterTitle);
-    final page = await PdfService.findChapterStartPage(
-      _entry.assetPath,
-      _entry.chapterTitle,
-    );
+    final page = await PdfService.findChapterStartPage(_entry.assetPath, _entry.chapterTitle);
     if (!mounted) return;
     setState(() => _scanningChapter = null);
     if (page != null) {
@@ -147,9 +142,7 @@ class _NcertPdfScreenState extends ConsumerState<NcertPdfScreen> {
       _controller.jumpToPage(page + 1);
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Could not find the chapter start automatically.'),
-        ),
+        const SnackBar(content: Text('Could not find the chapter start automatically.')),
       );
     }
   }
@@ -203,10 +196,7 @@ class _NcertPdfScreenState extends ConsumerState<NcertPdfScreen> {
             Text(
               '${_entry.subject} • ${_entry.classLevel} • '
               'Chapter ${_entry.chapterNumber}',
-              style: TextStyle(
-                fontSize: 11,
-                color: AdaptiveColors.textSecondary(context),
-              ),
+              style: TextStyle(fontSize: 11, color: AdaptiveColors.textSecondary(context)),
             ),
           ],
         ),
@@ -265,9 +255,7 @@ class _NcertPdfScreenState extends ConsumerState<NcertPdfScreen> {
                         entry.chapterTitle,
                         style: TextStyle(
                           fontSize: 13,
-                          fontWeight: isCurrent
-                              ? FontWeight.bold
-                              : FontWeight.normal,
+                          fontWeight: isCurrent ? FontWeight.bold : FontWeight.normal,
                           color: isCurrent
                               ? AppColors.primary
                               : AdaptiveColors.textPrimary(context),
@@ -275,9 +263,7 @@ class _NcertPdfScreenState extends ConsumerState<NcertPdfScreen> {
                       ),
                       trailing: isActiveChapter
                           ? Text(
-                              _scanningChapter != null
-                                  ? 'Scanning…'
-                                  : 'Page $_currentPage',
+                              _scanningChapter != null ? 'Scanning…' : 'Page $_currentPage',
                               style: TextStyle(
                                 fontSize: 11,
                                 color: AdaptiveColors.textSecondary(context),
@@ -357,9 +343,7 @@ class _NcertPdfScreenState extends ConsumerState<NcertPdfScreen> {
                       onPressed: () => _openQuestionPool(chapterQuestions),
                       icon: const Icon(Icons.quiz, size: 18),
                       label: const Text('View'),
-                      style: FilledButton.styleFrom(
-                        backgroundColor: AppColors.primary,
-                      ),
+                      style: FilledButton.styleFrom(backgroundColor: AppColors.primary),
                     ),
                   ],
                 ),
