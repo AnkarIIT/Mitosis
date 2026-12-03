@@ -20,12 +20,10 @@ class PdfAttachmentBottomSheet extends ConsumerStatefulWidget {
   const PdfAttachmentBottomSheet({super.key, required this.onPdfAdded});
 
   @override
-  ConsumerState<PdfAttachmentBottomSheet> createState() =>
-      _PdfAttachmentBottomSheetState();
+  ConsumerState<PdfAttachmentBottomSheet> createState() => _PdfAttachmentBottomSheetState();
 }
 
-class _PdfAttachmentBottomSheetState
-    extends ConsumerState<PdfAttachmentBottomSheet> {
+class _PdfAttachmentBottomSheetState extends ConsumerState<PdfAttachmentBottomSheet> {
   String? _status;
   double? _progress;
   int _pagesDone = 0;
@@ -35,10 +33,7 @@ class _PdfAttachmentBottomSheetState
   Future<void> _pickAndExtract() async {
     if (_extracting) return;
 
-    final files = await FilePicker.pickFiles(
-      type: FileType.custom,
-      allowedExtensions: ['pdf'],
-    );
+    final files = await FilePicker.pickFiles(type: FileType.custom, allowedExtensions: ['pdf']);
     if (files.isEmpty) return;
 
     final pickedFile = files.single;
@@ -49,9 +44,7 @@ class _PdfAttachmentBottomSheetState
     final validationError = await UserPdfIndexService.validatePdf(file);
     if (validationError != null) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(validationError)),
-      );
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(validationError)));
       return;
     }
 
@@ -151,10 +144,7 @@ class _PdfAttachmentBottomSheetState
             const SizedBox(height: 8),
             Text(
               'Pick a PDF (max 10 MB, 50 pages). Its text will be indexed and used to ground AI answers with [p.N] citations.',
-              style: TextStyle(
-                color: AdaptiveColors.textSecondary(context),
-                fontSize: 13,
-              ),
+              style: TextStyle(color: AdaptiveColors.textSecondary(context), fontSize: 13),
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: 20),
@@ -164,16 +154,16 @@ class _PdfAttachmentBottomSheetState
                 icon: const Icon(Icons.picture_as_pdf),
                 label: const Text('Choose PDF'),
                 onPressed: _pickAndExtract,
-                style: FilledButton.styleFrom(
-                  padding: const EdgeInsets.symmetric(vertical: 14),
-                ),
+                style: FilledButton.styleFrom(padding: const EdgeInsets.symmetric(vertical: 14)),
               ),
             ] else ...[
               // Extraction progress
               Column(
                 children: [
-                  Text(_status ?? '',
-                      style: TextStyle(color: AdaptiveColors.textSecondary(context))),
+                  Text(
+                    _status ?? '',
+                    style: TextStyle(color: AdaptiveColors.textSecondary(context)),
+                  ),
                   const SizedBox(height: 8),
                   LinearProgressIndicator(
                     value: _progress,
