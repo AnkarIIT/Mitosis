@@ -90,14 +90,14 @@ class QuizState {
   int get remaining => questions.length - selectedAnswers.length;
 
   bool get hasTimeLimit => timeLimitSeconds > 0;
-  int get remainingTime =>
-      (timeLimitSeconds - timeElapsedSeconds).clamp(0, timeLimitSeconds);
+  int get remainingTime => (timeLimitSeconds - timeElapsedSeconds).clamp(0, timeLimitSeconds);
   bool get isTimeUp => hasTimeLimit && remainingTime <= 0;
 }
 
 class QuizNotifier extends StateNotifier<QuizState> {
-  QuizNotifier(this._sessionService) : super(QuizState(questions: const []));
+  QuizNotifier(this._sessionService, this._userId) : super(QuizState(questions: const []));
   final QuizSessionService _sessionService;
+  final int _userId;
   Timer? _autoSaveTimer;
   String? _currentSessionId;
   String _topicId = '';
@@ -225,6 +225,7 @@ class QuizNotifier extends StateNotifier<QuizState> {
     try {
       await _sessionService.saveSession(
         sessionId: _currentSessionId!,
+        userId: _userId,
         topicId: _topicId,
         subject: _subject,
         testType: _testType,
@@ -269,18 +270,12 @@ class QuizNotifier extends StateNotifier<QuizState> {
     super.dispose();
   }
 
-  void selectAnswer(
-    int questionIndex,
-    String answer,
-    int timeSpent, {
-    bool? isCorrect,
-  }) {
+  void selectAnswer(int questionIndex, String answer, int timeSpent, {bool? isCorrect}) {
     if (state.isCompleted) return;
     if (questionIndex < 0 || questionIndex >= state.questions.length) return;
 
     final question = state.questions[questionIndex];
-    final markedCorrect =
-        isCorrect ?? AnswerNormalizer.isCorrect(answer, question);
+    final markedCorrect = isCorrect ?? AnswerNormalizer.isCorrect(answer, question);
 
     int score = state.score;
     int incorrectCount = state.incorrectCount;
@@ -319,12 +314,8 @@ class QuizNotifier extends StateNotifier<QuizState> {
 
   void nextQuestion() {
     if (state.currentIndex < state.questions.length - 1) {
-      final visited = Set<int>.from(state.visitedQuestions)
-        ..add(state.currentIndex + 1);
-      state = state.copyWith(
-        currentIndex: state.currentIndex + 1,
-        visitedQuestions: visited,
-      );
+      final visited = Set<int>.from(state.visitedQuestions)..add(state.currentIndex + 1);
+      state = state.copyWith(currentIndex: state.currentIndex + 1, visitedQuestions: visited);
     } else {
       state = state.copyWith(isCompleted: true);
     }
@@ -374,7 +365,8 @@ class QuizNotifier extends StateNotifier<QuizState> {
 
 final quizProvider = StateNotifierProvider<QuizNotifier, QuizState>((ref) {
   final sessionService = ref.watch(quizSessionServiceProvider);
-  return QuizNotifier(sessionService);
+  final userId = ref.watch(currentLocalUserIdProvider) ?? guestOwnerId;
+  return QuizNotifier(sessionService, userId);
 });
 
 // ============= BOOKMARKS =============
@@ -426,13 +418,12 @@ class BookmarksNotifier extends StateNotifier<List<db.Bookmark>> {
   }
 }
 
-final bookmarksProvider =
-    StateNotifierProvider<BookmarksNotifier, List<db.Bookmark>>((ref) {
-      final database = ref.watch(databaseProvider);
-      final user = ref.watch(authProvider).user;
-      final userId = user?.id ?? guestOwnerId;
-      return BookmarksNotifier(database, userId);
-    });
+final bookmarksProvider = StateNotifierProvider<BookmarksNotifier, List<db.Bookmark>>((ref) {
+  final database = ref.watch(databaseProvider);
+  final user = ref.watch(authProvider).user;
+  final userId = user?.id ?? guestOwnerId;
+  return BookmarksNotifier(database, userId);
+});
 
 // ============= ERROR BOOK =============
 final errorBookProvider = FutureProvider<List<Question>>((ref) async {
@@ -445,9 +436,7 @@ final errorBookProvider = FutureProvider<List<Question>>((ref) async {
   for (var entry in entries) {
     if (!entry.isResolved) {
       try {
-        final question = allQuestions.firstWhere(
-          (q) => q.id == entry.questionId,
-        );
+        final question = allQuestions.firstWhere((q) => q.id == entry.questionId);
         errorQuestions.add(question);
       } catch (e) {
         debugPrint('⚠️ Question ${entry.questionId} not found for Error Book');
