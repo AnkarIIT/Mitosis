@@ -10,7 +10,11 @@ class SubjectsTab extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final subjects = ref.watch(subjectsProvider);
+    final batch = ref.watch(userPreferencesProvider).batch;
+    final visibleBatch = batch == 'Class 11' || batch == 'Class 12'
+        ? batch!
+        : 'Dropper';
+    final subjects = ref.watch(subjectCatalogByBatchProvider(visibleBatch));
 
     return Scaffold(
       backgroundColor: AdaptiveColors.background(context),
@@ -28,7 +32,7 @@ class SubjectsTab extends ConsumerWidget {
           IconButton(
             icon: const Icon(Icons.search),
             onPressed: () {
-              context.push('/subjects/bio');
+              context.go('/study?section=learn');
             },
           ),
         ],
@@ -67,7 +71,13 @@ class SubjectsTab extends ConsumerWidget {
               itemBuilder: (context, index) {
                 final subject = subjects[index];
                 final subjectStats = ref.watch(
-                  subjectStatsProvider(subject.name),
+                  subjectStatsProvider(
+                    subject.id == 'botany' ||
+                            subject.id == 'zoology' ||
+                            subject.id == 'general_bio'
+                        ? 'Biology'
+                        : subject.name,
+                  ),
                 );
                 final accuracy = subjectStats['accuracy'] as double;
                 final chapterCount = subject.chapters.length;
@@ -84,28 +94,11 @@ class SubjectsTab extends ConsumerWidget {
                     borderRadius: BorderRadius.circular(16),
                     child: Container(
                       decoration: BoxDecoration(
-                        gradient: LinearGradient(
-                          colors: [
-                            _getSubjectColor(
-                              subject.id,
-                            ).withValues(alpha: 0.95),
-                            _getSubjectColor(
-                              subject.id,
-                            ).withValues(alpha: 0.65),
-                          ],
-                          begin: Alignment.topLeft,
-                          end: Alignment.bottomRight,
-                        ),
+                        color: AdaptiveColors.surface(context),
                         borderRadius: BorderRadius.circular(16),
-                        boxShadow: [
-                          BoxShadow(
-                            color: _getSubjectColor(
-                              subject.id,
-                            ).withValues(alpha: 0.2),
-                            blurRadius: 12,
-                            offset: const Offset(0, 6),
-                          ),
-                        ],
+                        border: Border.all(
+                          color: AdaptiveColors.divider(context),
+                        ),
                       ),
                       padding: const EdgeInsets.all(16),
                       child: Column(
@@ -119,9 +112,19 @@ class SubjectsTab extends ConsumerWidget {
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
-                                    Text(
-                                      subject.icon,
-                                      style: const TextStyle(fontSize: 28),
+                                    Container(
+                                      width: 42,
+                                      height: 42,
+                                      decoration: BoxDecoration(
+                                        color: _getSubjectColor(
+                                          subject.id,
+                                        ).withValues(alpha: 0.12),
+                                        borderRadius: BorderRadius.circular(14),
+                                      ),
+                                      child: Icon(
+                                        _getSubjectIcon(subject.id),
+                                        color: _getSubjectColor(subject.id),
+                                      ),
                                     ),
                                     const SizedBox(height: 8),
                                     Text(
@@ -130,7 +133,9 @@ class SubjectsTab extends ConsumerWidget {
                                           .textTheme
                                           .titleLarge
                                           ?.copyWith(
-                                            color: AppColors.textLight,
+                                            color: AdaptiveColors.textPrimary(
+                                              context,
+                                            ),
                                             fontWeight: FontWeight.bold,
                                           ),
                                     ),
@@ -146,15 +151,15 @@ class SubjectsTab extends ConsumerWidget {
                                       vertical: 4,
                                     ),
                                     decoration: BoxDecoration(
-                                      color: AppColors.textLight.withValues(
-                                        alpha: 0.22,
-                                      ),
+                                      color: _getSubjectColor(
+                                        subject.id,
+                                      ).withValues(alpha: 0.12),
                                       borderRadius: BorderRadius.circular(20),
                                     ),
                                     child: Text(
                                       '$accuracy%',
-                                      style: const TextStyle(
-                                        color: AppColors.textLight,
+                                      style: TextStyle(
+                                        color: _getSubjectColor(subject.id),
                                         fontWeight: FontWeight.bold,
                                         fontSize: 12,
                                       ),
@@ -163,8 +168,10 @@ class SubjectsTab extends ConsumerWidget {
                                   const SizedBox(height: 8),
                                   Text(
                                     '$chapterCount chapters',
-                                    style: const TextStyle(
-                                      color: AppColors.textLight,
+                                    style: TextStyle(
+                                      color: AdaptiveColors.textSecondary(
+                                        context,
+                                      ),
                                       fontSize: 11,
                                     ),
                                   ),
@@ -185,13 +192,27 @@ class SubjectsTab extends ConsumerWidget {
   Color _getSubjectColor(String subjectId) {
     switch (subjectId.toLowerCase()) {
       case 'biology':
+      case 'botany':
+      case 'zoology':
+      case 'general_bio':
         return AppColors.biologyAccent;
       case 'chemistry':
+      case 'chem':
         return AppColors.chemistryAccent;
       case 'physics':
+      case 'phys':
         return AppColors.physicsAccent;
       default:
         return AppColors.primary;
     }
   }
+
+  IconData _getSubjectIcon(String subjectId) => switch (subjectId) {
+    'phys' => Icons.bolt_rounded,
+    'chem' => Icons.science_outlined,
+    'botany' => Icons.eco_outlined,
+    'zoology' => Icons.pets_outlined,
+    'general_bio' => Icons.biotech_outlined,
+    _ => Icons.menu_book_outlined,
+  };
 }
