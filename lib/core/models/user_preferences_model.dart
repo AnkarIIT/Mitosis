@@ -62,9 +62,7 @@ class UserPreferences {
         chapterLevel[chapter.id] = chapter.classLevel;
       }
     }
-    return topics
-        .where((topic) => chapterLevel[topic.chapterId] == batch)
-        .toList();
+    return topics.where((topic) => chapterLevel[topic.chapterId] == batch).toList();
   }
 
   /// Maps the daily commitment choice to a sensible question-count goal.
@@ -85,8 +83,7 @@ class UserPreferences {
     return UserPreferences(
       batch: batch ?? this.batch,
       targetYear: targetYear ?? this.targetYear,
-      dailyCommitmentMinutes:
-          dailyCommitmentMinutes ?? this.dailyCommitmentMinutes,
+      dailyCommitmentMinutes: dailyCommitmentMinutes ?? this.dailyCommitmentMinutes,
       isOnboarded: isOnboarded ?? this.isOnboarded,
     );
   }
