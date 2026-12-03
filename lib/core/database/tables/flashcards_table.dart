@@ -1,6 +1,6 @@
 import 'package:drift/drift.dart';
 
-/// Persistent flashcard with SM-2 scheduling fields.
+/// Persistent flashcard with FSRS state and source provenance.
 ///
 /// Cards are either hand-created by the user or AI-generated from NCERT
 /// chapters. The scheduling fields follow the same SM-2 / Leitner hybrid
@@ -13,6 +13,14 @@ class Flashcards extends Table {
   TextColumn get subject => text()();
   TextColumn get topicId => text().withDefault(const Constant(''))();
   TextColumn get imageUrl => text().nullable()();
+
+  // Deck and generation metadata.
+  TextColumn get deckId => text().withDefault(const Constant(''))();
+  TextColumn get deckName => text().withDefault(const Constant(''))();
+  TextColumn get cardType => text().withDefault(const Constant('definition'))();
+  IntColumn get importance => integer().withDefault(const Constant(3))();
+  IntColumn get failedReviews => integer().withDefault(const Constant(0))();
+  TextColumn get fsrsState => text().nullable()();
 
   // NCERT provenance
   TextColumn get chapterId => text().withDefault(const Constant(''))();
@@ -29,8 +37,8 @@ class Flashcards extends Table {
   IntColumn get lapses => integer().withDefault(const Constant(0))();
   DateTimeColumn get dueAt => dateTime()();
   DateTimeColumn get lastReviewedAt => dateTime().nullable()();
-  DateTimeColumn get createdAt =>
-      dateTime().nullable().clientDefault(() => DateTime.now())();
+  DateTimeColumn get introducedAt => dateTime().nullable()();
+  DateTimeColumn get createdAt => dateTime().nullable().clientDefault(() => DateTime.now())();
 
   @override
   Set<Column> get primaryKey => {userId, id};
