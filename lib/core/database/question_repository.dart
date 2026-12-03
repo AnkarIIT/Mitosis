@@ -30,9 +30,7 @@ class QuestionRepository {
       ...sample2.physicsQuestionsPhase2,
     ];
 
-    final toInsert = allQuestions
-        .where((q) => !existingIds.contains(q.id))
-        .toList();
+    final toInsert = allQuestions.where((q) => !existingIds.contains(q.id)).toList();
 
     if (toInsert.isEmpty) return;
 
@@ -76,9 +74,62 @@ class QuestionRepository {
     final importer = QuestionImporter();
     final rows = importer.parseJson(json);
 
-    final (built, result) = QuestionImporter(
-      existingTexts: existingTexts,
-    ).buildQuestions(rows);
+    // Bundled seed content can be corrected between app releases. Refresh
+    // matching seeded rows in place so old installs receive fixes without
+    // changing question IDs (bookmarks and progress depend on those IDs).
+    // User-created/imported rows are never overwritten.
+    final (seedRows, _) = QuestionImporter().buildQuestions(rows);
+    final existingRows = await db.select(db.questions).get();
+    final existingByText = <String, dynamic>{
+      for (final row in existingRows) QuestionImporter.normalizeText(row.questionText): row,
+    };
+    var refreshed = 0;
+    for (final seed in seedRows) {
+      final existing = existingByText[QuestionImporter.normalizeText(seed.questionText)];
+      if (existing == null || existing.source != 'seeded') continue;
+
+      final options = seed.options.join('|||');
+      final tags = seed.tags.join('|||');
+      if (existing.subject == seed.subject &&
+          existing.chapter == seed.chapter &&
+          existing.topic == seed.topic &&
+          existing.topicId == seed.topicId &&
+          existing.options == options &&
+          existing.correctAnswer == seed.correctAnswer &&
+          existing.explanation == seed.explanation &&
+          existing.ncertReference == seed.ncertReference &&
+          existing.year == seed.year &&
+          existing.difficulty == seed.difficulty &&
+          existing.tags == tags &&
+          existing.imageUrl == seed.imageUrl &&
+          existing.type == seed.type) {
+        continue;
+      }
+
+      await (db.update(db.questions)..where((q) => q.id.equals(existing.id))).write(
+        QuestionsCompanion(
+          subject: Value(seed.subject),
+          chapter: Value(seed.chapter),
+          topic: Value(seed.topic),
+          topicId: Value(seed.topicId),
+          options: Value(options),
+          correctAnswer: Value(seed.correctAnswer),
+          explanation: Value(seed.explanation),
+          ncertReference: Value(seed.ncertReference),
+          year: Value(seed.year),
+          difficulty: Value(seed.difficulty),
+          tags: Value(tags),
+          imageUrl: Value(seed.imageUrl),
+          type: Value(seed.type),
+        ),
+      );
+      refreshed++;
+    }
+    if (refreshed > 0) {
+      debugPrint('✅ Refreshed $refreshed bundled seed questions');
+    }
+
+    final (built, result) = QuestionImporter(existingTexts: existingTexts).buildQuestions(rows);
 
     if (built.isEmpty) return 0;
 
@@ -149,10 +200,7 @@ class QuestionRepository {
   Future<List<model.Question>> getQuestionsBySubject(String subject) async {
     final data =
         await (db.select(db.questions)
-              ..where(
-                (tbl) =>
-                    tbl.isActive.equals(true) & tbl.subject.equals(subject),
-              )
+              ..where((tbl) => tbl.isActive.equals(true) & tbl.subject.equals(subject))
               ..orderBy([(tbl) => OrderingTerm.asc(tbl.id)]))
             .get();
 
@@ -162,10 +210,7 @@ class QuestionRepository {
   Future<List<model.Question>> getQuestionsByTopicId(String topicId) async {
     final data =
         await (db.select(db.questions)
-              ..where(
-                (tbl) =>
-                    tbl.isActive.equals(true) & tbl.topicId.equals(topicId),
-              )
+              ..where((tbl) => tbl.isActive.equals(true) & tbl.topicId.equals(topicId))
               ..orderBy([(tbl) => OrderingTerm.asc(tbl.id)]))
             .get();
 
@@ -196,21 +241,17 @@ class QuestionRepository {
     });
   }
 
-  Future<void> updateQuestionExplanation(
-    String questionId,
-    String explanation,
-  ) async {
-    await (db.update(db.questions)..where((tbl) => tbl.id.equals(questionId)))
-        .write(QuestionsCompanion(explanation: Value<String>(explanation)));
+  Future<void> updateQuestionExplanation(String questionId, String explanation) async {
+    await (db.update(db.questions)..where((tbl) => tbl.id.equals(questionId))).write(
+      QuestionsCompanion(explanation: Value<String>(explanation)),
+    );
   }
 
   /// Returns the canonicalized text of every question already stored, so
   /// imports can skip exact duplicates.
   Future<Set<String>> getExistingQuestionTexts() async {
     final results = await db.select(db.questions).get();
-    return results
-        .map((r) => QuestionImporter.normalizeText(r.questionText))
-        .toSet();
+    return results.map((r) => QuestionImporter.normalizeText(r.questionText)).toSet();
   }
 
   /// Inserts many questions in a single transaction and returns how many were
