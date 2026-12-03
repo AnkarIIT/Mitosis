@@ -22,21 +22,21 @@ The supplied app icon is a two-node continuous loop on a deep navy field. It sug
 
 The supplied icon provides the identity pair. Keep it recognizable on launch,
 onboarding, and small brand placements. Study screens use the restrained
-**Calm Precision** palette below so bright logo teal remains a distinct accent.
+**Fresh Focus** palette below, based on the user's green-and-mint redesign
+reference. The original navy loop remains the recognizable brand mark.
 
 | Token | Hex | Intended role |
 |---|---|---|
 | Logo navy | `#0A2344` | Supplied icon field and identity moments |
 | Logo teal | `#00B8A9` | Supplied mark and restrained brand accents |
-| Action teal | `#146C60` | Primary workspace actions and selected navigation |
-| Warm ivory | `#F7F8F5` | Main light canvas |
-| Soft mint | `#E5F2EC` | Selected answers and quiet highlights |
+| Action green | `#137A45` | Primary workspace actions and selected navigation |
+| Pale mint | `#F2F8F4` | Main light canvas |
+| Soft leaf | `#E5F4EA` | Selected answers and quiet highlights |
 | Deep charcoal | `#172724` | Main study text |
 | Muted slate | `#566762` | Supporting text |
 
-Reserve logo navy and bright teal for identity moments. Use deep action teal
-for important controls; use semantic success and error colors for correctness
-and validation rather than making every green state look like branding.
+Reserve logo navy and bright teal for identity moments. Use the action green for
+important controls; keep success and error colors semantically distinct.
 
 ## Experience principles
 
@@ -49,15 +49,20 @@ and validation rather than making every green state look like branding.
 
 ## Proposed product structure
 
-Replace the current five-tab bottom navigation with **three destinations**. This reduces choice at the top level and moves secondary tools closer to the moment they are useful. This is the recommended redesign direction; retain all working capabilities as reachable destinations.
+Use four compact destinations, following the supplied visual reference while
+keeping each destination focused: **Today · Study · Tests · You**. Tests gets a
+direct entry because exam practice is a core NEET task; account, settings, and
+detailed progress remain grouped under You. Preserve secondary tools within
+their closest destination and retain deep links.
 
 | Destination | Purpose | Typical content |
 |---|---|---|
 | **Today** | Decide and resume | Today's plan, one next action, due review, continue study, small progress signal |
 | **Study** | Learn and practice | Subjects/chapters, NCERT, modules, practice sets, PYQs, DPP, mocks, flashcards, error review |
+| **Tests** | Exam practice | Test series, NEET-style CBT, adaptive and custom tests, results |
 | **You** | Personalize and understand | Progress, study history, goals, account/profile, downloads, settings/help |
 
-Keep primary navigation labels and order consistent across phone and wide layouts. Within Study, use a simple segmented entry such as **Learn · Practice · Review**, or a clear top-level section index; avoid adding a fourth/fifth persistent tab. Make global search available from Study and Today only if it searches real content. On wide screens, use space for readable content columns and supporting navigation, not stretched question text.
+Keep primary navigation labels and order consistent across phone and wide layouts. Within Study, use a simple segmented entry such as **Learn · Practice · Review**, or a clear top-level section index. Make global search available from Study and Today only if it searches real content. On wide screens, use space for readable content columns and supporting navigation, not stretched question text.
 
 ### Screen map
 
@@ -72,6 +77,10 @@ Study
 ├── Learn: Subjects → Chapters → Topic / NCERT / notes
 ├── Practice: Quick practice / DPP / PYQ / Mock tests / Mark booster
 └── Review: Error book / flashcards / bookmarks
+Tests
+├── Mock tests and custom papers
+├── Active test resume
+└── Results and analysis
 
 You
 ├── Progress & study history
@@ -82,9 +91,16 @@ You
 
 ## Core flows and screen direction
 
-### Today — one calm launchpad
+### Today — warm, focused launchpad
 
-The home screen should answer, in order: **What should I do today? How do I start? What needs attention?** Show a brief greeting, today's commitment/progress, one clear primary session card, and at most one conditional review/resume card. Put deeper stats, subject catalog, resource shortcuts, and secondary tools behind Study or You. Avoid a long feed of banners, repeated CTAs, and multiple competing cards. The primary action can be generated from the plan but must always have a sensible fallback such as choosing a subject.
+Follow the provided home reference: compact Mitos header and profile, friendly
+greeting, one emerald next-step card, four quick links, subject cards, today's
+plan, conditional active-test/review cards, and a truthful progress snapshot.
+Use real content and saved state only: never invent notes progress, subject
+completion percentages, checklist completion, streaks, or scheduled tasks.
+The primary action must have a useful first-run fallback such as browsing
+subjects. Keep the page scrollable and avoid putting every secondary tool in
+the hero.
 
 ### Study — a single organized library
 
@@ -108,15 +124,16 @@ Ask only for information needed to personalize study. Keep steps short, numbered
 
 ## Visual system
 
-### Overall art direction: “Calm Precision”
+### Overall art direction: “Fresh Focus”
 
-Use a focused, trustworthy study workspace with warm ivory surfaces, deep teal
-actions, crisp familiar typography, and generous spacing. The app should feel
-encouraging rather than clinical or like a coaching poster. Let the two-node
-loop carry the Mitos identity on onboarding, empty states, and session
-completion; do not decorate question screens with it. Prefer clear structure,
-plain rows, light borders, and purposeful spacing over nested cards, gradients,
-glass effects, and heavy shadows.
+Use the supplied screen as a visual reference: pale mint canvas, white cards,
+emerald-green primary actions, dark readable text, soft rounded surfaces, and
+small botanical subject accents. Keep the supplied two-node loop as the actual
+Mitos mark; do not replace it with the reference's leaf logo. Use illustration
+and decorative artwork sparingly. A subtle green hero gradient is acceptable
+for a single next-step surface; do not repeat it across every card or put
+decorative content behind questions. Make screens friendly and polished while
+preserving fast access to notes, practice, exams, revision, and account tools.
 
 Use mostly warm neutral canvas, charcoal text, teal actions, then small
 semantic and subject accents. Offer a considered dark theme with deep neutral
@@ -135,14 +152,14 @@ saturated teal as body text.
 
 ### Color and theme
 
-The Flutter theme defines semantic colors and light/dark behavior (`lib/core/theme/app_colors.dart`, `app_theme.dart`). Use adaptive theme colors in widgets rather than hardcoded one-off values. The shared theme follows Calm Precision: the logo navy/bright teal remain identity colors, while deep teal is the workspace action color.
+The Flutter theme defines semantic colors and light/dark behavior (`lib/core/theme/app_colors.dart`, `app_theme.dart`). Use adaptive theme colors in widgets rather than hardcoded one-off values. The supplied reference now guides the workspace: emerald for primary actions, pale mint for the canvas and selected states, and the navy/bright-teal loop for identity only.
 
 | Role | Current light token | Current dark token | Guidance |
 |---|---|---|---|
-| Primary action | `#146C60` | `#72C8B5` | Main actions, active navigation |
+| Primary action | `#137A45` | `#8ED3A5` | Main actions, active navigation |
 | Logo accent | `#00B8A9` | `#52D6C8` | Supplied mark and limited identity accents |
-| Primary soft | `#E5F2EC` | `#17483F` | Selected answers and quiet highlights |
-| App background | `#F7F8F5` | `#071B18` | Main canvas |
+| Primary soft | `#E5F4EA` | `#17483F` | Selected answers and quiet highlights |
+| App background | `#F2F8F4` | `#071B18` | Main canvas |
 | Surface | `#FFFFFF` | `#102521` | Cards and sheets |
 | Main text | `#172724` | `#F1F6F4` | Titles and body copy |
 | Supporting text | `#566762` | `#B8C7C1` | Secondary metadata and hints |
@@ -180,7 +197,7 @@ Use short transitions for selection, navigation, and progress updates; motion sh
 - Design mobile-first for compact Android phones and the PWA shell.
 - Keep primary actions and quiz controls reachable without horizontal scrolling.
 - At wider widths, constrain reading/question line length and use a centered content column or deliberate split pane.
-- Use a persistent sidebar only where there is enough width; preserve the same three destinations and labels as phone navigation.
+- Use a persistent sidebar only where there is enough width; preserve the same four destinations and labels as phone navigation.
 - Account for keyboard, safe areas, display cutouts, and the bottom navigation when laying out forms and scrollable content.
 
 ## Accessibility and states
@@ -194,25 +211,25 @@ Use short transitions for selection, navigation, and progress updates; motion sh
 
 ## Redesign delivery plan
 
-The project has a useful technical foundation: Material 3, Roboto, adaptive light/dark theme definitions, spacing/radius/shadow tokens, subject accents, shared widgets, and the three-destination shell. Reuse technical primitives where they fit; continue bringing feature screens onto the same visual system.
+The project has a useful technical foundation: Material 3, Roboto, adaptive light/dark theme definitions, spacing/radius/shadow tokens, subject accents, shared widgets, and the four-destination shell. Reuse technical primitives where they fit; continue bringing feature screens onto the same visual system.
 
 ### Phase 1 — Redefine brand foundations
 
-- Keep logo navy/bright teal as identity colors; use the Calm Precision workspace palette and define adaptive semantic mappings in `app_colors.dart` and `AppTheme`.
+- Keep logo navy/bright teal as identity colors; use the Fresh Focus workspace palette and define adaptive semantic mappings in `app_colors.dart` and `AppTheme`.
 - Keep success green distinct from brand teal; check text/icon contrast on every brand surface.
 - Keep `design-system/neet-mitos/MASTER.md` aligned with this brief and remove competing or stale palette guidance.
 - Establish logo usage (icon-only, wordmark if one exists, clear space, minimum size, background choices) from the supplied asset; do not invent a wordmark asset.
 
 ### Phase 2 — Restructure navigation and Today
 
-- Replace five persistent tabs with Today, Study, and You; update routing and deep-link destinations without losing feature access.
+- Replace five persistent tabs with Today, Study, Tests, and You; update routing and deep-link destinations without losing feature access.
 - Rebuild Today as a short launchpad: plan/session card, conditional resume/review state, compact progress snapshot.
 - Consolidate feature discovery under Study and account/progress under You.
 - Establish navigation, app-bar, and page-shell components before screen-by-screen styling.
 
 ### Phase 3 — Rebuild Study journeys and shared components
 
-- Build a cohesive subject → chapter → lesson/practice journey and organize DPP/PYQ/mocks/review as grouped Study modes.
+- Build a cohesive subject → chapter → lesson/practice journey; group DPP/PYQ/review under Study and full mock exams under Tests.
 - Audit shared cards, buttons, chips, fields, progress, and status components against the new foundations.
 - Redesign quiz, result, flashcard, and CBT practice screens for content-first clarity and consistent state language.
 - Keep CBT practice chrome compact; make palette states understandable with labels, symbols, and accessible semantics.
@@ -232,15 +249,16 @@ These phases are the recommended redesign sequence, not a claim that the work is
 - Treat `lib/core/theme/app_theme.dart`, `app_colors.dart`, `tokens.dart`, and shared widgets in `lib/core/theme/` and `lib/core/widgets/` as the Flutter design-system implementation.
 - Prefer shared components/tokens for repeated cards, chips, progress indicators, buttons, fields, and status badges.
 - Keep real feature behavior and capability limits intact when changing presentation.
-- The logo identity and Calm Precision workspace palettes are mapped separately in shared light/dark tokens; keep using adaptive colors and verify contrast in each screen.
+- The logo identity and Fresh Focus workspace palettes are mapped separately in shared light/dark tokens; keep using adaptive colors and verify contrast in each screen.
 - This file guides future product design and is not a claim that every screen already conforms.
 
 ## Current implementation status
 
-The shared theme now uses the Calm Precision workspace palette, Roboto with a
-Devanagari system fallback, Material 3 controls, and the logo colors for
-identity moments. Today, Study, and You have been simplified; quiz answer
-states, study-plan feedback, and progress empty states follow the same direction.
+The shared theme is being moved to the supplied green-and-mint reference while
+keeping the original Mitos loop as the mark. Today now uses real recommendations,
+goal preferences, subject catalogue, due-review state, and mock-resume state;
+subject browsing uses the real syllabus catalogue rather than sample chapters.
+Today, Study, Tests, and You are the intended four destinations.
 
 The app-wide migration is still in progress. Continue applying these tokens to
 remaining feature pages and verify the full study journey with real content on
@@ -258,7 +276,7 @@ loading, error, offline, and completion states before calling the redesign done.
 - [ ] Does motion support the task and pause/reduce when requested?
 - [ ] Are offline, loading, empty, and failure states clear and actionable?
 
-## Calm Precision v1.0 — Android light-theme implementation handoff
+## Fresh Focus v2.0 — Android light-theme implementation handoff
 
 This section turns the visual direction into measurable component and state
 rules for Android light theme. It is a target specification, not a claim that
@@ -269,23 +287,24 @@ of the tokens is in `design-system/neet-mitos/tokens.light.json`.
 
 | Role | Token | Value | Use |
 |---|---|---|---|
-| Main canvas | `background` | `#F7F8F5` | Warm neutral screen background |
+| Main canvas | `background` | `#F2F8F4` | Pale mint screen background |
 | Surface | `surface` | `#FFFFFF` | Cards, sheets, answer rows |
 | Primary text | `textPrimary` | `#172724` | Titles, questions, answer text |
 | Secondary text | `textSecondary` | `#566762` | Supporting copy and labels |
-| Main action | `primary` | `#146C60` | Primary CTA and selected controls |
+| Main action | `primary` | `#137A45` | Primary CTA and selected controls |
 | On action | `onPrimary` | `#FFFFFF` | Text/icons on primary action |
-| Selected container | `primaryContainer` | `#E5F2EC` | Selected answer/control background |
+| Selected container | `primaryContainer` | `#E5F4EA` | Selected answer/control background |
 | Interactive outline | `outline` | `#71817A` | MCQ and input boundaries; focus |
 | Decorative border | `borderSubtle` | `#DCE5DF` | Dividers and non-interactive card edges only |
 | Success | `success` / `successContainer` | `#216A43` / `#EAF5ED` | Correct answer and positive status |
 | Error | `error` / `errorContainer` | `#B3261E` / `#FCECEB` | Incorrect answer and validation |
 | Warning | `warning` / `warningContainer` | `#946200` / `#FFF4D6` | Caution and due status |
 
-Contrast was calculated using WCAG relative luminance for these pairs: white on
-primary **6.28:1**, secondary text on white **5.98:1**, charcoal on warm canvas
-**14.57:1**, success on its container **5.86:1**, error on its container
-**5.71:1**, and warning on its container **4.78:1**. The interactive outline
+Contrast was calculated using WCAG relative luminance for the current workspace
+pairs: white on primary **5.53:1**, secondary text on white **5.83:1**, charcoal
+on pale-mint canvas **13.93:1**, and primary on the soft-leaf container **4.86:1**.
+Semantic success, error, and warning pair values retain their theme definitions.
+The interactive outline
 `#71817A` on white is **4.10:1**: suitable as a non-text control boundary under
 the 3:1 target, but not for small text. Never use `borderSubtle` as the sole
 visible boundary of an MCQ option or input. Recalculate if any value changes.
