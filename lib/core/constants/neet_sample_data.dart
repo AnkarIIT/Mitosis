@@ -1,10 +1,10 @@
-import '../models/question_model.dart';
-import '../models/subject_model.dart';
-import '../models/flashcard_model.dart';
+import 'package:neet_mitos/core/models/question_model.dart' as qm;
+import 'package:neet_mitos/core/models/subject_model.dart' as sm;
+import 'package:neet_mitos/core/models/flashcard_model.dart' as fm;
 
 // ============= FLASHCARDS =============
-final List<Flashcard> sampleFlashcards = [
-  Flashcard(
+final List<fm.Flashcard> sampleFlashcards = [
+  fm.Flashcard(
     id: 'f1',
     front: 'Powerhouse of the cell',
     back: 'Mitochondria',
@@ -12,7 +12,7 @@ final List<Flashcard> sampleFlashcards = [
     topicId: 'bio_ch2_t1',
     dueAt: DateTime.now(),
   ),
-  Flashcard(
+  fm.Flashcard(
     id: 'f2',
     front: 'Avogadro\'s number value',
     back: '6.022 × 10²³',
@@ -20,7 +20,7 @@ final List<Flashcard> sampleFlashcards = [
     topicId: 'chem_ch1_t1',
     dueAt: DateTime.now(),
   ),
-  Flashcard(
+  fm.Flashcard(
     id: 'f3',
     front: 'Unit of Force',
     back: 'Newton (N)',
@@ -28,7 +28,7 @@ final List<Flashcard> sampleFlashcards = [
     topicId: 'phys_ch1_t1',
     dueAt: DateTime.now(),
   ),
-  Flashcard(
+  fm.Flashcard(
     id: 'f4',
     front: 'Father of Taxonomy',
     back: 'Carolus Linnaeus',
@@ -39,8 +39,8 @@ final List<Flashcard> sampleFlashcards = [
 ];
 
 // ============= BIOLOGY QUESTIONS =============
-final List<Question> biologyQuestions = [
-  Question(
+final List<qm.Question> biologyQuestions = [
+  qm.Question(
     id: '1',
     subject: "Biology",
     chapter: "The Living World",
@@ -57,7 +57,7 @@ final List<Question> biologyQuestions = [
     tags: ["NCERT", "PYQ-2023", "Basic"],
     type: "mcq",
   ),
-  Question(
+  qm.Question(
     id: '2',
     subject: "Biology",
     chapter: "The Living World",
@@ -75,7 +75,7 @@ final List<Question> biologyQuestions = [
     tags: ["NCERT", "PYQ-2022"],
     type: "mcq",
   ),
-  Question(
+  qm.Question(
     id: '3',
     subject: "Biology",
     chapter: "The Living World",
@@ -97,7 +97,7 @@ final List<Question> biologyQuestions = [
     tags: ["NCERT", "PYQ-2023"],
     type: "mcq",
   ),
-  Question(
+  qm.Question(
     id: '4',
     subject: "Biology",
     chapter: "Biological Classification",
@@ -119,7 +119,7 @@ final List<Question> biologyQuestions = [
     tags: ["PYQ", "NCERT"],
     type: "mcq",
   ),
-  Question(
+  qm.Question(
     id: '5',
     subject: "Biology",
     chapter: "Plant Kingdom",
@@ -135,7 +135,7 @@ final List<Question> biologyQuestions = [
     tags: ["PYQ", "NCERT"],
     type: "mcq",
   ),
-  Question(
+  qm.Question(
     id: '6',
     subject: "Biology",
     chapter: "Animal Kingdom",
@@ -158,7 +158,7 @@ final List<Question> biologyQuestions = [
     tags: ["PYQ"],
     type: "mcq",
   ),
-  Question(
+  qm.Question(
     id: '7',
     subject: "Biology",
     chapter: "Cell: The Unit of Life",
@@ -181,7 +181,7 @@ final List<Question> biologyQuestions = [
     tags: ["NCERT"],
     type: "mcq",
   ),
-  Question(
+  qm.Question(
     id: '8',
     subject: "Biology",
     chapter: "Biomolecules",
@@ -197,7 +197,7 @@ final List<Question> biologyQuestions = [
     tags: ["PYQ"],
     type: "mcq",
   ),
-  Question(
+  qm.Question(
     id: '9',
     subject: "Biology",
     chapter: "Cell Cycle and Cell Division",
@@ -214,7 +214,7 @@ final List<Question> biologyQuestions = [
     tags: ["PYQ", "NCERT"],
     type: "mcq",
   ),
-  Question(
+  qm.Question(
     id: '10',
     subject: "Biology",
     chapter: "Photosynthesis in Higher Plants",
@@ -231,7 +231,7 @@ final List<Question> biologyQuestions = [
     tags: ["PYQ"],
     type: "mcq",
   ),
-  Question(
+  qm.Question(
     id: '11',
     subject: "Biology",
     chapter: "Respiration in Plants",
@@ -248,7 +248,7 @@ final List<Question> biologyQuestions = [
     tags: ["NCERT"],
     type: "mcq",
   ),
-  Question(
+  qm.Question(
     id: '12',
     subject: "Biology",
     chapter: "Human Reproduction",
@@ -265,7 +265,7 @@ final List<Question> biologyQuestions = [
     tags: ["PYQ", "NCERT"],
     type: "mcq",
   ),
-  Question(
+  qm.Question(
     id: '13',
     subject: "Biology",
     chapter: "Principles of Inheritance and Variation",
@@ -283,7 +283,7 @@ final List<Question> biologyQuestions = [
     tags: ["NCERT"],
     type: "mcq",
   ),
-  Question(
+  qm.Question(
     id: '14',
     subject: "Biology",
     chapter: "Molecular Basis of Inheritance",
@@ -300,7 +300,7 @@ final List<Question> biologyQuestions = [
     tags: ["NCERT"],
     type: "mcq",
   ),
-  Question(
+  qm.Question(
     id: '15',
     subject: "Biology",
     chapter: "Evolution",
@@ -323,7 +323,7 @@ final List<Question> biologyQuestions = [
     tags: ["PYQ", "NCERT"],
     type: "mcq",
   ),
-  Question(
+  qm.Question(
     id: '16',
     subject: "Biology",
     chapter: "Human Health and Disease",
@@ -340,7 +340,7 @@ final List<Question> biologyQuestions = [
     tags: ["NCERT"],
     type: "mcq",
   ),
-  Question(
+  qm.Question(
     id: '17',
     subject: "Biology",
     chapter: "Biotechnology: Principles and Processes",
@@ -362,7 +362,7 @@ final List<Question> biologyQuestions = [
     tags: ["NCERT"],
     type: "mcq",
   ),
-  Question(
+  qm.Question(
     id: '18',
     subject: "Biology",
     chapter: "Organisms and Populations",
@@ -379,7 +379,7 @@ final List<Question> biologyQuestions = [
     tags: ["NCERT"],
     type: "mcq",
   ),
-  Question(
+  qm.Question(
     id: '19',
     subject: "Biology",
     chapter: "Ecosystem",
@@ -396,7 +396,7 @@ final List<Question> biologyQuestions = [
     tags: ["NCERT"],
     type: "mcq",
   ),
-  Question(
+  qm.Question(
     id: '20',
     subject: "Biology",
     chapter: "Biodiversity and Conservation",
@@ -419,7 +419,7 @@ final List<Question> biologyQuestions = [
     tags: ["NCERT"],
     type: "mcq",
   ),
-  Question(
+  qm.Question(
     id: '21',
     subject: "Biology",
     chapter: "The Living World",
@@ -442,7 +442,7 @@ final List<Question> biologyQuestions = [
     difficulty: "Medium",
     tags: ["NCERT", "AR"],
   ),
-  Question(
+  qm.Question(
     id: '22',
     subject: "Biology",
     chapter: "Biological Classification",
@@ -467,8 +467,8 @@ final List<Question> biologyQuestions = [
 ];
 
 // ============= CHEMISTRY QUESTIONS =============
-final List<Question> chemistryQuestions = [
-  Question(
+final List<qm.Question> chemistryQuestions = [
+  qm.Question(
     id: '101',
     subject: "Chemistry",
     chapter: "Some Basic Concepts of Chemistry",
@@ -485,7 +485,7 @@ final List<Question> chemistryQuestions = [
     tags: ["NCERT", "PYQ-2024", "Calculation"],
     type: "mcq",
   ),
-  Question(
+  qm.Question(
     id: '102',
     subject: "Chemistry",
     chapter: "Structure of Atom",
@@ -506,8 +506,8 @@ final List<Question> chemistryQuestions = [
 ];
 
 // ============= PHYSICS QUESTIONS =============
-final List<Question> physicsQuestions = [
-  Question(
+final List<qm.Question> physicsQuestions = [
+  qm.Question(
     id: '201',
     subject: "Physics",
     chapter: "Units and Measurements",
@@ -524,7 +524,7 @@ final List<Question> physicsQuestions = [
     tags: ["NCERT", "PYQ"],
     type: "mcq",
   ),
-  Question(
+  qm.Question(
     id: '202',
     subject: "Physics",
     chapter: "Motion in a Straight Line",
@@ -544,14 +544,14 @@ final List<Question> physicsQuestions = [
 ];
 
 // ============= SUBJECT STRUCTURE =============
-final List<Subject> subjects = [
-  Subject(
+final List<sm.Subject> subjects = [
+  sm.Subject(
     id: 'bio',
     name: 'Biology',
     icon: '🧬',
     description: 'The study of living organisms and their interactions',
     chapters: [
-      Chapter(
+      sm.Chapter(
         id: 'bio_ch1',
         name: 'The Living World',
         subjectId: 'bio',
@@ -559,7 +559,7 @@ final List<Subject> subjects = [
         classLevel: 'Class 11',
         weight: 1,
         topics: [
-          Topic(
+          sm.Topic(
             id: 'bio_ch1_t1',
             name: 'Characteristics of Living Organisms',
             chapterId: 'bio_ch1',
@@ -574,7 +574,7 @@ final List<Subject> subjects = [
               'Consciousness: All organisms, from the prokaryotes to the most complex eukaryotes can sense and respond to environmental cues.',
             ],
           ),
-          Topic(
+          sm.Topic(
             id: 'bio_ch1_t2',
             name: 'Diversity in Living Organisms',
             chapterId: 'bio_ch1',
@@ -591,7 +591,7 @@ final List<Subject> subjects = [
           ),
         ],
       ),
-      Chapter(
+      sm.Chapter(
         id: 'bio_ch2',
         name: 'Biological Classification',
         subjectId: 'bio',
@@ -599,7 +599,7 @@ final List<Subject> subjects = [
         classLevel: 'Class 11',
         weight: 2,
         topics: [
-          Topic(
+          sm.Topic(
             id: 'bio_ch2_t1',
             name: 'Monera & Protista',
             chapterId: 'bio_ch2',
@@ -608,7 +608,7 @@ final List<Subject> subjects = [
           ),
         ],
       ),
-      Chapter(
+      sm.Chapter(
         id: 'bio_ch3',
         name: 'Plant Kingdom',
         subjectId: 'bio',
@@ -617,7 +617,7 @@ final List<Subject> subjects = [
         classLevel: 'Class 11',
         weight: 2,
         topics: [
-          Topic(
+          sm.Topic(
             id: 'bio_ch3_t1',
             name: 'Algae',
             chapterId: 'bio_ch3',
@@ -626,7 +626,7 @@ final List<Subject> subjects = [
           ),
         ],
       ),
-      Chapter(
+      sm.Chapter(
         id: 'bio_ch4',
         name: 'Animal Kingdom',
         subjectId: 'bio',
@@ -635,7 +635,7 @@ final List<Subject> subjects = [
         classLevel: 'Class 11',
         weight: 2,
         topics: [
-          Topic(
+          sm.Topic(
             id: 'bio_ch4_t1',
             name: 'Non-Chordate Phyla',
             chapterId: 'bio_ch4',
@@ -644,7 +644,7 @@ final List<Subject> subjects = [
           ),
         ],
       ),
-      Chapter(
+      sm.Chapter(
         id: 'bio_ch8',
         name: 'Cell: The Unit of Life',
         subjectId: 'bio',
@@ -652,7 +652,7 @@ final List<Subject> subjects = [
         classLevel: 'Class 11',
         weight: 3,
         topics: [
-          Topic(
+          sm.Topic(
             id: 'bio_ch8_t1',
             name: 'Cell Organelles',
             chapterId: 'bio_ch8',
@@ -661,7 +661,7 @@ final List<Subject> subjects = [
           ),
         ],
       ),
-      Chapter(
+      sm.Chapter(
         id: 'bio_ch9',
         name: 'Biomolecules',
         subjectId: 'bio',
@@ -669,7 +669,7 @@ final List<Subject> subjects = [
         classLevel: 'Class 11',
         weight: 2,
         topics: [
-          Topic(
+          sm.Topic(
             id: 'bio_ch9_t1',
             name: 'Enzymes & Macromolecules',
             chapterId: 'bio_ch9',
@@ -678,7 +678,7 @@ final List<Subject> subjects = [
           ),
         ],
       ),
-      Chapter(
+      sm.Chapter(
         id: 'bio_ch10',
         name: 'Cell Cycle and Cell Division',
         subjectId: 'bio',
@@ -686,7 +686,7 @@ final List<Subject> subjects = [
         classLevel: 'Class 11',
         weight: 2,
         topics: [
-          Topic(
+          sm.Topic(
             id: 'bio_ch10_t1',
             name: 'Cell Cycle & Meiosis',
             chapterId: 'bio_ch10',
@@ -695,7 +695,7 @@ final List<Subject> subjects = [
           ),
         ],
       ),
-      Chapter(
+      sm.Chapter(
         id: 'bio_ch13',
         name: 'Photosynthesis in Higher Plants',
         subjectId: 'bio',
@@ -703,7 +703,7 @@ final List<Subject> subjects = [
         classLevel: 'Class 11',
         weight: 3,
         topics: [
-          Topic(
+          sm.Topic(
             id: 'bio_ch13_t1',
             name: 'Light Reaction & Calvin Cycle',
             chapterId: 'bio_ch13',
@@ -712,7 +712,7 @@ final List<Subject> subjects = [
           ),
         ],
       ),
-      Chapter(
+      sm.Chapter(
         id: 'bio_ch14',
         name: 'Respiration in Plants',
         subjectId: 'bio',
@@ -720,7 +720,7 @@ final List<Subject> subjects = [
         classLevel: 'Class 11',
         weight: 2,
         topics: [
-          Topic(
+          sm.Topic(
             id: 'bio_ch14_t1',
             name: 'Glycolysis, Krebs Cycle & ETC',
             chapterId: 'bio_ch14',
@@ -729,7 +729,7 @@ final List<Subject> subjects = [
           ),
         ],
       ),
-      Chapter(
+      sm.Chapter(
         id: 'bio_ch3_12',
         name: 'Human Reproduction',
         subjectId: 'bio',
@@ -737,7 +737,7 @@ final List<Subject> subjects = [
         classLevel: 'Class 12',
         weight: 3,
         topics: [
-          Topic(
+          sm.Topic(
             id: 'bio_ch3_12_t1',
             name: 'Gametogenesis & Menstrual Cycle',
             chapterId: 'bio_ch3_12',
@@ -746,7 +746,7 @@ final List<Subject> subjects = [
           ),
         ],
       ),
-      Chapter(
+      sm.Chapter(
         id: 'bio_ch5_12',
         name: 'Principles of Inheritance and Variation',
         subjectId: 'bio',
@@ -754,7 +754,7 @@ final List<Subject> subjects = [
         classLevel: 'Class 12',
         weight: 3,
         topics: [
-          Topic(
+          sm.Topic(
             id: 'bio_ch5_12_t1',
             name: 'Mendelian Inheritance',
             chapterId: 'bio_ch5_12',
@@ -763,7 +763,7 @@ final List<Subject> subjects = [
           ),
         ],
       ),
-      Chapter(
+      sm.Chapter(
         id: 'bio_ch6_12',
         name: 'Molecular Basis of Inheritance',
         subjectId: 'bio',
@@ -771,7 +771,7 @@ final List<Subject> subjects = [
         classLevel: 'Class 12',
         weight: 3,
         topics: [
-          Topic(
+          sm.Topic(
             id: 'bio_ch6_12_t1',
             name: 'DNA Replication & Genetic Code',
             chapterId: 'bio_ch6_12',
@@ -780,7 +780,7 @@ final List<Subject> subjects = [
           ),
         ],
       ),
-      Chapter(
+      sm.Chapter(
         id: 'bio_ch7_12',
         name: 'Evolution',
         subjectId: 'bio',
@@ -788,7 +788,7 @@ final List<Subject> subjects = [
         classLevel: 'Class 12',
         weight: 2,
         topics: [
-          Topic(
+          sm.Topic(
             id: 'bio_ch7_12_t1',
             name: 'Origin of Life & Homology',
             chapterId: 'bio_ch7_12',
@@ -797,7 +797,7 @@ final List<Subject> subjects = [
           ),
         ],
       ),
-      Chapter(
+      sm.Chapter(
         id: 'bio_ch8_12',
         name: 'Human Health and Disease',
         subjectId: 'bio',
@@ -805,7 +805,7 @@ final List<Subject> subjects = [
         classLevel: 'Class 12',
         weight: 2,
         topics: [
-          Topic(
+          sm.Topic(
             id: 'bio_ch8_12_t1',
             name: 'Immunity & Common Diseases',
             chapterId: 'bio_ch8_12',
@@ -814,7 +814,7 @@ final List<Subject> subjects = [
           ),
         ],
       ),
-      Chapter(
+      sm.Chapter(
         id: 'bio_ch11_12',
         name: 'Biotechnology: Principles and Processes',
         subjectId: 'bio',
@@ -822,7 +822,7 @@ final List<Subject> subjects = [
         classLevel: 'Class 12',
         weight: 2,
         topics: [
-          Topic(
+          sm.Topic(
             id: 'bio_ch11_12_t1',
             name: 'Tools of Recombinant DNA',
             chapterId: 'bio_ch11_12',
@@ -831,7 +831,7 @@ final List<Subject> subjects = [
           ),
         ],
       ),
-      Chapter(
+      sm.Chapter(
         id: 'bio_ch13_12',
         name: 'Organisms and Populations',
         subjectId: 'bio',
@@ -839,7 +839,7 @@ final List<Subject> subjects = [
         classLevel: 'Class 12',
         weight: 1,
         topics: [
-          Topic(
+          sm.Topic(
             id: 'bio_ch13_12_t1',
             name: 'Population Interactions',
             chapterId: 'bio_ch13_12',
@@ -848,7 +848,7 @@ final List<Subject> subjects = [
           ),
         ],
       ),
-      Chapter(
+      sm.Chapter(
         id: 'bio_ch14_12',
         name: 'Ecosystem',
         subjectId: 'bio',
@@ -856,7 +856,7 @@ final List<Subject> subjects = [
         classLevel: 'Class 12',
         weight: 1,
         topics: [
-          Topic(
+          sm.Topic(
             id: 'bio_ch14_12_t1',
             name: 'Energy Flow',
             chapterId: 'bio_ch14_12',
@@ -865,7 +865,7 @@ final List<Subject> subjects = [
           ),
         ],
       ),
-      Chapter(
+      sm.Chapter(
         id: 'bio_ch15_12',
         name: 'Biodiversity and Conservation',
         subjectId: 'bio',
@@ -873,7 +873,7 @@ final List<Subject> subjects = [
         classLevel: 'Class 12',
         weight: 1,
         topics: [
-          Topic(
+          sm.Topic(
             id: 'bio_ch15_12_t1',
             name: 'Biodiversity',
             chapterId: 'bio_ch15_12',
@@ -882,7 +882,7 @@ final List<Subject> subjects = [
           ),
         ],
       ),
-      Chapter(
+      sm.Chapter(
         id: 'bio_ch5',
         name: 'Morphology of Flowering Plants',
         subjectId: 'bio',
@@ -890,7 +890,7 @@ final List<Subject> subjects = [
         classLevel: 'Class 11',
         weight: 2,
         topics: [
-          Topic(
+          sm.Topic(
             id: 'bio_ch5_t1',
             name: 'Overview',
             chapterId: 'bio_ch5',
@@ -899,7 +899,7 @@ final List<Subject> subjects = [
           ),
         ],
       ),
-      Chapter(
+      sm.Chapter(
         id: 'bio_ch6',
         name: 'Anatomy of Flowering Plants',
         subjectId: 'bio',
@@ -907,7 +907,7 @@ final List<Subject> subjects = [
         classLevel: 'Class 11',
         weight: 2,
         topics: [
-          Topic(
+          sm.Topic(
             id: 'bio_ch6_t1',
             name: 'Overview',
             chapterId: 'bio_ch6',
@@ -916,7 +916,7 @@ final List<Subject> subjects = [
           ),
         ],
       ),
-      Chapter(
+      sm.Chapter(
         id: 'bio_ch7',
         name: 'Structural Organisation in Animals',
         subjectId: 'bio',
@@ -924,7 +924,7 @@ final List<Subject> subjects = [
         classLevel: 'Class 11',
         weight: 2,
         topics: [
-          Topic(
+          sm.Topic(
             id: 'bio_ch7_t1',
             name: 'Overview',
             chapterId: 'bio_ch7',
@@ -933,7 +933,7 @@ final List<Subject> subjects = [
           ),
         ],
       ),
-      Chapter(
+      sm.Chapter(
         id: 'bio_ch15',
         name: 'Body Fluids and Circulation',
         subjectId: 'bio',
@@ -941,7 +941,7 @@ final List<Subject> subjects = [
         classLevel: 'Class 11',
         weight: 2,
         topics: [
-          Topic(
+          sm.Topic(
             id: 'bio_ch15_t1',
             name: 'Overview',
             chapterId: 'bio_ch15',
@@ -950,7 +950,7 @@ final List<Subject> subjects = [
           ),
         ],
       ),
-      Chapter(
+      sm.Chapter(
         id: 'bio_ch17',
         name: 'Locomotion and Movement',
         subjectId: 'bio',
@@ -958,7 +958,7 @@ final List<Subject> subjects = [
         classLevel: 'Class 11',
         weight: 2,
         topics: [
-          Topic(
+          sm.Topic(
             id: 'bio_ch17_t1',
             name: 'Overview',
             chapterId: 'bio_ch17',
@@ -967,7 +967,7 @@ final List<Subject> subjects = [
           ),
         ],
       ),
-      Chapter(
+      sm.Chapter(
         id: 'bio_ch18',
         name: 'Neural Control and Coordination',
         subjectId: 'bio',
@@ -975,7 +975,7 @@ final List<Subject> subjects = [
         classLevel: 'Class 11',
         weight: 2,
         topics: [
-          Topic(
+          sm.Topic(
             id: 'bio_ch18_t1',
             name: 'Overview',
             chapterId: 'bio_ch18',
@@ -984,7 +984,7 @@ final List<Subject> subjects = [
           ),
         ],
       ),
-      Chapter(
+      sm.Chapter(
         id: 'bio_ch19',
         name: 'Chemical Coordination and Integration',
         subjectId: 'bio',
@@ -992,7 +992,7 @@ final List<Subject> subjects = [
         classLevel: 'Class 11',
         weight: 2,
         topics: [
-          Topic(
+          sm.Topic(
             id: 'bio_ch19_t1',
             name: 'Overview',
             chapterId: 'bio_ch19',
@@ -1004,7 +1004,7 @@ final List<Subject> subjects = [
       // NOTE: the old 'bio_ch20'..'bio_ch22' placeholder chapters were removed.
       // They were named "Chapter 20/21/22", had no content, and pointed at
       // NCERT PDFs that do not exist.
-      Chapter(
+      sm.Chapter(
         id: 'bio_ch1_12',
         name: 'Reproduction in Organisms',
         subjectId: 'bio',
@@ -1013,7 +1013,7 @@ final List<Subject> subjects = [
         weight: 2,
         isRemovedFromSyllabus: true,
         topics: [
-          Topic(
+          sm.Topic(
             id: 'bio_ch1_12_t1',
             name: 'Overview',
             chapterId: 'bio_ch1_12',
@@ -1022,7 +1022,7 @@ final List<Subject> subjects = [
           ),
         ],
       ),
-      Chapter(
+      sm.Chapter(
         id: 'bio_ch2_12',
         name: 'Sexual Reproduction in Flowering Plants',
         subjectId: 'bio',
@@ -1030,7 +1030,7 @@ final List<Subject> subjects = [
         classLevel: 'Class 12',
         weight: 2,
         topics: [
-          Topic(
+          sm.Topic(
             id: 'bio_ch2_12_t1',
             name: 'Overview',
             chapterId: 'bio_ch2_12',
@@ -1039,7 +1039,7 @@ final List<Subject> subjects = [
           ),
         ],
       ),
-      Chapter(
+      sm.Chapter(
         id: 'bio_ch4_12',
         name: 'Reproductive Health',
         subjectId: 'bio',
@@ -1047,7 +1047,7 @@ final List<Subject> subjects = [
         classLevel: 'Class 12',
         weight: 1,
         topics: [
-          Topic(
+          sm.Topic(
             id: 'bio_ch4_12_t1',
             name: 'Overview',
             chapterId: 'bio_ch4_12',
@@ -1056,7 +1056,7 @@ final List<Subject> subjects = [
           ),
         ],
       ),
-      Chapter(
+      sm.Chapter(
         id: 'bio_ch9_12',
         name: 'Strategies for Enhancement in Food Production',
         subjectId: 'bio',
@@ -1065,7 +1065,7 @@ final List<Subject> subjects = [
         weight: 1,
         isRemovedFromSyllabus: true,
         topics: [
-          Topic(
+          sm.Topic(
             id: 'bio_ch9_12_t1',
             name: 'Overview',
             chapterId: 'bio_ch9_12',
@@ -1074,7 +1074,7 @@ final List<Subject> subjects = [
           ),
         ],
       ),
-      Chapter(
+      sm.Chapter(
         id: 'bio_ch10_12',
         name: 'Microbes in Human Welfare',
         subjectId: 'bio',
@@ -1082,7 +1082,7 @@ final List<Subject> subjects = [
         classLevel: 'Class 12',
         weight: 1,
         topics: [
-          Topic(
+          sm.Topic(
             id: 'bio_ch10_12_t1',
             name: 'Overview',
             chapterId: 'bio_ch10_12',
@@ -1091,7 +1091,7 @@ final List<Subject> subjects = [
           ),
         ],
       ),
-      Chapter(
+      sm.Chapter(
         id: 'bio_ch12_12',
         name: 'Biotechnology and its Applications',
         subjectId: 'bio',
@@ -1099,7 +1099,7 @@ final List<Subject> subjects = [
         classLevel: 'Class 12',
         weight: 2,
         topics: [
-          Topic(
+          sm.Topic(
             id: 'bio_ch12_12_t1',
             name: 'Overview',
             chapterId: 'bio_ch12_12',
@@ -1110,13 +1110,13 @@ final List<Subject> subjects = [
       ),
     ],
   ),
-  Subject(
+  sm.Subject(
     id: 'chem',
     name: 'Chemistry',
     icon: '⚗️',
     description: 'The study of matter and its transformations',
     chapters: [
-      Chapter(
+      sm.Chapter(
         id: 'chem_ch1',
         name: 'Basic Concepts',
         subjectId: 'chem',
@@ -1124,7 +1124,7 @@ final List<Subject> subjects = [
         classLevel: 'Class 11',
         weight: 2,
         topics: [
-          Topic(
+          sm.Topic(
             id: 'chem_ch1_t1',
             name: 'Mole Concept',
             chapterId: 'chem_ch1',
@@ -1141,7 +1141,7 @@ final List<Subject> subjects = [
           ),
         ],
       ),
-      Chapter(
+      sm.Chapter(
         id: 'chem_ch2',
         name: 'Structure of Atom',
         subjectId: 'chem',
@@ -1149,7 +1149,7 @@ final List<Subject> subjects = [
         classLevel: 'Class 11',
         weight: 2,
         topics: [
-          Topic(
+          sm.Topic(
             id: 'chem_ch2_t1',
             name: 'Quantum Numbers',
             chapterId: 'chem_ch2',
@@ -1158,23 +1158,516 @@ final List<Subject> subjects = [
           ),
         ],
       ),
+      sm.Chapter(
+        id: 'chem_ch3',
+        name: 'Classification of Elements',
+        subjectId: 'chem',
+        description: 'Periodic properties and trends',
+        classLevel: 'Class 11',
+        weight: 2,
+        topics: [
+          sm.Topic(
+            id: 'chem_ch3_t1',
+            name: 'Overview',
+            chapterId: 'chem_ch3',
+            questionCount: 0,
+            difficulty: 'Medium',
+          ),
+        ],
+      ),
+      sm.Chapter(
+        id: 'chem_ch4',
+        name: 'Chemical Bonding',
+        subjectId: 'chem',
+        description: 'VSEPR, hybridization, molecular orbital theory',
+        classLevel: 'Class 11',
+        weight: 3,
+        topics: [
+          sm.Topic(
+            id: 'chem_ch4_t1',
+            name: 'Overview',
+            chapterId: 'chem_ch4',
+            questionCount: 0,
+            difficulty: 'Medium',
+          ),
+        ],
+      ),
+      sm.Chapter(
+        id: 'chem_ch5',
+        name: 'States of Matter',
+        subjectId: 'chem',
+        description: 'Gas laws, liquids, solids, phase transitions',
+        classLevel: 'Class 11',
+        weight: 2,
+        topics: [
+          sm.Topic(
+            id: 'chem_ch5_t1',
+            name: 'Overview',
+            chapterId: 'chem_ch5',
+            questionCount: 0,
+            difficulty: 'Medium',
+          ),
+        ],
+      ),
+      sm.Chapter(
+        id: 'chem_ch6',
+        name: 'Thermodynamics',
+        subjectId: 'chem',
+        description: 'First/second law, enthalpy, Gibbs energy',
+        classLevel: 'Class 11',
+        weight: 2,
+        topics: [
+          sm.Topic(
+            id: 'chem_ch6_t1',
+            name: 'Overview',
+            chapterId: 'chem_ch6',
+            questionCount: 0,
+            difficulty: 'Medium',
+          ),
+        ],
+      ),
+      sm.Chapter(
+        id: 'chem_ch7',
+        name: 'Equilibrium',
+        subjectId: 'chem',
+        description: 'Chemical and ionic equilibrium, Le Chatelier',
+        classLevel: 'Class 11',
+        weight: 3,
+        topics: [
+          sm.Topic(
+            id: 'chem_ch7_t1',
+            name: 'Overview',
+            chapterId: 'chem_ch7',
+            questionCount: 0,
+            difficulty: 'Medium',
+          ),
+        ],
+      ),
+      sm.Chapter(
+        id: 'chem_ch8',
+        name: 'Redox Reactions',
+        subjectId: 'chem',
+        description: 'Oxidation numbers, balancing, applications',
+        classLevel: 'Class 11',
+        weight: 1,
+        topics: [
+          sm.Topic(
+            id: 'chem_ch8_t1',
+            name: 'Overview',
+            chapterId: 'chem_ch8',
+            questionCount: 0,
+            difficulty: 'Medium',
+          ),
+        ],
+      ),
+      sm.Chapter(
+        id: 'chem_ch9',
+        name: 'Hydrogen',
+        subjectId: 'chem',
+        description: 'Properties, isotopes, water, hydrogen peroxide',
+        classLevel: 'Class 11',
+        weight: 1,
+        topics: [
+          sm.Topic(
+            id: 'chem_ch9_t1',
+            name: 'Overview',
+            chapterId: 'chem_ch9',
+            questionCount: 0,
+            difficulty: 'Medium',
+          ),
+        ],
+      ),
+      sm.Chapter(
+        id: 'chem_ch10',
+        name: 's-Block Elements',
+        subjectId: 'chem',
+        description: 'Group 1 & 2: properties and compounds',
+        classLevel: 'Class 11',
+        weight: 1,
+        topics: [
+          sm.Topic(
+            id: 'chem_ch10_t1',
+            name: 'Overview',
+            chapterId: 'chem_ch10',
+            questionCount: 0,
+            difficulty: 'Medium',
+          ),
+        ],
+      ),
+      sm.Chapter(
+        id: 'chem_ch11',
+        name: 'p-Block Elements (13-14)',
+        subjectId: 'chem',
+        description: 'Boron, carbon family; anomalous behaviour',
+        classLevel: 'Class 11',
+        weight: 1,
+        topics: [
+          sm.Topic(
+            id: 'chem_ch11_t1',
+            name: 'Overview',
+            chapterId: 'chem_ch11',
+            questionCount: 0,
+            difficulty: 'Medium',
+          ),
+        ],
+      ),
+      sm.Chapter(
+        id: 'chem_ch12',
+        name: 'Organic Chemistry Basics',
+        subjectId: 'chem',
+        description: 'Purification, qualitative analysis, classification',
+        classLevel: 'Class 11',
+        weight: 2,
+        topics: [
+          sm.Topic(
+            id: 'chem_ch12_t1',
+            name: 'Overview',
+            chapterId: 'chem_ch12',
+            questionCount: 0,
+            difficulty: 'Medium',
+          ),
+        ],
+      ),
+      sm.Chapter(
+        id: 'chem_ch13',
+        name: 'Hydrocarbons',
+        subjectId: 'chem',
+        description: 'Alkanes, alkenes, alkynes, aromatic hydrocarbons',
+        classLevel: 'Class 11',
+        weight: 2,
+        topics: [
+          sm.Topic(
+            id: 'chem_ch13_t1',
+            name: 'Overview',
+            chapterId: 'chem_ch13',
+            questionCount: 0,
+            difficulty: 'Medium',
+          ),
+        ],
+      ),
+      sm.Chapter(
+        id: 'chem_ch14',
+        name: 'Environmental Chemistry',
+        subjectId: 'chem',
+        description: 'Air, water, soil pollution and green chemistry',
+        classLevel: 'Class 11',
+        weight: 1,
+        topics: [
+          sm.Topic(
+            id: 'chem_ch14_t1',
+            name: 'Overview',
+            chapterId: 'chem_ch14',
+            questionCount: 0,
+            difficulty: 'Medium',
+          ),
+        ],
+      ),
+      sm.Chapter(
+        id: 'chem_ch15',
+        name: 'Solid State',
+        subjectId: 'chem',
+        description: 'Crystal lattices, unit cells, defects, conductivity',
+        classLevel: 'Class 12',
+        weight: 2,
+        topics: [
+          sm.Topic(
+            id: 'chem_ch15_t1',
+            name: 'Overview',
+            chapterId: 'chem_ch15',
+            questionCount: 0,
+            difficulty: 'Medium',
+          ),
+        ],
+      ),
+      sm.Chapter(
+        id: 'chem_ch16',
+        name: 'Solutions',
+        subjectId: 'chem',
+        description: 'Colligative properties, Raoult\'s law, abnormal MM',
+        classLevel: 'Class 12',
+        weight: 2,
+        topics: [
+          sm.Topic(
+            id: 'chem_ch16_t1',
+            name: 'Overview',
+            chapterId: 'chem_ch16',
+            questionCount: 0,
+            difficulty: 'Medium',
+          ),
+        ],
+      ),
+      sm.Chapter(
+        id: 'chem_ch17',
+        name: 'Electrochemistry',
+        subjectId: 'chem',
+        description: 'Nernst equation, cells, conductivity, corrosion',
+        classLevel: 'Class 12',
+        weight: 3,
+        topics: [
+          sm.Topic(
+            id: 'chem_ch17_t1',
+            name: 'Overview',
+            chapterId: 'chem_ch17',
+            questionCount: 0,
+            difficulty: 'Medium',
+          ),
+        ],
+      ),
+      sm.Chapter(
+        id: 'chem_ch18',
+        name: 'Chemical Kinetics',
+        subjectId: 'chem',
+        description: 'Rate laws, order, Arrhenius, catalysis',
+        classLevel: 'Class 12',
+        weight: 2,
+        topics: [
+          sm.Topic(
+            id: 'chem_ch18_t1',
+            name: 'Overview',
+            chapterId: 'chem_ch18',
+            questionCount: 0,
+            difficulty: 'Medium',
+          ),
+        ],
+      ),
+      sm.Chapter(
+        id: 'chem_ch19',
+        name: 'Surface Chemistry',
+        subjectId: 'chem',
+        description: 'Adsorption, colloids, emulsions, catalysis',
+        classLevel: 'Class 12',
+        weight: 2,
+        topics: [
+          sm.Topic(
+            id: 'chem_ch19_t1',
+            name: 'Overview',
+            chapterId: 'chem_ch19',
+            questionCount: 0,
+            difficulty: 'Medium',
+          ),
+        ],
+      ),
+      sm.Chapter(
+        id: 'chem_ch20',
+        name: 'General Principles of Isolation',
+        subjectId: 'chem',
+        description: 'Metallurgy: extraction, refining, thermodynamic principles',
+        classLevel: 'Class 12',
+        weight: 2,
+        topics: [
+          sm.Topic(
+            id: 'chem_ch20_t1',
+            name: 'Overview',
+            chapterId: 'chem_ch20',
+            questionCount: 0,
+            difficulty: 'Medium',
+          ),
+        ],
+      ),
+      sm.Chapter(
+        id: 'chem_ch21',
+        name: 'p-Block Elements (15-18)',
+        subjectId: 'chem',
+        description: 'N, P, As, Sb, Bi; O, S, Se, Te; halogens, noble gases',
+        classLevel: 'Class 12',
+        weight: 2,
+        topics: [
+          sm.Topic(
+            id: 'chem_ch21_t1',
+            name: 'Overview',
+            chapterId: 'chem_ch21',
+            questionCount: 0,
+            difficulty: 'Medium',
+          ),
+        ],
+      ),
+      sm.Chapter(
+        id: 'chem_ch22',
+        name: 'd- and f-Block Elements',
+        subjectId: 'chem',
+        description: 'Transition metals, lanthanoids, actinoids',
+        classLevel: 'Class 12',
+        weight: 2,
+        topics: [
+          sm.Topic(
+            id: 'chem_ch22_t1',
+            name: 'Overview',
+            chapterId: 'chem_ch22',
+            questionCount: 0,
+            difficulty: 'Medium',
+          ),
+        ],
+      ),
+      sm.Chapter(
+        id: 'chem_ch23',
+        name: 'Coordination Compounds',
+        subjectId: 'chem',
+        description: 'Werner\'s theory, CFT, isomerism, applications',
+        classLevel: 'Class 12',
+        weight: 3,
+        topics: [
+          sm.Topic(
+            id: 'chem_ch23_t1',
+            name: 'Overview',
+            chapterId: 'chem_ch23',
+            questionCount: 0,
+            difficulty: 'Medium',
+          ),
+        ],
+      ),
+      sm.Chapter(
+        id: 'chem_ch24',
+        name: 'Haloalkanes & Haloarenes',
+        subjectId: 'chem',
+        description: 'Nucleophilic substitution, elimination, reactions',
+        classLevel: 'Class 12',
+        weight: 2,
+        topics: [
+          sm.Topic(
+            id: 'chem_ch24_t1',
+            name: 'Overview',
+            chapterId: 'chem_ch24',
+            questionCount: 0,
+            difficulty: 'Medium',
+          ),
+        ],
+      ),
+      sm.Chapter(
+        id: 'chem_ch25',
+        name: 'Alcohols, Phenols & Ethers',
+        subjectId: 'chem',
+        description: 'Preparation, properties, reactions, distinction',
+        classLevel: 'Class 12',
+        weight: 2,
+        topics: [
+          sm.Topic(
+            id: 'chem_ch25_t1',
+            name: 'Overview',
+            chapterId: 'chem_ch25',
+            questionCount: 0,
+            difficulty: 'Medium',
+          ),
+        ],
+      ),
+      sm.Chapter(
+        id: 'chem_ch26',
+        name: 'Aldehydes, Ketones & Acids',
+        subjectId: 'chem',
+        description: 'Nucleophilic addition, oxidation, acidity',
+        classLevel: 'Class 12',
+        weight: 2,
+        topics: [
+          sm.Topic(
+            id: 'chem_ch26_t1',
+            name: 'Overview',
+            chapterId: 'chem_ch26',
+            questionCount: 0,
+            difficulty: 'Medium',
+          ),
+        ],
+      ),
+      sm.Chapter(
+        id: 'chem_ch27',
+        name: 'Amines',
+        subjectId: 'chem',
+        description: 'Preparation, basicity, diazonium salts',
+        classLevel: 'Class 12',
+        weight: 2,
+        topics: [
+          sm.Topic(
+            id: 'chem_ch27_t1',
+            name: 'Overview',
+            chapterId: 'chem_ch27',
+            questionCount: 0,
+            difficulty: 'Medium',
+          ),
+        ],
+      ),
+      sm.Chapter(
+        id: 'chem_ch28',
+        name: 'Biomolecules',
+        subjectId: 'chem',
+        description: 'Carbohydrates, proteins, vitamins, nucleic acids',
+        classLevel: 'Class 12',
+        weight: 2,
+        topics: [
+          sm.Topic(
+            id: 'chem_ch28_t1',
+            name: 'Overview',
+            chapterId: 'chem_ch28',
+            questionCount: 0,
+            difficulty: 'Medium',
+          ),
+        ],
+      ),
+      sm.Chapter(
+        id: 'chem_ch29',
+        name: 'Polymers',
+        subjectId: 'chem',
+        description: 'Classification, polymerisation, commercial polymers',
+        classLevel: 'Class 12',
+        weight: 1,
+        topics: [
+          sm.Topic(
+            id: 'chem_ch29_t1',
+            name: 'Overview',
+            chapterId: 'chem_ch29',
+            questionCount: 0,
+            difficulty: 'Medium',
+          ),
+        ],
+      ),
+      sm.Chapter(
+        id: 'chem_ch30',
+        name: 'Chemistry in Everyday Life',
+        subjectId: 'chem',
+        description: 'Drugs, food additives, cleansing agents',
+        classLevel: 'Class 12',
+        weight: 1,
+        topics: [
+          sm.Topic(
+            id: 'chem_ch30_t1',
+            name: 'Overview',
+            chapterId: 'chem_ch30',
+            questionCount: 0,
+            difficulty: 'Medium',
+          ),
+        ],
+      ),
     ],
   ),
-  Subject(
+  sm.Subject(
     id: 'phys',
     name: 'Physics',
     icon: '⚛️',
     description: 'The study of nature and its laws',
     chapters: [
-      Chapter(
-        id: 'phys_ch2',
-        name: 'Units & Measurements',
+      sm.Chapter(
+        id: 'phys_ch1',
+        name: 'Physical World',
         subjectId: 'phys',
-        description: 'SI units, dimensions and significant figures',
+        description: 'Scope of physics, fundamental forces',
         classLevel: 'Class 11',
         weight: 1,
         topics: [
-          Topic(
+          sm.Topic(
+            id: 'phys_ch1_t1',
+            name: 'Overview',
+            chapterId: 'phys_ch1',
+            questionCount: 0,
+            difficulty: 'Medium',
+          ),
+        ],
+      ),
+      sm.Chapter(
+        id: 'phys_ch2',
+        name: 'Units & Measurements',
+        subjectId: 'phys',
+        description: 'SI units, dimensions, significant figures',
+        classLevel: 'Class 11',
+        weight: 2,
+        topics: [
+          sm.Topic(
             id: 'phys_ch2_t1',
             name: 'Dimensions',
             chapterId: 'phys_ch2',
@@ -1191,7 +1684,7 @@ final List<Subject> subjects = [
           ),
         ],
       ),
-      Chapter(
+      sm.Chapter(
         id: 'phys_ch3',
         name: 'Motion in a Straight Line',
         subjectId: 'phys',
@@ -1199,11 +1692,453 @@ final List<Subject> subjects = [
         classLevel: 'Class 11',
         weight: 2,
         topics: [
-          Topic(
+          sm.Topic(
             id: 'phys_ch3_t1',
             name: 'Kinematics',
             chapterId: 'phys_ch3',
             questionCount: 5,
+            difficulty: 'Medium',
+          ),
+        ],
+      ),
+      sm.Chapter(
+        id: 'phys_ch4',
+        name: 'Motion in a Plane',
+        subjectId: 'phys',
+        description: 'Vectors, projectile and circular motion',
+        classLevel: 'Class 11',
+        weight: 2,
+        topics: [
+          sm.Topic(
+            id: 'phys_ch4_t1',
+            name: 'Overview',
+            chapterId: 'phys_ch4',
+            questionCount: 0,
+            difficulty: 'Medium',
+          ),
+        ],
+      ),
+      sm.Chapter(
+        id: 'phys_ch5',
+        name: 'Laws of Motion',
+        subjectId: 'phys',
+        description: 'Newton\'s laws, friction, circular motion',
+        classLevel: 'Class 11',
+        weight: 3,
+        topics: [
+          sm.Topic(
+            id: 'phys_ch5_t1',
+            name: 'Overview',
+            chapterId: 'phys_ch5',
+            questionCount: 0,
+            difficulty: 'Medium',
+          ),
+        ],
+      ),
+      sm.Chapter(
+        id: 'phys_ch6',
+        name: 'Work, Energy & Power',
+        subjectId: 'phys',
+        description: 'Work-energy theorem, conservative forces, collisions',
+        classLevel: 'Class 11',
+        weight: 2,
+        topics: [
+          sm.Topic(
+            id: 'phys_ch6_t1',
+            name: 'Overview',
+            chapterId: 'phys_ch6',
+            questionCount: 0,
+            difficulty: 'Medium',
+          ),
+        ],
+      ),
+      sm.Chapter(
+        id: 'phys_ch7',
+        name: 'System of Particles & Rotation',
+        subjectId: 'phys',
+        description: 'Centre of mass, moment of inertia, angular momentum',
+        classLevel: 'Class 11',
+        weight: 3,
+        topics: [
+          sm.Topic(
+            id: 'phys_ch7_t1',
+            name: 'Overview',
+            chapterId: 'phys_ch7',
+            questionCount: 0,
+            difficulty: 'Medium',
+          ),
+        ],
+      ),
+      sm.Chapter(
+        id: 'phys_ch8',
+        name: 'Gravitation',
+        subjectId: 'phys',
+        description: 'Universal law, orbital motion, satellites',
+        classLevel: 'Class 11',
+        weight: 2,
+        topics: [
+          sm.Topic(
+            id: 'phys_ch8_t1',
+            name: 'Overview',
+            chapterId: 'phys_ch8',
+            questionCount: 0,
+            difficulty: 'Medium',
+          ),
+        ],
+      ),
+      sm.Chapter(
+        id: 'phys_ch9',
+        name: 'Mechanical Properties of Solids',
+        subjectId: 'phys',
+        description: 'Elasticity, stress-strain, Hooke\'s law',
+        classLevel: 'Class 11',
+        weight: 1,
+        topics: [
+          sm.Topic(
+            id: 'phys_ch9_t1',
+            name: 'Overview',
+            chapterId: 'phys_ch9',
+            questionCount: 0,
+            difficulty: 'Medium',
+          ),
+        ],
+      ),
+      sm.Chapter(
+        id: 'phys_ch10',
+        name: 'Mechanical Properties of Fluids',
+        subjectId: 'phys',
+        description: 'Pressure, Bernoulli, viscosity, surface tension',
+        classLevel: 'Class 11',
+        weight: 2,
+        topics: [
+          sm.Topic(
+            id: 'phys_ch10_t1',
+            name: 'Overview',
+            chapterId: 'phys_ch10',
+            questionCount: 0,
+            difficulty: 'Medium',
+          ),
+        ],
+      ),
+      sm.Chapter(
+        id: 'phys_ch11',
+        name: 'Thermal Properties of Matter',
+        subjectId: 'phys',
+        description: 'Expansion, calorimetry, heat transfer',
+        classLevel: 'Class 11',
+        weight: 1,
+        topics: [
+          sm.Topic(
+            id: 'phys_ch11_t1',
+            name: 'Overview',
+            chapterId: 'phys_ch11',
+            questionCount: 0,
+            difficulty: 'Medium',
+          ),
+        ],
+      ),
+      sm.Chapter(
+        id: 'phys_ch12',
+        name: 'Thermodynamics',
+        subjectId: 'phys',
+        description: 'Zeroth to third law, heat engines, Carnot',
+        classLevel: 'Class 11',
+        weight: 2,
+        topics: [
+          sm.Topic(
+            id: 'phys_ch12_t1',
+            name: 'Overview',
+            chapterId: 'phys_ch12',
+            questionCount: 0,
+            difficulty: 'Medium',
+          ),
+        ],
+      ),
+      sm.Chapter(
+        id: 'phys_ch13',
+        name: 'Kinetic Theory',
+        subjectId: 'phys',
+        description: 'Molecular model, pressure, degrees of freedom',
+        classLevel: 'Class 11',
+        weight: 1,
+        topics: [
+          sm.Topic(
+            id: 'phys_ch13_t1',
+            name: 'Overview',
+            chapterId: 'phys_ch13',
+            questionCount: 0,
+            difficulty: 'Medium',
+          ),
+        ],
+      ),
+      sm.Chapter(
+        id: 'phys_ch14',
+        name: 'Oscillations',
+        subjectId: 'phys',
+        description: 'SHM, energy, pendulum, damped/forced',
+        classLevel: 'Class 11',
+        weight: 2,
+        topics: [
+          sm.Topic(
+            id: 'phys_ch14_t1',
+            name: 'Overview',
+            chapterId: 'phys_ch14',
+            questionCount: 0,
+            difficulty: 'Medium',
+          ),
+        ],
+      ),
+      sm.Chapter(
+        id: 'phys_ch15',
+        name: 'Waves',
+        subjectId: 'phys',
+        description: 'Wave equation, superposition, Doppler, standing waves',
+        classLevel: 'Class 11',
+        weight: 2,
+        topics: [
+          sm.Topic(
+            id: 'phys_ch15_t1',
+            name: 'Overview',
+            chapterId: 'phys_ch15',
+            questionCount: 0,
+            difficulty: 'Medium',
+          ),
+        ],
+      ),
+      sm.Chapter(
+        id: 'phys_ch16',
+        name: 'Electric Charges & Fields',
+        subjectId: 'phys',
+        description: 'Coulomb\'s law, Gauss\'s law, field lines',
+        classLevel: 'Class 12',
+        weight: 2,
+        topics: [
+          sm.Topic(
+            id: 'phys_ch16_t1',
+            name: 'Overview',
+            chapterId: 'phys_ch16',
+            questionCount: 0,
+            difficulty: 'Medium',
+          ),
+        ],
+      ),
+      sm.Chapter(
+        id: 'phys_ch17',
+        name: 'Electrostatic Potential & Capacitance',
+        subjectId: 'phys',
+        description: 'Potential, energy, capacitors, dielectrics',
+        classLevel: 'Class 12',
+        weight: 2,
+        topics: [
+          sm.Topic(
+            id: 'phys_ch17_t1',
+            name: 'Overview',
+            chapterId: 'phys_ch17',
+            questionCount: 0,
+            difficulty: 'Medium',
+          ),
+        ],
+      ),
+      sm.Chapter(
+        id: 'phys_ch18',
+        name: 'Current Electricity',
+        subjectId: 'phys',
+        description: 'Ohm\'s law, Kirchhoff, cells, Wheatstone bridge',
+        classLevel: 'Class 12',
+        weight: 3,
+        topics: [
+          sm.Topic(
+            id: 'phys_ch18_t1',
+            name: 'Overview',
+            chapterId: 'phys_ch18',
+            questionCount: 0,
+            difficulty: 'Medium',
+          ),
+        ],
+      ),
+      sm.Chapter(
+        id: 'phys_ch19',
+        name: 'Moving Charges & Magnetism',
+        subjectId: 'phys',
+        description: 'Biot-Savart, Ampere, force on current, moving coil',
+        classLevel: 'Class 12',
+        weight: 3,
+        topics: [
+          sm.Topic(
+            id: 'phys_ch19_t1',
+            name: 'Overview',
+            chapterId: 'phys_ch19',
+            questionCount: 0,
+            difficulty: 'Medium',
+          ),
+        ],
+      ),
+      sm.Chapter(
+        id: 'phys_ch20',
+        name: 'Magnetism & Matter',
+        subjectId: 'phys',
+        description: 'Bar magnet, Earth\'s magnetism, hysteresis',
+        classLevel: 'Class 12',
+        weight: 1,
+        topics: [
+          sm.Topic(
+            id: 'phys_ch20_t1',
+            name: 'Overview',
+            chapterId: 'phys_ch20',
+            questionCount: 0,
+            difficulty: 'Medium',
+          ),
+        ],
+      ),
+      sm.Chapter(
+        id: 'phys_ch21',
+        name: 'Electromagnetic Induction',
+        subjectId: 'phys',
+        description: 'Faraday, Lenz, motional EMF, inductance',
+        classLevel: 'Class 12',
+        weight: 2,
+        topics: [
+          sm.Topic(
+            id: 'phys_ch21_t1',
+            name: 'Overview',
+            chapterId: 'phys_ch21',
+            questionCount: 0,
+            difficulty: 'Medium',
+          ),
+        ],
+      ),
+      sm.Chapter(
+        id: 'phys_ch22',
+        name: 'Alternating Current',
+        subjectId: 'phys',
+        description: 'Phasors, impedance, resonance, transformers',
+        classLevel: 'Class 12',
+        weight: 2,
+        topics: [
+          sm.Topic(
+            id: 'phys_ch22_t1',
+            name: 'Overview',
+            chapterId: 'phys_ch22',
+            questionCount: 0,
+            difficulty: 'Medium',
+          ),
+        ],
+      ),
+      sm.Chapter(
+        id: 'phys_ch23',
+        name: 'Electromagnetic Waves',
+        subjectId: 'phys',
+        description: 'Spectrum, propagation, Maxwell\'s equations',
+        classLevel: 'Class 12',
+        weight: 1,
+        topics: [
+          sm.Topic(
+            id: 'phys_ch23_t1',
+            name: 'Overview',
+            chapterId: 'phys_ch23',
+            questionCount: 0,
+            difficulty: 'Medium',
+          ),
+        ],
+      ),
+      sm.Chapter(
+        id: 'phys_ch24',
+        name: 'Ray Optics & Optical Instruments',
+        subjectId: 'phys',
+        description: 'Reflection, refraction, lenses, microscopes',
+        classLevel: 'Class 12',
+        weight: 3,
+        topics: [
+          sm.Topic(
+            id: 'phys_ch24_t1',
+            name: 'Overview',
+            chapterId: 'phys_ch24',
+            questionCount: 0,
+            difficulty: 'Medium',
+          ),
+        ],
+      ),
+      sm.Chapter(
+        id: 'phys_ch25',
+        name: 'Wave Optics',
+        subjectId: 'phys',
+        description: 'Interference, diffraction, polarisation',
+        classLevel: 'Class 12',
+        weight: 2,
+        topics: [
+          sm.Topic(
+            id: 'phys_ch25_t1',
+            name: 'Overview',
+            chapterId: 'phys_ch25',
+            questionCount: 0,
+            difficulty: 'Medium',
+          ),
+        ],
+      ),
+      sm.Chapter(
+        id: 'phys_ch26',
+        name: 'Dual Nature of Radiation & Matter',
+        subjectId: 'phys',
+        description: 'Photoelectric effect, de Broglie, Davisson-Germer',
+        classLevel: 'Class 12',
+        weight: 2,
+        topics: [
+          sm.Topic(
+            id: 'phys_ch26_t1',
+            name: 'Overview',
+            chapterId: 'phys_ch26',
+            questionCount: 0,
+            difficulty: 'Medium',
+          ),
+        ],
+      ),
+      sm.Chapter(
+        id: 'phys_ch27',
+        name: 'Atoms',
+        subjectId: 'phys',
+        description: 'Bohr model, spectra, X-rays',
+        classLevel: 'Class 12',
+        weight: 1,
+        topics: [
+          sm.Topic(
+            id: 'phys_ch27_t1',
+            name: 'Overview',
+            chapterId: 'phys_ch27',
+            questionCount: 0,
+            difficulty: 'Medium',
+          ),
+        ],
+      ),
+      sm.Chapter(
+        id: 'phys_ch28',
+        name: 'Nuclei',
+        subjectId: 'phys',
+        description: 'Radioactivity, binding energy, fission/fusion',
+        classLevel: 'Class 12',
+        weight: 2,
+        topics: [
+          sm.Topic(
+            id: 'phys_ch28_t1',
+            name: 'Overview',
+            chapterId: 'phys_ch28',
+            questionCount: 0,
+            difficulty: 'Medium',
+          ),
+        ],
+      ),
+      sm.Chapter(
+        id: 'phys_ch29',
+        name: 'Semiconductor Electronics',
+        subjectId: 'phys',
+        description: 'p-n junction, diodes, transistors, logic gates',
+        classLevel: 'Class 12',
+        weight: 2,
+        topics: [
+          sm.Topic(
+            id: 'phys_ch29_t1',
+            name: 'Overview',
+            chapterId: 'phys_ch29',
+            questionCount: 0,
             difficulty: 'Medium',
           ),
         ],
@@ -1213,12 +2148,12 @@ final List<Subject> subjects = [
 ];
 
 // Helper function to get all questions as flat list for database
-List<Question> getAllQuestions() {
+List<qm.Question> getAllQuestions() {
   return [...biologyQuestions, ...chemistryQuestions, ...physicsQuestions];
 }
 
 // Helper function to get questions for a specific topic
-List<Question> getQuestionsForTopic(String topicId) {
+List<qm.Question> getQuestionsForTopic(String topicId) {
   final allQuestions = getAllQuestions();
   return allQuestions.where((q) => q.topicId == topicId).toList();
 }
