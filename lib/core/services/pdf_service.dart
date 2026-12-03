@@ -17,14 +17,41 @@ class PdfService {
 
   static Future<String> extractText(File file) async {
     try {
-      final PdfDocument document = PdfDocument(
-        inputBytes: await file.readAsBytes(),
-      );
+      final PdfDocument document = PdfDocument(inputBytes: await file.readAsBytes());
       String text = PdfTextExtractor(document).extractText();
       document.dispose();
       return text;
     } catch (e) {
       return "Error extracting text: $e";
+    }
+  }
+
+  /// Extracts text from a user PDF page range (1-based, inclusive), preserving
+  /// physical page numbers for flashcard citations.
+  static Future<List<PdfParagraph>> extractParagraphsFromFile(
+    File file, {
+    int startPage = 1,
+    int? endPage,
+    int maxPages = 60,
+  }) async {
+    final document = PdfDocument(inputBytes: await file.readAsBytes());
+    try {
+      final pageCount = document.pages.count;
+      if (pageCount == 0) return const [];
+      final start = startPage.clamp(1, pageCount);
+      final requestedEnd = (endPage ?? pageCount).clamp(start, pageCount);
+      if (requestedEnd - start + 1 > maxPages) {
+        throw ArgumentError('Choose a range of $maxPages pages or fewer.');
+      }
+      final extractor = PdfTextExtractor(document);
+      final paragraphs = <PdfParagraph>[];
+      for (var page = start; page <= requestedEnd; page++) {
+        final text = extractor.extractText(startPageIndex: page - 1, endPageIndex: page - 1);
+        paragraphs.addAll(segmentParagraphs(text, page));
+      }
+      return paragraphs;
+    } finally {
+      document.dispose();
     }
   }
 
@@ -82,10 +109,7 @@ class PdfService {
 
   /// Finds the first page (0-based) whose extracted text contains the given
   /// chapter title. Returns null when not found or the PDF cannot be parsed.
-  static Future<int?> findChapterStartPage(
-    String assetPath,
-    String chapterTitle,
-  ) async {
+  static Future<int?> findChapterStartPage(String assetPath, String chapterTitle) async {
     final bytes = await _loadAssetBytes(assetPath);
     final PdfDocument document = PdfDocument(inputBytes: bytes);
     try {
@@ -105,10 +129,7 @@ class PdfService {
 
   static List<Map<String, String>> splitByChapters(String fullText) {
     List<Map<String, String>> chapters = [];
-    final RegExp chapterRegex = RegExp(
-      r'(Chapter\s+\d+[:\s]+[A-Za-z\s]+)',
-      caseSensitive: false,
-    );
+    final RegExp chapterRegex = RegExp(r'(Chapter\s+\d+[:\s]+[A-Za-z\s]+)', caseSensitive: false);
 
     final matches = chapterRegex.allMatches(fullText).toList();
 
@@ -119,9 +140,7 @@ class PdfService {
 
     for (int i = 0; i < matches.length; i++) {
       int start = matches[i].start;
-      int end = (i + 1 < matches.length)
-          ? matches[i + 1].start
-          : fullText.length;
+      int end = (i + 1 < matches.length) ? matches[i + 1].start : fullText.length;
 
       chapters.add({
         'title': matches[i].group(0) ?? 'Unknown Chapter',
