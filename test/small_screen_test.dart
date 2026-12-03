@@ -72,15 +72,14 @@ void main() {
   group('Small screen (360px) + large text (1.3x)', () {
     testWidgets('Today tab renders without overflow', (tester) async {
       await pumpSmall(tester, const HomeTab());
-      expect(find.text('Featured Subjects'), findsOneWidget);
-      expect(find.text("Start today's plan"), findsOneWidget);
+      expect(find.text('AI Tutor'), findsOneWidget);
     });
 
     testWidgets('Today tab renders without overflow in dark mode', (
       tester,
     ) async {
       await pumpSmall(tester, const HomeTab(), dark: true);
-      expect(find.text('Featured Subjects'), findsOneWidget);
+      expect(find.text('AI Tutor'), findsOneWidget);
     });
 
     testWidgets('Learn and Practice hubs render', (tester) async {
@@ -159,20 +158,20 @@ void main() {
 
     testWidgets('Progress dashboard renders', (tester) async {
       await pumpSmall(tester, const ProgressDashboard());
-      expect(find.text('NEET Rank Predictor'), findsOneWidget);
+      expect(find.text('Your Progress'), findsOneWidget);
     });
 
     testWidgets('Progress dashboard renders in dark mode', (tester) async {
       await pumpSmall(tester, const ProgressDashboard(), dark: true);
-      expect(find.text('NEET Rank Predictor'), findsOneWidget);
+      expect(find.text('Your Progress'), findsOneWidget);
     });
 
     testWidgets('Settings sections render', (tester) async {
       await pumpSmall(tester, const SettingsScreen());
       expect(find.text('ACCOUNT'), findsOneWidget);
       // Lower sections build lazily — scroll before asserting.
-      await tester.scrollUntilVisible(find.text('AI TUTOR CONFIGURATION'), 300);
-      expect(find.text('AI TUTOR CONFIGURATION'), findsOneWidget);
+      await tester.scrollUntilVisible(find.text('AI TUTOR (PROXY)'), 300);
+      expect(find.text('AI TUTOR (PROXY)'), findsOneWidget);
     });
 
     testWidgets('AI Tutor renders setup guidance when unconfigured', (
@@ -180,10 +179,10 @@ void main() {
     ) async {
       await pumpSmall(tester, const ChatbotScreen());
       expect(find.text('AI Doubt Solver'), findsOneWidget);
-      // Fresh test env has no API key: the persistent setup banner must
+      // Fresh test env has no cloud config: the setup banner must
       // show instead of leaving the user to discover dialogs per tap.
       expect(
-        find.text('AI Tutor needs a free Gemini API key to answer.'),
+        find.text('AI Tutor is unavailable. Please configure cloud credentials in Settings > Cloud Configuration.'),
         findsOneWidget,
       );
     });
