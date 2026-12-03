@@ -9,8 +9,5 @@ class FeatureFlags {
   /// snackbar without downloading anything. It stays off until it is wired to
   /// `PyqPdfDownloaderService`, because a fake success message is worse than a
   /// hidden feature.
-  static const bool pyqDownloads = bool.fromEnvironment(
-    'PYQ_DOWNLOADS',
-    defaultValue: false,
-  );
+  static const bool pyqDownloads = bool.fromEnvironment('PYQ_DOWNLOADS', defaultValue: false);
 }
