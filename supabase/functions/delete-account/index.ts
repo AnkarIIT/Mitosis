@@ -79,6 +79,12 @@ function json(
       "Access-Control-Allow-Methods": "POST, OPTIONS",
       "Vary": "Origin",
       "Content-Type": "application/json",
+      "Cache-Control": "no-store",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "DENY",
+      "Referrer-Policy": "no-referrer",
+      "Content-Security-Policy": "default-src 'none'; frame-ancestors 'none'",
+      "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
     },
   });
 }
@@ -138,20 +144,15 @@ Deno.serve(async (request) => {
   if (deleteError) {
     // Log the detail server-side; return a generic message so internals and the
     // admin API's wording are not disclosed to the caller.
-    console.error(
-      `delete-account: failed for ${user.id}: ${deleteError.message}`,
-    );
+    console.error("delete-account: auth admin deletion failed");
     return json({ error: "Account deletion failed" }, 502, origin);
   }
 
-  // Audit trail. Deletion is irreversible, so record that it happened. The email
-  // is stored hashed-by-omission: we keep the id (the durable identifier) and
-  // deliberately drop the address so the log cannot become a PII store.
+  // Keep an aggregate operational marker without retaining the deleted user's
+  // durable ID, email, or provider identity in function logs.
   console.log(
     JSON.stringify({
       event: "account_deleted",
-      user_id: user.id,
-      provider: user.app_metadata?.provider ?? "unknown",
       at: new Date().toISOString(),
     }),
   );
