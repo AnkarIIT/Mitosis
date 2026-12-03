@@ -15,6 +15,5 @@ class ResourceProgress extends Table {
   IntColumn get progressPercent => integer().withDefault(const Constant(0))();
   BoolColumn get isBookmarked => boolean().withDefault(const Constant(false))();
   DateTimeColumn get lastOpenedAt => dateTime().nullable()();
-  DateTimeColumn get updatedAt =>
-      dateTime().clientDefault(() => DateTime.now())();
+  DateTimeColumn get updatedAt => dateTime().clientDefault(() => DateTime.now())();
 }
