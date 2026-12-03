@@ -62,8 +62,7 @@ class _TestModuleScreenState extends ConsumerState<TestModuleScreen>
           // 1. Mock Tests (Exam Engine)
           Consumer(
             builder: (context, ref, _) {
-              final allQuestions =
-                  ref.watch(allQuestionsProvider).valueOrNull ?? [];
+              final allQuestions = ref.watch(allQuestionsProvider).valueOrNull ?? [];
               final pool = ExamEngineService.validatePool(allQuestions);
               final config = ExamConfig.neet2024();
               if (!ExamEngineService.hasSufficientPool(pool, config)) {
@@ -111,9 +110,7 @@ class _TestModuleScreenState extends ConsumerState<TestModuleScreen>
         children: [
           Text(
             'AI Practice Generator',
-            style: theme.textTheme.titleMedium?.copyWith(
-              fontWeight: FontWeight.w600,
-            ),
+            style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
           ),
           const SizedBox(height: 12),
           _PracticeCard(
@@ -139,9 +136,7 @@ class _TestModuleScreenState extends ConsumerState<TestModuleScreen>
           const SizedBox(height: 24),
           Text(
             'Recent Practice Sessions',
-            style: theme.textTheme.titleMedium?.copyWith(
-              fontWeight: FontWeight.w600,
-            ),
+            style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
           ),
           const SizedBox(height: 12),
           _buildRecentSession(context),
@@ -153,10 +148,7 @@ class _TestModuleScreenState extends ConsumerState<TestModuleScreen>
   Widget _buildRecentSession(BuildContext context) {
     return Card(
       child: ListTile(
-        leading: Icon(
-          Icons.schedule,
-          color: Theme.of(context).colorScheme.primary,
-        ),
+        leading: Icon(Icons.schedule, color: Theme.of(context).colorScheme.primary),
         title: const Text('Yesterday - Biology: Cell Division'),
         subtitle: const Text('10 questions | 15 min'),
         trailing: IconButton(
@@ -198,9 +190,7 @@ class _PracticeCard extends StatelessWidget {
         title: Text(title, style: const TextStyle(fontWeight: FontWeight.w600)),
         subtitle: Text(
           description,
-          style: TextStyle(
-            color: Theme.of(context).colorScheme.onSurfaceVariant,
-          ),
+          style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant),
         ),
         trailing: const Icon(Icons.arrow_forward_ios, size: 16),
         onTap: () {
