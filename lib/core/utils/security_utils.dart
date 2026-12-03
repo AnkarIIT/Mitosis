@@ -28,12 +28,7 @@ class SecurityUtils {
   /// generated every time.
   static String hashPassword(String password) {
     final saltBytes = _randomBytes(_saltLength);
-    final hashBytes = _pbkdf2HmacSha256(
-      password,
-      saltBytes,
-      _iterations,
-      _keyLength,
-    );
+    final hashBytes = _pbkdf2HmacSha256(password, saltBytes, _iterations, _keyLength);
     final salt = base64Url.encode(saltBytes);
     final hash = base64Url.encode(hashBytes);
     return '$_prefix:$_iterations:$salt:$hash';
@@ -77,12 +72,7 @@ class SecurityUtils {
       return false;
     }
 
-    final candidateHash = _pbkdf2HmacSha256(
-      password,
-      saltBytes,
-      iterations,
-      expectedHash.length,
-    );
+    final candidateHash = _pbkdf2HmacSha256(password, saltBytes, iterations, expectedHash.length);
 
     // Constant-time comparison to prevent timing attacks.
     return _constantTimeEquals(candidateHash, expectedHash);
@@ -154,8 +144,6 @@ class SecurityUtils {
   /// Cryptographically secure random bytes.
   static Uint8List _randomBytes(int length) {
     final rng = Random.secure();
-    return Uint8List.fromList(
-      List<int>.generate(length, (_) => rng.nextInt(256)),
-    );
+    return Uint8List.fromList(List<int>.generate(length, (_) => rng.nextInt(256)));
   }
 }
