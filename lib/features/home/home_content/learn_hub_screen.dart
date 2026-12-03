@@ -17,14 +17,14 @@ class LearnHubScreen extends StatelessWidget {
     final entries = [
       (
         title: 'Subjects & Chapters',
-        subtitle: 'Biology • Physics • Chemistry topic browser',
+        subtitle: 'Physics, Chemistry, Botany, Zoology & General Biology',
         icon: Icons.school_rounded,
         color: SubjectColors.biology,
-        route: '/subjects/bio?subjectName=Biology',
+        route: '/study?section=learn',
       ),
       (
         title: 'NCERT Resource Library',
-        subtitle: 'Read every chapter offline',
+        subtitle: 'Your imported PDFs and chapter resources',
         icon: Icons.library_books_rounded,
         color: AppColors.primary,
         route: '/resources',
@@ -67,10 +67,7 @@ class LearnHubScreen extends StatelessWidget {
                 backgroundColor: e.color.withValues(alpha: 0.12),
                 child: Icon(e.icon, color: e.color),
               ),
-              title: Text(
-                e.title,
-                style: const TextStyle(fontWeight: FontWeight.w600),
-              ),
+              title: Text(e.title, style: const TextStyle(fontWeight: FontWeight.w600)),
               subtitle: Text(e.subtitle),
               trailing: const Icon(Icons.arrow_forward_ios, size: 16),
               onTap: () => context.push(e.route),
