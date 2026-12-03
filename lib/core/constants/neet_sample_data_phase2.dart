@@ -8,8 +8,7 @@ final List<Question> biologyQuestionsPhase2 = [
     chapter: "The Living World",
     topic: "Characteristics of Living Organisms",
     topicId: 'bio_ch1_t1',
-    questionText:
-        "The sum total of all the chemical reactions occurring in our body is called:",
+    questionText: "The sum total of all the chemical reactions occurring in our body is called:",
     options: ["Metabolism", "Homeostasis", "Growth", "Reproduction"],
     correctAnswer: "Metabolism",
     explanation:
@@ -61,8 +60,7 @@ final List<Question> biologyQuestionsPhase2 = [
     chapter: "The Living World",
     topic: "Diversity in Living Organisms",
     topicId: 'bio_ch1_t2',
-    questionText:
-        "The taxonomic category that is placed immediately above 'Order' is:",
+    questionText: "The taxonomic category that is placed immediately above 'Order' is:",
     options: ["Class", "Family", "Genus", "Species"],
     correctAnswer: "Class",
     explanation:
@@ -135,8 +133,7 @@ final List<Question> biologyQuestionsPhase2 = [
     chapter: "Plant Kingdom",
     topic: "Algae",
     topicId: 'bio_ch3_t1',
-    questionText:
-        "Chlorophyll-bearing, simple, thalloid, autotrophic plants are grouped under:",
+    questionText: "Chlorophyll-bearing, simple, thalloid, autotrophic plants are grouped under:",
     options: ["Algae", "Bryophytes", "Pteridophytes", "Gymnosperms"],
     correctAnswer: "Algae",
     explanation:
@@ -153,14 +150,8 @@ final List<Question> biologyQuestionsPhase2 = [
     chapter: "Animal Kingdom",
     topic: "Phylum Porifera",
     topicId: 'bio_ch4_t1',
-    questionText:
-        "Members of Phylum Porifera are characterized by the presence of a:",
-    options: [
-      "Canal system",
-      "Metameric segmentation",
-      "Notochord",
-      "Jointed appendages",
-    ],
+    questionText: "Members of Phylum Porifera are characterized by the presence of a:",
+    options: ["Canal system", "Metameric segmentation", "Notochord", "Jointed appendages"],
     correctAnswer: "Canal system",
     explanation:
         "The canal system is a characteristic feature of Porifera (sponges) through which water enters and leaves, facilitating food capture and gas exchange.",
@@ -194,8 +185,7 @@ final List<Question> biologyQuestionsPhase2 = [
     chapter: "Cell: The Unit of Life",
     topic: "Eukaryotic Cell Organelles",
     topicId: 'bio_ch8_t1',
-    questionText:
-        "The double-membrane-bound organelle that possesses its own DNA is:",
+    questionText: "The double-membrane-bound organelle that possesses its own DNA is:",
     options: ["Mitochondria", "Lysosome", "Ribosome", "Golgi apparatus"],
     correctAnswer: "Mitochondria",
     explanation:
@@ -213,12 +203,7 @@ final List<Question> biologyQuestionsPhase2 = [
     topic: "Eukaryotic Cell Organelles",
     topicId: 'bio_ch8_t1',
     questionText: "Ribosomes are composed of:",
-    options: [
-      "RNA and proteins",
-      "DNA and proteins",
-      "Only RNA",
-      "Only proteins",
-    ],
+    options: ["RNA and proteins", "DNA and proteins", "Only RNA", "Only proteins"],
     correctAnswer: "RNA and proteins",
     explanation:
         "Ribosomes are made up of ribosomal RNA (rRNA) and proteins, and are the site of protein synthesis.",
@@ -255,8 +240,7 @@ final List<Question> biologyQuestionsPhase2 = [
     questionText: "Amino acids are the monomers of:",
     options: ["Proteins", "Nucleic acids", "Lipids", "Polysaccharides"],
     correctAnswer: "Proteins",
-    explanation:
-        "Proteins are polymers of amino acids linked by peptide bonds.",
+    explanation: "Proteins are polymers of amino acids linked by peptide bonds.",
     ncertReference: "NCERT Class 11 Biology, Chapter 9",
     year: 2021,
     difficulty: "Easy",
@@ -269,8 +253,7 @@ final List<Question> biologyQuestionsPhase2 = [
     chapter: "Cell Cycle and Cell Division",
     topic: "Cell Cycle",
     topicId: 'bio_ch10_t1',
-    questionText:
-        "DNA replication occurs during which phase of the cell cycle?",
+    questionText: "DNA replication occurs during which phase of the cell cycle?",
     options: ["S phase", "G1 phase", "G2 phase", "M phase"],
     correctAnswer: "S phase",
     explanation:
@@ -287,8 +270,7 @@ final List<Question> biologyQuestionsPhase2 = [
     chapter: "Cell Cycle and Cell Division",
     topic: "Meiosis",
     topicId: 'bio_ch10_t1',
-    questionText:
-        "The type of cell division that reduces the chromosome number by half is:",
+    questionText: "The type of cell division that reduces the chromosome number by half is:",
     options: ["Meiosis", "Mitosis", "Amitosis", "Binary fission"],
     correctAnswer: "Meiosis",
     explanation:
@@ -323,12 +305,7 @@ final List<Question> biologyQuestionsPhase2 = [
     topic: "Light Reaction",
     topicId: 'bio_ch13_t1',
     questionText: "The pigments involved in photosynthesis are located on the:",
-    options: [
-      "Thylakoid membranes",
-      "Stroma",
-      "Outer membrane",
-      "Intermembrane space",
-    ],
+    options: ["Thylakoid membranes", "Stroma", "Outer membrane", "Intermembrane space"],
     correctAnswer: "Thylakoid membranes",
     explanation:
         "Chlorophyll and other photosynthetic pigments are embedded in the thylakoid membranes of the chloroplast, organised into photosystems.",
@@ -345,12 +322,7 @@ final List<Question> biologyQuestionsPhase2 = [
     topic: "Krebs Cycle",
     topicId: 'bio_ch14_t1',
     questionText: "The Krebs cycle operates in the:",
-    options: [
-      "Mitochondrial matrix",
-      "Cytoplasm",
-      "Chloroplast stroma",
-      "Ribosomes",
-    ],
+    options: ["Mitochondrial matrix", "Cytoplasm", "Chloroplast stroma", "Ribosomes"],
     correctAnswer: "Mitochondrial matrix",
     explanation:
         "The Krebs (citric acid) cycle takes place in the matrix of mitochondria, while the electron transport chain is located on the inner mitochondrial membrane.",
@@ -387,8 +359,7 @@ final List<Question> biologyQuestionsPhase2Class12 = [
     chapter: "Human Reproduction",
     topic: "Menstrual Cycle",
     topicId: 'bio_ch3_12_t1',
-    questionText:
-        "The release of a mature ovum from the Graafian follicle is called:",
+    questionText: "The release of a mature ovum from the Graafian follicle is called:",
     options: ["Ovulation", "Menstruation", "Implantation", "Parturition"],
     correctAnswer: "Ovulation",
     explanation:
@@ -406,12 +377,7 @@ final List<Question> biologyQuestionsPhase2Class12 = [
     topic: "Spermatogenesis",
     topicId: 'bio_ch3_12_t1',
     questionText: "Spermatogenesis occurs in the:",
-    options: [
-      "Seminiferous tubules",
-      "Epididymis",
-      "Prostate gland",
-      "Vas deferens",
-    ],
+    options: ["Seminiferous tubules", "Epididymis", "Prostate gland", "Vas deferens"],
     correctAnswer: "Seminiferous tubules",
     explanation:
         "Spermatogenesis takes place in the seminiferous tubules of the testes, where germ cells divide to form spermatozoa.",
@@ -523,14 +489,8 @@ final List<Question> biologyQuestionsPhase2Class12 = [
     chapter: "Evolution",
     topic: "Homologous & Analogous Organs",
     topicId: 'bio_ch7_12_t1',
-    questionText:
-        "The wings of insects and the wings of birds are examples of:",
-    options: [
-      "Analogous organs",
-      "Homologous organs",
-      "Vestigial organs",
-      "Atavism",
-    ],
+    questionText: "The wings of insects and the wings of birds are examples of:",
+    options: ["Analogous organs", "Homologous organs", "Vestigial organs", "Atavism"],
     correctAnswer: "Analogous organs",
     explanation:
         "Wings of insects and birds have a similar function (flight) but different evolutionary origins, so they are analogous organs showing convergent evolution.",
@@ -546,14 +506,8 @@ final List<Question> biologyQuestionsPhase2Class12 = [
     chapter: "Human Health and Disease",
     topic: "Immunity",
     topicId: 'bio_ch8_12_t1',
-    questionText:
-        "The HIV virus primarily infects which cells of the immune system?",
-    options: [
-      "Helper T lymphocytes",
-      "Red blood cells",
-      "Bone marrow stem cells",
-      "Neutrophils",
-    ],
+    questionText: "The HIV virus primarily infects which cells of the immune system?",
+    options: ["Helper T lymphocytes", "Red blood cells", "Bone marrow stem cells", "Neutrophils"],
     correctAnswer: "Helper T lymphocytes",
     explanation:
         "HIV targets helper T (CD4+) lymphocytes, progressively destroying them and causing immunodeficiency.",
@@ -587,12 +541,7 @@ final List<Question> biologyQuestionsPhase2Class12 = [
     topic: "Tools of Recombinant DNA",
     topicId: 'bio_ch11_12_t1',
     questionText: "The enzyme used to join two DNA fragments together is:",
-    options: [
-      "DNA ligase",
-      "Restriction endonuclease",
-      "Exonuclease",
-      "Gyrase",
-    ],
+    options: ["DNA ligase", "Restriction endonuclease", "Exonuclease", "Gyrase"],
     correctAnswer: "DNA ligase",
     explanation:
         "DNA ligase seals the nicks between Okazaki fragments or between the insert and vector by forming phosphodiester bonds.",
@@ -608,8 +557,7 @@ final List<Question> biologyQuestionsPhase2Class12 = [
     chapter: "Biotechnology: Principles and Processes",
     topic: "Tools of Recombinant DNA",
     topicId: 'bio_ch11_12_t1',
-    questionText:
-        "Restriction endonucleases cut DNA at specific recognition sequences that are:",
+    questionText: "Restriction endonucleases cut DNA at specific recognition sequences that are:",
     options: ["Palindromic", "Random", "Complementary", "Overlapping"],
     correctAnswer: "Palindromic",
     explanation:
@@ -626,8 +574,7 @@ final List<Question> biologyQuestionsPhase2Class12 = [
     chapter: "Organisms and Populations",
     topic: "Population Interactions",
     topicId: 'bio_ch13_12_t1',
-    questionText:
-        "The interaction between Cuscuta (dodder) and its host plant is an example of:",
+    questionText: "The interaction between Cuscuta (dodder) and its host plant is an example of:",
     options: ["Parasitism", "Commensalism", "Mutualism", "Predation"],
     correctAnswer: "Parasitism",
     explanation:
@@ -690,8 +637,7 @@ final List<Question> chemistryQuestionsPhase2 = [
     questionText: "The number of molecules present in one mole of CO2 is:",
     options: ["6.022×10²³", "3.011×10²³", "12.044×10²³", "6.022×10²²"],
     correctAnswer: "6.022×10²³",
-    explanation:
-        "One mole of any substance contains Avogadro's number (6.022×10²³) of particles.",
+    explanation: "One mole of any substance contains Avogadro's number (6.022×10²³) of particles.",
     ncertReference: "NCERT Class 11 Chemistry, Chapter 1",
     year: 2019,
     difficulty: "Easy",
@@ -707,8 +653,7 @@ final List<Question> chemistryQuestionsPhase2 = [
     questionText: "The molar mass of CaCO3 is:",
     options: ["100 g/mol", "56 g/mol", "84 g/mol", "92 g/mol"],
     correctAnswer: "100 g/mol",
-    explanation:
-        "Molar mass of CaCO3 = 40 (Ca) + 12 (C) + 3 × 16 (O) = 100 g/mol.",
+    explanation: "Molar mass of CaCO3 = 40 (Ca) + 12 (C) + 3 × 16 (O) = 100 g/mol.",
     ncertReference: "NCERT Class 11 Chemistry, Chapter 1",
     year: 2020,
     difficulty: "Easy",
@@ -741,8 +686,7 @@ final List<Question> chemistryQuestionsPhase2 = [
     questionText: "At STP, one mole of any gas occupies a volume of:",
     options: ["22.4 L", "2.24 L", "44.8 L", "11.2 L"],
     correctAnswer: "22.4 L",
-    explanation:
-        "At STP (0 °C, 1 atm), the molar volume of any ideal gas is 22.4 litres.",
+    explanation: "At STP (0 °C, 1 atm), the molar volume of any ideal gas is 22.4 litres.",
     ncertReference: "NCERT Class 11 Chemistry, Chapter 1",
     year: 2018,
     difficulty: "Easy",
@@ -759,8 +703,7 @@ final List<Question> chemistryQuestionsPhase2 = [
         "The maximum number of electrons that can be accommodated in the third shell (n = 3) is:",
     options: ["18", "8", "32", "9"],
     correctAnswer: "18",
-    explanation:
-        "Maximum electrons in a shell = 2n². For n = 3, this is 2 × 9 = 18.",
+    explanation: "Maximum electrons in a shell = 2n². For n = 3, this is 2 × 9 = 18.",
     ncertReference: "NCERT Class 11 Chemistry, Chapter 2",
     year: 2020,
     difficulty: "Easy",
@@ -807,8 +750,7 @@ final List<Question> chemistryQuestionsPhase2 = [
     chapter: "Structure of Atom",
     topic: "Quantum Numbers",
     topicId: 'chem_ch2_t1',
-    questionText:
-        "The subshell that can accommodate a maximum of 10 electrons is:",
+    questionText: "The subshell that can accommodate a maximum of 10 electrons is:",
     options: ["d", "s", "p", "f"],
     correctAnswer: "d",
     explanation:
@@ -933,8 +875,7 @@ final List<Question> physicsQuestionsPhase2 = [
     questionText: "A body moving with uniform velocity has an acceleration of:",
     options: ["Zero", "Constant non-zero", "Increasing", "Decreasing"],
     correctAnswer: "Zero",
-    explanation:
-        "Uniform velocity means no change in velocity over time, so acceleration is zero.",
+    explanation: "Uniform velocity means no change in velocity over time, so acceleration is zero.",
     ncertReference: "NCERT Class 11 Physics, Chapter 3",
     year: 2022,
     difficulty: "Easy",
