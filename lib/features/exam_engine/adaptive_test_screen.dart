@@ -52,9 +52,9 @@ class _AdaptiveTestScreenState extends ConsumerState<AdaptiveTestScreen> {
     Question? nextQ;
     final bandStr = _currentBand.name.toLowerCase();
 
-    final exactMatches = _pool.where((q) =>
-        q.difficulty.toLowerCase() == bandStr && !_usedIds.contains(q.id)
-    ).toList();
+    final exactMatches = _pool
+        .where((q) => q.difficulty.toLowerCase() == bandStr && !_usedIds.contains(q.id))
+        .toList();
 
     if (exactMatches.isNotEmpty) {
       exactMatches.shuffle();
@@ -81,7 +81,10 @@ class _AdaptiveTestScreenState extends ConsumerState<AdaptiveTestScreen> {
 
     setState(() {
       _correctnessHistory.add(isCorrect);
-      if (isCorrect) _score += 4; else _score -= 1;
+      if (isCorrect)
+        _score += 4;
+      else
+        _score -= 1;
       _currentBand = AdaptiveEngineService.nextBand(_currentBand, isCorrect);
     });
 
@@ -114,7 +117,9 @@ class _AdaptiveTestScreenState extends ConsumerState<AdaptiveTestScreen> {
                 const SizedBox(height: 16),
                 Text(
                   'Session Completed!',
-                  style: Theme.of(context).textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.bold),
+                  style: Theme.of(
+                    context,
+                  ).textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.bold),
                 ),
                 const SizedBox(height: 8),
                 Text('Final Score: $_score / ${_sessionQuestions.length * 4}'),
@@ -183,7 +188,9 @@ class _AdaptiveTestScreenState extends ConsumerState<AdaptiveTestScreen> {
               width: double.infinity,
               child: ElevatedButton(
                 onPressed: _selectedOption == null ? null : _submitAnswer,
-                child: Text(_currentIndex + 1 >= widget.targetCount ? 'Finish Session' : 'Next Question'),
+                child: Text(
+                  _currentIndex + 1 >= widget.targetCount ? 'Finish Session' : 'Next Question',
+                ),
               ),
             ),
           ],
