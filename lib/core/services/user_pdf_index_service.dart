@@ -94,10 +94,7 @@ class UserPdfIndexService {
   Future<void> save(UserPdfIndex index) async {
     final dir = await _dir;
     final file = File('${dir.path}/${index.pdfId}.json');
-    await file.writeAsString(
-      jsonEncode(index.toJson()),
-      flush: true,
-    );
+    await file.writeAsString(jsonEncode(index.toJson()), flush: true);
     _cache[index.pdfId] = Future.value(index);
     await _enforceQuota();
   }
