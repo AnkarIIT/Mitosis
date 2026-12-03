@@ -10,9 +10,7 @@ class DppStreakService {
   /// A streak is consecutive days with a completed DPP.
   Future<int> getCurrentStreak(String subject) async {
     final sets = await _db.getDppSets();
-    final subjectSets = sets
-        .where((s) => s.subject == subject && s.isCompleted)
-        .toList();
+    final subjectSets = sets.where((s) => s.subject == subject && s.isCompleted).toList();
 
     if (subjectSets.isEmpty) return 0;
 
@@ -23,9 +21,7 @@ class DppStreakService {
     DateTime expectedDate = DateTime.now();
     // Check if today's DPP is completed
     final todayStr = _dateStr(expectedDate);
-    final todayCompleted = subjectSets.any(
-      (s) => s.date == todayStr && s.isCompleted,
-    );
+    final todayCompleted = subjectSets.any((s) => s.date == todayStr && s.isCompleted);
 
     if (!todayCompleted) {
       // Check yesterday
@@ -48,9 +44,7 @@ class DppStreakService {
   /// Gets the longest DPP streak for a subject.
   Future<int> getLongestStreak(String subject) async {
     final sets = await _db.getDppSets();
-    final subjectSets = sets
-        .where((s) => s.subject == subject && s.isCompleted)
-        .toList();
+    final subjectSets = sets.where((s) => s.subject == subject && s.isCompleted).toList();
 
     if (subjectSets.isEmpty) return 0;
 
@@ -143,12 +137,7 @@ class DppStreakService {
           final subj = q.subject;
           subjectBreakdown.putIfAbsent(
             subj,
-            () => DppSubjectBreakdown(
-              subject: subj,
-              attempts: 0,
-              correct: 0,
-              total: 0,
-            ),
+            () => DppSubjectBreakdown(subject: subj, attempts: 0, correct: 0, total: 0),
           );
           subjectBreakdown[subj]!.attempts++;
           subjectBreakdown[subj]!.total++;
@@ -175,8 +164,7 @@ class DppStreakService {
     // Calculate per-subject breakdown accuracy
     for (final breakdown in subjectBreakdown.values) {
       if (breakdown.total > 0 && completedCount > 0) {
-        breakdown.correct = (breakdown.total * correctCount / totalQuestions)
-            .round();
+        breakdown.correct = (breakdown.total * correctCount / totalQuestions).round();
       }
     }
 
@@ -186,12 +174,8 @@ class DppStreakService {
       completedCount: completedCount,
       totalQuestions: totalQuestions,
       correctCount: correctCount,
-      averageAccuracy: completedCount > 0
-          ? (correctCount / totalQuestions * 100)
-          : 0.0,
-      averageTimeMinutes: completedCount > 0
-          ? (totalTimeSeconds / completedCount / 60)
-          : 0.0,
+      averageAccuracy: completedCount > 0 ? (correctCount / totalQuestions * 100) : 0.0,
+      averageTimeMinutes: completedCount > 0 ? (totalTimeSeconds / completedCount / 60) : 0.0,
       currentStreak: currentStreak,
       longestStreak: longestStreak,
       weeklyData: weeklyData.map((k, v) => MapEntry(k, v)),
@@ -271,10 +255,8 @@ class DppWeeklyData {
     required this.totalTimeSeconds,
   });
 
-  double get accuracy =>
-      totalQuestions > 0 ? (correctCount / totalQuestions * 100) : 0.0;
-  double get avgTimeMinutes =>
-      completed > 0 ? (totalTimeSeconds / completed / 60) : 0.0;
+  double get accuracy => totalQuestions > 0 ? (correctCount / totalQuestions * 100) : 0.0;
+  double get avgTimeMinutes => completed > 0 ? (totalTimeSeconds / completed / 60) : 0.0;
 }
 
 /// Per-subject breakdown for multi-subject DPPs.
