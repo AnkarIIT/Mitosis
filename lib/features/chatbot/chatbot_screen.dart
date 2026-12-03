@@ -208,10 +208,7 @@ class _ChatbotScreenState extends ConsumerState<ChatbotScreen> {
             ),
             const SizedBox(height: 20),
             ListTile(
-              leading: Icon(
-                Icons.camera_alt,
-                color: AdaptiveColors.primary(context),
-              ),
+              leading: Icon(Icons.camera_alt, color: AdaptiveColors.primary(context)),
               title: const Text('Take a Photo'),
               onTap: () {
                 context.pop();
@@ -219,10 +216,7 @@ class _ChatbotScreenState extends ConsumerState<ChatbotScreen> {
               },
             ),
             ListTile(
-              leading: Icon(
-                Icons.photo_library,
-                color: AdaptiveColors.primary(context),
-              ),
+              leading: Icon(Icons.photo_library, color: AdaptiveColors.primary(context)),
               title: const Text('Choose from Gallery'),
               onTap: () {
                 context.pop();
@@ -239,10 +233,7 @@ class _ChatbotScreenState extends ConsumerState<ChatbotScreen> {
   /// Selects (or clears) the grounding source (NCERT chapter or user PDF).
   /// A missing index is surfaced honestly — the chat falls back to the
   /// un-grounded path instead of pretending to be grounded.
-  Future<void> _selectGroundingSource({
-    String? ncertChapterKey,
-    String? userPdfId,
-  }) async {
+  Future<void> _selectGroundingSource({String? ncertChapterKey, String? userPdfId}) async {
     // Mutually exclusive: clear the other
     if (ncertChapterKey != null) {
       setState(() {
@@ -259,9 +250,7 @@ class _ChatbotScreenState extends ConsumerState<ChatbotScreen> {
       if (chapter == null && mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
-            content: Text(
-              'Text index missing for this chapter — staying in general mode.',
-            ),
+            content: Text('Text index missing for this chapter — staying in general mode.'),
           ),
         );
       }
@@ -280,9 +269,7 @@ class _ChatbotScreenState extends ConsumerState<ChatbotScreen> {
       if (pdf == null && mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
-            content: Text(
-              'Text index missing for this PDF — staying in general mode.',
-            ),
+            content: Text('Text index missing for this PDF — staying in general mode.'),
           ),
         );
       }
@@ -313,9 +300,7 @@ class _ChatbotScreenState extends ConsumerState<ChatbotScreen> {
     final usable = _messages.length > 1
         ? _messages.sublist(0, _messages.length - 1)
         : const <ChatMessage>[];
-    return [
-      for (final m in usable) GeminiTurn(isUser: m.isUser, text: m.text),
-    ];
+    return [for (final m in usable) GeminiTurn(isUser: m.isUser, text: m.text)];
   }
 
   Future<void> _sendMessage(String text, {String? imagePath}) async {
@@ -363,9 +348,7 @@ class _ChatbotScreenState extends ConsumerState<ChatbotScreen> {
         final imageBytes = await File(imagePath).readAsBytes();
         // Cropped photos are re-encoded as PNG by PhotoCropScreen; camera/
         // gallery originals stay JPEG.
-        final mime = imagePath.toLowerCase().endsWith('.png')
-            ? 'image/png'
-            : 'image/jpeg';
+        final mime = imagePath.toLowerCase().endsWith('.png') ? 'image/png' : 'image/jpeg';
         final parts = [DataPart(mime, imageBytes)];
         responseText = await geminiService.sendMultimodalMessage(text, parts);
       } else if (_groundedChapter != null) {
@@ -373,17 +356,14 @@ class _ChatbotScreenState extends ConsumerState<ChatbotScreen> {
         responseText = await geminiService.sendGrounded(
           prompt: text,
           contextualText: _groundedChapter!.toContextBlock(),
-          sourceLabel:
-              '${_groundedChapter!.className} ${_groundedChapter!.title}',
+          sourceLabel: '${_groundedChapter!.className} ${_groundedChapter!.title}',
           history: _geminiHistory(),
         );
         if (!_showedGroundedToast && mounted) {
           _showedGroundedToast = true;
           ScaffoldMessenger.of(context).showSnackBar(
             const SnackBar(
-              content: Text(
-                'Grounded reply sent — whole NCERT chapter injected (~40k tokens).',
-              ),
+              content: Text('Grounded reply sent — whole NCERT chapter injected (~40k tokens).'),
               duration: Duration(seconds: 3),
             ),
           );
@@ -400,9 +380,7 @@ class _ChatbotScreenState extends ConsumerState<ChatbotScreen> {
           _showedGroundedToast = true;
           ScaffoldMessenger.of(context).showSnackBar(
             const SnackBar(
-              content: Text(
-                'Grounded reply sent — your PDF injected (~40k tokens).',
-              ),
+              content: Text('Grounded reply sent — your PDF injected (~40k tokens).'),
               duration: Duration(seconds: 3),
             ),
           );
@@ -442,13 +420,7 @@ class _ChatbotScreenState extends ConsumerState<ChatbotScreen> {
     } catch (e) {
       if (!mounted) return;
       setState(() {
-        _messages.add(
-          ChatMessage(
-            text: "ERROR_MSG: $e",
-            isUser: false,
-            timestamp: DateTime.now(),
-          ),
-        );
+        _messages.add(ChatMessage(text: "ERROR_MSG: $e", isUser: false, timestamp: DateTime.now()));
         _isLoading = false;
       });
       _scrollToBottom();
@@ -474,15 +446,13 @@ class _ChatbotScreenState extends ConsumerState<ChatbotScreen> {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('API Key Required'),
+        title: const Text('AI Tutor Unavailable'),
         content: const Text(
-          'Please configure your free Gemini API Key in the settings to use the AI Tutor.',
+          'AI Tutor requires cloud credentials to be configured. '
+          'Go to Settings > Cloud Configuration to enter your Supabase credentials.',
         ),
         actions: [
-          TextButton(
-            onPressed: () => context.pop(),
-            child: const Text('Cancel'),
-          ),
+          TextButton(onPressed: () => context.pop(), child: const Text('Cancel')),
           ElevatedButton(
             onPressed: () {
               context.pop();
@@ -498,8 +468,9 @@ class _ChatbotScreenState extends ConsumerState<ChatbotScreen> {
   @override
   Widget build(BuildContext context) {
     // Watched (not just read) so the setup banner appears/disappears the
-    // moment a key is saved or removed — no dialog-chasing on every tap.
-    final isConfigured = ref.watch(geminiServiceProvider).isConfigured;
+    // moment cloud credentials are configured — no dialog-chasing on every tap.
+    final geminiService = ref.watch(geminiServiceProvider);
+    final isConfigured = geminiService.isConfigured;
     return Scaffold(
       appBar: AppBar(
         title: const Text('AI Doubt Solver'),
@@ -512,23 +483,15 @@ class _ChatbotScreenState extends ConsumerState<ChatbotScreen> {
                 context: context,
                 builder: (context) => AlertDialog(
                   title: const Text('Clear Chat?'),
-                  content: const Text(
-                    'This will permanently delete your conversation history.',
-                  ),
+                  content: const Text('This will permanently delete your conversation history.'),
                   actions: [
-                    TextButton(
-                      onPressed: () => context.pop(),
-                      child: const Text('Cancel'),
-                    ),
+                    TextButton(onPressed: () => context.pop(), child: const Text('Cancel')),
                     TextButton(
                       onPressed: () {
                         context.pop();
                         _clearChat();
                       },
-                      child: Text(
-                        'Clear',
-                        style: TextStyle(color: AdaptiveColors.error(context)),
-                      ),
+                      child: Text('Clear', style: TextStyle(color: AdaptiveColors.error(context))),
                     ),
                   ],
                 ),
@@ -545,6 +508,28 @@ class _ChatbotScreenState extends ConsumerState<ChatbotScreen> {
       ),
       body: Column(
         children: [
+          if (!isConfigured)
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.all(12),
+              color: AdaptiveColors.warning(context).withValues(alpha: 0.1),
+              child: Row(
+                children: [
+                  Icon(Icons.warning_amber_rounded,
+                      color: AdaptiveColors.warning(context), size: 20),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Text(
+                      'AI Tutor is unavailable. Please configure cloud credentials in Settings > Cloud Configuration.',
+                      style: TextStyle(
+                        color: AdaptiveColors.warning(context),
+                        fontSize: 13,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
           Expanded(
             child: ListView.builder(
               controller: _scrollController,
@@ -605,28 +590,15 @@ class _ChatbotScreenState extends ConsumerState<ChatbotScreen> {
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
               child: Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 14,
-                  vertical: 10,
-                ),
+                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
                 decoration: BoxDecoration(
-                  color: AdaptiveColors.primary(
-                    context,
-                  ).withValues(alpha: 0.08),
+                  color: AdaptiveColors.primary(context).withValues(alpha: 0.08),
                   borderRadius: BorderRadius.circular(12),
-                  border: Border.all(
-                    color: AdaptiveColors.primary(
-                      context,
-                    ).withValues(alpha: 0.3),
-                  ),
+                  border: Border.all(color: AdaptiveColors.primary(context).withValues(alpha: 0.3)),
                 ),
                 child: Row(
                   children: [
-                    Icon(
-                      Icons.key_rounded,
-                      size: 18,
-                      color: AdaptiveColors.primary(context),
-                    ),
+                    Icon(Icons.key_rounded, size: 18, color: AdaptiveColors.primary(context)),
                     const SizedBox(width: 10),
                     const Expanded(
                       child: Text(
@@ -716,11 +688,7 @@ class _ChatbotScreenState extends ConsumerState<ChatbotScreen> {
                   ],
                 ),
               ),
-              Icon(
-                Icons.expand_more,
-                size: 18,
-                color: AdaptiveColors.textSecondary(context),
-              ),
+              Icon(Icons.expand_more, size: 18, color: AdaptiveColors.textSecondary(context)),
             ],
           ),
         ),
@@ -762,9 +730,7 @@ class _ChatbotScreenState extends ConsumerState<ChatbotScreen> {
                   ListTile(
                     leading: const Icon(Icons.chat_bubble_outline),
                     title: const Text('General chat (no grounding)'),
-                    subtitle: const Text(
-                      'Best for questions outside the listed sources',
-                    ),
+                    subtitle: const Text('Best for questions outside the listed sources'),
                     onTap: () {
                       context.pop();
                       _selectGroundingSource(ncertChapterKey: '');
@@ -774,10 +740,7 @@ class _ChatbotScreenState extends ConsumerState<ChatbotScreen> {
                   // NCERT chapters section
                   if (sortedKeys.isNotEmpty) ...[
                     Padding(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 16,
-                        vertical: 8,
-                      ),
+                      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                       child: Text(
                         'NCERT Chapters',
                         style: TextStyle(
@@ -799,10 +762,7 @@ class _ChatbotScreenState extends ConsumerState<ChatbotScreen> {
                           return ListTile(
                             dense: true,
                             leading: selected
-                                ? Icon(
-                                    Icons.check_circle,
-                                    color: AdaptiveColors.primary(context),
-                                  )
+                                ? Icon(Icons.check_circle, color: AdaptiveColors.primary(context))
                                 : const Icon(Icons.menu_book_outlined),
                             title: Text(
                               '${entry.subject} ${entry.classLevel} — '
@@ -822,10 +782,7 @@ class _ChatbotScreenState extends ConsumerState<ChatbotScreen> {
                   // User PDFs section
                   if (userPdfs.isNotEmpty) ...[
                     Padding(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 16,
-                        vertical: 8,
-                      ),
+                      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                       child: Row(
                         children: [
                           Text(
@@ -859,15 +816,10 @@ class _ChatbotScreenState extends ConsumerState<ChatbotScreen> {
                           return ListTile(
                             dense: true,
                             leading: selected
-                                ? Icon(
-                                    Icons.check_circle,
-                                    color: AdaptiveColors.primary(context),
-                                  )
+                                ? Icon(Icons.check_circle, color: AdaptiveColors.primary(context))
                                 : const Icon(Icons.picture_as_pdf_outlined),
                             title: Text(pdf.originalName),
-                            subtitle: Text(
-                              '${pdf.pageCount} pages · ${pdf.wordCount} words',
-                            ),
+                            subtitle: Text('${pdf.pageCount} pages · ${pdf.wordCount} words'),
                             selected: selected,
                             onTap: () {
                               context.pop();
@@ -882,9 +834,7 @@ class _ChatbotScreenState extends ConsumerState<ChatbotScreen> {
                               ),
                               onPressed: () async {
                                 final navigator = Navigator.of(context);
-                                await ref
-                                    .read(userPdfIndexProvider)
-                                    .delete(pdf.pdfId);
+                                await ref.read(userPdfIndexProvider).delete(pdf.pdfId);
                                 if (!mounted) return;
                                 navigator.pop();
                                 _showGroundingPicker();
@@ -897,18 +847,12 @@ class _ChatbotScreenState extends ConsumerState<ChatbotScreen> {
                   ] else ...[
                     // Empty state for user PDFs
                     Padding(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 16,
-                        vertical: 16,
-                      ),
+                      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
                       child: Column(
                         children: [
                           const Divider(height: 1),
                           Padding(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 16,
-                              vertical: 8,
-                            ),
+                            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                             child: Row(
                               children: [
                                 Text(
@@ -916,19 +860,14 @@ class _ChatbotScreenState extends ConsumerState<ChatbotScreen> {
                                   style: TextStyle(
                                     fontSize: 12,
                                     fontWeight: FontWeight.w600,
-                                    color: AdaptiveColors.textSecondary(
-                                      context,
-                                    ),
+                                    color: AdaptiveColors.textSecondary(context),
                                     letterSpacing: 0.5,
                                   ),
                                 ),
                                 const Spacer(),
                                 IconButton(
                                   tooltip: 'Attach new PDF',
-                                  icon: const Icon(
-                                    Icons.add_circle_outline,
-                                    size: 20,
-                                  ),
+                                  icon: const Icon(Icons.add_circle_outline, size: 20),
                                   onPressed: () {
                                     context.pop();
                                     _showAttachPdfSheet();
@@ -987,12 +926,13 @@ class _ChatbotScreenState extends ConsumerState<ChatbotScreen> {
       return const SizedBox.shrink();
     }
 
-    final pages = _citationPattern
-        .allMatches(message.text)
-        .map((m) => int.parse(m.group(1)!))
-        .toSet()
-        .toList()
-      ..sort();
+    final pages =
+        _citationPattern
+            .allMatches(message.text)
+            .map((m) => int.parse(m.group(1)!))
+            .toSet()
+            .toList()
+          ..sort();
     if (pages.isEmpty) return const SizedBox.shrink();
 
     final isUserPdf = userPdfId != null;
@@ -1018,12 +958,8 @@ class _ChatbotScreenState extends ConsumerState<ChatbotScreen> {
                 color: AdaptiveColors.primary(context),
                 fontWeight: FontWeight.w600,
               ),
-              side: BorderSide(
-                color: AdaptiveColors.primary(context).withValues(alpha: 0.4),
-              ),
-              backgroundColor: AdaptiveColors.primary(
-                context,
-              ).withValues(alpha: 0.06),
+              side: BorderSide(color: AdaptiveColors.primary(context).withValues(alpha: 0.4)),
+              backgroundColor: AdaptiveColors.primary(context).withValues(alpha: 0.06),
               onPressed: () => context.push(
                 isUserPdf
                     ? '/user-pdf?pdfId=${Uri.encodeComponent(pdfId)}&initialPage=$page'
@@ -1037,65 +973,61 @@ class _ChatbotScreenState extends ConsumerState<ChatbotScreen> {
 
   Widget _buildMessageBubble(ChatMessage message) {
     final bool isError = message.text.startsWith("ERROR_MSG: ");
-    final String displayText = isError
-        ? message.text.substring(11)
-        : message.text;
+    final String displayText = isError ? message.text.substring(11) : message.text;
     final scheme = Theme.of(context).colorScheme;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Align(
-      alignment: message.isUser ? Alignment.centerRight : Alignment.centerLeft,
-      child: Container(
-        margin: const EdgeInsets.symmetric(vertical: 4),
-        padding: const EdgeInsets.all(12),
-        constraints: BoxConstraints(
-          maxWidth: MediaQuery.of(context).size.width * 0.8,
-        ),
-        decoration: BoxDecoration(
-          color: message.isUser
-              ? AdaptiveColors.primary(context)
-              : (isError
-                    ? scheme.errorContainer
-                    : AdaptiveColors.surfaceContainerHighest(context)),
-          borderRadius: BorderRadius.circular(16).copyWith(
-            bottomRight: message.isUser ? const Radius.circular(0) : null,
-            bottomLeft: !message.isUser ? const Radius.circular(0) : null,
-          ),
-          border: isError ? Border.all(color: scheme.error) : null,
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            if (message.imagePath != null)
-              Padding(
-                padding: const EdgeInsets.only(bottom: 8.0),
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(8),
-                  child: Image.file(
-                    File(message.imagePath!),
-                    height: 150,
-                    width: double.infinity,
-                    fit: BoxFit.cover,
+          alignment: message.isUser ? Alignment.centerRight : Alignment.centerLeft,
+          child: Container(
+            margin: const EdgeInsets.symmetric(vertical: 4),
+            padding: const EdgeInsets.all(12),
+            constraints: BoxConstraints(maxWidth: MediaQuery.of(context).size.width * 0.8),
+            decoration: BoxDecoration(
+              color: message.isUser
+                  ? AdaptiveColors.primary(context)
+                  : (isError
+                        ? scheme.errorContainer
+                        : AdaptiveColors.surfaceContainerHighest(context)),
+              borderRadius: BorderRadius.circular(16).copyWith(
+                bottomRight: message.isUser ? const Radius.circular(0) : null,
+                bottomLeft: !message.isUser ? const Radius.circular(0) : null,
+              ),
+              border: isError ? Border.all(color: scheme.error) : null,
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                if (message.imagePath != null)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 8.0),
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(8),
+                      child: Image.file(
+                        File(message.imagePath!),
+                        height: 150,
+                        width: double.infinity,
+                        fit: BoxFit.cover,
+                      ),
+                    ),
+                  ),
+                MarkdownBody(
+                  data: displayText,
+                  styleSheet: MarkdownStyleSheet(
+                    p: TextStyle(
+                      color: message.isUser
+                          ? AdaptiveColors.onPrimary(context)
+                          : (isError
+                                ? scheme.onErrorContainer
+                                : AdaptiveColors.textPrimary(context)),
+                    ),
                   ),
                 ),
-              ),
-            MarkdownBody(
-              data: displayText,
-              styleSheet: MarkdownStyleSheet(
-                p: TextStyle(
-                  color: message.isUser
-                      ? AdaptiveColors.onPrimary(context)
-                      : (isError
-                            ? scheme.onErrorContainer
-                            : AdaptiveColors.textPrimary(context)),
-                ),
-              ),
+              ],
             ),
-          ],
-        ),
-      ),
+          ),
         ),
         // Page citations from grounded mode, tap-through to the PDF.
         Padding(
@@ -1136,11 +1068,7 @@ class _ChatbotScreenState extends ConsumerState<ChatbotScreen> {
                 Padding(
                   padding: const EdgeInsets.only(right: 8.0),
                   child: ActionChip(
-                    avatar: const Icon(
-                      Icons.camera_alt,
-                      size: 14,
-                      color: Colors.white,
-                    ),
+                    avatar: const Icon(Icons.camera_alt, size: 14, color: Colors.white),
                     label: const Text("UPLOAD QUESTION"),
                     labelStyle: const TextStyle(
                       color: Colors.white,
@@ -1156,21 +1084,12 @@ class _ChatbotScreenState extends ConsumerState<ChatbotScreen> {
                     padding: const EdgeInsets.only(right: 8.0),
                     child: ActionChip(
                       label: Text(prompt),
-                      labelStyle: TextStyle(
-                        color: AdaptiveColors.primary(context),
-                        fontSize: 12,
-                      ),
-                      backgroundColor: AdaptiveColors.primary(
-                        context,
-                      ).withValues(alpha: 0.1),
+                      labelStyle: TextStyle(color: AdaptiveColors.primary(context), fontSize: 12),
+                      backgroundColor: AdaptiveColors.primary(context).withValues(alpha: 0.1),
                       side: BorderSide(
-                        color: AdaptiveColors.primary(
-                          context,
-                        ).withValues(alpha: 0.3),
+                        color: AdaptiveColors.primary(context).withValues(alpha: 0.3),
                       ),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(16),
-                      ),
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
                       onPressed: () => _sendMessage(prompt),
                     ),
                   );
@@ -1223,10 +1142,7 @@ class _ChatbotScreenState extends ConsumerState<ChatbotScreen> {
                   ),
                   filled: true,
                   fillColor: AdaptiveColors.surfaceContainerHighest(context),
-                  contentPadding: const EdgeInsets.symmetric(
-                    horizontal: 16,
-                    vertical: 12,
-                  ),
+                  contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                 ),
                 textInputAction: TextInputAction.send,
                 onSubmitted: (text) => _sendMessage(text),
@@ -1237,10 +1153,7 @@ class _ChatbotScreenState extends ConsumerState<ChatbotScreen> {
               radius: 24,
               backgroundColor: AdaptiveColors.primary(context),
               child: IconButton(
-                icon: Icon(
-                  Icons.send,
-                  color: AdaptiveColors.onPrimary(context),
-                ),
+                icon: Icon(Icons.send, color: AdaptiveColors.onPrimary(context)),
                 tooltip: 'Send',
                 onPressed: () => _sendMessage(_messageController.text),
               ),
