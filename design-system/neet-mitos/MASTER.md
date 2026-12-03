@@ -1,10 +1,10 @@
-# NEET Mitos — Calm Precision Design System
+# NEET Mitos — Fresh Focus Design System
 
-> Visual implementation companion to the repository-root `design.md` redesign blueprint. The workspace uses warm neutrals and deep teal; the app icon's navy/bright-teal loop remains the identity mark.
+> Visual implementation companion to the repository-root `design.md` redesign blueprint. The supplied green-and-mint reference guides the workspace; the app icon's navy-and-teal loop remains the identity mark.
 
 ## Product feel
 
-- **Mood:** focused, calm, encouraging, quietly premium.
+- **Mood:** fresh, focused, encouraging, polished.
 - **Core idea:** open the app, know the next study action, make progress.
 - **Density:** simple launchpad and grouped library; avoid a crowded feature catalogue and repeated cards.
 - **Signature:** two-node loop = continuity and cell division. Use on onboarding, empty states, and session completion, never behind question content.
@@ -12,17 +12,17 @@
 
 ## Color system
 
-The app icon establishes the identity pair: deep navy `#0A2344` and bright teal `#00B8A9`. Reserve those for the mark and small brand moments. The Calm Precision workspace uses warm ivory, charcoal, and deep action teal. Keep action teal distinct from semantic success green. Map all roles into shared light/dark tokens; never scatter logo hex values across screens.
+The app icon establishes the identity pair: deep navy `#0A2344` and bright teal `#00B8A9`. Reserve those for the mark and small brand moments. Follow the supplied UI reference with a pale mint canvas, white surfaces, charcoal text, and emerald actions. Keep action green distinct from semantic correctness states. Map all roles into shared light/dark tokens; never scatter logo hex values across screens.
 
 | Role | Light | Dark | Use |
 |---|---|---|---|
 | Logo navy | `#0A2344` | — | Supplied icon field and identity |
 | Logo teal | `#00B8A9` | `#52D6C8` | Supplied mark and small brand accents |
-| Primary action | `#146C60` | `#72C8B5` | Main actions and selected navigation |
-| Primary soft | `#E5F2EC` | `#17483F` | Selected answers and quiet highlights |
-| Background | `#F7F8F5` | `#071B18` | App canvas |
+| Primary action | `#137A45` | `#8ED3A5` | Main actions and selected navigation |
+| Primary soft | `#E5F4EA` | `#17483F` | Selected answers and quiet highlights |
+| Background | `#F2F8F4` | `#071B18` | App canvas |
 | Surface | `#FFFFFF` | `#102521` | Cards and sheets |
-| Muted surface | `#F1F4F0` | `#1A3630` | Fields and secondary panels |
+| Muted surface | `#EAF4ED` | `#1A3630` | Fields and secondary panels |
 | Main text | `#172724` | `#F1F6F4` | Titles and body copy |
 | Secondary text | `#566762` | `#B8C7C1` | Supporting labels |
 | Success | `#187A55` | `#34D399` | Correct answers and completed goals |
@@ -55,9 +55,9 @@ Use the navy/teal identity with a clear promise, calm form layout, and distinct 
 
 Show today's plan and one clear start action, plus conditional resume/review state and a compact progress signal. Move deep stats, subject catalogue, and secondary tools elsewhere. No long feed of stacked banners or competing CTAs.
 
-### Three-destination navigation
+### Four-destination navigation
 
-Use **Today · Study · You** as the persistent navigation. Study groups Learn, Practice, and Review; You groups progress, goals, profile, and settings. Keep all existing capabilities reachable without preserving the current five-tab structure.
+Use **Today · Study · Tests · You** as the persistent navigation. Study groups notes, chapters, practice, and revision; Tests opens test series and exam practice; You groups progress, goals, profile, and settings. Keep all existing capabilities reachable.
 
 ### Study and practice
 
@@ -73,7 +73,7 @@ Keep steps short and clearly numbered. Make selections visibly selected, explain
 
 ### Other feature sections
 
-Use consistent page titles, restrained surfaces, section spacing, buttons/fields, loading and error states, and the three-destination navigation. Subject colors identify content type but must not replace semantic labels or accessible contrast.
+Use consistent page titles, restrained surfaces, section spacing, buttons/fields, loading and error states, and the four-destination navigation. Subject colors identify content type but must not replace semantic labels or accessible contrast.
 
 ## Accessibility and interaction
 
@@ -90,14 +90,14 @@ Use consistent page titles, restrained surfaces, section spacing, buttons/fields
 - [ ] Motion pauses when reduced motion is requested.
 - [ ] Main text and field labels are legible in light and dark themes.
 - [ ] Primary action is obvious without scrolling where practical.
-- [ ] Today · Study · You navigation remains clear and does not cover scroll content or system gestures.
+- [ ] Today · Study · Tests · You navigation remains clear and does not cover scroll content or system gestures.
 - [ ] Subject-specific accents remain consistent.
 
-## v1.0 implementation handoff — Android light theme
+## v2.0 implementation handoff — Android light theme
 
 The exact light tokens, contrast calculations, typography, dimensions, MCQ
 states, and acceptance checklist live in `tokens.light.json` and the root
-`design.md` section **Calm Precision v1.0**. These are targets; they do not
+`design.md` section **Fresh Focus v2.0**. These are targets; they do not
 claim full implementation or device verification.
 
 Key component measurements: screen title 28/36sp 600; section 20/28sp 600;
@@ -114,9 +114,10 @@ review. The current `EnhancedQuizScreen` reveals correctness immediately on
 selection; mode-specific behavior remains implementation work. Do not mark
 this acceptance item complete until the quiz mode is explicit and verified.
 
-Contrast figures use WCAG relative luminance: white on primary 6.28:1,
-secondary on white 5.98:1, charcoal on warm canvas 14.57:1, success/error/
-warning on their containers 5.86:1 / 5.71:1 / 4.78:1. `outline` on white is
+Contrast figures use WCAG relative luminance: white on primary 5.53:1,
+secondary on white 5.83:1, charcoal on pale mint 13.93:1, and primary on the
+soft-leaf container 4.86:1. Success/error/warning on their containers remain
+5.86:1 / 5.71:1 / 4.78:1. `outline` on white is
 4.10:1, which passes the 3:1 non-text boundary target, not the 4.5:1 text
 target. Reserve `borderSubtle` for decorative dividers and non-interactive
 card edges; controls need `outline` or stronger contrast.
