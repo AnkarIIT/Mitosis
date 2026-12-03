@@ -87,8 +87,7 @@ class ExamCheckpoint {
     'config': configJson,
     'sectionQuestionIds': sectionQuestionIds,
     'sectionQuestions': [
-      for (final section in sectionQuestions)
-        [for (final q in section) q.toJson()],
+      for (final section in sectionQuestions) [for (final q in section) q.toJson()],
     ],
     'answers': answersByIndex.map((k, v) => MapEntry(k.toString(), v)),
     'flagged': flagged,
@@ -102,9 +101,7 @@ class ExamCheckpoint {
     'startedAtEpochMs': startedAtEpochMs,
     'savedAtEpochMs': savedAtEpochMs,
     'violations': violations,
-    'secondsPerQuestion': secondsPerQuestion.map(
-      (k, v) => MapEntry(k.toString(), v),
-    ),
+    'secondsPerQuestion': secondsPerQuestion.map((k, v) => MapEntry(k.toString(), v)),
     'version': version,
   };
 
@@ -115,10 +112,7 @@ class ExamCheckpoint {
         ? sectionQuestionsJson
               .map(
                 (section) => (section as List)
-                    .map(
-                      (q) =>
-                          Question.fromJson((q as Map).cast<String, dynamic>()),
-                    )
+                    .map((q) => Question.fromJson((q as Map).cast<String, dynamic>()))
                     .toList(),
               )
               .toList()
@@ -134,12 +128,8 @@ class ExamCheckpoint {
       answersByIndex: (json['answers'] as Map).map(
         (k, v) => MapEntry(int.parse(k as String), v as String?),
       ),
-      flagged: (json['flagged'] as List)
-          .map((e) => (e as num).toInt())
-          .toList(),
-      visited: (json['visited'] as List)
-          .map((e) => (e as num).toInt())
-          .toList(),
+      flagged: (json['flagged'] as List).map((e) => (e as num).toInt()).toList(),
+      visited: (json['visited'] as List).map((e) => (e as num).toInt()).toList(),
       currentIndex: (json['currentIndex'] as num).toInt(),
       currentSection: (json['currentSection'] as num).toInt(),
       phase: json['phase'] as String,
@@ -197,9 +187,7 @@ class ExamCheckpointService {
         return true;
       } catch (e) {
         if (attempt == _maxSaveAttempts) {
-          debugPrint(
-            'CBT checkpoint save failed after $_maxSaveAttempts attempts: $e',
-          );
+          debugPrint('CBT checkpoint save failed after $_maxSaveAttempts attempts: $e');
           return false;
         }
         await Future.delayed(_retryDelay);
