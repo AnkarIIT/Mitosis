@@ -146,7 +146,7 @@ void main() {
         expect(known.message, unknown.message);
         expect(known.success, unknown.success);
         expect(known.success, isFalse);
-        expect(known.message, contains('not set up on this build'));
+        expect(known.message, contains('Email delivery is not configured on this build'));
       },
     );
 
