@@ -35,11 +35,10 @@ class HelpSupportScreen extends ConsumerWidget {
             title: 'Signing in',
             children: [
               _QA(
-                q: 'Google sign-in says "not configured".',
+                q: 'How can I sign in?',
                 a:
-                    'This build ships without Google credentials, so the button is '
-                    'hidden. Use email sign-in or continue as guest — your progress '
-                    'is stored on your device either way.',
+                    'Mitos uses email and password accounts. You can also continue '
+                    'as a guest; study progress remains on this device.',
               ),
               _QA(
                 q: 'I forgot my password.',
@@ -47,13 +46,6 @@ class HelpSupportScreen extends ConsumerWidget {
                     'On the sign-in screen choose "Forgot password". If an account '
                     'exists for that email, a 6-digit code is sent. It expires in 15 '
                     'minutes and you get 5 attempts before a 15-minute lockout.',
-              ),
-              _QA(
-                q: 'It says my account has no email on file.',
-                a:
-                    'Accounts created through Google sign-in can be stored without a '
-                    'local email address. Those cannot receive a password-reset code; '
-                    'sign in with Google instead.',
               ),
               _QA(
                 q: 'I am locked out.',
@@ -84,15 +76,6 @@ class HelpSupportScreen extends ConsumerWidget {
                 a:
                     'Not yet. Cloud sync is still being validated and is disabled in '
                     'this build. Export is on the roadmap.',
-              ),
-              _QA(
-                q:
-                    'I used Google on one device and email on another. Will my '
-                    'progress merge?',
-                a:
-                    'No — they are separate accounts, and we will not merge them '
-                    'automatically. Merging is done deliberately by support after '
-                    'you confirm ownership of the account.',
               ),
             ],
           ),
@@ -146,9 +129,9 @@ class HelpSupportScreen extends ConsumerWidget {
               _QA(
                 q: 'Do you use cookies?',
                 a:
-                    'The web version uses only the cookie strictly needed to keep you '
-                    'signed in. We do not use advertising or cross-site tracking '
-                    'cookies.',
+                    'Mitos does not set tracking or advertising cookies. On web, Supabase '
+                    'keeps your sign-in session in browser localStorage, not a cookie. '
+                    'See Cookies & Browser Storage in Settings for details.',
               ),
             ],
           ),
@@ -157,9 +140,9 @@ class HelpSupportScreen extends ConsumerWidget {
             padding: const EdgeInsets.symmetric(horizontal: 16),
             child: Text(
               'NEET Mitos · Version 1.0.0',
-              style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                color: AdaptiveColors.textSecondary(context),
-              ),
+              style: Theme.of(
+                context,
+              ).textTheme.bodySmall?.copyWith(color: AdaptiveColors.textSecondary(context)),
             ),
           ),
           const SizedBox(height: 32),
@@ -214,9 +197,9 @@ class _ContactCard extends ConsumerWidget {
                   label: const Text('Copy address'),
                   onPressed: () {
                     Clipboard.setData(ClipboardData(text: _supportEmail));
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(content: Text('Support address copied')),
-                    );
+                    ScaffoldMessenger.of(
+                      context,
+                    ).showSnackBar(const SnackBar(content: Text('Support address copied')));
                   },
                 ),
               ],
@@ -273,12 +256,7 @@ class _QA extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            q,
-            style: theme.textTheme.bodyMedium?.copyWith(
-              fontWeight: FontWeight.w600,
-            ),
-          ),
+          Text(q, style: theme.textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600)),
           const SizedBox(height: 4),
           Text(a, style: theme.textTheme.bodySmall?.copyWith(height: 1.5)),
         ],
