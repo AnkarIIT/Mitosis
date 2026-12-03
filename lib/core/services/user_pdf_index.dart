@@ -6,10 +6,8 @@ class UserPdfPage {
 
   const UserPdfPage({required this.page, required this.text});
 
-  factory UserPdfPage.fromJson(Map<String, dynamic> json) => UserPdfPage(
-        page: (json['page'] as num?)?.toInt() ?? 0,
-        text: json['text'] as String? ?? '',
-      );
+  factory UserPdfPage.fromJson(Map<String, dynamic> json) =>
+      UserPdfPage(page: (json['page'] as num?)?.toInt() ?? 0, text: json['text'] as String? ?? '');
 
   Map<String, dynamic> toJson() => {'page': page, 'text': text};
 }
@@ -34,27 +32,26 @@ class UserPdfIndex {
   });
 
   factory UserPdfIndex.fromJson(Map<String, dynamic> json) => UserPdfIndex(
-        pdfId: json['pdfId'] as String? ?? '',
-        originalName: json['originalName'] as String? ?? '',
-        localPath: json['localPath'] as String? ?? '',
-        pageCount: (json['pageCount'] as num?)?.toInt() ?? 0,
-        wordCount: (json['wordCount'] as num?)?.toInt() ?? 0,
-        pages: (json['pages'] as List? ?? const [])
-            .map((e) => UserPdfPage.fromJson(e as Map<String, dynamic>))
-            .toList(),
-        createdAt: DateTime.tryParse(json['createdAt'] as String? ?? '') ??
-            DateTime.now(),
-      );
+    pdfId: json['pdfId'] as String? ?? '',
+    originalName: json['originalName'] as String? ?? '',
+    localPath: json['localPath'] as String? ?? '',
+    pageCount: (json['pageCount'] as num?)?.toInt() ?? 0,
+    wordCount: (json['wordCount'] as num?)?.toInt() ?? 0,
+    pages: (json['pages'] as List? ?? const [])
+        .map((e) => UserPdfPage.fromJson(e as Map<String, dynamic>))
+        .toList(),
+    createdAt: DateTime.tryParse(json['createdAt'] as String? ?? '') ?? DateTime.now(),
+  );
 
   Map<String, dynamic> toJson() => {
-        'pdfId': pdfId,
-        'originalName': originalName,
-        'localPath': localPath,
-        'pageCount': pageCount,
-        'wordCount': wordCount,
-        'pages': [for (final p in pages) p.toJson()],
-        'createdAt': createdAt.toIso8601String(),
-      };
+    'pdfId': pdfId,
+    'originalName': originalName,
+    'localPath': localPath,
+    'pageCount': pageCount,
+    'wordCount': wordCount,
+    'pages': [for (final p in pages) p.toJson()],
+    'createdAt': createdAt.toIso8601String(),
+  };
 
   /// Builds the reference block injected into the chat prompt.
   /// Every page is prefixed with its own `[p.N]` marker so the model can cite
