@@ -37,19 +37,10 @@ class TopicProgressBar extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(
-                topic,
-                style: const TextStyle(
-                  fontWeight: FontWeight.w600,
-                  fontSize: 14,
-                ),
-              ),
+              Text(topic, style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 14)),
               Text(
                 '$mastered/$questions',
-                style: TextStyle(
-                  color: AdaptiveColors.textSecondary(context),
-                  fontSize: 12,
-                ),
+                style: TextStyle(color: AdaptiveColors.textSecondary(context), fontSize: 12),
               ),
             ],
           ),
