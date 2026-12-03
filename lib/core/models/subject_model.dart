@@ -22,6 +22,7 @@ class Chapter {
   final String? classLevel;
   final int weight;
   final List<Topic> topics;
+  final String category;
 
   /// True when NCERT's rationalised syllabus dropped this chapter.
   ///
@@ -38,6 +39,7 @@ class Chapter {
     this.classLevel,
     this.weight = 1,
     required this.topics,
+    this.category = '',
     this.isRemovedFromSyllabus = false,
   });
 }
