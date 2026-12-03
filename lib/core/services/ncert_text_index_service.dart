@@ -59,8 +59,10 @@ class NcertChapterText {
   String toContextBlock({int maxPages = 200}) {
     final buffer = StringBuffer();
     buffer
-      ..writeln('REFERENCE TEXT — NCERT $className $subject, '
-          'Chapter $title. Answer STRICTLY from this text.')
+      ..writeln(
+        'REFERENCE TEXT — NCERT $className $subject, '
+        'Chapter $title. Answer STRICTLY from this text.',
+      )
       ..writeln('If the answer is not here, say so plainly instead of guessing.')
       ..writeln('Every page is marked; cite page numbers as [p.N] in your answer.');
     for (final page in pages.take(maxPages)) {
@@ -101,17 +103,12 @@ class NcertTextIndexService {
   /// The future is cached, so repeated sends within a session do not re-read
   /// the asset.
   Future<NcertChapterText?> load(String chapterId) {
-    return _cache.putIfAbsent(
-      chapterId,
-      () => _readChapter(chapterId),
-    );
+    return _cache.putIfAbsent(chapterId, () => _readChapter(chapterId));
   }
 
   Future<NcertChapterText?> _readChapter(String chapterId) async {
     try {
-      final raw = await rootBundle.loadString(
-        'assets/ncert_text/$chapterId.json',
-      );
+      final raw = await rootBundle.loadString('assets/ncert_text/$chapterId.json');
       return NcertChapterText.fromJson(jsonDecode(raw) as Map<String, dynamic>);
     } catch (_) {
       // Missing or unreadable index — the caller must surface this honestly,
