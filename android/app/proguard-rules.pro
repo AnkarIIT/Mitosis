@@ -54,12 +54,6 @@
 -keep class com.google.devtools.ksp.** { *; }
 -dontwarn net.zetetic.**
 
-# ─────────────────────────────────────────────────────────────────────────────
-# Google Sign-In
-# ─────────────────────────────────────────────────────────────────────────────
--keep class com.google.android.gms.auth.** { *; }
--keep class com.google.android.gms.common.** { *; }
--dontwarn com.google.android.gms.**
 
 # ─────────────────────────────────────────────────────────────────────────────
 # Platform channels
