@@ -20,12 +20,10 @@ class ParagraphQuestionPoolSheet extends ConsumerStatefulWidget {
   });
 
   @override
-  ConsumerState<ParagraphQuestionPoolSheet> createState() =>
-      _ParagraphQuestionPoolSheetState();
+  ConsumerState<ParagraphQuestionPoolSheet> createState() => _ParagraphQuestionPoolSheetState();
 }
 
-class _ParagraphQuestionPoolSheetState
-    extends ConsumerState<ParagraphQuestionPoolSheet> {
+class _ParagraphQuestionPoolSheetState extends ConsumerState<ParagraphQuestionPoolSheet> {
   List<PdfParagraph> _paragraphs = [];
   bool _loadingParagraphs = true;
   int? _selectedIndex;
@@ -39,10 +37,7 @@ class _ParagraphQuestionPoolSheetState
 
   Future<void> _loadParagraphs() async {
     try {
-      final text = await PdfService.extractPageText(
-        widget.assetPath,
-        widget.pageNumber - 1,
-      );
+      final text = await PdfService.extractPageText(widget.assetPath, widget.pageNumber - 1);
       if (!mounted) return;
       setState(() {
         _paragraphs = PdfService.segmentParagraphs(text, widget.pageNumber - 1);
@@ -139,10 +134,7 @@ class _ParagraphQuestionPoolSheetState
                     ],
                   ),
                 ),
-                IconButton(
-                  icon: const Icon(Icons.close),
-                  onPressed: () => context.pop(),
-                ),
+                IconButton(icon: const Icon(Icons.close), onPressed: () => context.pop()),
               ],
             ),
           ),
@@ -167,10 +159,7 @@ class _ParagraphQuestionPoolSheetState
                     padding: const EdgeInsets.symmetric(vertical: 12),
                     child: Text(
                       'No extractable text on this page (may be image-based).',
-                      style: TextStyle(
-                        color: AdaptiveColors.textSecondary(context),
-                        fontSize: 12,
-                      ),
+                      style: TextStyle(color: AdaptiveColors.textSecondary(context), fontSize: 12),
                     ),
                   )
                 else
@@ -204,9 +193,7 @@ class _ParagraphQuestionPoolSheetState
                           decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(12),
                             border: Border.all(
-                              color: selected
-                                  ? AppColors.primary
-                                  : AdaptiveColors.outline(context),
+                              color: selected ? AppColors.primary : AdaptiveColors.outline(context),
                             ),
                           ),
                           child: Row(
@@ -278,10 +265,7 @@ class _ParagraphQuestionPoolSheetState
                     child: Text(
                       'No strong keyword match for this paragraph — showing '
                       'all chapter questions.',
-                      style: TextStyle(
-                        fontSize: 12,
-                        color: AdaptiveColors.textSecondary(context),
-                      ),
+                      style: TextStyle(fontSize: 12, color: AdaptiveColors.textSecondary(context)),
                     ),
                   ),
                 if (visible.isEmpty)
@@ -290,9 +274,7 @@ class _ParagraphQuestionPoolSheetState
                     child: Center(
                       child: Text(
                         'No questions tagged to this chapter yet.',
-                        style: TextStyle(
-                          color: AdaptiveColors.textSecondary(context),
-                        ),
+                        style: TextStyle(color: AdaptiveColors.textSecondary(context)),
                       ),
                     ),
                   )
@@ -327,10 +309,7 @@ class _ParagraphQuestionPoolSheetState
                 Row(
                   children: [
                     Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 8,
-                        vertical: 3,
-                      ),
+                      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                       decoration: BoxDecoration(
                         color: _subjectColor(q.subject).withValues(alpha: 0.1),
                         borderRadius: BorderRadius.circular(6),
@@ -367,10 +346,7 @@ class _ParagraphQuestionPoolSheetState
                   const SizedBox(height: 6),
                   Text(
                     '📖 ${q.ncertReference}',
-                    style: TextStyle(
-                      fontSize: 11,
-                      color: AdaptiveColors.textSecondary(context),
-                    ),
+                    style: TextStyle(fontSize: 11, color: AdaptiveColors.textSecondary(context)),
                   ),
                 ],
               ],
