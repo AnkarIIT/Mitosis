@@ -34,9 +34,8 @@ class WeakTopicDiagnosis {
     required this.questionsAvailable,
   });
 
-  double get accuracy => questionsAttempted == 0
-      ? 0
-      : (questionsCorrect / questionsAttempted) * 100;
+  double get accuracy =>
+      questionsAttempted == 0 ? 0 : (questionsCorrect / questionsAttempted) * 100;
 
   /// Progress (0.0–1.0) toward the mastery threshold.
   double get masteryProgress {
@@ -51,11 +50,7 @@ class TypeWeakness {
   final int errorCount;
   final double shareOfErrors;
 
-  TypeWeakness({
-    required this.type,
-    required this.errorCount,
-    required this.shareOfErrors,
-  });
+  TypeWeakness({required this.type, required this.errorCount, required this.shareOfErrors});
 }
 
 /// Share of the user's errors falling in a given difficulty band.
