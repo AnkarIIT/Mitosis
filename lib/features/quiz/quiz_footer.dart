@@ -50,65 +50,52 @@ class QuizFooter extends ConsumerWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          // Action buttons row
+          // Keep utility actions compact so the primary action never gets
+          // squeezed on narrow phones.
           Row(
             children: [
-              // Previous button
-              if (currentIndex > 0)
-                Expanded(
-                  child: OutlinedButton.icon(
-                    onPressed: onPrevious,
-                    icon: const Icon(Icons.chevron_left),
-                    label: const Text('Previous'),
+              if (currentIndex > 0) ...[
+                IconButton(
+                  tooltip: 'Previous question',
+                  onPressed: onPrevious,
+                  style: IconButton.styleFrom(
+                    minimumSize: const Size(48, 48),
+                    side: BorderSide(color: AdaptiveColors.divider(context)),
+                  ),
+                  icon: const Icon(Icons.chevron_left_rounded),
+                ),
+                const SizedBox(width: 8),
+              ],
+              IconButton(
+                tooltip: isFlagged ? 'Remove flag' : 'Flag question',
+                onPressed: onFlagToggle,
+                style: IconButton.styleFrom(
+                  minimumSize: const Size(48, 48),
+                  foregroundColor: isFlagged
+                      ? AdaptiveColors.warning(context)
+                      : AdaptiveColors.textSecondary(context),
+                  side: BorderSide(
+                    color: isFlagged
+                        ? AdaptiveColors.warning(context)
+                        : AdaptiveColors.divider(context),
                   ),
                 ),
-              if (currentIndex > 0) const SizedBox(width: 8),
-
-              // Flag/Mark for Review button
-              Expanded(
-                child: OutlinedButton.icon(
-                  onPressed: onFlagToggle,
-                  icon: Icon(
-                    isFlagged ? Icons.flag : Icons.flag_outlined,
-                    color: isFlagged ? AdaptiveColors.warning(context) : null,
-                    size: 18,
-                  ),
-                  label: Text(
-                    isFlagged ? 'Unmark' : 'Flag',
-                    style: TextStyle(
-                      color: isFlagged ? AdaptiveColors.warning(context) : null,
-                      fontWeight: isFlagged
-                          ? FontWeight.w600
-                          : FontWeight.normal,
-                    ),
-                  ),
-                  style: OutlinedButton.styleFrom(
-                    side: BorderSide(
-                      color: isFlagged
-                          ? AdaptiveColors.warning(context)
-                          : AdaptiveColors.divider(context),
-                    ),
-                  ),
-                ),
+                icon: Icon(isFlagged ? Icons.flag_rounded : Icons.flag_outlined),
               ),
               const SizedBox(width: 8),
-
-              // Mark for Review & Next (always available)
+              IconButton(
+                tooltip: 'Mark for review and continue',
+                onPressed: isAnswered ? onMarkForReviewAndNext : null,
+                style: IconButton.styleFrom(
+                  minimumSize: const Size(48, 48),
+                  foregroundColor: AdaptiveColors.warning(context),
+                  side: BorderSide(color: AdaptiveColors.divider(context)),
+                ),
+                icon: const Icon(Icons.bookmark_add_outlined),
+              ),
+              const SizedBox(width: 8),
               Expanded(
                 child: ElevatedButton.icon(
-                  onPressed: isAnswered ? onMarkForReviewAndNext : null,
-                  icon: const Icon(Icons.flag_rounded, size: 18),
-                  label: const Text('Mark & Next'),
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: AdaptiveColors.warning(context),
-                    foregroundColor: Colors.white,
-                  ),
-                ),
-              ),
-
-              // Next/Submit button
-              Expanded(
-                child: ElevatedButton(
                   onPressed: isAnswered
                       ? () {
                           if (isLastQuestion) {
@@ -118,7 +105,11 @@ class QuizFooter extends ConsumerWidget {
                           }
                         }
                       : null,
-                  child: Text(isLastQuestion ? 'Submit Quiz' : 'Next'),
+                  icon: Icon(
+                    isLastQuestion ? Icons.check_rounded : Icons.arrow_forward_rounded,
+                    size: 18,
+                  ),
+                  label: Text(isLastQuestion ? 'Submit' : 'Next question'),
                 ),
               ),
             ],
