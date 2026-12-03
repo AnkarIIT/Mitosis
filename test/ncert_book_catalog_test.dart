@@ -14,6 +14,10 @@ Chapter _chapter(String id, String name, String subjectId, String? classLevel) {
 }
 
 void main() {
+  setUpAll(() {
+    NcertBookCatalog.setDistributionAuthorizedForTest(true);
+  });
+
   group('NcertBookCatalog', () {
     test('resolves app Biology chapters to official NCERT PDFs', () {
       final livingWorld = NcertBookCatalog.entryFor(
