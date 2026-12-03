@@ -102,6 +102,5 @@ class Question {
 
   /// Rebuilds a question from its checkpoint JSON form. Delegates to
   /// [fromMap] so there is a single deserialization path.
-  factory Question.fromJson(Map<String, dynamic> json) =>
-      Question.fromMap(json);
+  factory Question.fromJson(Map<String, dynamic> json) => Question.fromMap(json);
 }
