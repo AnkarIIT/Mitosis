@@ -6,11 +6,7 @@ class QuestionPalette extends StatelessWidget {
   final ExamSession examSession;
   final Function(int) onQuestionTap;
 
-  const QuestionPalette({
-    required this.examSession,
-    required this.onQuestionTap,
-    super.key,
-  });
+  const QuestionPalette({required this.examSession, required this.onQuestionTap, super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -24,10 +20,7 @@ class QuestionPalette extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  'Question Palette',
-                  style: Theme.of(context).textTheme.titleSmall,
-                ),
+                Text('Question Palette', style: Theme.of(context).textTheme.titleSmall),
                 SizedBox(height: 12),
                 Row(
                   children: [
@@ -115,10 +108,7 @@ class QuestionPalette extends StatelessWidget {
           ),
         ),
         SizedBox(width: 4),
-        Text(
-          label,
-          style: TextStyle(fontSize: 9, color: AppColors.textSubtle),
-        ),
+        Text(label, style: TextStyle(fontSize: 9, color: AppColors.textSubtle)),
       ],
     );
   }
