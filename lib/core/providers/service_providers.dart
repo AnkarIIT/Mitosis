@@ -6,7 +6,6 @@ import '../services/notification_service.dart';
 import '../models/batch_model.dart';
 import '../services/gemini_proxy_service.dart';
 
-import '../services/google_auth_service.dart';
 import '../services/batch_service.dart';
 import '../services/exam_checkpoint_service.dart';
 import '../services/pyq_downloader_service.dart';
@@ -40,11 +39,6 @@ final authServiceProvider = Provider<AuthService>((ref) {
   return AuthService(database, emailService);
 });
 
-final googleAuthServiceProvider = Provider<GoogleAuthService>((ref) {
-  final database = ref.watch(databaseProvider);
-  return GoogleAuthService(database);
-});
-
 final notificationServiceProvider = Provider<NotificationService>((ref) {
   return NotificationService();
 });
@@ -54,9 +48,17 @@ final geminiProxyServiceProvider = Provider<GeminiProxyService?>((ref) {
   return GeminiProxyService();
 });
 
-final batchServiceProvider = StateNotifierProvider<BatchService, UserBatch?>((
-  ref,
-) {
+/// Hourly AI quota snapshot backing the meter in the Create Flashcards sheet.
+///
+/// `null` when the proxy is off or the lookup failed — the meter hides itself
+/// rather than showing an invented number.
+final aiUsageProvider = FutureProvider<GeminiUsage?>((ref) async {
+  final proxy = ref.watch(geminiProxyServiceProvider);
+  if (proxy == null || !proxy.isConfigured) return null;
+  return proxy.getUsage();
+});
+
+final batchServiceProvider = StateNotifierProvider<BatchService, UserBatch?>((ref) {
   return BatchService();
 });
 
@@ -69,9 +71,7 @@ final examCheckpointServiceProvider = Provider<ExamCheckpointService>((ref) {
 
 /// Presence + payload of an in-progress CBT attempt, backing the "Resume Mock
 /// Test" card. Invalidate after a test is submitted or discarded to refresh.
-final activeCbtCheckpointProvider = FutureProvider<ExamCheckpoint?>((
-  ref,
-) async {
+final activeCbtCheckpointProvider = FutureProvider<ExamCheckpoint?>((ref) async {
   final service = ref.watch(examCheckpointServiceProvider);
   return service.read();
 });
@@ -87,9 +87,7 @@ final quizSessionServiceProvider = Provider<QuizSessionService>((ref) {
   return QuizSessionService(database);
 });
 
-final questionGenerationServiceProvider = Provider<QuestionGenerationService?>((
-  ref,
-) {
+final questionGenerationServiceProvider = Provider<QuestionGenerationService?>((ref) {
   final gemini = ref.watch(geminiServiceProvider);
   return QuestionGenerationService(gemini);
 });
