@@ -9,6 +9,7 @@ import '../../core/theme/tokens.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/utils/answer_normalizer.dart';
+import '../../core/widgets/mitos_loading.dart';
 import 'quiz_header.dart';
 import 'question_card.dart';
 import 'quiz_footer.dart';
@@ -66,10 +67,8 @@ class _EnhancedQuizScreenState extends ConsumerState<EnhancedQuizScreen>
   /// screen can show an empty state instead of an indefinite spinner.
   bool _loadResolvedEmpty = false;
 
-  int get _timeLimitSeconds =>
-      widget.timeLimitSeconds ?? _loadedTimeLimitSeconds ?? 600;
-  int get _remainingSeconds =>
-      (_timeLimitSeconds - _elapsedSeconds).clamp(0, _timeLimitSeconds);
+  int get _timeLimitSeconds => widget.timeLimitSeconds ?? _loadedTimeLimitSeconds ?? 600;
+  int get _remainingSeconds => (_timeLimitSeconds - _elapsedSeconds).clamp(0, _timeLimitSeconds);
   bool get _isTimeUp => _remainingSeconds <= 0 && _timeLimitSeconds > 0;
 
   @override
@@ -249,12 +248,7 @@ class _EnhancedQuizScreenState extends ConsumerState<EnhancedQuizScreen>
           ],
         ),
         content: SingleChildScrollView(child: Text(content)),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: const Text('Got it'),
-          ),
-        ],
+        actions: [TextButton(onPressed: () => Navigator.pop(context), child: const Text('Got it'))],
       ),
     );
   }
@@ -277,8 +271,7 @@ class _EnhancedQuizScreenState extends ConsumerState<EnhancedQuizScreen>
           recordedVerdict ??
           (q.options.isEmpty
               ? answer != null &&
-                    answer.trim().toLowerCase() ==
-                        q.correctAnswer.trim().toLowerCase()
+                    answer.trim().toLowerCase() == q.correctAnswer.trim().toLowerCase()
               : AnswerNormalizer.isCorrect(answer, q));
       if (isCorrect && answer != null && answer.trim().isNotEmpty) {
         correctCount++;
@@ -293,17 +286,14 @@ class _EnhancedQuizScreenState extends ConsumerState<EnhancedQuizScreen>
       id: DateTime.now().millisecondsSinceEpoch.toString(),
       topicId: widget.topicId,
       subject: widget.subject,
-      testType:
-          widget.testType ??
-          (widget.topicId == 'mock_test' ? 'mock' : 'subject'),
+      testType: widget.testType ?? (widget.topicId == 'mock_test' ? 'mock' : 'subject'),
       subjectScores: subjectScores,
       score: correctCount,
       incorrectCount: incorrectCount,
       totalQuestions: quizState.questions.length,
       timeSpentSeconds: _elapsedSeconds,
       attemptedAt: DateTime.now(),
-      rawScore: correctCount * widget.marksPerCorrect +
-          incorrectCount * widget.marksPerWrong,
+      rawScore: correctCount * widget.marksPerCorrect + incorrectCount * widget.marksPerWrong,
       maxMarks: quizState.questions.length * widget.marksPerCorrect,
       seed: quizState.seed,
       selectedAnswers: List.generate(
@@ -316,9 +306,7 @@ class _EnhancedQuizScreenState extends ConsumerState<EnhancedQuizScreen>
     bool recorded = false;
     for (int attemptNum = 1; attemptNum <= 3 && !recorded; attemptNum++) {
       try {
-        await ref
-            .read(userProgressProvider.notifier)
-            .recordQuizAttempt(attempt);
+        await ref.read(userProgressProvider.notifier).recordQuizAttempt(attempt);
         recorded = true;
       } catch (e) {
         if (attemptNum == 3) {
@@ -342,13 +330,17 @@ class _EnhancedQuizScreenState extends ConsumerState<EnhancedQuizScreen>
     }
 
     if (!mounted) return;
-    context.go('/quiz/result', extra: attempt);
+    context.go(
+      '/quiz/result',
+      extra: {
+        'attempt': attempt,
+        'questions': quizState.questions,
+        'answerResults': quizState.answerResults,
+      },
+    );
   }
 
-  Future<void> _evaluateShortAnswer(
-    String studentAnswer,
-    String correctAnswer,
-  ) async {
+  Future<void> _evaluateShortAnswer(String studentAnswer, String correctAnswer) async {
     // Capture the target index BEFORE the await. It used to be read from
     // `currentIndex` after the ML call returned, so navigating during
     // evaluation recorded this answer and its verdict against whichever
@@ -421,7 +413,7 @@ class _EnhancedQuizScreenState extends ConsumerState<EnhancedQuizScreen>
       }
       return Scaffold(
         appBar: AppBar(title: const Text('Loading...')),
-        body: const Center(child: CircularProgressIndicator()),
+        body: const Center(child: MitosLoading(label: 'Loading your questions')),
       );
     }
 
@@ -433,19 +425,13 @@ class _EnhancedQuizScreenState extends ConsumerState<EnhancedQuizScreen>
     final currentQuestion = quizState.questions[quizState.currentIndex];
     // In practice mode, show correctness immediately.
     // In exam/test mode, hide correctness until the quiz is complete.
-    final showResults = quizState.isCompleted ||
-        (widget.testType != 'mock' && widget.testType != 'exam');
-    final isAnswered = quizState.selectedAnswers.containsKey(
-      quizState.currentIndex,
-    );
+    final showResults =
+        quizState.isCompleted || (widget.testType != 'mock' && widget.testType != 'exam');
+    final isAnswered = quizState.selectedAnswers.containsKey(quizState.currentIndex);
     final selectedAnswer = quizState.selectedAnswers[quizState.currentIndex];
     final bookmarks = ref.watch(bookmarksProvider);
-    final isBookmarked = bookmarks.any(
-      (b) => b.questionId == currentQuestion.id,
-    );
-    final isFlagged = quizState.flaggedQuestions.contains(
-      quizState.currentIndex,
-    );
+    final isBookmarked = bookmarks.any((b) => b.questionId == currentQuestion.id);
+    final isFlagged = quizState.flaggedQuestions.contains(quizState.currentIndex);
 
     return Scaffold(
       backgroundColor: AdaptiveColors.surfaceWarm(context),
@@ -480,10 +466,7 @@ class _EnhancedQuizScreenState extends ConsumerState<EnhancedQuizScreen>
                 ),
                 const SizedBox(height: 8),
                 // Timer bar with pulse when time is low
-                _QuizTimerBar(
-                  elapsedSeconds: _elapsedSeconds,
-                  timeLimitSeconds: _timeLimitSeconds,
-                ),
+                _QuizTimerBar(elapsedSeconds: _elapsedSeconds, timeLimitSeconds: _timeLimitSeconds),
                 const SizedBox(height: 12),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -522,15 +505,12 @@ class _EnhancedQuizScreenState extends ConsumerState<EnhancedQuizScreen>
         currentIndex: quizState.currentIndex,
         totalQuestions: quizState.questions.length,
         isAnswered: isAnswered,
-        isLastQuestion:
-            quizState.currentIndex == quizState.questions.length - 1,
+        isLastQuestion: quizState.currentIndex == quizState.questions.length - 1,
         isFlagged: isFlagged,
         onPrevious: () => _navigateToQuestion(-1),
         onNext: () => _navigateToQuestion(1),
-        onFlagToggle: () =>
-            ref.read(quizProvider.notifier).toggleFlag(quizState.currentIndex),
-        onMarkForReviewAndNext: () =>
-            ref.read(quizProvider.notifier).markForReviewAndNext(),
+        onFlagToggle: () => ref.read(quizProvider.notifier).toggleFlag(quizState.currentIndex),
+        onMarkForReviewAndNext: () => ref.read(quizProvider.notifier).markForReviewAndNext(),
         onSubmit: () {
           if (quizState.currentIndex < quizState.questions.length - 1) {
             _navigateToQuestion(1);
@@ -560,18 +540,13 @@ class _EnhancedQuizScreenState extends ConsumerState<EnhancedQuizScreen>
           ElevatedButton(
             onPressed: _isEvaluatingShortAnswer
                 ? null
-                : () => _evaluateShortAnswer(
-                    _shortAnswerController.text,
-                    question.correctAnswer,
-                  ),
+                : () => _evaluateShortAnswer(_shortAnswerController.text, question.correctAnswer),
             child: _isEvaluatingShortAnswer
                 ? const CircularProgressIndicator()
                 : const Text('SUBMIT FOR AI EVALUATION'),
           ),
         if (isAnswered && _shortAnswerScore != null)
-          Text(
-            'AI Score: ${_shortAnswerScore!.toStringAsFixed(0)}% - $_shortAnswerFeedback',
-          ),
+          Text('AI Score: ${_shortAnswerScore!.toStringAsFixed(0)}% - $_shortAnswerFeedback'),
       ],
     );
   }
@@ -623,9 +598,7 @@ class _EnhancedQuizScreenState extends ConsumerState<EnhancedQuizScreen>
                 height: MediaQuery.of(context).size.height * 0.7,
                 decoration: BoxDecoration(
                   color: Theme.of(context).scaffoldBackgroundColor,
-                  borderRadius: const BorderRadius.vertical(
-                    top: Radius.circular(24),
-                  ),
+                  borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
                 ),
                 child: Column(
                   children: [
@@ -645,12 +618,12 @@ class _EnhancedQuizScreenState extends ConsumerState<EnhancedQuizScreen>
                         children: [
                           Text(
                             'Question Palette',
-                            style: Theme.of(context).textTheme.titleLarge
-                                ?.copyWith(fontWeight: FontWeight.bold),
+                            style: Theme.of(
+                              context,
+                            ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
                           ),
                           IconButton(
-                            onPressed: () =>
-                                setState(() => _showPalette = false),
+                            onPressed: () => setState(() => _showPalette = false),
                             icon: const Icon(Icons.close_rounded),
                           ),
                         ],
@@ -663,54 +636,30 @@ class _EnhancedQuizScreenState extends ConsumerState<EnhancedQuizScreen>
                         runSpacing: 8,
                         alignment: WrapAlignment.center,
                         children: [
-                          _paletteLegendDot(
-                            AdaptiveColors.success(context),
-                            'Answered',
-                          ),
-                          _paletteLegendDot(
-                            AdaptiveColors.error(context),
-                            'Not answered',
-                          ),
-                          _paletteLegendDot(
-                            AdaptiveColors.warning(context),
-                            'Flagged',
-                          ),
-                          _paletteLegendDot(
-                            AdaptiveColors.primary(context),
-                            'Current',
-                          ),
-                          _paletteLegendDot(
-                            AdaptiveColors.outlineVariant(context),
-                            'Not visited',
-                          ),
+                          _paletteLegendDot(AdaptiveColors.success(context), 'Answered'),
+                          _paletteLegendDot(AdaptiveColors.error(context), 'Not answered'),
+                          _paletteLegendDot(AdaptiveColors.warning(context), 'Flagged'),
+                          _paletteLegendDot(AdaptiveColors.primary(context), 'Current'),
+                          _paletteLegendDot(AdaptiveColors.outlineVariant(context), 'Not visited'),
                         ],
                       ),
                     ),
                     const SizedBox(height: 8),
                     Expanded(
                       child: GridView.builder(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 16,
-                          vertical: 8,
+                        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                          crossAxisCount: 4,
+                          childAspectRatio: 1,
+                          crossAxisSpacing: 12,
+                          mainAxisSpacing: 12,
                         ),
-                        gridDelegate:
-                            const SliverGridDelegateWithFixedCrossAxisCount(
-                              crossAxisCount: 4,
-                              childAspectRatio: 1,
-                              crossAxisSpacing: 12,
-                              mainAxisSpacing: 12,
-                            ),
                         itemCount: quizState.questions.length,
                         itemBuilder: (context, index) {
                           final isCurrent = index == quizState.currentIndex;
-                          final isAnswered = quizState.selectedAnswers
-                              .containsKey(index);
-                          final isFlagged = quizState.flaggedQuestions.contains(
-                            index,
-                          );
-                          final isVisited = quizState.visitedQuestions.contains(
-                            index,
-                          );
+                          final isAnswered = quizState.selectedAnswers.containsKey(index);
+                          final isFlagged = quizState.flaggedQuestions.contains(index);
+                          final isVisited = quizState.visitedQuestions.contains(index);
 
                           Color bg;
                           Color fg = Colors.white;
@@ -730,9 +679,7 @@ class _EnhancedQuizScreenState extends ConsumerState<EnhancedQuizScreen>
                           return InkWell(
                             onTap: () {
                               setState(() => _showPalette = false);
-                              ref
-                                  .read(quizProvider.notifier)
-                                  .goToQuestion(index);
+                              ref.read(quizProvider.notifier).goToQuestion(index);
                             },
                             borderRadius: BorderRadius.circular(12),
                             child: Stack(
@@ -768,16 +715,9 @@ class _EnhancedQuizScreenState extends ConsumerState<EnhancedQuizScreen>
                                       decoration: BoxDecoration(
                                         color: AppColors.warning,
                                         shape: BoxShape.circle,
-                                        border: Border.all(
-                                          color: Colors.white,
-                                          width: 1,
-                                        ),
+                                        border: Border.all(color: Colors.white, width: 1),
                                       ),
-                                      child: const Icon(
-                                        Icons.flag,
-                                        size: 10,
-                                        color: Colors.white,
-                                      ),
+                                      child: const Icon(Icons.flag, size: 10, color: Colors.white),
                                     ),
                                   ),
                               ],
@@ -807,13 +747,7 @@ class _EnhancedQuizScreenState extends ConsumerState<EnhancedQuizScreen>
           decoration: BoxDecoration(color: color, shape: BoxShape.circle),
         ),
         const SizedBox(width: 4),
-        Text(
-          label,
-          style: TextStyle(
-            fontSize: 11,
-            color: AdaptiveColors.textSecondary(context),
-          ),
-        ),
+        Text(label, style: TextStyle(fontSize: 11, color: AdaptiveColors.textSecondary(context))),
       ],
     );
   }
@@ -824,10 +758,7 @@ class _QuizTimerBar extends StatelessWidget {
   final int elapsedSeconds;
   final int timeLimitSeconds;
 
-  const _QuizTimerBar({
-    required this.elapsedSeconds,
-    required this.timeLimitSeconds,
-  });
+  const _QuizTimerBar({required this.elapsedSeconds, required this.timeLimitSeconds});
 
   @override
   Widget build(BuildContext context) {
@@ -851,42 +782,31 @@ class _QuizTimerBar extends StatelessWidget {
           children: [
             Text(
               'Time',
-              style: TextStyle(
-                color: AdaptiveColors.textSecondary(context),
-                fontSize: 11,
-              ),
+              style: TextStyle(color: AdaptiveColors.textSecondary(context), fontSize: 11),
             ),
             Text(
               _formatTime(remaining),
-              style: TextStyle(
-                color: color,
-                fontSize: 11,
-                fontWeight: FontWeight.bold,
-              ),
+              style: TextStyle(color: color, fontSize: 11, fontWeight: FontWeight.bold),
             ),
           ],
         ),
         const SizedBox(height: 4),
         ClipRRect(
-          borderRadius: BorderRadius.circular(3),
-          child: LinearProgressIndicator(
-            value: fraction.clamp(0.0, 1.0),
-            minHeight: 4,
-            backgroundColor: color.withValues(alpha: 0.12),
-            valueColor: AlwaysStoppedAnimation(color),
-          ),
-        )
-        .animate(
-          onPlay: isLow
-              ? (c) => c.repeat(reverse: true, period: const Duration(milliseconds: 800))
-              : null,
-        )
-        .scale(
-          begin: const Offset(1, 1),
-          end: const Offset(1, 1.15),
-          curve: Curves.easeInOut,
-        )
-        .fadeIn(duration: AppDuration.fast),
+              borderRadius: BorderRadius.circular(3),
+              child: LinearProgressIndicator(
+                value: fraction.clamp(0.0, 1.0),
+                minHeight: 4,
+                backgroundColor: color.withValues(alpha: 0.12),
+                valueColor: AlwaysStoppedAnimation(color),
+              ),
+            )
+            .animate(
+              onPlay: isLow
+                  ? (c) => c.repeat(reverse: true, period: const Duration(milliseconds: 800))
+                  : null,
+            )
+            .scale(begin: const Offset(1, 1), end: const Offset(1, 1.15), curve: Curves.easeInOut)
+            .fadeIn(duration: AppDuration.fast),
       ],
     );
   }
