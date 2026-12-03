@@ -58,11 +58,7 @@ class AuthService {
 
     final existing = await _db.getUserByEmail(trimmedEmail);
     if (existing != null) {
-      return (
-        success: false,
-        message: 'An account with this email already exists.',
-        user: null,
-      );
+      return (success: false, message: 'An account with this email already exists.', user: null);
     }
 
     final passwordHash = _hashPassword(password);
@@ -135,11 +131,7 @@ class AuthService {
 
     final user = await _db.getUserByEmail(trimmedEmail);
     if (user == null) {
-      return (
-        success: false,
-        message: 'No account found for this email.',
-        user: null,
-      );
+      return (success: false, message: 'No account found for this email.', user: null);
     }
 
     // Check if account is locked
@@ -238,11 +230,7 @@ class AuthService {
   }) async {
     final client = _supabaseClient;
     if (client == null) {
-      return (
-        success: false,
-        message: 'Cloud authentication is not available.',
-        user: null,
-      );
+      return (success: false, message: 'Cloud authentication is not available.', user: null);
     }
 
     try {
@@ -269,11 +257,7 @@ class AuthService {
           fullName: cloudUser.userMetadata?['full_name'] as String?,
         );
         if (created == null) {
-          return (
-            success: false,
-            message: 'Failed to create local user.',
-            user: null,
-          );
+          return (success: false, message: 'Failed to create local user.', user: null);
         }
         localUser = created;
       } else if (localUser.supabaseId != cloudUser.id) {
@@ -311,10 +295,7 @@ class AuthService {
     }
   }
 
-  Future<void> _upsertCloudProfile(
-    supabase.SupabaseClient client,
-    db.User user,
-  ) async {
+  Future<void> _upsertCloudProfile(supabase.SupabaseClient client, db.User user) async {
     final supabaseId = user.supabaseId;
     if (supabaseId == null || supabaseId.isEmpty) return;
     await client.from('profiles').upsert({
@@ -356,10 +337,7 @@ class AuthService {
   ) async {
     final client = _supabaseClient;
     if (client == null) {
-      return (
-        success: false,
-        message: 'Cloud deletion is unavailable. Local data was removed.',
-      );
+      return (success: false, message: 'Cloud deletion is unavailable. Local data was removed.');
     }
 
     // The Edge Function derives the target from the caller's JWT; the
@@ -410,9 +388,7 @@ class AuthService {
     }
   }
 
-  Future<({bool success, String message})> sendPasswordReset({
-    required String email,
-  }) async {
+  Future<({bool success, String message})> sendPasswordReset({required String email}) async {
     // ── Anti-enumeration ───────────────────────────────────────────────────
     // Every branch below must return the SAME message and the SAME success
     // value, otherwise this endpoint becomes an account-existence oracle: the
@@ -422,8 +398,7 @@ class AuthService {
     // It previously leaked four distinguishable states — unknown email, sent,
     // throttled, and "not configured" — which defeated the "don't reveal whether
     // email exists" intent that sat right above it in the source.
-    const acknowledgement =
-        'If an account exists for that email, a reset code has been sent.';
+    const acknowledgement = 'If an account exists for that email, a reset code has been sent.';
 
     // ── 1. Build-level check, before any account lookup ────────────────────
     // "This build has no email backend" is a fact about the *binary*, not the
@@ -434,8 +409,7 @@ class AuthService {
       return (
         success: false,
         message:
-            'Email is not set up on this build, so a code cannot be sent. '
-            'Use Google sign-in, or contact support.',
+            'Email delivery is not configured on this build. Contact support for account recovery.',
       );
     }
 
@@ -457,10 +431,7 @@ class AuthService {
     // Necessary for abuse control, and unavoidably a stronger signal than mere
     // existence — but it is only reachable *after* the account is known, so it
     // cannot be used to discover whether an address is registered.
-    if (await _db.isPasswordResetResendThrottled(
-      user.id,
-      cooldown: _otpResendCooldown,
-    )) {
+    if (await _db.isPasswordResetResendThrottled(user.id, cooldown: _otpResendCooldown)) {
       return (
         success: false,
         message:
@@ -484,10 +455,7 @@ class AuthService {
         return (success: false, message: result.message);
       }
     } catch (e) {
-      return (
-        success: false,
-        message: 'Could not send reset email. Please try again later.',
-      );
+      return (success: false, message: 'Could not send reset email. Please try again later.');
     }
 
     await _db.updateUserPasswordReset(user.id, code, expiry);
@@ -519,11 +487,7 @@ class AuthService {
     if (outcome != db.OtpAttemptOutcome.verified) {
       // Identical message for wrong code and for lockout, so an attacker
       // cannot use the response to learn whether guesses are landing.
-      return (
-        success: false,
-        message: 'Invalid or expired reset code.',
-        user: null,
-      );
+      return (success: false, message: 'Invalid or expired reset code.', user: null);
     }
 
     final passwordError = PasswordPolicy.validate(newPassword);
@@ -537,13 +501,9 @@ class AuthService {
 
     // Also update cloud password if user has a Supabase identity
     final client = _supabaseClient;
-    if (client != null &&
-        user.supabaseId != null &&
-        user.supabaseId!.isNotEmpty) {
+    if (client != null && user.supabaseId != null && user.supabaseId!.isNotEmpty) {
       try {
-        await client.auth.updateUser(
-          supabase.UserAttributes(password: newPassword),
-        );
+        await client.auth.updateUser(supabase.UserAttributes(password: newPassword));
         // Sign out other sessions so a token stolen before the reset stops
         // working. Without this, resetting a password after a compromise leaves
         // the attacker's live session valid — the victim locks the door while
@@ -601,10 +561,7 @@ class AuthService {
     // fresh code on every call, it was an unbounded amplifier: anyone who knew
     // a registered address could drive unlimited transactional mail at the
     // provider's cost and churn the live code indefinitely.
-    if (await _db.isTwoFactorResendThrottled(
-      user.id,
-      cooldown: _otpResendCooldown,
-    )) {
+    if (await _db.isTwoFactorResendThrottled(user.id, cooldown: _otpResendCooldown)) {
       return (
         success: false,
         message:
@@ -632,10 +589,7 @@ class AuthService {
     return (success: true, message: 'Verification code sent to $trimmedEmail');
   }
 
-  Future<({bool success, String message})> confirmEnable2FA(
-    String email,
-    String code,
-  ) async {
+  Future<({bool success, String message})> confirmEnable2FA(String email, String code) async {
     final trimmedEmail = email.trim().toLowerCase();
     final user = await _db.getUserByEmail(trimmedEmail);
     if (user == null) {
@@ -668,9 +622,7 @@ class AuthService {
     return (success: true, message: 'Two-factor authentication disabled.');
   }
 
-  Future<({bool success, String message, db.User? user})> sendLogin2FAEmail(
-    int userId,
-  ) async {
+  Future<({bool success, String message, db.User? user})> sendLogin2FAEmail(int userId) async {
     final user = await _db.getUserById(userId);
     if (user == null) {
       return (success: false, message: 'User not found.', user: null);
@@ -691,20 +643,13 @@ class AuthService {
     }
 
     if (_emailService == null || !_emailService.isConfigured) {
-      return (
-        success: false,
-        message: 'Email is not set up on this build.',
-        user: null,
-      );
+      return (success: false, message: 'Email is not set up on this build.', user: null);
     }
 
     // Resend cooldown. Without it the login flow could drive unlimited
     // transactional email against the provider (cost amplification), and a live
     // code is exactly what the guess budget below protects.
-    if (await _db.isTwoFactorResendThrottled(
-      userId,
-      cooldown: _otpResendCooldown,
-    )) {
+    if (await _db.isTwoFactorResendThrottled(userId, cooldown: _otpResendCooldown)) {
       return (
         success: false,
         message:
@@ -795,12 +740,7 @@ class AuthService {
 
   static String _hashPassword(String password) {
     final salt = _randomBytes(_saltLength);
-    final key = _pbkdf2Sha256(
-      utf8.encode(password),
-      salt,
-      _pbkdf2Iterations,
-      _keyLength,
-    );
+    final key = _pbkdf2Sha256(utf8.encode(password), salt, _pbkdf2Iterations, _keyLength);
     return 'pbkdf2-sha256\$$_pbkdf2Iterations\$'
         '${base64Encode(salt)}\$${base64Encode(key)}';
   }
@@ -811,12 +751,7 @@ class AuthService {
       final iterations = int.tryParse(parts[1]) ?? _pbkdf2Iterations;
       final salt = base64Decode(parts[2]);
       final expected = base64Decode(parts[3]);
-      final actual = _pbkdf2Sha256(
-        utf8.encode(password),
-        salt,
-        iterations,
-        expected.length,
-      );
+      final actual = _pbkdf2Sha256(utf8.encode(password), salt, iterations, expected.length);
       return _constantTimeEqualsBytes(expected, actual);
     }
 
@@ -827,8 +762,7 @@ class AuthService {
 
   /// True when [stored] uses the pre-PBKDF2 scheme, which must be rehashed on
   /// the next successful sign-in.
-  static bool _isLegacyPasswordHash(String stored) =>
-      !stored.startsWith('pbkdf2-sha256\$');
+  static bool _isLegacyPasswordHash(String stored) => !stored.startsWith('pbkdf2-sha256\$');
 
   static List<int> _randomBytes(int length) {
     final random = Random.secure();
