@@ -68,10 +68,7 @@ class PracticeHubScreen extends StatelessWidget {
                 backgroundColor: e.color.withValues(alpha: 0.12),
                 child: Icon(e.icon, color: e.color),
               ),
-              title: Text(
-                e.title,
-                style: const TextStyle(fontWeight: FontWeight.w600),
-              ),
+              title: Text(e.title, style: const TextStyle(fontWeight: FontWeight.w600)),
               subtitle: Text(e.subtitle),
               trailing: const Icon(Icons.arrow_forward_ios, size: 16),
               onTap: () => context.push(e.route),
