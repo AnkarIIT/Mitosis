@@ -7,6 +7,7 @@ import '../../core/models/question_model.dart';
 import '../../core/utils/answer_normalizer.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/theme/tokens.dart';
+import '../../core/widgets/mitos_loading.dart';
 
 class BookmarksDashboard extends ConsumerWidget {
   const BookmarksDashboard({super.key});
@@ -17,14 +18,11 @@ class BookmarksDashboard extends ConsumerWidget {
     final allQuestionsAsync = ref.watch(allQuestionsProvider);
 
     return allQuestionsAsync.when(
-      loading: () =>
-          const Scaffold(body: Center(child: CircularProgressIndicator())),
+      loading: () => const Scaffold(
+        body: Center(child: MitosLoading(label: 'Loading saved questions')),
+      ),
       error: (error, stackTrace) => Scaffold(
-        appBar: AppBar(
-          title: const Text('Revision Vault'),
-          centerTitle: true,
-          elevation: 0,
-        ),
+        appBar: AppBar(title: const Text('Revision Vault'), centerTitle: true, elevation: 0),
         body: Center(
           child: Padding(
             padding: const EdgeInsets.all(24),
@@ -52,11 +50,7 @@ class BookmarksDashboard extends ConsumerWidget {
         }).toList();
 
         return Scaffold(
-          appBar: AppBar(
-            title: const Text('Revision Vault'),
-            centerTitle: true,
-            elevation: 0,
-          ),
+          appBar: AppBar(title: const Text('Revision Vault'), centerTitle: true, elevation: 0),
           body: bookmarkedQuestions.isEmpty
               ? _buildEmptyState(context)
               : _buildBookmarksList(context, ref, bookmarkedQuestions),
@@ -87,17 +81,15 @@ class BookmarksDashboard extends ConsumerWidget {
             const SizedBox(height: 24),
             Text(
               'Your Revision Vault is Empty',
-              style: Theme.of(
-                context,
-              ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
+              style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: 12),
             Text(
               'Questions you bookmark during quizzes will appear here for fast revision.',
-              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                color: AdaptiveColors.textSecondary(context),
-              ),
+              style: Theme.of(
+                context,
+              ).textTheme.bodyMedium?.copyWith(color: AdaptiveColors.textSecondary(context)),
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: 24),
@@ -115,11 +107,7 @@ class BookmarksDashboard extends ConsumerWidget {
     );
   }
 
-  Widget _buildBookmarksList(
-    BuildContext context,
-    WidgetRef ref,
-    List<Question> questions,
-  ) {
+  Widget _buildBookmarksList(BuildContext context, WidgetRef ref, List<Question> questions) {
     return SingleChildScrollView(
       padding: const EdgeInsets.all(16),
       child: Column(
@@ -167,9 +155,7 @@ class BookmarksDashboard extends ConsumerWidget {
           // Saved list title
           Text(
             'Bookmarked Items',
-            style: Theme.of(
-              context,
-            ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
+            style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 12),
 
@@ -188,11 +174,7 @@ class BookmarksDashboard extends ConsumerWidget {
     );
   }
 
-  Widget _buildQuestionCard(
-    BuildContext context,
-    WidgetRef ref,
-    Question question,
-  ) {
+  Widget _buildQuestionCard(BuildContext context, WidgetRef ref, Question question) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
       child: Card(
@@ -209,17 +191,11 @@ class BookmarksDashboard extends ConsumerWidget {
               padding: const EdgeInsets.only(top: 4.0),
               child: Text(
                 '${question.chapter} • ${question.difficulty}',
-                style: TextStyle(
-                  fontSize: 11,
-                  color: AdaptiveColors.textSecondary(context),
-                ),
+                style: TextStyle(fontSize: 11, color: AdaptiveColors.textSecondary(context)),
               ),
             ),
             trailing: IconButton(
-              icon: Icon(
-                Icons.delete_sweep,
-                color: AdaptiveColors.primary(context),
-              ),
+              icon: Icon(Icons.delete_sweep, color: AdaptiveColors.primary(context)),
               tooltip: 'Delete bookmark',
               onPressed: () {
                 ref
@@ -233,10 +209,7 @@ class BookmarksDashboard extends ConsumerWidget {
             ),
             children: [
               Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 16.0,
-                  vertical: 8.0,
-                ),
+                padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -254,33 +227,19 @@ class BookmarksDashboard extends ConsumerWidget {
                     ),
                     const SizedBox(height: 6),
                     ...question.options.map((option) {
-                      final isCorrect = AnswerNormalizer.isCorrect(
-                        option,
-                        question,
-                      );
+                      final isCorrect = AnswerNormalizer.isCorrect(option, question);
                       return Container(
                         width: double.infinity,
                         margin: const EdgeInsets.only(bottom: 6),
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 12,
-                          vertical: 8,
-                        ),
+                        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                         decoration: BoxDecoration(
                           color: isCorrect
-                              ? AdaptiveColors.primary(
-                                  context,
-                                ).withValues(alpha: 0.15)
-                              : AdaptiveColors.outlineVariant(
-                                  context,
-                                ).withValues(alpha: 0.35),
+                              ? AdaptiveColors.primary(context).withValues(alpha: 0.15)
+                              : AdaptiveColors.outlineVariant(context).withValues(alpha: 0.35),
                           border: Border.all(
                             color: isCorrect
-                                ? AdaptiveColors.primary(
-                                    context,
-                                  ).withValues(alpha: 0.5)
-                                : AdaptiveColors.outline(
-                                    context,
-                                  ).withValues(alpha: 0.4),
+                                ? AdaptiveColors.primary(context).withValues(alpha: 0.5)
+                                : AdaptiveColors.outline(context).withValues(alpha: 0.4),
                             width: 1,
                           ),
                           borderRadius: BorderRadius.circular(8),
@@ -288,9 +247,7 @@ class BookmarksDashboard extends ConsumerWidget {
                         child: Row(
                           children: [
                             Icon(
-                              isCorrect
-                                  ? Icons.check_circle
-                                  : Icons.circle_outlined,
+                              isCorrect ? Icons.check_circle : Icons.circle_outlined,
                               size: 16,
                               color: isCorrect
                                   ? AdaptiveColors.primary(context)
@@ -319,13 +276,9 @@ class BookmarksDashboard extends ConsumerWidget {
                       width: double.infinity,
                       padding: const EdgeInsets.all(12),
                       decoration: BoxDecoration(
-                        color: AdaptiveColors.primary(
-                          context,
-                        ).withValues(alpha: 0.08),
+                        color: AdaptiveColors.primary(context).withValues(alpha: 0.08),
                         border: Border.all(
-                          color: AdaptiveColors.primary(
-                            context,
-                          ).withValues(alpha: 0.25),
+                          color: AdaptiveColors.primary(context).withValues(alpha: 0.25),
                         ),
                         borderRadius: BorderRadius.circular(8),
                       ),
