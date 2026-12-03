@@ -7,6 +7,7 @@ import '../../core/providers/providers.dart';
 import '../../core/services/ncert_book_catalog.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_theme.dart';
+import '../../core/theme/tokens.dart';
 import 'package:go_router/go_router.dart';
 
 class TopicDetailScreen extends ConsumerWidget {
@@ -45,9 +46,7 @@ class TopicDetailScreen extends ConsumerWidget {
         .expand((s) => s.chapters)
         .where((c) => c.id == resolvedTopic.chapterId)
         .firstOrNull;
-    final ncertEntry = chapter == null
-        ? null
-        : NcertBookCatalog.entryFor(chapter);
+    final ncertEntry = chapter == null ? null : NcertBookCatalog.entryFor(chapter);
 
     if (questionsAsync.isLoading) {
       return const Scaffold(body: Center(child: CircularProgressIndicator()));
@@ -59,14 +58,17 @@ class TopicDetailScreen extends ConsumerWidget {
     final hasProgress = (progress?.questionsAttempted ?? 0) > 0;
     final isCompleted = progress?.isCompleted ?? false;
     final hasQuestions = questions.isNotEmpty;
+    final summary = resolvedTopic.summary?.trim();
+    final keyPoints = resolvedTopic.keyPoints ?? const <String>[];
+    final displayTitle = resolvedTopic.name == 'Overview' ? chapterName : resolvedTopic.name;
 
     return Scaffold(
       backgroundColor: AdaptiveColors.background(context),
       appBar: AppBar(
-        title: Text(resolvedTopic.name),
+        title: Text(displayTitle),
         backgroundColor: Colors.transparent,
         elevation: 0,
-        centerTitle: true,
+        centerTitle: false,
         iconTheme: IconThemeData(color: AdaptiveColors.textPrimary(context)),
         titleTextStyle: TextStyle(
           color: AdaptiveColors.textPrimary(context),
@@ -74,292 +76,277 @@ class TopicDetailScreen extends ConsumerWidget {
           fontWeight: FontWeight.bold,
         ),
       ),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.all(24),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            // --- TOPIC OVERVIEW CARD ---
-            Container(
-              width: double.infinity,
-              padding: const EdgeInsets.all(24),
-              decoration: BoxDecoration(
-                color: AdaptiveColors.surface(context),
-                borderRadius: BorderRadius.circular(20),
-                border: Border.all(
-                  color: AdaptiveColors.divider(context).withValues(alpha: 0.5),
-                ),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withValues(alpha: 0.03),
-                    blurRadius: 10,
-                    offset: const Offset(0, 4),
+      body: Align(
+        alignment: Alignment.topCenter,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 720),
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.fromLTRB(20, 12, 20, 32),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                // --- TOPIC OVERVIEW CARD ---
+                Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.all(24),
+                  decoration: BoxDecoration(
+                    gradient: const LinearGradient(
+                      colors: [Color(0xFF16884B), Color(0xFF0D673B)],
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
+                    ),
+                    borderRadius: BorderRadius.circular(22),
+                    boxShadow: AppShadows.card(AdaptiveColors.isDark(context)),
                   ),
-                ],
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 8,
-                          vertical: 4,
+                      Row(
+                        children: [
+                          Container(
+                            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                            decoration: BoxDecoration(
+                              color: Colors.white.withValues(alpha: 0.18),
+                              borderRadius: BorderRadius.circular(8),
+                            ),
+                            child: Text(
+                              subjectName.toUpperCase(),
+                              style: const TextStyle(
+                                color: Colors.white,
+                                fontSize: 10,
+                                fontWeight: FontWeight.bold,
+                                letterSpacing: 1.2,
+                              ),
+                            ),
+                          ),
+                          const SizedBox(width: 8),
+                          Text(
+                            '•  $chapterName',
+                            style: TextStyle(
+                              color: Colors.white.withValues(alpha: 0.86),
+                              fontSize: 12,
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 16),
+                      Text(
+                        displayTitle,
+                        style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                          color: Colors.white,
+                          fontWeight: FontWeight.bold,
                         ),
-                        decoration: BoxDecoration(
-                          color: AppColors.primary.withValues(alpha: 0.1),
-                          borderRadius: BorderRadius.circular(8),
-                        ),
-                        child: Text(
-                          subjectName.toUpperCase(),
-                          style: const TextStyle(
-                            color: AppColors.primary,
-                            fontSize: 10,
-                            fontWeight: FontWeight.bold,
-                            letterSpacing: 1.2,
+                      ),
+                      const SizedBox(height: 24),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          _InfoPill(
+                            label: 'Questions',
+                            value: '${questions.length}',
+                            color: Colors.white.withValues(alpha: 0.16),
+                            inverse: true,
+                          ),
+                          const SizedBox(width: 12),
+                          _InfoPill(
+                            label: 'Difficulty',
+                            value: resolvedTopic.difficulty,
+                            color: Colors.white.withValues(alpha: 0.16),
+                            inverse: true,
+                          ),
+                          const SizedBox(width: 12),
+                          _InfoPill(
+                            label: 'Accuracy',
+                            value: hasProgress ? '${accuracy.toStringAsFixed(0)}%' : 'Not yet',
+                            color: Colors.white.withValues(alpha: 0.16),
+                            inverse: true,
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 16),
+                SizedBox(
+                  width: double.infinity,
+                  height: 56,
+                  child: ElevatedButton.icon(
+                    onPressed: () => _startTopicPractice(
+                      context,
+                      topic: resolvedTopic,
+                      hasQuestions: hasQuestions,
+                    ),
+                    icon: Icon(hasQuestions ? Icons.play_arrow_rounded : Icons.search_rounded),
+                    label: Text(
+                      hasQuestions
+                          ? 'Start ${questions.length}-question practice'
+                          : 'Browse mock tests',
+                    ),
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: AppColors.primary,
+                      foregroundColor: Colors.white,
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                      elevation: 0,
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 24),
+
+                // --- NCERT SUMMARY SECTION ---
+                if (summary != null && summary.isNotEmpty) ...[
+                  Text(
+                    'NCERT Summary',
+                    style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                      fontWeight: FontWeight.bold,
+                      color: AdaptiveColors.textPrimary(context),
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  Container(
+                    padding: const EdgeInsets.all(20),
+                    decoration: BoxDecoration(
+                      color: AdaptiveColors.warning(context).withValues(alpha: 0.08),
+                      borderRadius: BorderRadius.circular(16),
+                      border: Border.all(
+                        color: AdaptiveColors.warning(context).withValues(alpha: 0.22),
+                      ),
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          summary,
+                          style: TextStyle(
+                            fontSize: 15,
+                            height: 1.6,
+                            color: AdaptiveColors.textPrimary(context),
                           ),
                         ),
-                      ),
-                      const SizedBox(width: 8),
-                      Text(
-                        '•  $chapterName',
-                        style: TextStyle(
-                          color: AdaptiveColors.textSecondary(context),
-                          fontSize: 12,
+                        const SizedBox(height: 16),
+                        TextButton.icon(
+                          onPressed: () => _showFullSummary(context, resolvedTopic),
+                          icon: const Icon(Icons.menu_book, size: 18),
+                          label: const Text('Read Full Revision Notes'),
+                          style: TextButton.styleFrom(
+                            foregroundColor: AdaptiveColors.warning(context),
+                          ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
-                  const SizedBox(height: 16),
+                ],
+                const SizedBox(height: 16),
+                if (ncertEntry != null) _buildNcertReaderCard(context, ncertEntry, chapter!),
+                const SizedBox(height: 32),
+
+                // --- KEY REVISION POINTS ---
+                if (keyPoints.isNotEmpty)
                   Text(
-                    resolvedTopic.name,
-                    style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                      color: AdaptiveColors.textPrimary(context),
+                    'Quick Revision Points',
+                    style: Theme.of(context).textTheme.titleMedium?.copyWith(
                       fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                  const SizedBox(height: 24),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      _InfoPill(
-                        label: 'Questions',
-                        value: '${questions.length}',
-                        color: AppColors.primary.withValues(alpha: 0.15),
-                      ),
-                      const SizedBox(width: 12),
-                      _InfoPill(
-                        label: 'Difficulty',
-                        value: resolvedTopic.difficulty,
-                        color: AdaptiveColors.outlineVariant(context),
-                      ),
-                      const SizedBox(width: 12),
-                      _InfoPill(
-                        label: 'Accuracy',
-                        value: hasProgress
-                            ? '${accuracy.toStringAsFixed(0)}%'
-                            : 'Not yet',
-                        color: AppColors.primary.withValues(alpha: 0.15),
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-            ),
-            const SizedBox(height: 16),
-            SizedBox(
-              width: double.infinity,
-              height: 56,
-              child: ElevatedButton.icon(
-                onPressed: () => _startTopicPractice(
-                  context,
-                  topic: resolvedTopic,
-                  hasQuestions: hasQuestions,
-                ),
-                icon: Icon(
-                  hasQuestions ? Icons.play_arrow_rounded : Icons.search_rounded,
-                ),
-                label: Text(
-                  hasQuestions
-                      ? 'Start ${questions.length}-question practice'
-                      : 'Browse mock tests',
-                ),
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: AppColors.primary,
-                  foregroundColor: Colors.white,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  elevation: 0,
-                ),
-              ),
-            ),
-            const SizedBox(height: 24),
-
-            // --- NCERT SUMMARY SECTION ---
-            Text(
-              'NCERT Summary',
-              style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                fontWeight: FontWeight.bold,
-                color: AdaptiveColors.textPrimary(context),
-              ),
-            ),
-            const SizedBox(height: 12),
-            Container(
-              padding: const EdgeInsets.all(20),
-              decoration: BoxDecoration(
-                color: AdaptiveColors.warning(context).withValues(alpha: 0.08),
-                borderRadius: BorderRadius.circular(16),
-                border: Border.all(
-                  color: AdaptiveColors.warning(
-                    context,
-                  ).withValues(alpha: 0.22),
-                ),
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    resolvedTopic.summary ??
-                        'Review the core concepts from the NCERT textbook to prepare for your test.',
-                    style: TextStyle(
-                      fontSize: 15,
-                      height: 1.6,
                       color: AdaptiveColors.textPrimary(context),
                     ),
                   ),
-                  const SizedBox(height: 16),
-                  TextButton.icon(
-                    onPressed: () => _showFullSummary(context, topic!),
-                    icon: const Icon(Icons.menu_book, size: 18),
-                    label: const Text('Read Full Revision Notes'),
-                    style: TextButton.styleFrom(
-                      foregroundColor: AdaptiveColors.warning(context),
+                if (keyPoints.isNotEmpty) const SizedBox(height: 16),
+                if (keyPoints.isNotEmpty)
+                  ...keyPoints.map((point) {
+                    return Padding(
+                      padding: const EdgeInsets.only(bottom: 12),
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Container(
+                            margin: const EdgeInsets.only(top: 2),
+                            padding: const EdgeInsets.all(4),
+                            decoration: const BoxDecoration(
+                              color: AppColors.primary,
+                              shape: BoxShape.circle,
+                            ),
+                            child: const Icon(Icons.check, size: 10, color: Colors.white),
+                          ),
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: Text(
+                              point,
+                              style: TextStyle(
+                                fontSize: 14,
+                                color: AdaptiveColors.textPrimary(context),
+                                height: 1.4,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    );
+                  }),
+
+                if (questions.isNotEmpty) ...[
+                  const SizedBox(height: 32),
+                  Text(
+                    'Question Breakdown',
+                    style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                      fontWeight: FontWeight.bold,
+                      color: AdaptiveColors.textPrimary(context),
                     ),
                   ),
+                  const SizedBox(height: 12),
+                  _buildDifficultyBreakdown(context, questions),
                 ],
-              ),
-            ),
-            const SizedBox(height: 16),
-            if (ncertEntry != null)
-              _buildNcertReaderCard(context, ncertEntry, chapter!),
-            const SizedBox(height: 32),
 
-            // --- KEY REVISION POINTS ---
-            Text(
-              'Quick Revision Points',
-              style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                fontWeight: FontWeight.bold,
-                color: AdaptiveColors.textPrimary(context),
-              ),
-            ),
-            const SizedBox(height: 16),
-            ...(resolvedTopic.keyPoints ?? _getDefaultKeyPoints(topic)).map((
-              point,
-            ) {
-              return Padding(
-                padding: const EdgeInsets.only(bottom: 12),
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Container(
-                      margin: const EdgeInsets.only(top: 2),
-                      padding: const EdgeInsets.all(4),
-                      decoration: const BoxDecoration(
-                        color: AppColors.primary,
-                        shape: BoxShape.circle,
-                      ),
-                      child: const Icon(
-                        Icons.check,
-                        size: 10,
-                        color: Colors.white,
-                      ),
-                    ),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: Text(
-                        point,
-                        style: TextStyle(
-                          fontSize: 14,
-                          color: AdaptiveColors.textPrimary(context),
-                          height: 1.4,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              );
-            }),
-
-            const SizedBox(height: 32),
-            // === DIFFICULTY BREAKDOWN ===
-            Text(
-              'Question Breakdown',
-              style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                fontWeight: FontWeight.bold,
-                color: AdaptiveColors.textPrimary(context),
-              ),
-            ),
-            const SizedBox(height: 12),
-            _buildDifficultyBreakdown(context, questions),
-
-            const SizedBox(height: 32),
-            // === PROGRESS SECTION ===
-            Text(
-              'Topic Progress',
-              style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                fontWeight: FontWeight.bold,
-                color: AdaptiveColors.textPrimary(context),
-              ),
-            ),
-            const SizedBox(height: 12),
-            if (hasProgress) ...[
-              ClipRRect(
-                borderRadius: BorderRadius.circular(10),
-                child: LinearProgressIndicator(
-                  value: (accuracy / 100).clamp(0.0, 1.0),
-                  minHeight: 8,
-                  backgroundColor: AppColors.primary.withValues(alpha: 0.1),
-                  valueColor: AlwaysStoppedAnimation(
-                    accuracy >= 70 ? AppColors.success : AppColors.primary,
+                const SizedBox(height: 32),
+                // === PROGRESS SECTION ===
+                Text(
+                  'Topic Progress',
+                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.bold,
+                    color: AdaptiveColors.textPrimary(context),
                   ),
                 ),
-              ),
-              const SizedBox(height: 10),
-            ],
-            Text(
-              isCompleted
-                  ? 'Mastery achieved.'
-                  : !hasQuestions
-                  ? 'No topic-specific questions are available yet. Try a test series to keep practicing.'
-                  : hasProgress
-                  ? 'Aim for 70%+ accuracy to master this topic.'
-                  : 'Your progress will appear after your first practice session.',
-              style: TextStyle(
-                color: AdaptiveColors.textSecondary(context),
-                fontSize: 13,
-              ),
-            ),
-            const SizedBox(height: 16),
-            SizedBox(
-              width: double.infinity,
-              height: 56,
-              child: OutlinedButton.icon(
-                onPressed: () => _openAiTutor(context, topic!),
-                icon: const Icon(Icons.auto_awesome),
-                label: const Text('ASK AI TUTOR ABOUT THIS'),
-                style: OutlinedButton.styleFrom(
-                  foregroundColor: AppColors.primary,
-                  side: const BorderSide(color: AppColors.primary),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(16),
+                const SizedBox(height: 12),
+                if (hasProgress) ...[
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(10),
+                    child: LinearProgressIndicator(
+                      value: (accuracy / 100).clamp(0.0, 1.0),
+                      minHeight: 8,
+                      backgroundColor: AppColors.primary.withValues(alpha: 0.1),
+                      valueColor: AlwaysStoppedAnimation(
+                        accuracy >= 70 ? AppColors.success : AppColors.primary,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+                ],
+                Text(
+                  isCompleted
+                      ? 'Mastery achieved.'
+                      : !hasQuestions
+                      ? 'No topic-specific questions are available yet. Try a test series to keep practicing.'
+                      : hasProgress
+                      ? 'Aim for 70%+ accuracy to master this topic.'
+                      : 'Your progress will appear after your first practice session.',
+                  style: TextStyle(color: AdaptiveColors.textSecondary(context), fontSize: 13),
+                ),
+                const SizedBox(height: 16),
+                SizedBox(
+                  width: double.infinity,
+                  height: 56,
+                  child: OutlinedButton.icon(
+                    onPressed: () => _openAiTutor(context, topic!),
+                    icon: const Icon(Icons.auto_awesome),
+                    label: const Text('ASK AI TUTOR ABOUT THIS'),
+                    style: OutlinedButton.styleFrom(
+                      foregroundColor: AppColors.primary,
+                      side: const BorderSide(color: AppColors.primary),
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                    ),
                   ),
                 ),
-              ),
+                const SizedBox(height: 40),
+              ],
             ),
-            const SizedBox(height: 40),
-          ],
+          ),
         ),
       ),
     );
@@ -371,7 +358,7 @@ class TopicDetailScreen extends ConsumerWidget {
     required bool hasQuestions,
   }) {
     if (!hasQuestions) {
-      context.push('/test-series');
+      context.go('/tests');
       return;
     }
     context.push(
@@ -388,11 +375,7 @@ class TopicDetailScreen extends ConsumerWidget {
     context.push('/chat?initialMessage=${Uri.encodeComponent(prompt)}');
   }
 
-  Widget _buildNcertReaderCard(
-    BuildContext context,
-    NcertBookEntry entry,
-    Chapter chapter,
-  ) {
+  Widget _buildNcertReaderCard(BuildContext context, NcertBookEntry entry, Chapter chapter) {
     return Material(
       color: AppColors.primary.withValues(alpha: 0.06),
       borderRadius: BorderRadius.circular(16),
@@ -403,9 +386,7 @@ class TopicDetailScreen extends ConsumerWidget {
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(16),
-            border: Border.all(
-              color: AppColors.primary.withValues(alpha: 0.25),
-            ),
+            border: Border.all(color: AppColors.primary.withValues(alpha: 0.25)),
           ),
           child: Row(
             children: [
@@ -415,11 +396,7 @@ class TopicDetailScreen extends ConsumerWidget {
                   color: AppColors.primary.withValues(alpha: 0.12),
                   borderRadius: BorderRadius.circular(12),
                 ),
-                child: const Icon(
-                  Icons.menu_book_outlined,
-                  color: AppColors.primary,
-                  size: 26,
-                ),
+                child: const Icon(Icons.menu_book_outlined, color: AppColors.primary, size: 26),
               ),
               const SizedBox(width: 14),
               Expanded(
@@ -438,10 +415,7 @@ class TopicDetailScreen extends ConsumerWidget {
                     Text(
                       '${entry.subject} • ${entry.classLevel} • '
                       'Chapter ${entry.chapterNumber}',
-                      style: TextStyle(
-                        fontSize: 12,
-                        color: AdaptiveColors.textSecondary(context),
-                      ),
+                      style: TextStyle(fontSize: 12, color: AdaptiveColors.textSecondary(context)),
                     ),
                     const SizedBox(height: 3),
                     Text(
@@ -454,11 +428,7 @@ class TopicDetailScreen extends ConsumerWidget {
                   ],
                 ),
               ),
-              const Icon(
-                Icons.arrow_forward_ios,
-                size: 16,
-                color: AppColors.primary,
-              ),
+              const Icon(Icons.arrow_forward_ios, size: 16, color: AppColors.primary),
             ],
           ),
         ),
@@ -466,11 +436,7 @@ class TopicDetailScreen extends ConsumerWidget {
     );
   }
 
-  void _openNcertPdf(
-    BuildContext context,
-    NcertBookEntry entry,
-    Chapter chapter,
-  ) {
+  void _openNcertPdf(BuildContext context, NcertBookEntry entry, Chapter chapter) {
     context.push('/pdf?entryId=${Uri.encodeComponent(entry.assetPath)}');
   }
 
@@ -510,17 +476,14 @@ class TopicDetailScreen extends ConsumerWidget {
                     style: TextStyle(
                       fontSize: 24,
                       fontWeight: FontWeight.bold,
-                      color: AdaptiveColors.textPrimary(context),
+                      color: Colors.white,
                     ),
                   ),
                 ),
               ],
             ),
             const SizedBox(height: 8),
-            Text(
-              topic.name,
-              style: TextStyle(color: AdaptiveColors.textSecondary(context)),
-            ),
+            Text(topic.name, style: TextStyle(color: AdaptiveColors.textSecondary(context))),
             const Divider(height: 40),
             Expanded(
               child: SingleChildScrollView(
@@ -537,7 +500,7 @@ class TopicDetailScreen extends ConsumerWidget {
                     ),
                     const SizedBox(height: 12),
                     Text(
-                      topic.summary ?? 'No summary available.',
+                      topic.summary ?? '',
                       style: TextStyle(
                         fontSize: 16,
                         height: 1.8,
@@ -554,7 +517,7 @@ class TopicDetailScreen extends ConsumerWidget {
                       ),
                     ),
                     const SizedBox(height: 16),
-                    ...(topic.keyPoints ?? _getDefaultKeyPoints(topic)).map(
+                    ...(topic.keyPoints ?? const <String>[]).map(
                       (point) => Padding(
                         padding: const EdgeInsets.only(bottom: 12),
                         child: Row(
@@ -588,24 +551,16 @@ class TopicDetailScreen extends ConsumerWidget {
                       decoration: BoxDecoration(
                         color: AppColors.primary.withValues(alpha: 0.05),
                         borderRadius: BorderRadius.circular(16),
-                        border: Border.all(
-                          color: AppColors.primary.withValues(alpha: 0.1),
-                        ),
+                        border: Border.all(color: AppColors.primary.withValues(alpha: 0.1)),
                       ),
                       child: const Column(
                         children: [
-                          Icon(
-                            Icons.lightbulb_outline,
-                            color: AppColors.primary,
-                          ),
+                          Icon(Icons.lightbulb_outline, color: AppColors.primary),
                           SizedBox(height: 12),
                           Text(
                             'NCERT Tip: Many questions from this topic in previous years have focused on the definitions and examples provided in the textbook.',
                             textAlign: TextAlign.center,
-                            style: TextStyle(
-                              fontSize: 13,
-                              fontStyle: FontStyle.italic,
-                            ),
+                            style: TextStyle(fontSize: 13, fontStyle: FontStyle.italic),
                           ),
                         ],
                       ),
@@ -620,19 +575,7 @@ class TopicDetailScreen extends ConsumerWidget {
     );
   }
 
-  List<String> _getDefaultKeyPoints(Topic topic) {
-    return [
-      'Core principles and definitions of ${topic.name}',
-      'Key mechanisms and processes involved',
-      'Important formulas and relationships',
-      'Common applications and examples',
-    ];
-  }
-
-  Widget _buildDifficultyBreakdown(
-    BuildContext context,
-    List<Question> questions,
-  ) {
+  Widget _buildDifficultyBreakdown(BuildContext context, List<Question> questions) {
     if (questions.isEmpty) {
       return const Center(
         child: Padding(
@@ -673,8 +616,7 @@ class TopicDetailScreen extends ConsumerWidget {
                     PieChartSectionData(
                       color: AdaptiveColors.warning(context),
                       value: mediumCount.toDouble(),
-                      title:
-                          '${(mediumCount / questions.length * 100).toInt()}%',
+                      title: '${(mediumCount / questions.length * 100).toInt()}%',
                       radius: 40,
                       titleStyle: const TextStyle(
                         fontSize: 10,
@@ -735,11 +677,7 @@ class _DifficultyLegend extends StatelessWidget {
   final int count;
   final Color color;
 
-  const _DifficultyLegend({
-    required this.label,
-    required this.count,
-    required this.color,
-  });
+  const _DifficultyLegend({required this.label, required this.count, required this.color});
 
   @override
   Widget build(BuildContext context) {
@@ -753,10 +691,7 @@ class _DifficultyLegend extends StatelessWidget {
         const SizedBox(width: 8),
         Text(
           '$label ($count)',
-          style: TextStyle(
-            color: AdaptiveColors.textPrimary(context),
-            fontSize: 12,
-          ),
+          style: TextStyle(color: AdaptiveColors.textPrimary(context), fontSize: 12),
         ),
       ],
     );
@@ -767,11 +702,13 @@ class _InfoPill extends StatelessWidget {
   final String label;
   final String value;
   final Color color;
+  final bool inverse;
 
   const _InfoPill({
     required this.label,
     required this.value,
     required this.color,
+    this.inverse = false,
   });
 
   @override
@@ -779,19 +716,16 @@ class _InfoPill extends StatelessWidget {
     return Expanded(
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-        decoration: BoxDecoration(
-          color: color,
-          borderRadius: BorderRadius.circular(12),
-        ),
+        decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(12)),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
               label,
               style: TextStyle(
-                color: AdaptiveColors.textPrimary(
-                  context,
-                ).withValues(alpha: 0.7),
+                color: inverse
+                    ? Colors.white.withValues(alpha: 0.78)
+                    : AdaptiveColors.textPrimary(context).withValues(alpha: 0.7),
                 fontSize: 10,
               ),
             ),
@@ -799,7 +733,7 @@ class _InfoPill extends StatelessWidget {
             Text(
               value,
               style: TextStyle(
-                color: AdaptiveColors.textPrimary(context),
+                color: inverse ? Colors.white : AdaptiveColors.textPrimary(context),
                 fontWeight: FontWeight.bold,
                 fontSize: 14,
               ),
