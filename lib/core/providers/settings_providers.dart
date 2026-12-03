@@ -10,25 +10,21 @@ import 'content_providers.dart';
 import 'user_providers.dart';
 
 // ============= USER PREFERENCES =============
-final userPreferencesProvider =
-    StateNotifierProvider<UserPreferencesNotifier, UserPreferences>((ref) {
-      return UserPreferencesNotifier(ref.watch(databaseProvider), ref);
-    });
+final userPreferencesProvider = StateNotifierProvider<UserPreferencesNotifier, UserPreferences>((
+  ref,
+) {
+  return UserPreferencesNotifier(ref.watch(databaseProvider), ref);
+});
 
 final studyPlanTopicsProvider = Provider<List<Topic>>((ref) {
   final weak = ref.watch(weakTopicsProvider);
   final prefs = ref.watch(userPreferencesProvider);
   final subjects = ref.watch(subjectsProvider);
-  return UserPreferences.filterTopicsByBatch(
-    weak,
-    batch: prefs.batch,
-    subjects: subjects,
-  );
+  return UserPreferences.filterTopicsByBatch(weak, batch: prefs.batch, subjects: subjects);
 });
 
 class UserPreferencesNotifier extends StateNotifier<UserPreferences> {
-  UserPreferencesNotifier(this._db, this._ref)
-    : super(const UserPreferences()) {
+  UserPreferencesNotifier(this._db, this._ref) : super(const UserPreferences()) {
     _load();
   }
 
@@ -81,8 +77,7 @@ class UserPreferencesNotifier extends StateNotifier<UserPreferences> {
       state = state.copyWith(
         batch: batch ?? state.batch,
         targetYear: targetYear ?? state.targetYear,
-        dailyCommitmentMinutes:
-            dailyCommitmentMinutes ?? state.dailyCommitmentMinutes,
+        dailyCommitmentMinutes: dailyCommitmentMinutes ?? state.dailyCommitmentMinutes,
         isOnboarded: true,
       );
     } catch (e) {
@@ -102,9 +97,7 @@ class ThemeNotifier extends StateNotifier<ThemeMode> {
     try {
       final prefs = await SharedPreferences.getInstance();
       final themeIndex = prefs.getInt(_themeKey);
-      if (themeIndex != null &&
-          themeIndex >= 0 &&
-          themeIndex < ThemeMode.values.length) {
+      if (themeIndex != null && themeIndex >= 0 && themeIndex < ThemeMode.values.length) {
         state = ThemeMode.values[themeIndex];
       }
     } catch (e) {
