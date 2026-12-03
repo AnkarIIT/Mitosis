@@ -1,0 +1,54 @@
+# NEET Mitos - Golden Evaluation Set
+# 
+# Format: question | expected_mode | expected_keywords | source_page_hint
+# Modes: source, applied, general
+# 
+# Run with: dart run tool/eval.dart
+
+# ==========================================
+# SOURCE MODE QUESTIONS (10)
+# Answers should come directly from NCERT PDFs with citations
+# ==========================================
+
+What is the Calvin cycle?|source|Calvin cycle, carbon fixation, stroma|NCERT Bio Ch 13 p.224
+How many ATP and NADPH are required for one turn of Calvin cycle?|source|3 ATP, 2 NADPH, carbon fixation|NCERT Bio Ch 13 p.225
+What is the Krebs cycle?|source|Krebs cycle, citric acid cycle, mitochondrial matrix|NCERT Bio Ch 14 p.234
+Where does glycolysis occur in the cell?|source|glycolysis, cytoplasm, glucose|NCERT Bio Ch 14 p.228
+What is the role of NADP+ in photosynthesis?|source|NADP+, electron acceptor, NADPH|NCERT Bio Ch 13 p.220
+Define photosynthesis.|source|photosynthesis, light energy, chemical energy, chloroplasts|NCERT Bio Ch 13 p.218
+What are the stages of cellular respiration?|source|glycolysis, Krebs cycle, electron transport chain|NCERT Bio Ch 14 p.226
+What is the difference between mitosis and meiosis?|source|mitosis, meiosis, somatic cells, gametes|NCERT Bio Ch 10 p.162
+State the Hardy-Weinberg principle.|source|Hardy-Weinberg, allele frequency, genetic equilibrium|NCERT Bio Ch 7 p.118
+What is the function of ATP synthase?|source|ATP synthase, proton gradient, ATP synthesis|NCERT Bio Ch 14 p.238
+
+# ==========================================
+# APPLIED MODE QUESTIONS (10)
+# "What if" / reasoning questions based on source concepts
+# ==========================================
+
+What if CO2 concentration is doubled? How would Calvin cycle rate change?|applied|CO2, Calvin cycle, rate, Rubisco|NCERT Bio Ch 13
+Suppose a mutation disables ATP synthase. What happens to oxidative phosphorylation?|applied|ATP synthase, proton gradient, oxidative phosphorylation|NCERT Bio Ch 14
+If oxygen is absent, how does cellular respiration change?|applied|anaerobic, fermentation, glycolysis, oxygen|NCERT Bio Ch 14
+What happens if Rubisco binds O2 instead of CO2?|applied|photorespiration, Rubisco, oxygen, Calvin cycle|NCERT Bio Ch 13
+How would increasing temperature affect enzyme activity in Krebs cycle?|applied|temperature, enzyme, Krebs cycle, denaturation|NCERT Bio Ch 14
+If light intensity is reduced by half, what happens to photosynthesis rate?|applied|light intensity, photosynthesis, limiting factor|NCERT Bio Ch 13
+What if a cell has defective mitochondria? How is ATP production affected?|applied|mitochondria, ATP, oxidative phosphorylation, glycolysis|NCERT Bio Ch 14
+How would absence of NADP+ affect the light reactions?|applied|NADP+, light reactions, electron transport, NADPH|NCERT Bio Ch 13
+What if the proton gradient across inner mitochondrial membrane is dissipated?|applied|proton gradient, chemiosmosis, ATP synthase, uncoupler|NCERT Bio Ch 14
+How would a mutation in cytochrome c affect electron transport chain?|applied|cytochrome c, electron transport, apoptosis, ATP|NCERT Bio Ch 14
+
+# ==========================================
+# GENERAL MODE QUESTIONS (10)
+# Not in uploaded sources - should say "not in sources" then give general answer
+# ==========================================
+
+What is the structure of DNA?|general|DNA, double helix, Watson, Crick|Not in NCERT Ch 13-14
+Who discovered penicillin?|general|penicillin, Fleming, antibiotic|Not in NCERT Ch 13-14
+What is the capital of France?|general|Paris, France, capital|Not in NCERT Ch 13-14
+Explain the theory of relativity.|general|Einstein, relativity, spacetime|Not in NCERT Ch 13-14
+What is the boiling point of water at 1 atm?|general|100°C, boiling point, water|Not in NCERT Ch 13-14
+Who wrote the Indian Constitution?|general|Ambedkar, Constitution, drafting committee|Not in NCERT Ch 13-14
+What is the speed of light?|general|3×10⁸ m/s, speed of light, vacuum|Not in NCERT Ch 13-14
+Define quantum entanglement.|general|quantum, entanglement, superposition|Not in NCERT Ch 13-14
+What is the Pythagorean theorem?|general|a²+b²=c², right triangle, Pythagoras|Not in NCERT Ch 13-14
+Who is the current Prime Minister of India?|general|Prime Minister, India, current|Not in NCERT Ch 13-14
