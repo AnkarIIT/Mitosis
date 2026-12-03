@@ -14,10 +14,8 @@ class DppSets extends Table {
   IntColumn get unattemptedCount => integer().withDefault(const Constant(0))();
   IntColumn get timeSpentSeconds => integer().withDefault(const Constant(0))();
   BoolColumn get isCompleted => boolean().withDefault(const Constant(false))();
-  DateTimeColumn get createdAt =>
-      dateTime().nullable().clientDefault(() => DateTime.now())();
-  DateTimeColumn get updatedAt =>
-      dateTime().nullable().clientDefault(() => DateTime.now())();
+  DateTimeColumn get createdAt => dateTime().nullable().clientDefault(() => DateTime.now())();
+  DateTimeColumn get updatedAt => dateTime().nullable().clientDefault(() => DateTime.now())();
 }
 
 class DppQuestions extends Table {
@@ -35,6 +33,5 @@ class DppQuestions extends Table {
   TextColumn get correctAnswer => text()();
   TextColumn get explanation => text().nullable()();
   IntColumn get year => integer().nullable()();
-  TextColumn get source =>
-      text().withDefault(const Constant('dpp'))(); // 'pyq' | 'dpp' | 'seeded'
+  TextColumn get source => text().withDefault(const Constant('dpp'))(); // 'pyq' | 'dpp' | 'seeded'
 }
