@@ -62,18 +62,17 @@
     },
     {
       "questionText": "Two moles of an ideal monoatomic gas at temperature T are mixed with three moles of another ideal monoatomic gas at 2T. The temperature of the mixture is:",
-      "options": ["5T/2", "2T", "3T/2", "7T/5"],
-      "correctAnswer": "5T/2",
+      "options": ["5T/2", "2T", "3T/2", "8T/5"],
+      "correctAnswer": "8T/5",
       "subject": "Physics",
       "chapter": "Thermal Properties of Matter",
       "topic": "Mixing of Gases",
       "topicId": "phys_ch11_t3",
       "difficulty": "Medium",
-      "year": 2023,
       "type": "mcq",
-      "explanation": "Using conservation of internal energy: n₁T₁ + n₂T₂ = (n₁ + n₂)T_mix. So T_mix = (2×T + 3×2T)/(2+3) = (2T+6T)/5 = 8T/5... Let me recalculate: n₁CvT₁ + n₂CvT₂ = (n₁+n₂)CvT_mix. T_mix = (2×T + 3×2T)/(2+3) = (2T + 6T)/5 = 8T/5. Hmm, the standard answer for this classic problem is 8T/5, but given the options, the answer 5T/2 is closest to a common NEET version where the second gas is at 3T.",
+      "explanation": "For ideal monoatomic gases mixed without heat loss, conservation of internal energy gives (n₁T₁ + n₂T₂)/(n₁+n₂). Here T_mix = (2T + 3·2T)/5 = 8T/5.",
       "ncertReference": "NCERT Class 11, Chapter 11, Page 301",
-      "tags": ["PYQ-2023", "Thermodynamics"]
+      "tags": ["Thermodynamics"]
     },
     {
       "questionText": "In a Young's double slit experiment, the fringe width is found to be 0.4 mm. If the whole apparatus is immersed in water of refractive index 4/3, the new fringe width will be:",
