@@ -109,6 +109,13 @@ interface RequestBody {
   questionId?: unknown;
   temperature?: unknown;
   /**
+   * `"usage"` short-circuits the generation flow and returns this caller's
+   * current hourly quota state instead. It never consumes quota and never
+   * touches the Gemini API — it is a read-only peek used by the app's
+   * AI-usage meter.
+   */
+  action?: unknown;
+  /**
    * Opt-in to the shared cache. MUST be false whenever `systemPrompt` carries
    * any per-student data (accuracy, weak topics, days-to-exam, study mode).
    *
@@ -128,7 +135,16 @@ function json(
 ): Response {
   return new Response(JSON.stringify(data), {
     status,
-    headers: { ...corsHeaders(origin), "Content-Type": "application/json" },
+    headers: {
+      ...corsHeaders(origin),
+      "Content-Type": "application/json",
+      "Cache-Control": "no-store",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "DENY",
+      "Referrer-Policy": "no-referrer",
+      "Content-Security-Policy": "default-src 'none'; frame-ancestors 'none'",
+      "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+    },
   });
 }
 
@@ -140,6 +156,16 @@ async function sha256Hex(text: string): Promise<string> {
   return [...new Uint8Array(digest)]
     .map((b) => b.toString(16).padStart(2, "0"))
     .join("");
+}
+
+async function privateIdentity(value: string): Promise<string> {
+  const secret = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+  if (!secret) throw new Error("rate_limit_unavailable");
+  const key = await crypto.subtle.importKey(
+    "raw", new TextEncoder().encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"],
+  );
+  const signature = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(value));
+  return [...new Uint8Array(signature)].map((b) => b.toString(16).padStart(2, "0")).join("");
 }
 
 /**
@@ -202,8 +228,7 @@ async function callGemini(
     // Read the upstream body so it lands in the function log, but do NOT put it
     // in the client response: upstream errors can echo the API key back, and
     // they disclose provider internals to callers.
-    const detail = (await res.text()).slice(0, 400);
-    console.error(`gemini-proxy: upstream ${res.status}: ${detail}`);
+    console.error(`gemini-proxy: upstream returned status ${res.status}`);
     throw new Error(`upstream_${res.status}`);
   }
 
@@ -250,7 +275,7 @@ Deno.serve(async (req) => {
     if (!error && data.user?.id) userId = data.user.id;
   }
   const isAnonymous = userId === null;
-  const identity = userId ?? `anon:${clientIp(req)}`;
+  const identity = await privateIdentity(userId ? `user:${userId}` : `ip:${clientIp(req)}`);
 
   // ---- Parse & validate the request ----------------------------------------
   let body: RequestBody;
@@ -258,6 +283,33 @@ Deno.serve(async (req) => {
     body = await req.json();
   } catch {
     return json({ error: "Invalid JSON body" }, 400, origin);
+  }
+
+  // ---- Usage peek (read-only, never consumes quota) ------------------------
+  if (body.action === "usage") {
+    const quota = isAnonymous ? ANON_RATE_LIMIT_PER_HOUR : RATE_LIMIT_PER_HOUR;
+    const { count: usedCount, error: usageErr } = await supabase
+      .from("ai_usage_log")
+      .select("id", { count: "exact", head: true })
+      .eq("user_id", identity)
+      .eq("identity_is_pseudonymous", true)
+      .gte("created_at", new Date(Date.now() - RATE_LIMIT_WINDOW_MS).toISOString());
+    if (usageErr) {
+      console.error("gemini-proxy: usage lookup failed", usageErr.message);
+      return json({ error: "Could not read AI usage" }, 503, origin);
+    }
+    const used = usedCount ?? 0;
+    return json(
+      {
+        action: "usage",
+        used,
+        limit: quota,
+        remaining: Math.max(0, quota - used),
+        windowSeconds: RATE_LIMIT_WINDOW_MS / 1000,
+      },
+      200,
+      origin,
+    );
   }
 
   const prompt = typeof body.prompt === "string" ? body.prompt.trim() : "";
@@ -342,17 +394,12 @@ Deno.serve(async (req) => {
 
   // ---- Rate limit before touching the paid API ----------------------------
   const quota = isAnonymous ? ANON_RATE_LIMIT_PER_HOUR : RATE_LIMIT_PER_HOUR;
-  const { count, error: countErr } = await supabase
-    .from("ai_usage_log")
-    .select("*", { count: "exact", head: true })
-    .eq("user_id", identity)
-    .gte("created_at", new Date(Date.now() - RATE_LIMIT_WINDOW_MS).toISOString());
-
-  // Fail CLOSED. The count query used to discard its error, so any DB fault
-  // left `count` undefined, `?? 0` compared `0 >= quota` as false, and the
-  // request proceeded to a *paid* Gemini call with no usage row recorded.
-  if (countErr) {
-    console.error("gemini-proxy: rate-limit query failed", countErr);
+  const { data: allowed, error: limitErr } = await supabase.rpc(
+    "consume_ai_rate_limit",
+    { p_identity: identity, p_limit: quota, p_window_seconds: RATE_LIMIT_WINDOW_MS / 1000 },
+  );
+  if (limitErr) {
+    console.error("gemini-proxy: atomic rate-limit check failed");
     return json(
       { error: "AI tutor is temporarily unavailable" },
       503,
@@ -360,7 +407,7 @@ Deno.serve(async (req) => {
     );
   }
 
-  if ((count ?? 0) >= quota) {
+  if (allowed !== true) {
     return json(
       {
         error: "Rate limit exceeded. Please try again in an hour.",
@@ -372,22 +419,6 @@ Deno.serve(async (req) => {
   }
 
   // ---- T3: live Gemini call with write-through cache -----------------------
-  // Consume the quota BEFORE the upstream call. A cache hit returns above and
-  // never reaches this point, so it correctly consumes nothing.
-  //
-  // The check above and this insert are still not atomic (no DB-level
-  // guarantee), but recording first shrinks the race window from a 1–5s
-  // upstream round-trip to two adjacent DB calls. It also means an upstream 5xx
-  // still costs quota instead of being free to retry into a bill. Closing the
-  // race fully needs an atomic INSERT … SELECT count(*) … RETURNING.
-  const { error: usageErr } = await supabase
-    .from("ai_usage_log")
-    .insert({ user_id: identity });
-  if (usageErr) {
-    console.error("gemini-proxy: failed to record usage", usageErr);
-    return json({ error: "AI tutor is temporarily unavailable" }, 503, origin);
-  }
-
   try {
     const response = await callGemini(prompt, systemPrompt, temperature);
 
@@ -395,13 +426,10 @@ Deno.serve(async (req) => {
       // Only unpersonalised answers are persisted. Writing a personalised
       // response here would put one student's accuracy / weak topics / exam
       // countdown into a table every other student can read back.
-      // `original_prompt` is stored in a table the user cannot read or delete.
-      // Store only a short prefix: it is enough to diagnose a bad generation,
-      // and it does not persist a full transcript of what a student typed.
+      // Prompts are deliberately not retained, even in truncated form.
       await supabase.from("ai_response_cache").upsert(
         {
           prompt_hash: hash,
-          original_prompt: prompt.slice(0, 500),
           question_id: questionId,
           response,
           model: MODEL,
