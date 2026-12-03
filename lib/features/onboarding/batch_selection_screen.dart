@@ -7,8 +7,7 @@ class BatchSelectionScreen extends ConsumerStatefulWidget {
   const BatchSelectionScreen({super.key});
 
   @override
-  ConsumerState<BatchSelectionScreen> createState() =>
-      _BatchSelectionScreenState();
+  ConsumerState<BatchSelectionScreen> createState() => _BatchSelectionScreenState();
 }
 
 class _BatchSelectionScreenState extends ConsumerState<BatchSelectionScreen> {
@@ -49,10 +48,7 @@ class _BatchSelectionScreenState extends ConsumerState<BatchSelectionScreen> {
             const SizedBox(height: 32),
             _buildDailyGoalSlider(),
             const SizedBox(height: 48),
-            ElevatedButton(
-              onPressed: _continue,
-              child: const Text('Continue to Goal Setting'),
-            ),
+            ElevatedButton(onPressed: _continue, child: const Text('Continue to Goal Setting')),
           ],
         ),
       ),
@@ -62,15 +58,9 @@ class _BatchSelectionScreenState extends ConsumerState<BatchSelectionScreen> {
   Widget _buildBatchDropdown() {
     return DropdownButtonFormField<BatchType>(
       initialValue: _selectedBatch,
-      decoration: const InputDecoration(
-        labelText: 'Batch Type',
-        border: OutlineInputBorder(),
-      ),
+      decoration: const InputDecoration(labelText: 'Batch Type', border: OutlineInputBorder()),
       items: BatchType.values.map((BatchType type) {
-        return DropdownMenuItem<BatchType>(
-          value: type,
-          child: Text(_batchTypeLabel(type)),
-        );
+        return DropdownMenuItem<BatchType>(value: type, child: Text(_batchTypeLabel(type)));
       }).toList(),
       onChanged: (BatchType? value) {
         if (value != null) {
@@ -100,15 +90,9 @@ class _BatchSelectionScreenState extends ConsumerState<BatchSelectionScreen> {
   Widget _buildStudyModeDropdown() {
     return DropdownButtonFormField<StudyMode>(
       initialValue: _selectedMode,
-      decoration: const InputDecoration(
-        labelText: 'Study Mode',
-        border: OutlineInputBorder(),
-      ),
+      decoration: const InputDecoration(labelText: 'Study Mode', border: OutlineInputBorder()),
       items: StudyMode.values.map((StudyMode mode) {
-        return DropdownMenuItem<StudyMode>(
-          value: mode,
-          child: Text(_studyModeLabel(mode)),
-        );
+        return DropdownMenuItem<StudyMode>(value: mode, child: Text(_studyModeLabel(mode)));
       }).toList(),
       onChanged: (StudyMode? value) {
         if (value != null) {
@@ -147,10 +131,7 @@ class _BatchSelectionScreenState extends ConsumerState<BatchSelectionScreen> {
             setState(() => _dailyGoalHours = value.round());
           },
         ),
-        Text(
-          '$_dailyGoalHours hours per day',
-          style: const TextStyle(fontSize: 16),
-        ),
+        Text('$_dailyGoalHours hours per day', style: const TextStyle(fontSize: 16)),
       ],
     );
   }
@@ -201,10 +182,7 @@ class _GoalSettingScreenState extends ConsumerState<GoalSettingScreen> {
             ),
             Text('$_targetScore / 720', style: const TextStyle(fontSize: 16)),
             const SizedBox(height: 32),
-            const Text(
-              'Target Goal',
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.w500),
-            ),
+            const Text('Target Goal', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w500)),
             Row(
               children: [
                 Expanded(
@@ -234,13 +212,9 @@ class _GoalSettingScreenState extends ConsumerState<GoalSettingScreen> {
                 final batch = ref.watch(batchServiceProvider);
                 if (batch != null) {
                   final updatedBatch = batch.copyWith(
-                    studyMode: _aimingForMedical
-                        ? StudyMode.coachingStudent
-                        : StudyMode.selfStudy,
+                    studyMode: _aimingForMedical ? StudyMode.coachingStudent : StudyMode.selfStudy,
                   );
-                  ref
-                      .read(batchServiceProvider.notifier)
-                      .saveBatch(updatedBatch);
+                  ref.read(batchServiceProvider.notifier).saveBatch(updatedBatch);
                 }
                 if (!mounted) return;
                 Navigator.of(context).pop();
@@ -259,11 +233,7 @@ class _GoalChip extends StatefulWidget {
   final bool isSelected;
   final ValueChanged<bool> onSelected;
 
-  const _GoalChip({
-    required this.label,
-    required this.isSelected,
-    required this.onSelected,
-  });
+  const _GoalChip({required this.label, required this.isSelected, required this.onSelected});
 
   @override
   State<_GoalChip> createState() => _GoalChipState();
