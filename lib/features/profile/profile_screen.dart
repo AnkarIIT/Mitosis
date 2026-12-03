@@ -74,9 +74,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
     final bestMockScore = (mockStats['highestScore'] as int?) ?? 0;
     // Progress is marks-over-marks, not accuracy-over-marks: both sides of
     // the ratio are NEET marks (0–720) so the bar actually means something.
-    final progress = _targetScore == 0
-        ? 0.0
-        : (bestMockScore / _targetScore).clamp(0.0, 1.0);
+    final progress = _targetScore == 0 ? 0.0 : (bestMockScore / _targetScore).clamp(0.0, 1.0);
 
     return Scaffold(
       backgroundColor: AdaptiveColors.background(context),
@@ -87,12 +85,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
           children: [
             _buildProfileHeader(authState),
             const SizedBox(height: 32),
-            _buildTargetScoreCard(
-              currentAccuracy,
-              progress,
-              bestMockScore,
-              hasMock,
-            ),
+            _buildTargetScoreCard(currentAccuracy, progress, bestMockScore, hasMock),
             const SizedBox(height: 24),
             _buildAchievementSection(stats),
             const SizedBox(height: 24),
@@ -118,14 +111,8 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
               title: const Text('Logout'),
               content: const Text('Are you sure you want to logout?'),
               actions: [
-                TextButton(
-                  onPressed: () => context.pop(false),
-                  child: const Text('CANCEL'),
-                ),
-                TextButton(
-                  onPressed: () => context.pop(true),
-                  child: const Text('LOGOUT'),
-                ),
+                TextButton(onPressed: () => context.pop(false), child: const Text('CANCEL')),
+                TextButton(onPressed: () => context.pop(true), child: const Text('LOGOUT')),
               ],
             ),
           );
@@ -138,9 +125,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
         label: const Text('Logout'),
         style: OutlinedButton.styleFrom(
           foregroundColor: AdaptiveColors.error(context),
-          side: BorderSide(
-            color: AdaptiveColors.error(context).withValues(alpha: 0.35),
-          ),
+          side: BorderSide(color: AdaptiveColors.error(context).withValues(alpha: 0.35)),
           padding: const EdgeInsets.symmetric(vertical: 14),
         ),
       ),
@@ -174,10 +159,9 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
         const SizedBox(height: 16),
         Text(
           displayName,
-          style: Theme.of(context).textTheme.titleLarge?.copyWith(
-            fontSize: 22,
-            fontWeight: FontWeight.w700,
-          ),
+          style: Theme.of(
+            context,
+          ).textTheme.titleLarge?.copyWith(fontSize: 22, fontWeight: FontWeight.w700),
         ),
         Text(
           auth.user?.email ?? 'Complete your profile to sync data',
@@ -213,10 +197,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                     children: [
                       Text(
                         'NEET Target Score',
-                        style: TextStyle(
-                          fontWeight: FontWeight.bold,
-                          fontSize: 16,
-                        ),
+                        style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
                       ),
                       Text(
                         'Aim high, work hard',
@@ -246,10 +227,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                       autofocus: true,
                       textAlign: TextAlign.center,
                       decoration: const InputDecoration(isDense: true),
-                      style: const TextStyle(
-                        fontSize: 20,
-                        fontWeight: FontWeight.bold,
-                      ),
+                      style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
                     ),
                   ),
               ],
@@ -274,10 +252,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                         hasMock
                             ? 'Best mock: $bestMockScore / $_targetScore marks'
                             : 'Best mock: — / $_targetScore marks',
-                        style: const TextStyle(
-                          fontSize: 12,
-                          fontWeight: FontWeight.w600,
-                        ),
+                        style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
                       ),
                       const SizedBox(height: 2),
                       Text(
@@ -379,10 +354,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
     );
   }
 
-  void _showAllAchievements(
-    BuildContext context,
-    List<Map<String, dynamic>> board,
-  ) {
+  void _showAllAchievements(BuildContext context, List<Map<String, dynamic>> board) {
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
@@ -439,22 +411,14 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
       // label column overflowed at tighter ratios on 360px screens.
       childAspectRatio: 1.2,
       children: [
-        _buildStatCard(
-          'Total Solved',
-          '${stats['totalAttempted']}',
-          Icons.check_circle_outline,
-        ),
+        _buildStatCard('Total Solved', '${stats['totalAttempted']}', Icons.check_circle_outline),
         _buildStatCard(
           'Accuracy',
           '${(stats['accuracy'] as double).toStringAsFixed(1)}%',
           Icons.track_changes,
         ),
         _buildStatCard('Quizzes', '${stats['quizCount']}', Icons.quiz_outlined),
-        _buildStatCard(
-          'Topics Done',
-          '${stats['topicsCompleted']}',
-          Icons.menu_book,
-        ),
+        _buildStatCard('Topics Done', '${stats['topicsCompleted']}', Icons.menu_book),
       ],
     );
   }
@@ -464,9 +428,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
       elevation: 0,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(12),
-        side: BorderSide(
-          color: AdaptiveColors.outline(context).withValues(alpha: 0.5),
-        ),
+        side: BorderSide(color: AdaptiveColors.outline(context).withValues(alpha: 0.5)),
       ),
       child: Padding(
         padding: const EdgeInsets.all(12),
@@ -475,16 +437,10 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
           children: [
             Icon(icon, size: 20, color: AppColors.primary),
             const SizedBox(height: 4),
-            Text(
-              value,
-              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-            ),
+            Text(value, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
             Text(
               label,
-              style: TextStyle(
-                fontSize: 11,
-                color: AdaptiveColors.textSecondary(context),
-              ),
+              style: TextStyle(fontSize: 11, color: AdaptiveColors.textSecondary(context)),
             ),
           ],
         ),
@@ -498,9 +454,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
       color: AdaptiveColors.surface(context),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(16),
-        side: BorderSide(
-          color: AdaptiveColors.outline(context).withValues(alpha: 0.5),
-        ),
+        side: BorderSide(color: AdaptiveColors.outline(context).withValues(alpha: 0.5)),
       ),
       child: ListTile(
         leading: Container(
@@ -509,16 +463,9 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
             color: AppColors.primary.withValues(alpha: 0.1),
             borderRadius: BorderRadius.circular(12),
           ),
-          child: Icon(
-            Icons.settings_rounded,
-            color: AppColors.primary,
-            size: 22,
-          ),
+          child: Icon(Icons.settings_rounded, color: AppColors.primary, size: 22),
         ),
-        title: const Text(
-          'Settings',
-          style: TextStyle(fontWeight: FontWeight.w600),
-        ),
+        title: const Text('Settings', style: TextStyle(fontWeight: FontWeight.w600)),
         subtitle: const Text('Appearance, sync, AI preferences'),
         trailing: Icon(
           Icons.arrow_forward_ios,
@@ -552,9 +499,7 @@ class _GitHubStyleAchievementTile extends StatelessWidget {
       constraints: const BoxConstraints(minWidth: 180, maxWidth: 220),
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: locked
-            ? AdaptiveColors.surface(context)
-            : color.withValues(alpha: 0.08),
+        color: locked ? AdaptiveColors.surface(context) : color.withValues(alpha: 0.08),
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
           color: locked
@@ -568,8 +513,9 @@ class _GitHubStyleAchievementTile extends StatelessWidget {
             width: 44,
             height: 44,
             decoration: BoxDecoration(
-              color: (locked ? AdaptiveColors.outline(context) : color)
-                  .withValues(alpha: locked ? 0.1 : 0.15),
+              color: (locked ? AdaptiveColors.outline(context) : color).withValues(
+                alpha: locked ? 0.1 : 0.15,
+              ),
               borderRadius: BorderRadius.circular(12),
             ),
             child: Icon(
@@ -629,18 +575,12 @@ class _LockedAchievementChip extends StatelessWidget {
       decoration: BoxDecoration(
         color: AdaptiveColors.surface(context),
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(
-          color: AdaptiveColors.outline(context).withValues(alpha: 0.4),
-        ),
+        border: Border.all(color: AdaptiveColors.outline(context).withValues(alpha: 0.4)),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(
-            Icons.lock_outline,
-            size: 14,
-            color: AdaptiveColors.outline(context),
-          ),
+          Icon(Icons.lock_outline, size: 14, color: AdaptiveColors.outline(context)),
           const SizedBox(width: 6),
           Text(
             achievement.title,
