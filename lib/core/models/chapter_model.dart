@@ -152,13 +152,9 @@ class Chapter {
   Lesson? firstLessonToResume([ChapterProgress? progress]) {
     if (lessons.isEmpty) return null;
     if (progress != null) {
-      final resume = lessons
-          .where((l) => l.id == progress.currentLessonId)
-          .firstOrNull;
+      final resume = lessons.where((l) => l.id == progress.currentLessonId).firstOrNull;
       if (resume != null) return resume;
-      final next = lessons
-          .where((l) => !progress.completedLessonIds.contains(l.id))
-          .firstOrNull;
+      final next = lessons.where((l) => !progress.completedLessonIds.contains(l.id)).firstOrNull;
       if (next != null) return next;
     }
     return lessons.first;
@@ -198,9 +194,7 @@ class Chapter {
     learningOutcomes: List<String>.from(map['learningOutcomes'] ?? []),
     estimatedMinutes: map['estimatedMinutes'] as int? ?? 0,
     lessons:
-        (map['lessons'] as List?)
-            ?.map((e) => Lesson.fromMap(e as Map<String, dynamic>))
-            .toList() ??
+        (map['lessons'] as List?)?.map((e) => Lesson.fromMap(e as Map<String, dynamic>)).toList() ??
         [],
     pdfEntryId: map['pdfEntryId']?.toString() ?? '',
     summaryQuiz:
@@ -297,11 +291,8 @@ class ChapterProgress {
     completedLessonIds: Set<String>.from(map['completedLessonIds'] ?? []),
     quickCheckScores: Map<String, int>.from(map['quickCheckScores'] ?? {}),
     summaryQuizScore: map['summaryQuizScore'] as int? ?? -1,
-    startedAt:
-        DateTime.tryParse(map['startedAt']?.toString() ?? '') ?? DateTime.now(),
-    lastAccessedAt:
-        DateTime.tryParse(map['lastAccessedAt']?.toString() ?? '') ??
-        DateTime.now(),
+    startedAt: DateTime.tryParse(map['startedAt']?.toString() ?? '') ?? DateTime.now(),
+    lastAccessedAt: DateTime.tryParse(map['lastAccessedAt']?.toString() ?? '') ?? DateTime.now(),
     completedAt: map['completedAt'] != null
         ? DateTime.tryParse(map['completedAt']?.toString() ?? '')
         : null,
