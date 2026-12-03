@@ -133,10 +133,8 @@ class DppConfig {
     int totalQuestions = 15,
     int durationMinutes = 15,
   }) {
-    final isSpeedDrill =
-        recommendation.primaryAction == LearningActionType.speedDrill;
-    final isRevision =
-        recommendation.primaryAction == LearningActionType.revise;
+    final isSpeedDrill = recommendation.primaryAction == LearningActionType.speedDrill;
+    final isRevision = recommendation.primaryAction == LearningActionType.revise;
     return DppConfig(
       subjects: [recommendation.subject],
       chapterId: recommendation.chapterId,
@@ -168,12 +166,7 @@ class DppConfig {
       includeWeakTopics: includeWeakTopics,
       useChapterWeights: useChapterWeights,
       deduplicateConcepts: deduplicateConcepts,
-      subjectWeights: const {
-        'Physics': 45,
-        'Chemistry': 45,
-        'Botany': 45,
-        'Zoology': 45,
-      },
+      subjectWeights: const {'Physics': 45, 'Chemistry': 45, 'Botany': 45, 'Zoology': 45},
     );
   }
 
@@ -260,11 +253,7 @@ class DppEngine {
        _userId = userId;
 
   /// Cooldown days per difficulty level.
-  static const Map<String, int> _cooldownDays = {
-    'Easy': 1,
-    'Medium': 3,
-    'Hard': 7,
-  };
+  static const Map<String, int> _cooldownDays = {'Easy': 1, 'Medium': 3, 'Hard': 7};
 
   /// Normalizes difficulty string to standard values.
   static String _normalizeDifficulty(String difficulty) {
@@ -298,15 +287,12 @@ class DppEngine {
   bool _matchesRequestedPaper(List<db.DppQuestion> saved, DppConfig config) {
     if (saved.length != config.totalQuestions || saved.isEmpty) return false;
     for (final row in saved) {
-      if (!config.subjects.any((s) => _matchesSubject(row.subject, s)))
-        return false;
+      if (!config.subjects.any((s) => _matchesSubject(row.subject, s))) return false;
       if (config.chapterId != null &&
           config.chapterId!.isNotEmpty &&
           row.chapter != config.chapterId)
         return false;
-      if (config.topicId != null &&
-          config.topicId!.isNotEmpty &&
-          row.topicId != config.topicId)
+      if (config.topicId != null && config.topicId!.isNotEmpty && row.topicId != config.topicId)
         return false;
     }
     return true;
@@ -320,10 +306,7 @@ class DppEngine {
 
   /// Generates a DPP for today. If one already exists for the given config,
   /// returns the existing set (unless [forceRefresh] is true).
-  Future<DppResult> generate(
-    DppConfig config, {
-    bool forceRefresh = false,
-  }) async {
+  Future<DppResult> generate(DppConfig config, {bool forceRefresh = false}) async {
     final primarySubject = config.subjects.first;
     final existing = await _db.getTodayDppSet(primarySubject, userId: _userId);
     if (existing != null && !forceRefresh) {
@@ -379,9 +362,7 @@ class DppEngine {
       chapterId: config.chapterId == null
           ? const Value.absent()
           : Value<String?>(config.chapterId!),
-      topicId: config.topicId == null
-          ? const Value.absent()
-          : Value<String?>(config.topicId!),
+      topicId: config.topicId == null ? const Value.absent() : Value<String?>(config.topicId!),
     );
     late int setId;
     await _db.transaction(() async {
@@ -440,17 +421,10 @@ class DppEngine {
     );
   }
 
-  Future<List<Question>> _buildPool(
-    DppConfig config,
-    Set<String> excludedIds,
-  ) async {
+  Future<List<Question>> _buildPool(DppConfig config, Set<String> excludedIds) async {
     final all = await _questionRepo.getAllQuestionsFromDb();
     var pool = all
-        .where(
-          (q) => config.subjects.any(
-            (requested) => _matchesSubject(q.subject, requested),
-          ),
-        )
+        .where((q) => config.subjects.any((requested) => _matchesSubject(q.subject, requested)))
         .toList();
 
     // Exclude recently seen questions (full history).
@@ -468,11 +442,7 @@ class DppEngine {
     // an empty pool (but keep cooldown).
     if (pool.length < config.totalQuestions ~/ 2) {
       pool = all
-          .where(
-            (q) => config.subjects.any(
-              (requested) => _matchesSubject(q.subject, requested),
-            ),
-          )
+          .where((q) => config.subjects.any((requested) => _matchesSubject(q.subject, requested)))
           .toList();
       if (excludedIds.isNotEmpty) {
         pool = pool.where((q) => !excludedIds.contains(q.id)).toList();
@@ -500,12 +470,8 @@ class DppEngine {
     if (config.includeWeakTopics) {
       final weakTopicIds = await _getWeakTopicIds(config.subjects);
       if (weakTopicIds.isNotEmpty) {
-        final weak = pool
-            .where((q) => weakTopicIds.contains(q.topicId))
-            .toList();
-        final others = pool
-            .where((q) => !weakTopicIds.contains(q.topicId))
-            .toList();
+        final weak = pool.where((q) => weakTopicIds.contains(q.topicId)).toList();
+        final others = pool.where((q) => !weakTopicIds.contains(q.topicId)).toList();
         weak.shuffle(_random);
         others.shuffle(_random);
         pool = [...weak, ...others];
@@ -615,15 +581,9 @@ class DppEngine {
     }
 
     final buckets = <List<Question>>[
-      shuffled
-          .where((q) => _normalizeDifficulty(q.difficulty) == 'Easy')
-          .toList(),
-      shuffled
-          .where((q) => _normalizeDifficulty(q.difficulty) == 'Medium')
-          .toList(),
-      shuffled
-          .where((q) => _normalizeDifficulty(q.difficulty) == 'Hard')
-          .toList(),
+      shuffled.where((q) => _normalizeDifficulty(q.difficulty) == 'Easy').toList(),
+      shuffled.where((q) => _normalizeDifficulty(q.difficulty) == 'Medium').toList(),
+      shuffled.where((q) => _normalizeDifficulty(q.difficulty) == 'Hard').toList(),
     ];
 
     final picked = <Question>[];
@@ -676,11 +636,7 @@ class DppEngine {
     }
   }
 
-  List<Question> _sampleBySubject(
-    List<Question> pool,
-    int totalCount,
-    DppConfig config,
-  ) {
+  List<Question> _sampleBySubject(List<Question> pool, int totalCount, DppConfig config) {
     final weights = config.subjectWeights!;
     final picked = <Question>[];
     final pickedIds = <String>{};
@@ -702,8 +658,7 @@ class DppEngine {
     var allocated = 0;
     for (int i = 0; i < config.subjects.length; i++) {
       final subject = config.subjects[i];
-      final weight =
-          weights[subject] ?? (totalWeight ~/ config.subjects.length);
+      final weight = weights[subject] ?? (totalWeight ~/ config.subjects.length);
       int target;
       if (i == config.subjects.length - 1) {
         target = totalCount - allocated;
@@ -740,15 +695,9 @@ class DppEngine {
       }
 
       final buckets = <List<Question>>[
-        shuffled
-            .where((q) => _normalizeDifficulty(q.difficulty) == 'Easy')
-            .toList(),
-        shuffled
-            .where((q) => _normalizeDifficulty(q.difficulty) == 'Medium')
-            .toList(),
-        shuffled
-            .where((q) => _normalizeDifficulty(q.difficulty) == 'Hard')
-            .toList(),
+        shuffled.where((q) => _normalizeDifficulty(q.difficulty) == 'Easy').toList(),
+        shuffled.where((q) => _normalizeDifficulty(q.difficulty) == 'Medium').toList(),
+        shuffled.where((q) => _normalizeDifficulty(q.difficulty) == 'Hard').toList(),
       ];
 
       final targetsPerDiff = [easy, medium, hard];
@@ -759,8 +708,7 @@ class DppEngine {
           if (taken >= targetsPerDiff[i]) break;
           if (pickedIds.contains(q.id)) continue;
           // Concept deduplication
-          if (config.deduplicateConcepts &&
-              _hasConceptOverlap(q, usedConcepts)) {
+          if (config.deduplicateConcepts && _hasConceptOverlap(q, usedConcepts)) {
             continue;
           }
           picked.add(q);
@@ -774,17 +722,14 @@ class DppEngine {
       // Backfill if short for this subject
       final currentSubjectCount = subjectPickedCount[subject] ?? 0;
       if (currentSubjectCount < target) {
-        final remaining = subjectPool
-            .where((q) => !pickedIds.contains(q.id))
-            .toList();
+        final remaining = subjectPool.where((q) => !pickedIds.contains(q.id)).toList();
         remaining.shuffle(_random);
         final needed = target - currentSubjectCount;
         var backfillTaken = 0;
         for (final q in remaining) {
           if (backfillTaken >= needed) break;
           if (pickedIds.contains(q.id)) continue;
-          if (config.deduplicateConcepts &&
-              _hasConceptOverlap(q, usedConcepts)) {
+          if (config.deduplicateConcepts && _hasConceptOverlap(q, usedConcepts)) {
             continue;
           }
           picked.add(q);
@@ -831,10 +776,6 @@ class DppEngine {
     } on FormatException {
       // fall through
     }
-    return raw
-        .split('|||')
-        .where((e) => e.trim().isNotEmpty)
-        .map((e) => e.trim())
-        .toList();
+    return raw.split('|||').where((e) => e.trim().isNotEmpty).map((e) => e.trim()).toList();
   }
 }
