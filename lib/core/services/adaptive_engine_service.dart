@@ -14,7 +14,10 @@ class AdaptiveEngineService {
   }
 
   /// Calculates subject difficulty progression for a sequence of answers.
-  static QuestionBand evaluateSession(List<bool> correctnessHistory, {QuestionBand initialBand = QuestionBand.medium}) {
+  static QuestionBand evaluateSession(
+    List<bool> correctnessHistory, {
+    QuestionBand initialBand = QuestionBand.medium,
+  }) {
     QuestionBand current = initialBand;
     for (final correct in correctnessHistory) {
       current = nextBand(current, correct);
