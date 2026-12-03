@@ -13,6 +13,7 @@ import '../services/chapter_service.dart';
 import '../models/flashcard_model.dart';
 import '../models/chapter_model.dart';
 import '../constants/neet_sample_data.dart';
+import '../constants/neet_syllabus_catalog.dart';
 import '../config/app_config.dart';
 import '../database/question_repository.dart';
 import '../services/content_sync_service.dart';
@@ -30,13 +31,121 @@ final subjectsProvider = Provider<List<subject_model.Subject>>((ref) {
   return subjects;
 });
 
+/// Display catalog for the selected cohort. Biology remains canonical in the
+/// data layer, but its chapters are presented as Botany and Zoology cards.
+final subjectCatalogByBatchProvider =
+    Provider.family<List<subject_model.Subject>, String>((ref, batch) {
+      final all = ref.watch(subjectsProvider);
+      final additions = syllabusOnlyChapters
+          .map((definition) => definition.toChapter())
+          .toList(growable: false);
+      bool isVisible(subject_model.Chapter chapter) =>
+          !chapter.isRemovedFromSyllabus &&
+          (batch == 'Dropper' || chapter.classLevel == batch);
+      List<subject_model.Chapter> chaptersFor(String id) {
+        final canonical = all
+            .where((subject) => subject.id == id)
+            .expand((subject) => subject.chapters)
+            .where(isVisible)
+            .toList();
+        for (final chapter in additions.where(
+          (item) => item.subjectId == id && isVisible(item),
+        )) {
+          final chapterName = _normalizedChapterName(chapter.name);
+          final alreadyPresent = canonical.any((existing) {
+            if (existing.classLevel != chapter.classLevel) return false;
+            final existingName = _normalizedChapterName(existing.name);
+            return existingName.contains(chapterName) ||
+                chapterName.contains(existingName);
+          });
+          if (!alreadyPresent) canonical.add(chapter);
+        }
+        return [
+          ...canonical.where((chapter) => chapter.classLevel == 'Class 11'),
+          ...canonical.where((chapter) => chapter.classLevel == 'Class 12'),
+          ...canonical.where(
+            (chapter) =>
+                chapter.classLevel != 'Class 11' &&
+                chapter.classLevel != 'Class 12',
+          ),
+        ];
+      }
+
+      const botanyIds = <String>{
+        'bio_ch1',
+        'bio_ch2',
+        'bio_ch3',
+        'bio_cls11_plant_growth',
+        'bio_ch5',
+        'bio_ch6',
+        'bio_ch8',
+        'bio_ch9',
+        'bio_ch10',
+        'bio_ch13',
+        'bio_ch14',
+        'bio_ch2_12',
+        'bio_ch5_12',
+        'bio_ch6_12',
+        'bio_ch10_12',
+        'bio_ch11_12',
+        'bio_ch12_12',
+        'bio_ch13_12',
+        'bio_ch14_12',
+        'bio_ch15_12',
+      };
+      final biology = chaptersFor('bio');
+      return [
+        subject_model.Subject(
+          id: 'botany',
+          name: 'Botany',
+          icon: '🌿',
+          description: 'Plant diversity, structure, physiology and ecology',
+          chapters: biology
+              .where((chapter) => botanyIds.contains(chapter.id))
+              .toList(),
+        ),
+        subject_model.Subject(
+          id: 'zoology',
+          name: 'Zoology',
+          icon: '🦋',
+          description:
+              'Animal diversity, human biology, genetics and evolution',
+          chapters: biology
+              .where((chapter) => !botanyIds.contains(chapter.id))
+              .toList(),
+        ),
+        subject_model.Subject(
+          id: 'general_bio',
+          name: 'General Biology',
+          icon: '🧬',
+          description: 'All Biology chapters across Botany and Zoology',
+          chapters: biology,
+        ),
+        for (final id in const ['chem', 'phys'])
+          for (final subject in all.where((item) => item.id == id))
+            subject_model.Subject(
+              id: subject.id,
+              name: subject.name,
+              icon: subject.icon,
+              description: subject.description,
+              chapters: chaptersFor(id),
+            ),
+      ];
+    });
+
+String _normalizedChapterName(String value) => value
+    .toLowerCase()
+    .replaceAll('and', '')
+    .replaceAll(RegExp(r'[^a-z0-9]'), '');
+
 final subjectByIdProvider = Provider.family<subject_model.Subject?, String>((
   ref,
   subjectId,
 ) {
-  final allSubjects = ref.watch(subjectsProvider);
+  final catalogId = subjectId == 'bio' ? 'general_bio' : subjectId;
+  final allSubjects = ref.watch(subjectCatalogByBatchProvider('Dropper'));
   try {
-    return allSubjects.firstWhere((s) => s.id == subjectId);
+    return allSubjects.firstWhere((s) => s.id == catalogId);
   } catch (e) {
     return null;
   }
