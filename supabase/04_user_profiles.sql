@@ -1,5 +1,5 @@
 -- User profiles synced from the Flutter app's local auth.
--- The app upserts here on email/password register & login and on Google sign-in
+-- The app upserts here on email/password register & login
 -- so account details exist in Supabase even though authentication runs locally
 -- (offline-first). Authoritative source of truth remains the device DB; this
 -- table reflects the latest synced snapshot for cross-device/analytics use.
