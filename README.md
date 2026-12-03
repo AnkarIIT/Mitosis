@@ -2,7 +2,7 @@
 
 A free, offline-first NEET preparation beta for Android and web, built with
 Flutter. The current public-safe scope is local study: quizzes, DPPs, CBT
-practice, flashcards, review, and NCERT content.
+practice, flashcards, review, and user-imported study PDFs.
 
 NEET Mitos helps you practice for the NEET-UG exam with Daily Practice Papers (DPPs), topic-wise mock tests, full-length CBT mocks, flashcards, an AI tutor, and a personalized daily study plan across Biology, Chemistry, and Physics.
 
@@ -16,7 +16,7 @@ NEET Mitos helps you practice for the NEET-UG exam with Daily Practice Papers (D
 - **AI tutor (experimental)**: local explanations are available where content
   exists; the remote proxy is disabled until its staging deployment and rate
   limits are verified.
-- **Cloud sign-in (beta)**: Supabase email/password and Google OAuth are
+- **Cloud sign-in (beta)**: Supabase email/password is
   configuration-dependent; guest/local study remains the reliable path.
 - **Biometric lock**: optional device-biometric app lock with device-credential fallback.
 
@@ -39,31 +39,22 @@ flutter run -d <device-id>
 
 The Flutter app does **not** load `.env` at runtime. The ignored local file
 `.dart-defines.local.json` supplies the public Supabase URL, anon/publishable key,
-and Google Web client ID at compile time:
+at compile time:
 
 ```bash
 flutter run --dart-define-from-file=.dart-defines.local.json
 ```
 
-You can instead pass `SUPABASE_URL`, `SUPABASE_ANON_KEY`, and
-`GOOGLE_SERVER_CLIENT_ID` with individual `--dart-define` flags. These client
-values are public by design. Never pass a Supabase `service_role` key, Gemini
-key, or other server secret into a Flutter build.
+You can instead pass `SUPABASE_URL` and `SUPABASE_ANON_KEY` with individual
+`--dart-define` flags. These client values are public by design. Never pass a
+Supabase `service_role` key, Gemini key, or other server secret into a Flutter
+build. Authentication uses email and password; Google OAuth has been removed.
+Cloud sync and remote AI remain disabled until their backend contracts are
+deployed and reviewed.
 
-Google Sign-In uses `google_sign_in` directly and sends Google's ID token to
-Supabase. The Web client ID is supplied as `serverClientId`. This codebase does
-not initialize Firebase or apply the Google Services Gradle plugin, so
-`google-services.json` is not part of the current sign-in flow; the file is
-updated for the registered Firebase Android app for possible future Firebase
-use. Its `oauth_client` list is empty because Firebase Auth is not enabled; the
-Android and Web OAuth clients are registered directly in Google Cloud.
-
-The Android OAuth client is registered for package `com.neetmitos.app` and the
-debug SHA-1. Add the release or Play App Signing SHA-1 before distributing a
-release build. Google consent remains in External/Testing mode, so every tester
-must be added to Google's test-user list (up to 100 users). Cloud sync and remote
-AI remain disabled in this build until their backend contracts are deployed and
-tested.
+NCERT textbook PDFs and extracted textbook text are kept out of the app bundle.
+NCERT terms prohibit redistribution inside software without written permission.
+The app can open user-imported PDFs.
 
 ## Builds
 
