@@ -16,8 +16,7 @@ class MistakeClassifier {
       );
     }
     final tags = question.tags.map((tag) => tag.toLowerCase()).toList();
-    final text = '${question.questionText} ${question.explanation}'
-        .toLowerCase();
+    final text = '${question.questionText} ${question.explanation}'.toLowerCase();
     if (timeSeconds > 90) {
       return const MistakeDiagnosis(
         type: MistakeType.speed,
@@ -32,8 +31,7 @@ class MistakeClassifier {
         explanation: 'This question requires a calculation or numerical setup.',
       );
     }
-    if (tags.any((tag) => tag.contains('concept')) ||
-        tags.any((tag) => tag.contains('ncert'))) {
+    if (tags.any((tag) => tag.contains('concept')) || tags.any((tag) => tag.contains('ncert'))) {
       return const MistakeDiagnosis(
         type: MistakeType.concept,
         explanation: 'The error is linked to a concept or NCERT fact.',
