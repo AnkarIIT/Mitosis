@@ -95,8 +95,60 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('Featured Subjects'), findsOneWidget);
-    expect(find.text('Ongoing Progress'), findsWidgets);
+    await tester.drag(find.byType(ListView).first, const Offset(0, -620));
+    await tester.pumpAndSettle();
+    expect(find.text('Your subjects'), findsOneWidget);
+    for (final subject in const [
+      'Botany',
+      'Zoology',
+      'General Biology',
+      'Chemistry',
+      'Physics',
+    ]) {
+      expect(find.text(subject), findsOneWidget, reason: '$subject should be visible');
+    }
+  });
+
+  testWidgets('Bottom tabs navigate to Today, Study, Tests, and You', (
+    WidgetTester tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({'onboarding_complete_guest': true});
+
+    await tester.binding.setSurfaceSize(const Size(420, 900));
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          ..._homeOverrides(),
+          allQuestionsProvider.overrideWith(
+            (ref) async => const <model.Question>[],
+          ),
+          activeCbtCheckpointProvider.overrideWith((ref) async => null),
+          overallStatsProvider.overrideWith(
+            (ref) => {'totalAttempted': 0, 'accuracy': 0.0},
+          ),
+        ],
+        child: const MyApp(),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Mitos'), findsOneWidget);
+
+    await tester.tap(find.text('Study'));
+    await tester.pumpAndSettle();
+    expect(find.text('Learn'), findsOneWidget);
+
+    await tester.tap(find.text('Tests'));
+    await tester.pumpAndSettle();
+    expect(find.text('Test Series'), findsOneWidget);
+
+    await tester.tap(find.text('You').first);
+    await tester.pumpAndSettle();
+    expect(find.text('Your study'), findsOneWidget);
+
+    await tester.tap(find.text('Today').first);
+    await tester.pumpAndSettle();
+    expect(find.text('Mitos'), findsOneWidget);
   });
 
   testWidgets('Settings screen removes external website CTA', (
