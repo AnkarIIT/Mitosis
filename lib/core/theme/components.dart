@@ -26,10 +26,7 @@ class MitosCard extends StatelessWidget {
     final card = Card(
       margin: margin ?? EdgeInsets.zero,
       color: color,
-      child: Padding(
-        padding: padding ?? const EdgeInsets.all(AppSpacing.lg),
-        child: child,
-      ),
+      child: Padding(padding: padding ?? const EdgeInsets.all(AppSpacing.lg), child: child),
     );
 
     if (onTap != null) {
@@ -92,35 +89,23 @@ class MitosSubjectChip extends StatelessWidget {
   Widget build(BuildContext context) {
     return FilterChip(
       label: Text(label),
-      avatar: CircleAvatar(
-        backgroundColor: SubjectColors.of(subject),
-        radius: 4,
-      ),
+      avatar: CircleAvatar(backgroundColor: SubjectColors.of(subject), radius: 4),
       selected: selected,
       onSelected: onTap != null ? (_) => onTap!() : null,
       backgroundColor: AdaptiveColors.surface(context),
       selectedColor: AdaptiveColors.primaryContainer(context),
       side: BorderSide(
-        color: selected
-            ? AdaptiveColors.primary(context)
-            : AdaptiveColors.outlineVariant(context),
+        color: selected ? AdaptiveColors.primary(context) : AdaptiveColors.outlineVariant(context),
         width: selected ? 1.5 : 1,
       ),
       checkmarkColor: AdaptiveColors.primary(context),
       labelStyle: Theme.of(context).textTheme.labelMedium?.copyWith(
         fontSize: 13,
         fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
-        color: selected
-            ? AdaptiveColors.primary(context)
-            : AdaptiveColors.textPrimary(context),
+        color: selected ? AdaptiveColors.primary(context) : AdaptiveColors.textPrimary(context),
       ),
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(AppRadius.sm),
-      ),
-      padding: const EdgeInsets.symmetric(
-        horizontal: AppSpacing.sm,
-        vertical: AppSpacing.xs,
-      ),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.sm)),
+      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm, vertical: AppSpacing.xs),
     );
   }
 }
@@ -154,9 +139,7 @@ class MitosActionButton extends StatelessWidget {
             backgroundColor: color,
             foregroundColor: Colors.white,
             padding: const EdgeInsets.symmetric(vertical: AppSpacing.md),
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(AppRadius.md),
-            ),
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.md)),
           ),
         ),
       );
@@ -170,9 +153,7 @@ class MitosActionButton extends StatelessWidget {
         style: OutlinedButton.styleFrom(
           side: BorderSide(color: color.withValues(alpha: 0.5)),
           padding: const EdgeInsets.symmetric(vertical: AppSpacing.md),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(AppRadius.md),
-          ),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.md)),
         ),
       ),
     );
@@ -207,10 +188,9 @@ class MitosEmptyState extends StatelessWidget {
             const SizedBox(height: AppSpacing.lg),
             Text(
               title,
-              style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                fontSize: 20,
-                fontWeight: FontWeight.w600,
-              ),
+              style: Theme.of(
+                context,
+              ).textTheme.titleMedium?.copyWith(fontSize: 20, fontWeight: FontWeight.w600),
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: AppSpacing.sm),
@@ -238,12 +218,7 @@ class MitosProgressBar extends StatelessWidget {
   final Color? color;
   final double height;
 
-  const MitosProgressBar({
-    super.key,
-    required this.progress,
-    this.color,
-    this.height = 8,
-  });
+  const MitosProgressBar({super.key, required this.progress, this.color, this.height = 8});
 
   @override
   Widget build(BuildContext context) {
@@ -253,12 +228,8 @@ class MitosProgressBar extends StatelessWidget {
         height: height,
         child: LinearProgressIndicator(
           value: progress.clamp(0.0, 1.0),
-          backgroundColor: AdaptiveColors.outlineVariant(
-            context,
-          ).withValues(alpha: 0.3),
-          valueColor: AlwaysStoppedAnimation(
-            color ?? AdaptiveColors.primary(context),
-          ),
+          backgroundColor: AdaptiveColors.outlineVariant(context).withValues(alpha: 0.3),
+          valueColor: AlwaysStoppedAnimation(color ?? AdaptiveColors.primary(context)),
         ),
       ),
     );
