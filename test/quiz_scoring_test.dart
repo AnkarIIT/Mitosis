@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:neet_mitos/core/models/question_model.dart';
 import 'package:neet_mitos/core/providers/quiz_providers.dart';
 import 'package:neet_mitos/core/services/quiz_session_service.dart';
+import 'package:neet_mitos/core/providers/current_user_provider.dart';
 
 Question _question() => Question(
   id: 'q1',
@@ -19,7 +20,7 @@ Question _question() => Question(
 
 void main() {
   test('quiz answer selection normalizes labels and indexes', () {
-    final notifier = QuizNotifier(_FakeQuizSessionService());
+    final notifier = QuizNotifier(_FakeQuizSessionService(), guestOwnerId);
     notifier.initializeQuiz([_question()], seed: 7);
 
     final correctIndex = notifier.state.questions.first.options.indexOf(
@@ -50,6 +51,7 @@ class _FakeQuizSessionService implements QuizSessionService {
   @override
   Future<void> saveSession({
     required String sessionId,
+    int userId = guestOwnerId,
     required String topicId,
     required String subject,
     required String testType,
