@@ -102,10 +102,9 @@ class PdfExtractionService {
     final pageCount = document.pages.count;
 
     for (int i = 1; i <= pageCount; i++) {
-      final text = PdfTextExtractor(document).extractText(
-        startPageIndex: i - 1,
-        endPageIndex: i - 1,
-      );
+      final text = PdfTextExtractor(
+        document,
+      ).extractText(startPageIndex: i - 1, endPageIndex: i - 1);
       final clean = text.trim();
       if (clean.isNotEmpty) {
         wordCount += clean.split(RegExp(r'\s+')).length;
@@ -174,10 +173,9 @@ Future<void> _runExtraction(_ExtractionArgs args) async {
     int wordCount = 0;
 
     for (int i = 1; i <= pageCount; i++) {
-      final text = PdfTextExtractor(document).extractText(
-        startPageIndex: i - 1,
-        endPageIndex: i - 1,
-      );
+      final text = PdfTextExtractor(
+        document,
+      ).extractText(startPageIndex: i - 1, endPageIndex: i - 1);
       final clean = text.trim();
       if (clean.isNotEmpty) {
         wordCount += clean.split(RegExp(r'\s+')).length;
