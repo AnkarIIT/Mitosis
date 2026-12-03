@@ -311,7 +311,9 @@ class _ChapterQuizScreenState extends ConsumerState<ChapterQuizScreen> {
               ),
               label: Text(
                 _reviewing
-                    ? 'Next'
+                    ? (_currentIndex == totalQuestions - 1
+                          ? 'Finish review'
+                          : 'Next')
                     : (_currentIndex == totalQuestions - 1 ? 'Submit' : 'Next'),
               ),
               onPressed: _reviewing
@@ -320,6 +322,8 @@ class _ChapterQuizScreenState extends ConsumerState<ChapterQuizScreen> {
                   ? () => setState(() {
                       if (_currentIndex < totalQuestions - 1) {
                         _currentIndex++;
+                      } else {
+                        _reviewing = false;
                       }
                     })
                   : (_answers.containsKey(_currentIndex)
