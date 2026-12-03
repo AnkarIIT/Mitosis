@@ -25,17 +25,12 @@ class _DppScreenState extends ConsumerState<DppScreen> {
   DppResult? _currentResult;
 
   Future<void> _startDpp(DppResult result, DppConfig config) async {
-    final durationMinutes =
-        result.set.durationMinutes ?? config.durationMinutes;
+    final durationMinutes = result.set.durationMinutes ?? config.durationMinutes;
     if (!mounted) return;
 
     await context.push(
       '/dpp/attempt',
-      extra: {
-        'dppResult': result,
-        'durationMinutes': durationMinutes,
-        'config': config,
-      },
+      extra: {'dppResult': result, 'durationMinutes': durationMinutes, 'config': config},
     );
   }
 
@@ -66,9 +61,7 @@ class _DppScreenState extends ConsumerState<DppScreen> {
       } else {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
-            content: Text(
-              'Not enough questions available for DPP. Please import more questions.',
-            ),
+            content: Text('Not enough questions available for DPP. Please import more questions.'),
             backgroundColor: AppColors.warning,
           ),
         );
@@ -76,10 +69,7 @@ class _DppScreenState extends ConsumerState<DppScreen> {
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text('Failed to generate DPP: $e'),
-          backgroundColor: AppColors.error,
-        ),
+        SnackBar(content: Text('Failed to generate DPP: $e'), backgroundColor: AppColors.error),
       );
     } finally {
       if (mounted) {
@@ -189,10 +179,7 @@ class _DppScreenState extends ConsumerState<DppScreen> {
                 color: Theme.of(context).primaryColor.withValues(alpha: 0.5),
               ),
               const SizedBox(height: 16),
-              Text(
-                'No DPP available yet',
-                style: Theme.of(context).textTheme.headlineSmall,
-              ),
+              Text('No DPP available yet', style: Theme.of(context).textTheme.headlineSmall),
               const SizedBox(height: 8),
               Text(
                 'Generate your daily practice paper for ${subject.name}',
@@ -206,10 +193,7 @@ class _DppScreenState extends ConsumerState<DppScreen> {
                     ? const SizedBox(
                         width: 20,
                         height: 20,
-                        child: CircularProgressIndicator(
-                          strokeWidth: 2,
-                          color: Colors.white,
-                        ),
+                        child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
                       )
                     : const Icon(Icons.auto_fix_high_rounded),
                 label: Text(_isGenerating ? 'Generating...' : 'Generate DPP'),
@@ -244,15 +228,9 @@ class _DppScreenState extends ConsumerState<DppScreen> {
                 children: [
                   Row(
                     children: [
-                      Icon(
-                        Icons.calendar_today_rounded,
-                        color: Theme.of(context).primaryColor,
-                      ),
+                      Icon(Icons.calendar_today_rounded, color: Theme.of(context).primaryColor),
                       const SizedBox(width: 8),
-                      Text(
-                        'DPP - ${dppSet.date}',
-                        style: Theme.of(context).textTheme.titleMedium,
-                      ),
+                      Text('DPP - ${dppSet.date}', style: Theme.of(context).textTheme.titleMedium),
                     ],
                   ),
                   const SizedBox(height: 12),
@@ -284,12 +262,8 @@ class _DppScreenState extends ConsumerState<DppScreen> {
                     const SizedBox(height: 12),
                     LinearProgressIndicator(
                       value: total > 0 ? correct / total : 0,
-                      backgroundColor: AdaptiveColors.surfaceContainerHighest(
-                        context,
-                      ),
-                      valueColor: AlwaysStoppedAnimation<Color>(
-                        AdaptiveColors.success(context),
-                      ),
+                      backgroundColor: AdaptiveColors.surfaceContainerHighest(context),
+                      valueColor: AlwaysStoppedAnimation<Color>(AdaptiveColors.success(context)),
                     ),
                   ],
                   if (subjectBreakdown.isNotEmpty) ...[
@@ -298,9 +272,9 @@ class _DppScreenState extends ConsumerState<DppScreen> {
                     const SizedBox(height: 8),
                     Text(
                       'Subject Breakdown',
-                      style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                        fontWeight: FontWeight.w600,
-                      ),
+                      style: Theme.of(
+                        context,
+                      ).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w600),
                     ),
                     const SizedBox(height: 8),
                     Wrap(
@@ -311,30 +285,19 @@ class _DppScreenState extends ConsumerState<DppScreen> {
                         final stats = entry.value;
                         final subjTotal = stats['total']!;
                         final subjCorrect = stats['correct']!;
-                        final subjAccuracy = subjTotal > 0
-                            ? (subjCorrect / subjTotal * 100)
-                            : 0.0;
+                        final subjAccuracy = subjTotal > 0 ? (subjCorrect / subjTotal * 100) : 0.0;
                         final color = _subjectColor(subj);
                         return Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 12,
-                            vertical: 8,
-                          ),
+                          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                           decoration: BoxDecoration(
                             color: color.withValues(alpha: 0.1),
                             borderRadius: BorderRadius.circular(8),
-                            border: Border.all(
-                              color: color.withValues(alpha: 0.3),
-                            ),
+                            border: Border.all(color: color.withValues(alpha: 0.3)),
                           ),
                           child: Row(
                             mainAxisSize: MainAxisSize.min,
                             children: [
-                              Icon(
-                                Icons.circle_rounded,
-                                size: 10,
-                                color: color,
-                              ),
+                              Icon(Icons.circle_rounded, size: 10, color: color),
                               const SizedBox(width: 6),
                               Text(
                                 '$subj: $subjCorrect/$subjTotal (${subjAccuracy.toStringAsFixed(1)}%)',
@@ -371,27 +334,19 @@ class _DppScreenState extends ConsumerState<DppScreen> {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                   ),
-                  subtitle: Text(
-                    '${q.subject} • ${q.difficulty} • ${q.year ?? 'No year'}',
-                  ),
+                  subtitle: Text('${q.subject} • ${q.difficulty} • ${q.year ?? 'No year'}'),
                   children: [
                     Padding(
                       padding: const EdgeInsets.all(16),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(
-                            q.questionText,
-                            style: const TextStyle(fontSize: 16),
-                          ),
+                          Text(q.questionText, style: const TextStyle(fontSize: 16)),
                           const SizedBox(height: 12),
                           ...q.options.asMap().entries.map((entry) {
                             final idx = entry.key;
                             final option = entry.value;
-                            final isCorrect = AnswerNormalizer.isCorrect(
-                              option,
-                              q,
-                            );
+                            final isCorrect = AnswerNormalizer.isCorrect(option, q);
                             return Padding(
                               padding: const EdgeInsets.symmetric(vertical: 4),
                               child: Row(
@@ -403,9 +358,7 @@ class _DppScreenState extends ConsumerState<DppScreen> {
                                       shape: BoxShape.circle,
                                       color: isCorrect
                                           ? AdaptiveColors.success(context)
-                                          : AdaptiveColors.surfaceContainerHighest(
-                                              context,
-                                            ),
+                                          : AdaptiveColors.surfaceContainerHighest(context),
                                     ),
                                     child: Center(
                                       child: Text(
@@ -413,9 +366,7 @@ class _DppScreenState extends ConsumerState<DppScreen> {
                                         style: TextStyle(
                                           color: isCorrect
                                               ? Colors.white
-                                              : AdaptiveColors.textPrimary(
-                                                  context,
-                                                ),
+                                              : AdaptiveColors.textPrimary(context),
                                           fontWeight: FontWeight.bold,
                                           fontSize: 12,
                                         ),
@@ -456,19 +407,13 @@ class _DppScreenState extends ConsumerState<DppScreen> {
                 : () async {
                     await _startDpp(result, _lastConfig!);
                   },
-            icon: Icon(
-              isCompleted ? Icons.play_arrow_rounded : Icons.timer_rounded,
-            ),
-            label: Text(
-              isCompleted ? 'Retake DPP' : 'Start DPP ($duration min)',
-            ),
+            icon: Icon(isCompleted ? Icons.play_arrow_rounded : Icons.timer_rounded),
+            label: Text(isCompleted ? 'Retake DPP' : 'Start DPP ($duration min)'),
             style: ElevatedButton.styleFrom(
               backgroundColor: Theme.of(context).primaryColor,
               foregroundColor: Colors.white,
               padding: const EdgeInsets.symmetric(vertical: 14),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(12),
-              ),
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
             ),
           ),
           const SizedBox(height: 80),
@@ -490,28 +435,16 @@ class _DppScreenState extends ConsumerState<DppScreen> {
     return SubjectColors.biology;
   }
 
-  Widget _buildStat(
-    String label,
-    String value,
-    BuildContext context, {
-    Color? color,
-  }) {
+  Widget _buildStat(String label, String value, BuildContext context, {Color? color}) {
     return Column(
       children: [
         Text(
           value,
-          style: TextStyle(
-            fontSize: 20,
-            fontWeight: FontWeight.bold,
-            color: color,
-          ),
+          style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: color),
         ),
         Text(
           label,
-          style: TextStyle(
-            fontSize: 12,
-            color: Theme.of(context).textTheme.bodySmall?.color,
-          ),
+          style: TextStyle(fontSize: 12, color: Theme.of(context).textTheme.bodySmall?.color),
         ),
       ],
     );
