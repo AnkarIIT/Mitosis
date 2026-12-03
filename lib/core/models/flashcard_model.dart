@@ -6,6 +6,13 @@ class Flashcard {
   final String topicId;
   final String? imageUrl;
 
+  final String deckId;
+  final String deckName;
+  final String cardType;
+  final int importance;
+  final int failedReviews;
+  final String? fsrsState;
+
   // NotebookLM-style fields
   final String chapterId;
   final String ncertReference;
@@ -21,6 +28,7 @@ class Flashcard {
   final int lapses;
   final DateTime dueAt;
   final DateTime? lastReviewedAt;
+  final DateTime? introducedAt;
 
   const Flashcard({
     required this.id,
@@ -29,6 +37,12 @@ class Flashcard {
     required this.subject,
     required this.topicId,
     this.imageUrl,
+    this.deckId = '',
+    this.deckName = '',
+    this.cardType = 'definition',
+    this.importance = 3,
+    this.failedReviews = 0,
+    this.fsrsState,
     this.chapterId = '',
     this.ncertReference = '',
     this.sourcePage = 0,
@@ -41,6 +55,7 @@ class Flashcard {
     this.lapses = 0,
     required this.dueAt,
     this.lastReviewedAt,
+    this.introducedAt,
   });
 
   Flashcard copyWith({
@@ -50,6 +65,12 @@ class Flashcard {
     String? subject,
     String? topicId,
     String? imageUrl,
+    String? deckId,
+    String? deckName,
+    String? cardType,
+    int? importance,
+    int? failedReviews,
+    String? fsrsState,
     String? chapterId,
     String? ncertReference,
     int? sourcePage,
@@ -62,6 +83,7 @@ class Flashcard {
     int? lapses,
     DateTime? dueAt,
     DateTime? lastReviewedAt,
+    DateTime? introducedAt,
   }) {
     return Flashcard(
       id: id ?? this.id,
@@ -70,6 +92,12 @@ class Flashcard {
       subject: subject ?? this.subject,
       topicId: topicId ?? this.topicId,
       imageUrl: imageUrl ?? this.imageUrl,
+      deckId: deckId ?? this.deckId,
+      deckName: deckName ?? this.deckName,
+      cardType: cardType ?? this.cardType,
+      importance: importance ?? this.importance,
+      failedReviews: failedReviews ?? this.failedReviews,
+      fsrsState: fsrsState ?? this.fsrsState,
       chapterId: chapterId ?? this.chapterId,
       ncertReference: ncertReference ?? this.ncertReference,
       sourcePage: sourcePage ?? this.sourcePage,
@@ -82,6 +110,7 @@ class Flashcard {
       lapses: lapses ?? this.lapses,
       dueAt: dueAt ?? this.dueAt,
       lastReviewedAt: lastReviewedAt ?? this.lastReviewedAt,
+      introducedAt: introducedAt ?? this.introducedAt,
     );
   }
 }
