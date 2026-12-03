@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../theme/tokens.dart';
+import 'mitos_loading.dart';
 
 class AppButton extends StatelessWidget {
   final String label;
@@ -32,13 +33,9 @@ class AppButton extends StatelessWidget {
         onPressed: isLoading ? null : onPressed,
         style: OutlinedButton.styleFrom(
           foregroundColor: backgroundColor ?? scheme.primary,
-          side: BorderSide(
-            color: (backgroundColor ?? scheme.primary).withValues(alpha: 0.5),
-          ),
+          side: BorderSide(color: (backgroundColor ?? scheme.primary).withValues(alpha: 0.5)),
           minimumSize: const Size(48, 48),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(AppRadius.md),
-          ),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.md)),
           padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
         ),
         child: _buildChild(context, backgroundColor ?? scheme.primary),
@@ -52,9 +49,7 @@ class AppButton extends StatelessWidget {
         foregroundColor: effectiveFg,
         elevation: 0,
         minimumSize: const Size(48, 48),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(AppRadius.md),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.md)),
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
       ),
       child: _buildChild(context, effectiveFg),
@@ -63,14 +58,7 @@ class AppButton extends StatelessWidget {
 
   Widget _buildChild(BuildContext context, Color fgColor) {
     if (isLoading) {
-      return SizedBox(
-        width: 20,
-        height: 20,
-        child: CircularProgressIndicator(
-          strokeWidth: 2,
-          valueColor: AlwaysStoppedAnimation<Color>(fgColor),
-        ),
-      );
+      return MitosLoading(label: label, size: 22, compact: true);
     }
 
     if (icon != null) {
@@ -82,11 +70,7 @@ class AppButton extends StatelessWidget {
           const SizedBox(width: AppSpacing.sm),
           Text(
             label,
-            style: TextStyle(
-              fontSize: 15,
-              fontWeight: FontWeight.w600,
-              color: fgColor,
-            ),
+            style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: fgColor),
           ),
         ],
       );
@@ -94,11 +78,7 @@ class AppButton extends StatelessWidget {
 
     return Text(
       label,
-      style: TextStyle(
-        fontSize: 15,
-        fontWeight: FontWeight.w600,
-        color: fgColor,
-      ),
+      style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: fgColor),
     );
   }
 }
