@@ -49,12 +49,7 @@ class MockInventoryResult {
     int totalRequired = requirements.values.fold(0, (a, b) => a + b);
     int totalAvailable = available.entries
         .where((e) => requirements.containsKey(e.key))
-        .fold(
-          0,
-          (a, e) =>
-              a +
-              (e.value < requirements[e.key]! ? e.value : requirements[e.key]!),
-        );
+        .fold(0, (a, e) => a + (e.value < requirements[e.key]! ? e.value : requirements[e.key]!));
     return ((totalAvailable / totalRequired) * 100).round();
   }
 
@@ -123,10 +118,7 @@ class QuestionInventoryService {
 
   /// Check NEET 2024 mock readiness.
   Future<MockInventoryResult> checkNeet2024Readiness() async {
-    return checkMockInventory(
-      mockName: 'NEET 2024 Mock',
-      requirements: MockRequirements.neet2024,
-    );
+    return checkMockInventory(mockName: 'NEET 2024 Mock', requirements: MockRequirements.neet2024);
   }
 
   /// Check legacy NEET mock readiness.
@@ -147,9 +139,7 @@ class QuestionInventoryService {
 }
 
 /// Provider for question inventory service.
-final questionInventoryServiceProvider = Provider<QuestionInventoryService>((
-  ref,
-) {
+final questionInventoryServiceProvider = Provider<QuestionInventoryService>((ref) {
   // Counts come entirely from the repository, so this deliberately does not
   // watch `databaseProvider` — doing so would rebuild (and re-query) the
   // readiness check on every unrelated database write.
@@ -157,17 +147,13 @@ final questionInventoryServiceProvider = Provider<QuestionInventoryService>((
 });
 
 /// Provider for NEET 2024 mock readiness check.
-final neet2024ReadinessProvider = FutureProvider<MockInventoryResult>((
-  ref,
-) async {
+final neet2024ReadinessProvider = FutureProvider<MockInventoryResult>((ref) async {
   final service = ref.watch(questionInventoryServiceProvider);
   return service.checkNeet2024Readiness();
 });
 
 /// Provider for subject-wise question counts.
-final subjectQuestionCountsProvider = FutureProvider<Map<String, int>>((
-  ref,
-) async {
+final subjectQuestionCountsProvider = FutureProvider<Map<String, int>>((ref) async {
   final service = ref.watch(questionInventoryServiceProvider);
   return service.getSubjectCounts();
 });
