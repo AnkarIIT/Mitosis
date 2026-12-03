@@ -59,13 +59,13 @@ lib/
 │   ├── utils/            # Security, helpers, rank predictor
 │   └── widgets/          # Design system (AppButton, AppCard, AppTextField)
 ├── features/
-│   ├── auth/             # Login (email/password, Google OAuth), terms, privacy
+│   ├── auth/             # Login (email/password), terms, privacy
 │   ├── chatbot/          # AI tutor chat
 │   ├── dpp/              # Daily Practice Paper (gen + attempt)
 │   ├── error_book/       # Wrong question review
 │   ├── exam_engine/      # Full-length CBT (NEET mock)
 │   ├── flashcards/       # AI-gen + manual, SM-2 scheduler
-│   ├── home/             # Three-destination shell: Today, Study, You
+│   ├── home/             # Four-destination shell: Today, Study, Tests, You
 │   ├── mark_booster/     # Targeted weak-topic drills
 │   ├── pdf/              # NCERT PDF viewer
 │   ├── quiz/             # Topic-wise MCQ practice
@@ -81,9 +81,10 @@ lib/
 
 This section records the current code shape, not an aspirational target.
 
-- `HomeShellScreen` uses a three-destination `StatefulShellRoute`; Study
-  contains Learn, Practice, and Review sections. Detailed screens remain
-  reachable through `go_router` routes.
+- `HomeShellScreen` uses four `StatefulShellRoute` destinations: Today, Study,
+  Tests, and You. Study contains Learn, Practice, and Review; Tests is the
+  direct home for exam discovery and resumable CBT practice. Detailed screens
+  remain reachable through `go_router` routes.
 - Riverpod providers are split by domain in `lib/core/providers/`, but many
   feature screens still read providers and services directly. The app is a
   modular Flutter monolith, not a cleanly enforced domain-layer architecture.
@@ -220,8 +221,8 @@ accuracy = correct / (correct + incorrect) × 100
 
 | Layer | Implementation |
 |-------|----------------|
-| **Auth** | Local email/password (PBKDF2) + optional Supabase Auth (Google OAuth, email/password) when configured; guest mode otherwise |
-| **Secrets** | `.env` in `.gitignore`; Supabase keys via `flutter_dotenv`; Edge function secrets via `supabase secrets set` |
+| **Auth** | Local email/password (PBKDF2) + optional Supabase email/password when configured; guest mode otherwise |
+| **Secrets** | Public Supabase URL/anon key via build defines; Edge function secrets via `supabase secrets set` |
 | **Password Hashing** | Two implementations: user passwords use PBKDF2-HMAC-SHA256 (600k iterations, 16-byte salt, format `pbkdf2-sha256$...`); OTP/reset codes use PBKDF2-HMAC-SHA256 (10k iterations, format `pbkdf2:...`) with legacy SHA-256 migration support |
 | **Biometric** | `local_auth` with `FlutterSecureStorage` for enabled flag |
 | **Network** | `network_security_config.xml` with cert pinning (Supabase, Resend) |
@@ -306,10 +307,9 @@ flutter build apk --release --split-per-abi  # Production
 
 | Flag | Default | Description |
 |------|---------|-------------|
-| `enableCloudAuth` | `isCloudAuthConfigured` | Supabase Auth (email/password, Google OAuth) when credentials present |
+| `enableCloudAuth` | `isCloudAuthConfigured` | Supabase email/password when credentials are present |
 | `enableCloudSync` | `false` | Reserved for the unreleased user-data sync rollout |
 | `enableAiProxy` | `false` | Reserved for the unreleased, rate-limited AI edge function |
-| `googleSignInAvailable` | `isCloudAuthConfigured` | Google OAuth button |
 
 ---
 
