@@ -52,7 +52,6 @@
 CREATE TABLE IF NOT EXISTS public.ai_response_cache (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     prompt_hash TEXT NOT NULL,
-    original_prompt TEXT NOT NULL,
     question_id TEXT,
     response TEXT NOT NULL,
     model VARCHAR(50),
@@ -61,6 +60,11 @@ CREATE TABLE IF NOT EXISTS public.ai_response_cache (
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     CONSTRAINT ai_response_cache_prompt_scope_key UNIQUE (prompt_hash, scope)
 );
+
+-- Remove prompts retained by older deployments: even a truncated prompt can
+-- contain personal data. The cache is keyed by a one-way hash and needs only
+-- the generated educational response.
+ALTER TABLE public.ai_response_cache DROP COLUMN IF EXISTS original_prompt;
 
 -- Upgrade an already-provisioned table: the original constraint name/lockup is
 -- dropped so the composite unique can be created.
@@ -84,8 +88,14 @@ CREATE INDEX IF NOT EXISTS idx_ai_cache_scope
 CREATE TABLE IF NOT EXISTS public.ai_usage_log (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     user_id TEXT NOT NULL,
+    identity_is_pseudonymous BOOLEAN NOT NULL DEFAULT FALSE,
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
+ALTER TABLE public.ai_usage_log
+    ADD COLUMN IF NOT EXISTS identity_is_pseudonymous BOOLEAN NOT NULL DEFAULT FALSE;
+-- Older releases stored user IDs or network identifiers. These rows are no
+-- longer needed for the current limiter and must not remain as raw identifiers.
+DELETE FROM public.ai_usage_log WHERE NOT identity_is_pseudonymous;
 
 CREATE INDEX IF NOT EXISTS idx_ai_usage_user_time
     ON public.ai_usage_log(user_id, created_at);
@@ -99,9 +109,8 @@ CREATE INDEX IF NOT EXISTS idx_ai_usage_created_at
 CREATE INDEX IF NOT EXISTS idx_ai_cache_created_at
     ON public.ai_response_cache(created_at);
 
--- Prunes usage rows older than 30 days. Run on a schedule (pg_cron or an
--- external job); it is deliberately not scheduled here so the hosting project
--- does not silently acquire a cron dependency.
+-- Prunes usage rows older than 30 days. The migration schedules this only if
+-- pg_cron is already enabled; otherwise the operator must configure cleanup.
 -- SECURITY DEFINER + pinned search_path: runs as the owner, so it needs both.
 CREATE OR REPLACE FUNCTION public.prune_ai_usage_log(
     p_keep_days INTEGER DEFAULT 30
@@ -122,6 +131,57 @@ $$;
 
 REVOKE ALL ON FUNCTION public.prune_ai_usage_log(INTEGER) FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION public.prune_ai_usage_log(INTEGER) TO service_role;
+REVOKE ALL ON FUNCTION public.prune_ai_usage_log(INTEGER) FROM anon, authenticated;
+
+CREATE OR REPLACE FUNCTION public.prune_ai_response_cache(
+    p_keep_days INTEGER DEFAULT 90
+) RETURNS INTEGER
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = public, pg_temp
+AS $$
+DECLARE
+    removed INTEGER;
+BEGIN
+    DELETE FROM public.ai_response_cache
+     WHERE created_at < NOW() - make_interval(days => p_keep_days);
+    GET DIAGNOSTICS removed = ROW_COUNT;
+    RETURN removed;
+END;
+$$;
+REVOKE ALL ON FUNCTION public.prune_ai_response_cache(INTEGER) FROM PUBLIC, anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.prune_ai_response_cache(INTEGER) TO service_role;
+
+-- Atomic sliding-window limiter. Row insertion and quota check run under the
+-- same advisory transaction lock, so concurrent requests cannot overrun the
+-- quota. The input identity is a server-keyed pseudonym, never a raw IP/email.
+CREATE OR REPLACE FUNCTION public.consume_ai_rate_limit(
+    p_identity TEXT,
+    p_limit INTEGER,
+    p_window_seconds INTEGER
+) RETURNS BOOLEAN
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = public, pg_temp
+AS $$
+DECLARE
+    current_count INTEGER;
+BEGIN
+    PERFORM pg_advisory_xact_lock(hashtextextended('ai:' || p_identity, 0));
+    SELECT COUNT(*) INTO current_count
+      FROM public.ai_usage_log
+     WHERE user_id = p_identity
+       AND identity_is_pseudonymous
+       AND created_at >= NOW() - make_interval(secs => p_window_seconds);
+    IF current_count >= p_limit THEN RETURN FALSE; END IF;
+    INSERT INTO public.ai_usage_log(user_id, identity_is_pseudonymous)
+      VALUES (p_identity, TRUE);
+    RETURN TRUE;
+END;
+$$;
+REVOKE ALL ON FUNCTION public.consume_ai_rate_limit(TEXT, INTEGER, INTEGER) FROM PUBLIC;
+REVOKE ALL ON FUNCTION public.consume_ai_rate_limit(TEXT, INTEGER, INTEGER) FROM anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.consume_ai_rate_limit(TEXT, INTEGER, INTEGER) TO service_role;
 
 -- ---------------------------------------------------------------------------
 -- 3. Row Level Security — service_role only
@@ -135,3 +195,17 @@ DROP POLICY IF EXISTS "no anon access to ai_usage_log" ON public.ai_usage_log;
 
 GRANT ALL ON public.ai_response_cache TO service_role;
 GRANT ALL ON public.ai_usage_log TO service_role;
+
+-- Schedule bounded log cleanup when the project has pg_cron enabled.
+DO $$
+BEGIN
+  IF EXISTS (SELECT 1 FROM pg_extension WHERE extname = 'pg_cron') THEN
+    PERFORM cron.unschedule(jobid) FROM cron.job
+      WHERE jobname IN ('mitos-ai-usage-retention', 'mitos-ai-cache-retention');
+    PERFORM cron.schedule('mitos-ai-usage-retention', '17 * * * *',
+      $job$SELECT public.prune_ai_usage_log(30);$job$);
+    PERFORM cron.schedule('mitos-ai-cache-retention', '37 * * * *',
+      $job$SELECT public.prune_ai_response_cache(90);$job$);
+  END IF;
+END;
+$$;
