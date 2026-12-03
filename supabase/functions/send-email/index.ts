@@ -119,8 +119,24 @@ function json(
       "Access-Control-Allow-Methods": "POST, OPTIONS",
       "Vary": "Origin",
       "Content-Type": "application/json",
+      "Cache-Control": "no-store",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "DENY",
+      "Referrer-Policy": "no-referrer",
+      "Content-Security-Policy": "default-src 'none'; frame-ancestors 'none'",
+      "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
     },
   });
+}
+
+async function privateIdentity(value: string): Promise<string> {
+  const secret = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+  if (!secret) throw new Error("rate_limit_unavailable");
+  const key = await crypto.subtle.importKey(
+    "raw", new TextEncoder().encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"],
+  );
+  const signature = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(value));
+  return [...new Uint8Array(signature)].map((b) => b.toString(16).padStart(2, "0")).join("");
 }
 
 /** Escapes text for HTML interpolation. The single most important function
@@ -312,7 +328,7 @@ Deno.serve(async (req) => {
     if (userErr || !data.user?.id) {
       return json({ error: "Unauthorized" }, 401, origin);
     }
-    identity = data.user.id;
+    identity = await privateIdentity(`user:${data.user.id}`);
     accountEmail = data.user.email ?? null;
   } else {
     // ---- The one unauthenticated path: password reset only ------------------
@@ -334,7 +350,7 @@ Deno.serve(async (req) => {
       return json({ error: "Unauthorized" }, 401, origin);
     }
     anonymousReset = true;
-    identity = `anon:${clientIp(req)}`;
+    identity = await privateIdentity(`ip:${clientIp(req)}`);
     accountEmail = null;
   }
 
@@ -363,9 +379,7 @@ Deno.serve(async (req) => {
   if (!anonymousReset) {
     const bound = (accountEmail ?? "").trim().toLowerCase();
     if (!bound || to !== bound) {
-      console.warn(
-        `send-email: rejected foreign recipient for identity ${identity}`,
-      );
+      console.warn("send-email: rejected foreign recipient");
       return json(
         { error: "Recipient must match the signed-in account" },
         403,
@@ -385,59 +399,26 @@ Deno.serve(async (req) => {
   // ── Rate limit ───────────────────────────────────────────────────────────
   // Two independent ceilings: per session, and per recipient. The second matters
   // because rotating sessions must not let one mailbox be flooded.
-  const windowStart = new Date(Date.now() - WINDOW_MS).toISOString();
-
-  const { count: byIdentity, error: identityCountErr } = await supabase
-    .from("email_send_log")
-    .select("*", { count: "exact", head: true })
-    .eq("identity", identity)
-    .gte("created_at", windowStart);
-
-  // Fail CLOSED. Both count queries discard their error, so `count` came back
-  // undefined, `?? 0` compared `0 >= limit` as false, and the send proceeded —
-  // turning any DB fault (missing table, 5xx, stale schema cache) into an
-  // unlimited relay. A limiter we could not evaluate is never "allowed".
-  if (identityCountErr) {
-    console.error(
-      "send-email: identity rate-limit query failed",
-      identityCountErr,
-    );
-    return json(
-      { error: "Email service is temporarily unavailable" },
-      503,
-      origin,
-    );
+  // Atomically check and consume both limits before contacting the provider.
+  // The log stores keyed hashes only, never raw IP addresses or email addresses.
+  const recipientHash = await privateIdentity(`recipient:${to}`);
+  const { data: allowed, error: limitError } = await supabase.rpc(
+    "consume_email_send_rate_limit",
+    {
+      p_identity: identity,
+      p_recipient_hash: recipientHash,
+      p_identity_limit: RATE_LIMIT_PER_HOUR,
+      p_recipient_limit: RATE_LIMIT_PER_RECIPIENT,
+      p_window_seconds: WINDOW_MS / 1000,
+    },
+  );
+  if (limitError) {
+    console.error("send-email: atomic rate-limit check failed");
+    return json({ error: "Email service is temporarily unavailable" }, 503, origin);
   }
-
-  if ((byIdentity ?? 0) >= RATE_LIMIT_PER_HOUR) {
+  if (allowed !== true) {
     return json(
-      { error: "Rate limit exceeded. Please try again in an hour." },
-      429,
-      origin,
-    );
-  }
-
-  const { count: byRecipient, error: recipientCountErr } = await supabase
-    .from("email_send_log")
-    .select("*", { count: "exact", head: true })
-    .eq("recipient", to)
-    .gte("created_at", windowStart);
-
-  if (recipientCountErr) {
-    console.error(
-      "send-email: recipient rate-limit query failed",
-      recipientCountErr,
-    );
-    return json(
-      { error: "Email service is temporarily unavailable" },
-      503,
-      origin,
-    );
-  }
-
-  if ((byRecipient ?? 0) >= RATE_LIMIT_PER_RECIPIENT) {
-    return json(
-      { error: "Rate limit exceeded. Please try again later." },
+      { error: "Rate limit exceeded. Please try again later.", retryAfterSeconds: WINDOW_MS / 1000 },
       429,
       origin,
     );
@@ -463,20 +444,14 @@ Deno.serve(async (req) => {
       }),
     });
 
-    // Record the attempt either way, so a failing provider still consumes
-    // budget and cannot be retried into a bill.
-    await supabase.from("email_send_log").insert({ identity, recipient: to });
-
     if (!res.ok) {
-      const detail = (await res.text()).slice(0, 400);
-      console.error(`send-email: provider ${res.status}: ${detail}`);
+      console.error(`send-email: provider returned status ${res.status}`);
       return json({ error: "Email could not be sent" }, 502, origin);
     }
 
     return json({ ok: true }, 200, origin);
   } catch (error) {
-    await supabase.from("email_send_log").insert({ identity, recipient: to });
-    console.error("send-email: request failed", error);
+    console.error("send-email: request failed");
     return json({ error: "Email service unavailable" }, 502, origin);
   }
 });
