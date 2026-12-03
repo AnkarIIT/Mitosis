@@ -10,8 +10,7 @@ class NotificationService {
   factory NotificationService() => _instance;
   NotificationService._internal();
 
-  final FlutterLocalNotificationsPlugin _notificationsPlugin =
-      FlutterLocalNotificationsPlugin();
+  final FlutterLocalNotificationsPlugin _notificationsPlugin = FlutterLocalNotificationsPlugin();
 
   static const String _remindersEnabledKey = 'study_reminders_enabled';
   static const String _reminderTimeKey = 'study_reminder_time';
@@ -23,18 +22,16 @@ class NotificationService {
     const AndroidInitializationSettings initializationSettingsAndroid =
         AndroidInitializationSettings('@mipmap/ic_launcher');
 
-    const DarwinInitializationSettings initializationSettingsIOS =
-        DarwinInitializationSettings(
-          requestAlertPermission: true,
-          requestBadgePermission: true,
-          requestSoundPermission: true,
-        );
+    const DarwinInitializationSettings initializationSettingsIOS = DarwinInitializationSettings(
+      requestAlertPermission: true,
+      requestBadgePermission: true,
+      requestSoundPermission: true,
+    );
 
-    const InitializationSettings initializationSettings =
-        InitializationSettings(
-          android: initializationSettingsAndroid,
-          iOS: initializationSettingsIOS,
-        );
+    const InitializationSettings initializationSettings = InitializationSettings(
+      android: initializationSettingsAndroid,
+      iOS: initializationSettingsIOS,
+    );
 
     await _notificationsPlugin.initialize(
       initializationSettings,
@@ -53,36 +50,38 @@ class NotificationService {
     if (kIsWeb) return;
 
     try {
-      final String timeZoneName = await FlutterTimezone.getLocalTimezone();
+      final deviceTimeZone = await FlutterTimezone.getLocalTimezone();
+      final timeZoneName = switch (deviceTimeZone) {
+        // The platform can return this legacy alias, which is absent from the
+        // timezone package's bundled IANA database.
+        'Asia/Calcutta' => 'Asia/Kolkata',
+        _ => deviceTimeZone,
+      };
       if (timeZoneName.isNotEmpty) {
         tz.setLocalLocation(tz.getLocation(timeZoneName));
         return;
       }
     } catch (e) {
-      debugPrint('⚠️ Timezone lookup failed: $e');
+      debugPrint('⚠️ Device timezone is not in the bundled database: $e');
     }
 
     _setLocalTimeZoneFromOffset();
   }
 
-  /// Best-effort fallback using the current device UTC offset (whole hours).
+  /// Fallback to the device's current offset, including half-hour zones.
   void _setLocalTimeZoneFromOffset() {
-    final totalMinutes = DateTime.now().timeZoneOffset.inMinutes;
-    if (totalMinutes == 0) {
-      tz.setLocalLocation(tz.getLocation('UTC'));
-      return;
-    }
-    final sign = totalMinutes > 0 ? '-' : '+'; // Etc/GMT signs are inverted.
-    final hours = totalMinutes.abs() ~/ 60;
-    tz.setLocalLocation(tz.getLocation('Etc/GMT$sign$hours'));
+    final offset = DateTime.now().timeZoneOffset.inMilliseconds;
+    tz.setLocalLocation(
+      tz.Location('device-local-offset', const [], const [], [
+        tz.TimeZone(offset, isDst: false, abbreviation: 'LOCAL'),
+      ]),
+    );
   }
 
   Future<bool> _canScheduleExactAlarms() async {
     if (defaultTargetPlatform != TargetPlatform.android) return false;
     return await _notificationsPlugin
-            .resolvePlatformSpecificImplementation<
-              AndroidFlutterLocalNotificationsPlugin
-            >()
+            .resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>()
             ?.canScheduleExactNotifications() ??
         false;
   }
@@ -91,18 +90,13 @@ class NotificationService {
     if (kIsWeb) return false;
 
     final bool? result = await _notificationsPlugin
-        .resolvePlatformSpecificImplementation<
-          AndroidFlutterLocalNotificationsPlugin
-        >()
+        .resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>()
         ?.requestNotificationsPermission();
 
     return result ?? false;
   }
 
-  Future<void> scheduleDailyReminder({
-    required int hour,
-    required int minute,
-  }) async {
+  Future<void> scheduleDailyReminder({required int hour, required int minute}) async {
     if (kIsWeb) return; // Scheduled local notifications are Android/iOS only.
 
     await _notificationsPlugin.cancel(0); // Cancel existing reminder
@@ -126,8 +120,7 @@ class NotificationService {
       androidScheduleMode: canExact
           ? AndroidScheduleMode.exactAllowWhileIdle
           : AndroidScheduleMode.inexactAllowWhileIdle,
-      uiLocalNotificationDateInterpretation:
-          UILocalNotificationDateInterpretation.absoluteTime,
+      uiLocalNotificationDateInterpretation: UILocalNotificationDateInterpretation.absoluteTime,
       matchDateTimeComponents: DateTimeComponents.time,
     );
 
@@ -136,9 +129,7 @@ class NotificationService {
     await prefs.setBool(_remindersEnabledKey, true);
     await prefs.setString(_reminderTimeKey, '$hour:$minute');
 
-    debugPrint(
-      '⏰ Daily reminder scheduled for $hour:$minute (exact=$canExact)',
-    );
+    debugPrint('⏰ Daily reminder scheduled for $hour:$minute (exact=$canExact)');
   }
 
   /// Re-asserts the stored reminder after app launches. This heals schedules
