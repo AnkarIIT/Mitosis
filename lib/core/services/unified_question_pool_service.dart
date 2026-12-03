@@ -111,12 +111,8 @@ class UnifiedQuestionPoolService {
 
     // Anti-repetition: exclude recently seen questions
     if (request.excludeRecent) {
-      final subjectFilter = request.subjects.length == 1
-          ? request.subjects.first
-          : null;
-      final excludedIds = await _history.getRecentSeenQuestionIds(
-        subject: subjectFilter,
-      );
+      final subjectFilter = request.subjects.length == 1 ? request.subjects.first : null;
+      final excludedIds = await _history.getRecentSeenQuestionIds(subject: subjectFilter);
       if (excludedIds.isNotEmpty) {
         pool = pool.where((q) => !excludedIds.contains(q.id)).toList();
       }
@@ -134,12 +130,8 @@ class UnifiedQuestionPoolService {
     if (request.biasWeakTopics) {
       final weakTopicIds = await _mastery.weakTopicIds(request.subjects);
       if (weakTopicIds.isNotEmpty) {
-        final weak = pool
-            .where((q) => weakTopicIds.contains(q.topicId))
-            .toList();
-        final others = pool
-            .where((q) => !weakTopicIds.contains(q.topicId))
-            .toList();
+        final weak = pool.where((q) => weakTopicIds.contains(q.topicId)).toList();
+        final others = pool.where((q) => !weakTopicIds.contains(q.topicId)).toList();
         weak.shuffle(_random);
         others.shuffle(_random);
         pool = [...weak, ...others];
@@ -155,22 +147,14 @@ class UnifiedQuestionPoolService {
     final minPoolSize = (request.count * 2).clamp(20, 200);
     if (pool.length < minPoolSize && request.excludeRecent) {
       // Relax exclusion but keep cooldown
-      final allSubjectQuestions = all
-          .where((q) => request.subjects.contains(q.subject))
-          .toList();
+      final allSubjectQuestions = all.where((q) => request.subjects.contains(q.subject)).toList();
       final cooldownIds = await _getCooldownQuestionIds(request.subjects);
-      pool = allSubjectQuestions
-          .where((q) => !cooldownIds.contains(q.id))
-          .toList();
+      pool = allSubjectQuestions.where((q) => !cooldownIds.contains(q.id)).toList();
       if (request.biasWeakTopics) {
         final weakTopicIds = await _mastery.weakTopicIds(request.subjects);
         if (weakTopicIds.isNotEmpty) {
-          final weak = pool
-              .where((q) => weakTopicIds.contains(q.topicId))
-              .toList();
-          final others = pool
-              .where((q) => !weakTopicIds.contains(q.topicId))
-              .toList();
+          final weak = pool.where((q) => weakTopicIds.contains(q.topicId)).toList();
+          final others = pool.where((q) => !weakTopicIds.contains(q.topicId)).toList();
           weak.shuffle(_random);
           others.shuffle(_random);
           pool = [...weak, ...others];
@@ -182,10 +166,7 @@ class UnifiedQuestionPoolService {
   }
 
   /// Selects questions from pool based on request parameters.
-  List<Question> _selectQuestions(
-    List<Question> pool,
-    QuestionRequest request,
-  ) {
+  List<Question> _selectQuestions(List<Question> pool, QuestionRequest request) {
     if (pool.isEmpty) return [];
 
     final shuffled = List<Question>.from(pool)..shuffle(_random);
@@ -200,10 +181,7 @@ class UnifiedQuestionPoolService {
   }
 
   /// Samples questions with difficulty distribution.
-  List<Question> _sampleByDifficulty(
-    List<Question> pool,
-    QuestionRequest request,
-  ) {
+  List<Question> _sampleByDifficulty(List<Question> pool, QuestionRequest request) {
     final easyTarget = request.count * request.easyPercent ~/ 100;
     final mediumTarget = request.count * request.mediumPercent ~/ 100;
     // hardPercent was declared and set by callers but never read here.
@@ -220,9 +198,7 @@ class UnifiedQuestionPoolService {
 
     final buckets = <List<Question>>[
       pool.where((q) => _normalizeDifficulty(q.difficulty) == 'Easy').toList(),
-      pool
-          .where((q) => _normalizeDifficulty(q.difficulty) == 'Medium')
-          .toList(),
+      pool.where((q) => _normalizeDifficulty(q.difficulty) == 'Medium').toList(),
       pool.where((q) => _normalizeDifficulty(q.difficulty) == 'Hard').toList(),
     ];
 
@@ -235,8 +211,7 @@ class UnifiedQuestionPoolService {
       var taken = 0;
       for (final q in buckets[i]) {
         if (taken >= targets[i]) break;
-        if (request.deduplicateConcepts &&
-            _hasConceptOverlap(q, usedConcepts)) {
+        if (request.deduplicateConcepts && _hasConceptOverlap(q, usedConcepts)) {
           continue;
         }
         picked.add(q);
@@ -251,8 +226,7 @@ class UnifiedQuestionPoolService {
       remaining.shuffle(_random);
       for (final q in remaining) {
         if (picked.length >= request.count) break;
-        if (request.deduplicateConcepts &&
-            _hasConceptOverlap(q, usedConcepts)) {
+        if (request.deduplicateConcepts && _hasConceptOverlap(q, usedConcepts)) {
           continue;
         }
         picked.add(q);
@@ -264,10 +238,7 @@ class UnifiedQuestionPoolService {
   }
 
   /// Samples questions per subject with weights.
-  List<Question> _sampleBySubject(
-    List<Question> pool,
-    QuestionRequest request,
-  ) {
+  List<Question> _sampleBySubject(List<Question> pool, QuestionRequest request) {
     final weights = request.subjectWeights!;
     final picked = <Question>[];
     final usedConcepts = <String>{};
@@ -282,8 +253,7 @@ class UnifiedQuestionPoolService {
     var allocated = 0;
     for (int i = 0; i < request.subjects.length; i++) {
       final subject = request.subjects[i];
-      final weight =
-          weights[subject] ?? (totalWeight ~/ request.subjects.length);
+      final weight = weights[subject] ?? (totalWeight ~/ request.subjects.length);
       int target;
       if (i == request.subjects.length - 1) {
         target = request.count - allocated;
@@ -305,15 +275,9 @@ class UnifiedQuestionPoolService {
       final hard = target - easy - medium;
 
       final buckets = <List<Question>>[
-        shuffled
-            .where((q) => _normalizeDifficulty(q.difficulty) == 'Easy')
-            .toList(),
-        shuffled
-            .where((q) => _normalizeDifficulty(q.difficulty) == 'Medium')
-            .toList(),
-        shuffled
-            .where((q) => _normalizeDifficulty(q.difficulty) == 'Hard')
-            .toList(),
+        shuffled.where((q) => _normalizeDifficulty(q.difficulty) == 'Easy').toList(),
+        shuffled.where((q) => _normalizeDifficulty(q.difficulty) == 'Medium').toList(),
+        shuffled.where((q) => _normalizeDifficulty(q.difficulty) == 'Hard').toList(),
       ];
 
       final targetsPerDiff = [easy, medium, hard];
@@ -322,8 +286,7 @@ class UnifiedQuestionPoolService {
         var taken = 0;
         for (final q in buckets[i]) {
           if (taken >= targetsPerDiff[i]) break;
-          if (request.deduplicateConcepts &&
-              _hasConceptOverlap(q, usedConcepts)) {
+          if (request.deduplicateConcepts && _hasConceptOverlap(q, usedConcepts)) {
             continue;
           }
           picked.add(q);
@@ -334,14 +297,11 @@ class UnifiedQuestionPoolService {
 
       // Backfill for this subject
       if (picked.where((q) => q.subject == subject).length < target) {
-        final remaining = subjectPool
-            .where((q) => !picked.contains(q))
-            .toList();
+        final remaining = subjectPool.where((q) => !picked.contains(q)).toList();
         remaining.shuffle(_random);
         for (final q in remaining) {
           if (picked.where((q) => q.subject == subject).length >= target) break;
-          if (request.deduplicateConcepts &&
-              _hasConceptOverlap(q, usedConcepts)) {
+          if (request.deduplicateConcepts && _hasConceptOverlap(q, usedConcepts)) {
             continue;
           }
           picked.add(q);
@@ -356,8 +316,7 @@ class UnifiedQuestionPoolService {
       remaining.shuffle(_random);
       for (final q in remaining) {
         if (picked.length >= request.count) break;
-        if (request.deduplicateConcepts &&
-            _hasConceptOverlap(q, usedConcepts)) {
+        if (request.deduplicateConcepts && _hasConceptOverlap(q, usedConcepts)) {
           continue;
         }
         picked.add(q);
@@ -388,12 +347,7 @@ class UnifiedQuestionPoolService {
     }
   }
 
-  String _buildAiPrompt(
-    String subject,
-    String? chapterId,
-    String? topicId,
-    int count,
-  ) {
+  String _buildAiPrompt(String subject, String? chapterId, String? topicId, int count) {
     final context = StringBuffer();
     context.writeln(
       'You are an expert NEET question setter. Generate $count accurate, NCERT-based MCQ questions.',
@@ -405,13 +359,9 @@ class UnifiedQuestionPoolService {
     context.writeln('Format each question as JSON:');
     context.writeln('{');
     context.writeln('  "questionText": "Question text here",');
-    context.writeln(
-      '  "options": ["Option A", "Option B", "Option C", "Option D"],',
-    );
+    context.writeln('  "options": ["Option A", "Option B", "Option C", "Option D"],');
     context.writeln('  "correctAnswer": "Option A",');
-    context.writeln(
-      '  "explanation": "Detailed explanation referencing NCERT",',
-    );
+    context.writeln('  "explanation": "Detailed explanation referencing NCERT",');
     context.writeln('  "difficulty": "Easy|Medium|Hard",');
     context.writeln('  "tags": ["tag1", "tag2"]');
     context.writeln('}');
@@ -427,11 +377,7 @@ class UnifiedQuestionPoolService {
   /// option would be marked wrong for every student who answered it.
   /// [excludeTexts] holds the question bodies already on the paper, so the
   /// model cannot simply regurgitate one back as "new".
-  List<Question> _parseAiQuestions(
-    String response,
-    String subject,
-    Set<String> excludeTexts,
-  ) {
+  List<Question> _parseAiQuestions(String response, String subject, Set<String> excludeTexts) {
     // The model is asked for a bare array, but routinely wraps it in a ```json
     // fence or adds a sentence of prose. Parse only the outermost array.
     final start = response.indexOf('[');
@@ -463,9 +409,7 @@ class UnifiedQuestionPoolService {
 
       final correctAnswer = (entry['correctAnswer'] ?? '').toString().trim();
       if (correctAnswer.isEmpty) continue;
-      final grades = options.any(
-        (o) => o.toLowerCase() == correctAnswer.toLowerCase(),
-      );
+      final grades = options.any((o) => o.toLowerCase() == correctAnswer.toLowerCase());
       if (!grades) continue;
 
       final rawTags = entry['tags'];
@@ -487,9 +431,7 @@ class UnifiedQuestionPoolService {
           options: options,
           correctAnswer: correctAnswer,
           explanation: (entry['explanation'] ?? '').toString().trim(),
-          difficulty: _normalizeDifficulty(
-            (entry['difficulty'] ?? 'Medium').toString(),
-          ),
+          difficulty: _normalizeDifficulty((entry['difficulty'] ?? 'Medium').toString()),
           tags: tags,
           type: 'mcq',
         ),
@@ -517,9 +459,7 @@ class UnifiedQuestionPoolService {
   Future<Set<String>> _getCooldownQuestionIds(List<String> subjects) async {
     final cooldownIds = <String>{};
     for (final subject in subjects) {
-      cooldownIds.addAll(
-        await _history.getCooldownQuestionIds(subject: subject),
-      );
+      cooldownIds.addAll(await _history.getCooldownQuestionIds(subject: subject));
     }
     return cooldownIds;
   }
