@@ -13,13 +13,12 @@ import 'users_table.dart';
 /// This is a local record. It is not sent to the server, because the app does
 /// not use consent for anything server-side.
 class ConsentRecords extends Table {
-  IntColumn get userId =>
-      integer().references(Users, #id, onDelete: KeyAction.cascade)();
+  IntColumn get userId => integer().references(Users, #id, onDelete: KeyAction.cascade)();
 
   /// Which document: `terms`, `privacy`, or `ai_processing`.
   TextColumn get document => text()();
 
-  /// The version string shown to the user, e.g. `2026-08`.
+  /// The version string shown to the user, e.g. `2026-11`.
   TextColumn get version => text()();
 
   DateTimeColumn get acceptedAt => dateTime()();
@@ -31,8 +30,8 @@ class ConsentRecords extends Table {
 /// Version strings for the documents the app gates on.
 ///
 /// Bumping a version is what causes re-consent: [AppDatabase.hasAcceptedConsent]
-/// compares against the current version, so a user who accepted `2026-08` is
-/// asked again once the screen moves to `2026-10`.
+/// compares against the current version, so older consent is acknowledged
+/// again after a material policy update.
 class ConsentDocument {
   const ConsentDocument._();
 
@@ -41,7 +40,7 @@ class ConsentDocument {
   static const String aiProcessing = 'ai_processing';
 
   /// Must match the "Last updated" date shown on the corresponding screen.
-  static const String termsVersion = '2026-08';
-  static const String privacyVersion = '2026-08';
+  static const String termsVersion = '2026-11';
+  static const String privacyVersion = '2026-11';
   static const String aiProcessingVersion = '2026-08';
 }
