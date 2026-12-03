@@ -7,6 +7,7 @@ import '../../core/providers/providers.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/theme/tokens.dart';
+import '../../core/widgets/mitos_loading.dart';
 
 /// Spaced-repetition review session over currently due cards.
 ///
@@ -42,8 +43,7 @@ class _SpacedReviewScreenState extends ConsumerState<SpacedReviewScreen> {
     // both sides and `isCorrect` is ALWAYS false — every short answer was
     // recorded wrong, downgraded by SM-2 regardless of what the student wrote.
     final isCorrect = question.options.isEmpty
-        ? answer.trim().toLowerCase() ==
-              question.correctAnswer.trim().toLowerCase()
+        ? answer.trim().toLowerCase() == question.correctAnswer.trim().toLowerCase()
         : AnswerNormalizer.isCorrect(answer, question);
     setState(() {
       _selected = answer;
@@ -106,7 +106,7 @@ class _SpacedReviewScreenState extends ConsumerState<SpacedReviewScreen> {
         ],
       ),
       body: dueAsync.when(
-        loading: () => const Center(child: CircularProgressIndicator()),
+        loading: () => const Center(child: MitosLoading(label: 'Preparing your review')),
         error: (e, _) => Center(child: Text('Failed to load review: $e')),
         data: (due) => _buildContent(due),
       ),
@@ -149,9 +149,7 @@ class _SpacedReviewScreenState extends ConsumerState<SpacedReviewScreen> {
                   child: LinearProgressIndicator(
                     value: (_index + 1) / _queue.length,
                     minHeight: 8,
-                    backgroundColor: AdaptiveColors.outlineVariant(
-                      context,
-                    ).withValues(alpha: 0.5),
+                    backgroundColor: AdaptiveColors.outlineVariant(context).withValues(alpha: 0.5),
                     valueColor: const AlwaysStoppedAnimation(AppColors.primary),
                   ),
                 ),
@@ -169,10 +167,7 @@ class _SpacedReviewScreenState extends ConsumerState<SpacedReviewScreen> {
                     ),
                     if (_answered)
                       Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 8,
-                          vertical: 4,
-                        ),
+                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                         decoration: BoxDecoration(
                           color: _results[question.id] == true
                               ? AppColors.success.withValues(alpha: 0.1)
@@ -180,9 +175,7 @@ class _SpacedReviewScreenState extends ConsumerState<SpacedReviewScreen> {
                           borderRadius: BorderRadius.circular(12),
                         ),
                         child: Text(
-                          _results[question.id] == true
-                              ? 'Correct'
-                              : 'Incorrect',
+                          _results[question.id] == true ? 'Correct' : 'Incorrect',
                           style: TextStyle(
                             fontSize: 10,
                             fontWeight: FontWeight.bold,
@@ -222,10 +215,7 @@ class _SpacedReviewScreenState extends ConsumerState<SpacedReviewScreen> {
                     ),
                   ),
                   const SizedBox(height: 28),
-                  if (isMcq)
-                    ..._buildMcqOptions(question)
-                  else
-                    _buildShortAnswerInput(question),
+                  if (isMcq) ..._buildMcqOptions(question) else _buildShortAnswerInput(question),
                   if (_answered) _buildExplanation(question),
                   const SizedBox(height: 24),
                 ],
@@ -239,9 +229,7 @@ class _SpacedReviewScreenState extends ConsumerState<SpacedReviewScreen> {
                 width: double.infinity,
                 child: FilledButton(
                   onPressed: _next,
-                  child: Text(
-                    _index + 1 >= _queue.length ? 'Finish Review' : 'Next Card',
-                  ),
+                  child: Text(_index + 1 >= _queue.length ? 'Finish Review' : 'Next Card'),
                 ),
               ),
             ),
@@ -254,10 +242,7 @@ class _SpacedReviewScreenState extends ConsumerState<SpacedReviewScreen> {
               child: Row(
                 children: [
                   Expanded(
-                    child: OutlinedButton(
-                      onPressed: _changeSelection,
-                      child: const Text('Change'),
-                    ),
+                    child: OutlinedButton(onPressed: _changeSelection, child: const Text('Change')),
                   ),
                   const SizedBox(width: 12),
                   Expanded(
@@ -313,10 +298,7 @@ class _SpacedReviewScreenState extends ConsumerState<SpacedReviewScreen> {
               decoration: BoxDecoration(
                 color: bgColor,
                 borderRadius: AppRadius.mdAll,
-                border: Border.all(
-                  color: borderColor,
-                  width: isSelected ? 2 : 1,
-                ),
+                border: Border.all(color: borderColor, width: isSelected ? 2 : 1),
               ),
               child: Row(
                 children: [
@@ -345,9 +327,7 @@ class _SpacedReviewScreenState extends ConsumerState<SpacedReviewScreen> {
                       style: TextStyle(
                         color: textColor,
                         fontSize: 16,
-                        fontWeight: isSelected
-                            ? FontWeight.w600
-                            : FontWeight.normal,
+                        fontWeight: isSelected ? FontWeight.w600 : FontWeight.normal,
                       ),
                     ),
                   ),
@@ -401,13 +381,10 @@ class _SpacedReviewScreenState extends ConsumerState<SpacedReviewScreen> {
         width: double.infinity,
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
-          color: (isCorrect ? AppColors.success : AppColors.primary).withValues(
-            alpha: 0.08,
-          ),
+          color: (isCorrect ? AppColors.success : AppColors.primary).withValues(alpha: 0.08),
           borderRadius: AppRadius.mdAll,
           border: Border.all(
-            color: (isCorrect ? AppColors.success : AppColors.primary)
-                .withValues(alpha: 0.3),
+            color: (isCorrect ? AppColors.success : AppColors.primary).withValues(alpha: 0.3),
           ),
         ),
         child: Column(
@@ -416,9 +393,7 @@ class _SpacedReviewScreenState extends ConsumerState<SpacedReviewScreen> {
             Row(
               children: [
                 Icon(
-                  isCorrect
-                      ? Icons.check_circle_outline
-                      : Icons.lightbulb_outline,
+                  isCorrect ? Icons.check_circle_outline : Icons.lightbulb_outline,
                   size: 20,
                   color: isCorrect ? AppColors.success : AppColors.primary,
                 ),
@@ -480,25 +455,19 @@ class _SpacedReviewScreenState extends ConsumerState<SpacedReviewScreen> {
               const SizedBox(height: 16),
               Text(
                 'Review Complete',
-                style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                  fontWeight: FontWeight.bold,
-                ),
+                style: Theme.of(
+                  context,
+                ).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold),
               ),
               const SizedBox(height: 8),
               Text(
                 '$correct of $total correct ($percent%)',
-                style: TextStyle(
-                  fontSize: 16,
-                  color: AdaptiveColors.textSecondary(context),
-                ),
+                style: TextStyle(fontSize: 16, color: AdaptiveColors.textSecondary(context)),
               ),
               const SizedBox(height: 32),
               SizedBox(
                 width: double.infinity,
-                child: FilledButton(
-                  onPressed: () => context.pop(),
-                  child: const Text('Done'),
-                ),
+                child: FilledButton(onPressed: () => context.pop(), child: const Text('Done')),
               ),
             ],
           ),
@@ -528,10 +497,7 @@ class _SpacedReviewScreenState extends ConsumerState<SpacedReviewScreen> {
               'quizzes are scheduled here for review at growing intervals '
               '(1 → 3 → 7 → 21 days).',
               textAlign: TextAlign.center,
-              style: TextStyle(
-                color: AdaptiveColors.textSecondary(context),
-                height: 1.5,
-              ),
+              style: TextStyle(color: AdaptiveColors.textSecondary(context), height: 1.5),
             ),
           ],
         ),
