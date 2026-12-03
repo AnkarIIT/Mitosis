@@ -11,6 +11,7 @@ void main() {
     test('all config values resolve without throwing', () {
       expect(AppConfig.supabaseUrl, isA<String>());
       expect(AppConfig.supabaseAnonKey, isA<String>());
+      // googleServerClientId is now a getter that falls back to local config
       expect(AppConfig.googleServerClientId, isA<String>());
     });
 
