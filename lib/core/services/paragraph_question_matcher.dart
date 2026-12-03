@@ -74,12 +74,7 @@ class ParagraphQuestionMatcher {
         .trim();
     return normalized
         .split(' ')
-        .where(
-          (t) =>
-              t.length >= 4 &&
-              !_stopwords.contains(t) &&
-              !RegExp(r'^\d+$').hasMatch(t),
-        )
+        .where((t) => t.length >= 4 && !_stopwords.contains(t) && !RegExp(r'^\d+$').hasMatch(t))
         .toSet()
         .toList();
   }
