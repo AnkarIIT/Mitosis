@@ -51,17 +51,22 @@ class AppUtils {
     return AppColors.error;
   }
 
-  /// Get subject emoji/icon
-  static String getSubjectEmoji(String subject) {
+  /// Get a consistent vector icon for the subject.
+  static IconData getSubjectIcon(String subject) {
     switch (subject.toLowerCase()) {
+      case 'botany':
+        return Icons.eco_outlined;
+      case 'zoology':
+        return Icons.pets_outlined;
+      case 'general biology':
       case 'biology':
-        return '🧬';
+        return Icons.biotech_outlined;
       case 'chemistry':
-        return '⚗️';
+        return Icons.science_outlined;
       case 'physics':
-        return '⚛️';
+        return Icons.bolt_outlined;
       default:
-        return '📚';
+        return Icons.menu_book_outlined;
     }
   }
 
@@ -115,12 +120,11 @@ class AppUtils {
     return 'Good! Try another topic';
   }
 
-  /// Get streak emoji based on count
-  static String getStreakEmoji(int count) {
-    if (count >= 7) return '🔥🔥🔥';
-    if (count >= 5) return '🔥🔥';
-    if (count >= 3) return '🔥';
-    return '✨';
+  /// Get a simple streak mark without decorative emoji strings.
+  static IconData getStreakIcon(int count) {
+    if (count >= 7) return Icons.local_fire_department_rounded;
+    if (count >= 3) return Icons.local_fire_department_outlined;
+    return Icons.auto_awesome_outlined;
   }
 
   /// Parse question options from pipe-separated string
@@ -190,8 +194,7 @@ class AppUtils {
     double chemistryAccuracy,
     double physicsAccuracy,
   ) {
-    final avgAccuracy =
-        (biologyAccuracy + chemistryAccuracy + physicsAccuracy) / 3;
+    final avgAccuracy = (biologyAccuracy + chemistryAccuracy + physicsAccuracy) / 3;
 
     if (avgAccuracy < 50) {
       return 'Focus on understanding fundamentals. Start with easier questions.';
@@ -246,9 +249,9 @@ extension IntExtension on int {
     return AppUtils.formatTime(this);
   }
 
-  /// Get streak emoji
-  String getStreakEmoji() {
-    return AppUtils.getStreakEmoji(this);
+  /// Get the vector streak icon.
+  IconData getStreakIcon() {
+    return AppUtils.getStreakIcon(this);
   }
 }
 
@@ -262,9 +265,7 @@ extension DateTimeExtension on DateTime {
   /// Check if date is yesterday
   bool isYesterday() {
     final yesterday = DateTime.now().subtract(const Duration(days: 1));
-    return year == yesterday.year &&
-        month == yesterday.month &&
-        day == yesterday.day;
+    return year == yesterday.year && month == yesterday.month && day == yesterday.day;
   }
 
   /// Get relative date string (Today, Yesterday, 2 days ago)
@@ -317,8 +318,7 @@ class Validators {
   }
 
   static bool isValidProgress(Map<String, dynamic> progress) {
-    return progress.containsKey('topicId') &&
-        progress.containsKey('questionsAttempted');
+    return progress.containsKey('topicId') && progress.containsKey('questionsAttempted');
   }
 
   static String? validateQuestionText(String? value) {
