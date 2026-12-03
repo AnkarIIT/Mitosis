@@ -66,10 +66,7 @@ class SpacedRepetitionService {
       repetitions = 0;
       box = 0;
       lapses += 1;
-      easeFactor = (easeFactor - easePenalty).clamp(
-        minEaseFactor,
-        maxEaseFactor,
-      );
+      easeFactor = (easeFactor - easePenalty).clamp(minEaseFactor, maxEaseFactor);
     }
 
     return db.SpacedRepetitionData(
