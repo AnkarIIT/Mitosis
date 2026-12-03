@@ -6,9 +6,7 @@ import 'user_providers.dart';
 import 'quiz_providers.dart';
 
 // ============= MARK BOOSTER DIAGNOSIS =============
-final markBoosterDiagnosisProvider = FutureProvider<MarkBoosterDiagnosis>((
-  ref,
-) async {
+final markBoosterDiagnosisProvider = FutureProvider<MarkBoosterDiagnosis>((ref) async {
   final progress = ref.watch(userProgressProvider);
   final allSubjects = ref.watch(subjectsProvider);
   final allQuestions = await ref.watch(allQuestionsProvider.future);
@@ -33,11 +31,8 @@ final markBoosterDiagnosisProvider = FutureProvider<MarkBoosterDiagnosis>((
               accuracy: topicProgress.accuracy,
             ),
           );
-        } else if (topicProgress.questionsAttempted >= 2 &&
-            topicProgress.accuracy < 60) {
-          final available = allQuestions
-              .where((q) => q.topicId == topic.id)
-              .length;
+        } else if (topicProgress.questionsAttempted >= 2 && topicProgress.accuracy < 60) {
+          final available = allQuestions.where((q) => q.topicId == topic.id).length;
           weakTopics.add(
             WeakTopicDiagnosis(
               topic: topic,
@@ -70,9 +65,7 @@ final markBoosterDiagnosisProvider = FutureProvider<MarkBoosterDiagnosis>((
             (e) => TypeWeakness(
               type: e.key,
               errorCount: e.value,
-              shareOfErrors: totalErrors == 0
-                  ? 0
-                  : (e.value / totalErrors) * 100,
+              shareOfErrors: totalErrors == 0 ? 0 : (e.value / totalErrors) * 100,
             ),
           )
           .toList()
@@ -84,9 +77,7 @@ final markBoosterDiagnosisProvider = FutureProvider<MarkBoosterDiagnosis>((
             (e) => DifficultyWeakness(
               difficulty: e.key,
               errorCount: e.value,
-              shareOfErrors: totalErrors == 0
-                  ? 0
-                  : (e.value / totalErrors) * 100,
+              shareOfErrors: totalErrors == 0 ? 0 : (e.value / totalErrors) * 100,
             ),
           )
           .toList()
