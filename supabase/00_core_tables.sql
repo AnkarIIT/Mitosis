@@ -383,6 +383,12 @@ CREATE TABLE IF NOT EXISTS public.flashcards (
     subject TEXT NOT NULL,
     topic_id TEXT DEFAULT '',
     image_url TEXT,
+    deck_id TEXT NOT NULL DEFAULT '',
+    deck_name TEXT NOT NULL DEFAULT '',
+    card_type TEXT NOT NULL DEFAULT 'definition',
+    importance INTEGER NOT NULL DEFAULT 3 CHECK (importance BETWEEN 1 AND 5),
+    failed_reviews INTEGER NOT NULL DEFAULT 0,
+    fsrs_state TEXT,
     chapter_id TEXT DEFAULT '',
     ncert_reference TEXT DEFAULT '',
     source_page INTEGER DEFAULT 0,
@@ -395,6 +401,7 @@ CREATE TABLE IF NOT EXISTS public.flashcards (
     lapses INTEGER NOT NULL DEFAULT 0,
     due_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     last_reviewed_at TIMESTAMPTZ,
+    introduced_at TIMESTAMPTZ,
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
