@@ -55,9 +55,7 @@ class ResultExportService {
   ) async {
     try {
       final buffer = StringBuffer();
-      buffer.writeln(
-        'Question,Subject,Chapter,Topic,Difficulty,Your Answer,Correct Answer,Result',
-      );
+      buffer.writeln('Question,Subject,Chapter,Topic,Difficulty,Your Answer,Correct Answer,Result');
 
       for (int i = 0; i < questions.length; i++) {
         final q = questions[i];
@@ -81,8 +79,7 @@ class ResultExportService {
       }
 
       final dir = await getApplicationDocumentsDirectory();
-      final fileName =
-          'dpp_${subject}_${DateTime.now().millisecondsSinceEpoch}.csv';
+      final fileName = 'dpp_${subject}_${DateTime.now().millisecondsSinceEpoch}.csv';
       final file = File('${dir.path}/$fileName');
       await file.writeAsString(buffer.toString());
       return file.path;
