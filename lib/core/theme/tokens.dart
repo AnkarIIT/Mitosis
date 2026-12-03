@@ -25,10 +25,7 @@ abstract final class AppSpacing {
   static const SizedBox xxlHeight = SizedBox(height: xxl);
   static const SizedBox xxxlHeight = SizedBox(height: xxxl);
 
-  static const EdgeInsets page = EdgeInsets.symmetric(
-    horizontal: 20,
-    vertical: 12,
-  );
+  static const EdgeInsets page = EdgeInsets.symmetric(horizontal: 20, vertical: 12);
   static const EdgeInsets card = EdgeInsets.all(lg);
 }
 
@@ -70,29 +67,11 @@ abstract final class AppDuration {
 abstract final class AppShadows {
   static List<BoxShadow> card(bool isDark) => isDark
       ? const []
-      : [
-          BoxShadow(
-            color: Color(0x0F0F172A),
-            blurRadius: 16,
-            offset: Offset(0, 4),
-          ),
-        ];
+      : [BoxShadow(color: Color(0x0F0F172A), blurRadius: 16, offset: Offset(0, 4))];
 
   static List<BoxShadow> raised(bool isDark) => isDark
-      ? [
-          BoxShadow(
-            color: Color(0x66000000),
-            blurRadius: 24,
-            offset: Offset(0, 8),
-          ),
-        ]
-      : [
-          BoxShadow(
-            color: Color(0x140F172A),
-            blurRadius: 24,
-            offset: Offset(0, 8),
-          ),
-        ];
+      ? [BoxShadow(color: Color(0x66000000), blurRadius: 24, offset: Offset(0, 8))]
+      : [BoxShadow(color: Color(0x140F172A), blurRadius: 24, offset: Offset(0, 8))];
 
   static List<BoxShadow> nav(bool isDark) => [
     BoxShadow(
