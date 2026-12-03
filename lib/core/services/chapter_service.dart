@@ -28,8 +28,7 @@ class ChapterService {
       // passed to the '/pdf' route as ?entryId=. The old value
       // ('physics_class11_ch1') matched neither a catalog key nor an asset
       // path, so every NCERT button on the lesson screen failed to open.
-      pdfEntryId:
-          'assets/ncert_books/physics/Physics_Class_11_Part_1/keph101.pdf',
+      pdfEntryId: 'assets/ncert_books/physics/Physics_Class_11_Part_1/keph101.pdf',
       lessons: [
         Lesson(
           id: 'phy_ch1_l1',
@@ -62,17 +61,14 @@ Galileo's experiment on falling bodies:
           quickChecks: [
             QuickCheck(
               id: 'phy_ch1_l1_q1',
-              questionText:
-                  'Physics is derived from the Greek word "physis" which means:',
+              questionText: 'Physics is derived from the Greek word "physis" which means:',
               options: ['Motion', 'Nature', 'Energy', 'Force'],
               correctAnswer: 'Nature',
-              explanation:
-                  '"Physis" in Greek means nature. Physics is the study of nature.',
+              explanation: '"Physis" in Greek means nature. Physics is the study of nature.',
             ),
             QuickCheck(
               id: 'phy_ch1_l1_q2',
-              questionText:
-                  'In vacuum, a feather and a hammer dropped from the same height will:',
+              questionText: 'In vacuum, a feather and a hammer dropped from the same height will:',
               options: [
                 'Hit ground at different times',
                 'Hit ground at same time',
@@ -117,14 +113,8 @@ Your smartphone uses:
           quickChecks: [
             QuickCheck(
               id: 'phy_ch1_l2_q1',
-              questionText:
-                  'Which domain of physics explains the working of a transistor?',
-              options: [
-                'Thermodynamics',
-                'Quantum Mechanics',
-                'Classical Mechanics',
-                'Relativity',
-              ],
+              questionText: 'Which domain of physics explains the working of a transistor?',
+              options: ['Thermodynamics', 'Quantum Mechanics', 'Classical Mechanics', 'Relativity'],
               correctAnswer: 'Quantum Mechanics',
               explanation:
                   'Transistors rely on quantum mechanical behavior of electrons in semiconductors.',
@@ -135,16 +125,14 @@ Your smartphone uses:
       summaryQuiz: [
         QuickCheck(
           id: 'phy_ch1_sq1',
-          questionText:
-              'The word "physics" comes from the Greek word "physis" meaning:',
+          questionText: 'The word "physics" comes from the Greek word "physis" meaning:',
           options: ['Motion', 'Nature', 'Energy', 'Force'],
           correctAnswer: 'Nature',
           explanation: 'Physis = nature in Greek.',
         ),
         QuickCheck(
           id: 'phy_ch1_sq2',
-          questionText:
-              'GPS satellites require relativistic corrections because:',
+          questionText: 'GPS satellites require relativistic corrections because:',
           options: [
             'They move fast (special relativity)',
             'They are in weaker gravity (general relativity)',
@@ -158,12 +146,7 @@ Your smartphone uses:
         QuickCheck(
           id: 'phy_ch1_sq3',
           questionText: 'Which fundamental force has the shortest range?',
-          options: [
-            'Gravitational',
-            'Electromagnetic',
-            'Weak nuclear',
-            'Strong nuclear',
-          ],
+          options: ['Gravitational', 'Electromagnetic', 'Weak nuclear', 'Strong nuclear'],
           // The WEAK nuclear force has the shortest range (~10⁻¹⁸ m); the
           // strong force acts over ~10⁻¹⁵ m. The previous answer key said
           // 'Strong nuclear', marking a student who answered correctly as
