@@ -1,18 +1,10 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../database/drift_database.dart' as db;
 import '../services/auth_service.dart';
-import '../services/google_auth_service.dart';
 import 'core_providers.dart';
 import 'service_providers.dart';
 
-enum AuthStatus {
-  initial,
-  loading,
-  authenticated,
-  unauthenticated,
-  awaiting2FA,
-  error,
-}
+enum AuthStatus { initial, loading, authenticated, unauthenticated, awaiting2FA, error }
 
 class AuthState {
   final db.User? user;
@@ -20,12 +12,7 @@ class AuthState {
   final String? error;
   final bool isGuest;
 
-  AuthState({
-    this.user,
-    this.status = AuthStatus.initial,
-    this.error,
-    this.isGuest = false,
-  });
+  AuthState({this.user, this.status = AuthStatus.initial, this.error, this.isGuest = false});
 
   bool get isLoggedIn => user != null || isGuest;
 
@@ -47,10 +34,8 @@ class AuthState {
 
 class AuthNotifier extends StateNotifier<AuthState> {
   final AuthService _authService;
-  final GoogleAuthService _googleAuthService;
   final db.AppDatabase _db;
-  AuthNotifier(this._authService, this._googleAuthService, this._db)
-    : super(AuthState()) {
+  AuthNotifier(this._authService, this._db) : super(AuthState()) {
     checkAuth();
   }
 
@@ -58,19 +43,11 @@ class AuthNotifier extends StateNotifier<AuthState> {
     state = state.copyWith(status: AuthStatus.loading, error: null);
     final user = await _authService.tryAutoLogin();
     if (user != null) {
-      state = state.copyWith(
-        status: AuthStatus.authenticated,
-        user: user,
-        isGuest: false,
-      );
+      state = state.copyWith(status: AuthStatus.authenticated, user: user, isGuest: false);
       return;
     }
 
-    state = state.copyWith(
-      status: AuthStatus.unauthenticated,
-      isGuest: false,
-      clearUser: true,
-    );
+    state = state.copyWith(status: AuthStatus.unauthenticated, isGuest: false, clearUser: true);
   }
 
   Future<void> continueAsGuest() async {
@@ -158,29 +135,6 @@ class AuthNotifier extends StateNotifier<AuthState> {
     return false;
   }
 
-  Future<bool> signInWithGoogle() async {
-    state = state.copyWith(status: AuthStatus.loading, error: null);
-    final result = await _googleAuthService.signInWithGoogle();
-
-    if (result.success && result.user != null) {
-      await _authService.saveSession(result.user!.id);
-      state = state.copyWith(
-        status: AuthStatus.authenticated,
-        user: result.user,
-        isGuest: false,
-        error: null,
-      );
-      return true;
-    }
-
-    state = state.copyWith(
-      status: AuthStatus.unauthenticated,
-      error: result.message,
-      isGuest: false,
-    );
-    return false;
-  }
-
   Future<bool> verifyLogin2FA(String code) async {
     final user = state.user;
     if (user == null) return false;
@@ -199,10 +153,7 @@ class AuthNotifier extends StateNotifier<AuthState> {
       return true;
     }
 
-    state = state.copyWith(
-      status: AuthStatus.awaiting2FA,
-      error: result.message,
-    );
+    state = state.copyWith(status: AuthStatus.awaiting2FA, error: result.message);
     return false;
   }
 
@@ -222,10 +173,7 @@ class AuthNotifier extends StateNotifier<AuthState> {
   Future<bool> enable2FA(String email) async {
     state = state.copyWith(status: AuthStatus.loading, error: null);
     final result = await _authService.enable2FA(email);
-    state = state.copyWith(
-      status: AuthStatus.authenticated,
-      error: result.message,
-    );
+    state = state.copyWith(status: AuthStatus.authenticated, error: result.message);
     return result.success;
   }
 
@@ -244,10 +192,7 @@ class AuthNotifier extends StateNotifier<AuthState> {
       return true;
     }
 
-    state = state.copyWith(
-      status: AuthStatus.unauthenticated,
-      error: result.message,
-    );
+    state = state.copyWith(status: AuthStatus.unauthenticated, error: result.message);
     return false;
   }
 
@@ -304,15 +249,11 @@ class AuthNotifier extends StateNotifier<AuthState> {
       return true;
     }
 
-    state = state.copyWith(
-      status: AuthStatus.unauthenticated,
-      error: result.message,
-    );
+    state = state.copyWith(status: AuthStatus.unauthenticated, error: result.message);
     return false;
   }
 
   Future<void> logout() async {
-    await _googleAuthService.signOut();
     await _authService.logout();
     state = AuthState(status: AuthStatus.unauthenticated);
   }
@@ -323,7 +264,7 @@ class AuthNotifier extends StateNotifier<AuthState> {
   ///   1. Cloud account is deleted **best-effort** — its failure is reported,
   ///      never fatal.
   ///   2. Local data is wiped **unconditionally**.
-  ///   3. Both cloud *and* Google sessions are signed out.
+  ///   3. The configured email session is signed out.
   ///
   /// ## Why local wipe must not depend on the cloud call
   /// The previous implementation let a cloud failure throw out of the `try`,
@@ -332,10 +273,6 @@ class AuthNotifier extends StateNotifier<AuthState> {
   /// expiry — could never delete their own study data. That is a data-retention
   /// defect, not a UX inconvenience.
   ///
-  /// ## Why Google sign-out is required
-  /// Only `_authService.logout()` was called. The Google provider keeps its own
-  /// credential, so the next launch silently re-authenticated the user into the
-  /// account they had just deleted.
   Future<({bool success, String message})> deleteAccount() async {
     final user = state.user;
     if (user == null) {
@@ -346,9 +283,7 @@ class AuthNotifier extends StateNotifier<AuthState> {
     String? cloudWarning;
     final supabaseId = user.supabaseId;
     if (supabaseId != null && supabaseId.isNotEmpty) {
-      final result = await _authService.deleteCloudAccountBySupabaseId(
-        supabaseId,
-      );
+      final result = await _authService.deleteCloudAccountBySupabaseId(supabaseId);
       if (!result.success) cloudWarning = result.message;
     }
 
@@ -364,14 +299,6 @@ class AuthNotifier extends StateNotifier<AuthState> {
 
     // ── 3. Sign out of every provider ───────────────────────────────────
     await _authService.logout();
-    // Google holds an independent credential; skipping this re-authenticates
-    // the deleted account on next launch.
-    try {
-      await _googleAuthService.signOut();
-    } catch (_) {
-      // Non-fatal: the local session is already gone.
-    }
-
     state = AuthState(status: AuthStatus.unauthenticated);
 
     return (success: true, message: cloudWarning ?? 'Account deleted');
@@ -380,7 +307,6 @@ class AuthNotifier extends StateNotifier<AuthState> {
 
 final authProvider = StateNotifierProvider<AuthNotifier, AuthState>((ref) {
   final authService = ref.watch(authServiceProvider);
-  final googleAuthService = ref.watch(googleAuthServiceProvider);
   final db = ref.watch(databaseProvider);
-  return AuthNotifier(authService, googleAuthService, db);
+  return AuthNotifier(authService, db);
 });
