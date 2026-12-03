@@ -9,15 +9,19 @@ class TopicBrowserScreen extends ConsumerWidget {
   final String subjectId;
   final String subjectName;
 
-  const TopicBrowserScreen({
-    super.key,
-    required this.subjectId,
-    required this.subjectName,
-  });
+  const TopicBrowserScreen({super.key, required this.subjectId, required this.subjectName});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final chapters = ref.watch(chaptersProvider(subjectId));
+    final selectedBatch = ref.watch(userPreferencesProvider).batch;
+    final activeBatch = selectedBatch == 'Class 11' || selectedBatch == 'Class 12'
+        ? selectedBatch
+        : null;
+    final chapters = ref
+        .watch(chaptersProvider(subjectId))
+        .where((chapter) => activeBatch == null || chapter.classLevel == activeBatch)
+        .toList();
+    final syllabusLabel = activeBatch ?? 'Dropper · Classes 11 & 12';
 
     return Scaffold(
       backgroundColor: AdaptiveColors.background(context),
@@ -40,31 +44,48 @@ class TopicBrowserScreen extends ConsumerWidget {
                   Icon(
                     Icons.book_outlined,
                     size: 64,
-                    color: AdaptiveColors.textSecondary(
-                      context,
-                    ).withValues(alpha: 0.4),
+                    color: AdaptiveColors.textSecondary(context).withValues(alpha: 0.4),
                   ),
                   const SizedBox(height: 16),
                   Text(
                     'No chapters available',
-                    style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                      color: AdaptiveColors.textSecondary(context),
-                    ),
+                    style: Theme.of(
+                      context,
+                    ).textTheme.bodyLarge?.copyWith(color: AdaptiveColors.textSecondary(context)),
                   ),
                 ],
               ),
             )
           : ListView.builder(
               padding: const EdgeInsets.all(16),
-              itemCount: chapters.length,
+              itemCount: chapters.length + 1,
               itemBuilder: (context, index) {
-                final chapter = chapters[index];
+                if (index == 0) {
+                  return Padding(
+                    padding: const EdgeInsets.only(bottom: 12),
+                    child: Row(
+                      children: [
+                        Icon(
+                          Icons.school_outlined,
+                          size: 18,
+                          color: AdaptiveColors.textSecondary(context),
+                        ),
+                        const SizedBox(width: 8),
+                        Text(
+                          '$syllabusLabel · ${chapters.length} chapters',
+                          style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                            color: AdaptiveColors.textSecondary(context),
+                          ),
+                        ),
+                      ],
+                    ),
+                  );
+                }
+                final chapter = chapters[index - 1];
                 return Padding(
                   padding: const EdgeInsets.only(bottom: 20),
                   child: Card(
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
-                    ),
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                     elevation: 0,
                     color: AdaptiveColors.surface(context),
                     child: ExpansionTile(
@@ -73,12 +94,11 @@ class TopicBrowserScreen extends ConsumerWidget {
                           Flexible(
                             child: Text(
                               chapter.name,
-                              style: Theme.of(context).textTheme.titleMedium
-                                  ?.copyWith(
-                                    fontWeight: FontWeight.w600,
-                                    letterSpacing: 0.2,
-                                    color: AdaptiveColors.textPrimary(context),
-                                  ),
+                              style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                                fontWeight: FontWeight.w600,
+                                letterSpacing: 0.2,
+                                color: AdaptiveColors.textPrimary(context),
+                              ),
                             ),
                           ),
                           if (chapter.isRemovedFromSyllabus) ...[
@@ -98,13 +118,12 @@ class TopicBrowserScreen extends ConsumerWidget {
                             ),
                             const SizedBox(width: 4),
                             Text(
-                              '${chapter.topics.length} topics',
-                              style: Theme.of(context).textTheme.labelSmall
-                                  ?.copyWith(
-                                    color: AdaptiveColors.textSecondary(
-                                      context,
-                                    ),
-                                  ),
+                              chapter.topics.isEmpty
+                                ? 'Syllabus chapter'
+                                : '${chapter.topics.length} topics',
+                              style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                                color: AdaptiveColors.textSecondary(context),
+                              ),
                             ),
                           ],
                         ),
@@ -115,25 +134,30 @@ class TopicBrowserScreen extends ConsumerWidget {
                       collapsedIconColor: AdaptiveColors.textSecondary(context),
                       children: [
                         Padding(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 16,
-                            vertical: 12,
-                          ),
+                          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                           child: Column(
                             children: [
+                              if (chapter.topics.isEmpty)
+                                Padding(
+                                  padding: const EdgeInsets.only(bottom: 12),
+                                  child: Align(
+                                    alignment: Alignment.centerLeft,
+                                    child: Text(
+                                      'This chapter is on your syllabus. Topic lessons are not available yet.',
+                                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                                        color: AdaptiveColors.textSecondary(context),
+                                      ),
+                                    ),
+                                  ),
+                                ),
                               ...chapter.topics.map((topic) {
                                 final topicQuestions =
-                                    ref
-                                        .watch(
-                                          questionsForTopicProvider(topic.id),
-                                        )
-                                        .valueOrNull ??
+                                    ref.watch(questionsForTopicProvider(topic.id)).valueOrNull ??
                                     [];
                                 final progress = ref
                                     .watch(userProgressProvider)
                                     .topicProgress[topic.id];
-                                final isCompleted =
-                                    progress?.isCompleted ?? false;
+                                final isCompleted = progress?.isCompleted ?? false;
                                 final accuracy = progress?.accuracy ?? 0;
 
                                 return Padding(
@@ -143,9 +167,7 @@ class TopicBrowserScreen extends ConsumerWidget {
                                       color: AdaptiveColors.background(context),
                                       borderRadius: BorderRadius.circular(12),
                                       border: Border.all(
-                                        color: AppColors.primary.withValues(
-                                          alpha: 0.2,
-                                        ),
+                                        color: AppColors.primary.withValues(alpha: 0.2),
                                       ),
                                     ),
                                     child: Material(
@@ -171,33 +193,24 @@ class TopicBrowserScreen extends ConsumerWidget {
                                                 decoration: BoxDecoration(
                                                   shape: BoxShape.circle,
                                                   color: isCompleted
-                                                      ? AppColors.primary
-                                                            .withValues(
-                                                              alpha: 0.2,
-                                                            )
-                                                      : AdaptiveColors.outlineVariant(
-                                                          context,
-                                                        ),
+                                                      ? AppColors.primary.withValues(alpha: 0.2)
+                                                      : AdaptiveColors.outlineVariant(context),
                                                 ),
                                                 child: Center(
                                                   child: isCompleted
                                                       ? const Icon(
                                                           Icons.check_circle,
-                                                          color:
-                                                              AppColors.primary,
+                                                          color: AppColors.primary,
                                                           size: 24,
                                                         )
                                                       : Text(
-                                                          topicQuestions.length
-                                                              .toString(),
+                                                          topicQuestions.length.toString(),
                                                           style: TextStyle(
                                                             fontSize: 14,
-                                                            fontWeight:
-                                                                FontWeight.bold,
-                                                            color:
-                                                                AdaptiveColors.textPrimary(
-                                                                  context,
-                                                                ),
+                                                            fontWeight: FontWeight.bold,
+                                                            color: AdaptiveColors.textPrimary(
+                                                              context,
+                                                            ),
                                                           ),
                                                         ),
                                                 ),
@@ -206,51 +219,40 @@ class TopicBrowserScreen extends ConsumerWidget {
                                               // Title and subtitle
                                               Expanded(
                                                 child: Column(
-                                                  crossAxisAlignment:
-                                                      CrossAxisAlignment.start,
+                                                  crossAxisAlignment: CrossAxisAlignment.start,
                                                   children: [
                                                     Text(
                                                       topic.name,
-                                                      style: Theme.of(context)
-                                                          .textTheme
-                                                          .bodyMedium
+                                                      style: Theme.of(context).textTheme.bodyMedium
                                                           ?.copyWith(
-                                                            fontWeight:
-                                                                FontWeight.w600,
-                                                            color:
-                                                                AdaptiveColors.textPrimary(
-                                                                  context,
-                                                                ),
+                                                            fontWeight: FontWeight.w600,
+                                                            color: AdaptiveColors.textPrimary(
+                                                              context,
+                                                            ),
                                                           ),
                                                       maxLines: 1,
-                                                      overflow:
-                                                          TextOverflow.ellipsis,
+                                                      overflow: TextOverflow.ellipsis,
                                                     ),
                                                     const SizedBox(height: 4),
                                                     Row(
                                                       children: [
                                                         Icon(
-                                                          Icons
-                                                              .help_outline_rounded,
+                                                          Icons.help_outline_rounded,
                                                           size: 12,
-                                                          color:
-                                                              AdaptiveColors.textPrimary(
-                                                                context,
-                                                              ),
+                                                          color: AdaptiveColors.textPrimary(
+                                                            context,
+                                                          ),
                                                         ),
-                                                        const SizedBox(
-                                                          width: 4,
-                                                        ),
+                                                        const SizedBox(width: 4),
                                                         Text(
                                                           '${topicQuestions.length} questions',
                                                           style: Theme.of(context)
                                                               .textTheme
                                                               .labelSmall
                                                               ?.copyWith(
-                                                                color:
-                                                                    AdaptiveColors.textPrimary(
-                                                                      context,
-                                                                    ),
+                                                                color: AdaptiveColors.textPrimary(
+                                                                  context,
+                                                                ),
                                                               ),
                                                         ),
                                                       ],
@@ -261,33 +263,19 @@ class TopicBrowserScreen extends ConsumerWidget {
                                               // Accuracy badge
                                               if (accuracy > 0)
                                                 Container(
-                                                  padding:
-                                                      const EdgeInsets.symmetric(
-                                                        horizontal: 10,
-                                                        vertical: 6,
-                                                      ),
+                                                  padding: const EdgeInsets.symmetric(
+                                                    horizontal: 10,
+                                                    vertical: 6,
+                                                  ),
                                                   decoration: BoxDecoration(
                                                     color: accuracy >= 70
-                                                        ? AppColors.primary
-                                                              .withValues(
-                                                                alpha: 0.15,
-                                                              )
-                                                        : AdaptiveColors.outlineVariant(
-                                                            context,
-                                                          ),
-                                                    borderRadius:
-                                                        BorderRadius.circular(
-                                                          20,
-                                                        ),
+                                                        ? AppColors.primary.withValues(alpha: 0.15)
+                                                        : AdaptiveColors.outlineVariant(context),
+                                                    borderRadius: BorderRadius.circular(20),
                                                     border: Border.all(
                                                       color: accuracy >= 70
-                                                          ? AppColors.primary
-                                                                .withValues(
-                                                                  alpha: 0.3,
-                                                                )
-                                                          : AdaptiveColors.outline(
-                                                              context,
-                                                            ),
+                                                          ? AppColors.primary.withValues(alpha: 0.3)
+                                                          : AdaptiveColors.outline(context),
                                                     ),
                                                   ),
                                                   child: Text(
@@ -296,11 +284,8 @@ class TopicBrowserScreen extends ConsumerWidget {
                                                       fontSize: 12,
                                                       color: accuracy >= 70
                                                           ? AppColors.primary
-                                                          : AdaptiveColors.textSecondary(
-                                                              context,
-                                                            ),
-                                                      fontWeight:
-                                                          FontWeight.bold,
+                                                          : AdaptiveColors.textSecondary(context),
+                                                      fontWeight: FontWeight.bold,
                                                     ),
                                                   ),
                                                 ),
@@ -308,10 +293,7 @@ class TopicBrowserScreen extends ConsumerWidget {
                                               // Trailing arrow
                                               Icon(
                                                 Icons.chevron_right,
-                                                color:
-                                                    AdaptiveColors.textSecondary(
-                                                      context,
-                                                    ),
+                                                color: AdaptiveColors.textSecondary(context),
                                                 size: 20,
                                               ),
                                             ],
@@ -353,10 +335,9 @@ class _RemovedFromSyllabusBadge extends StatelessWidget {
       ),
       child: Text(
         'Not in current NCERT',
-        style: Theme.of(context).textTheme.labelSmall?.copyWith(
-          color: AppColors.warning,
-          fontWeight: FontWeight.w600,
-        ),
+        style: Theme.of(
+          context,
+        ).textTheme.labelSmall?.copyWith(color: AppColors.warning, fontWeight: FontWeight.w600),
       ),
     );
   }
