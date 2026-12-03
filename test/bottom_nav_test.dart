@@ -25,9 +25,6 @@ void main() {
           overrides: [
             authProvider.overrideWith((ref) => _FakeAuthNotifier()),
             onboardingCompleteProvider.overrideWith((ref) => true),
-            // HomeTab renders an indeterminate spinner while this pending
-            // provider queries the real database; under `flutter test` that
-            // never resolves, so pumpAndSettle could never settle.
             neet2024ReadinessProvider.overrideWith(
               (ref) async => const MockInventoryResult(
                 mockName: 'NEET 2024 Mock',
@@ -43,7 +40,7 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      expect(find.text('Your next step'), findsOneWidget);
+      expect(find.text('AI Tutor'), findsOneWidget);
     });
 
     testWidgets('Learn tab shows learn hub', (tester) async {
