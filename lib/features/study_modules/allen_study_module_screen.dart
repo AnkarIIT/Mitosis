@@ -13,18 +13,15 @@ class AllenStudyModuleScreen extends ConsumerStatefulWidget {
   const AllenStudyModuleScreen({super.key, this.initialSubjectId});
 
   @override
-  ConsumerState<AllenStudyModuleScreen> createState() =>
-      _AllenStudyModuleScreenState();
+  ConsumerState<AllenStudyModuleScreen> createState() => _AllenStudyModuleScreenState();
 }
 
-class _AllenStudyModuleScreenState
-    extends ConsumerState<AllenStudyModuleScreen> {
+class _AllenStudyModuleScreenState extends ConsumerState<AllenStudyModuleScreen> {
   @override
   Widget build(BuildContext context) {
     final subjects = ref.watch(subjectsProvider);
     final initialSubjectId = widget.initialSubjectId;
-    final selectedSubjectId =
-        initialSubjectId ?? (subjects.isNotEmpty ? subjects.first.id : null);
+    final selectedSubjectId = initialSubjectId ?? (subjects.isNotEmpty ? subjects.first.id : null);
 
     return Scaffold(
       backgroundColor: AdaptiveColors.background(context),
@@ -47,16 +44,14 @@ class _AllenStudyModuleScreenState
                   Icon(
                     Icons.menu_book_outlined,
                     size: 64,
-                    color: AdaptiveColors.textSecondary(
-                      context,
-                    ).withValues(alpha: 0.4),
+                    color: AdaptiveColors.textSecondary(context).withValues(alpha: 0.4),
                   ),
                   const SizedBox(height: 16),
                   Text(
                     'No subjects available',
-                    style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                      color: AdaptiveColors.textSecondary(context),
-                    ),
+                    style: Theme.of(
+                      context,
+                    ).textTheme.bodyLarge?.copyWith(color: AdaptiveColors.textSecondary(context)),
                   ),
                 ],
               ),
@@ -110,15 +105,11 @@ class _AllenStudyModuleScreenState
                 fontWeight: FontWeight.w600,
                 fontSize: 13,
               ),
-              side: BorderSide(
-                color: isSelected ? color : AdaptiveColors.divider(context),
-              ),
+              side: BorderSide(color: isSelected ? color : AdaptiveColors.divider(context)),
               avatar: Icon(
                 _getSubjectIcon(subject.id),
                 size: 18,
-                color: isSelected
-                    ? color
-                    : AdaptiveColors.textSecondary(context),
+                color: isSelected ? color : AdaptiveColors.textSecondary(context),
               ),
             ),
           );
@@ -127,15 +118,8 @@ class _AllenStudyModuleScreenState
     );
   }
 
-  Widget _buildModuleList(
-    BuildContext context,
-    List<Subject> subjects,
-    String subjectId,
-  ) {
-    final subject = subjects.firstWhere(
-      (s) => s.id == subjectId,
-      orElse: () => subjects.first,
-    );
+  Widget _buildModuleList(BuildContext context, List<Subject> subjects, String subjectId) {
+    final subject = subjects.firstWhere((s) => s.id == subjectId, orElse: () => subjects.first);
 
     final chapters = subject.chapters;
     if (chapters.isEmpty) {
@@ -217,9 +201,7 @@ class _AllenModuleCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: AdaptiveColors.surface(context),
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(
-          color: AdaptiveColors.divider(context).withValues(alpha: 0.5),
-        ),
+        border: Border.all(color: AdaptiveColors.divider(context).withValues(alpha: 0.5)),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.03),
@@ -243,10 +225,7 @@ class _AllenModuleCard extends StatelessWidget {
             padding: const EdgeInsets.only(top: 4),
             child: Text(
               '$topicCount topics • Allen-style module',
-              style: TextStyle(
-                fontSize: 12,
-                color: AdaptiveColors.textSecondary(context),
-              ),
+              style: TextStyle(fontSize: 12, color: AdaptiveColors.textSecondary(context)),
             ),
           ),
           leading: Container(
@@ -327,9 +306,7 @@ class _AllenTopicTile extends StatelessWidget {
         decoration: BoxDecoration(
           color: AdaptiveColors.surface(context),
           borderRadius: BorderRadius.circular(12),
-          border: Border.all(
-            color: AdaptiveColors.divider(context).withValues(alpha: 0.4),
-          ),
+          border: Border.all(color: AdaptiveColors.divider(context).withValues(alpha: 0.4)),
         ),
         child: Row(
           children: [
@@ -348,10 +325,7 @@ class _AllenTopicTile extends StatelessWidget {
                   const SizedBox(height: 4),
                   Text(
                     _buildModuleMeta(topic),
-                    style: TextStyle(
-                      fontSize: 12,
-                      color: AdaptiveColors.textSecondary(context),
-                    ),
+                    style: TextStyle(fontSize: 12, color: AdaptiveColors.textSecondary(context)),
                   ),
                 ],
               ),
@@ -399,22 +373,17 @@ class AllenChapterDetailScreen extends ConsumerWidget {
     final allSubjects = ref.watch(subjectsProvider);
     final subject = allSubjects.firstWhere(
       (s) => s.id == subjectId,
-      orElse: () =>
-          allSubjects.isNotEmpty ? allSubjects.first : allSubjects.first,
+      orElse: () => allSubjects.isNotEmpty ? allSubjects.first : allSubjects.first,
     );
 
     final chapter = subject.chapters.firstWhere(
       (c) => c.name == chapterName,
-      orElse: () => subject.chapters.isNotEmpty
-          ? subject.chapters.first
-          : subject.chapters.first,
+      orElse: () => subject.chapters.isNotEmpty ? subject.chapters.first : subject.chapters.first,
     );
 
     final topic = chapter.topics.firstWhere(
       (t) => t.id == topicId,
-      orElse: () => chapter.topics.isNotEmpty
-          ? chapter.topics.first
-          : chapter.topics.first,
+      orElse: () => chapter.topics.isNotEmpty ? chapter.topics.first : chapter.topics.first,
     );
 
     return Scaffold(
@@ -437,10 +406,7 @@ class AllenChapterDetailScreen extends ConsumerWidget {
           children: [
             Text(
               '${subject.name} • ${chapter.name}',
-              style: TextStyle(
-                fontSize: 13,
-                color: AdaptiveColors.textSecondary(context),
-              ),
+              style: TextStyle(fontSize: 13, color: AdaptiveColors.textSecondary(context)),
             ),
             const SizedBox(height: 16),
             _buildTheoryCard(context, topic),
@@ -470,20 +436,14 @@ class AllenChapterDetailScreen extends ConsumerWidget {
       decoration: BoxDecoration(
         color: AdaptiveColors.surface(context),
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(
-          color: AdaptiveColors.divider(context).withValues(alpha: 0.5),
-        ),
+        border: Border.all(color: AdaptiveColors.divider(context).withValues(alpha: 0.5)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              Icon(
-                Icons.menu_book_outlined,
-                color: AppColors.primary,
-                size: 20,
-              ),
+              Icon(Icons.menu_book_outlined, color: AppColors.primary, size: 20),
               const SizedBox(width: 8),
               Text(
                 'Theory',
@@ -498,11 +458,7 @@ class AllenChapterDetailScreen extends ConsumerWidget {
           const SizedBox(height: 12),
           Text(
             body,
-            style: TextStyle(
-              fontSize: 14,
-              height: 1.6,
-              color: AdaptiveColors.textPrimary(context),
-            ),
+            style: TextStyle(fontSize: 14, height: 1.6, color: AdaptiveColors.textPrimary(context)),
           ),
         ],
       ),
@@ -526,9 +482,7 @@ class AllenChapterDetailScreen extends ConsumerWidget {
       decoration: BoxDecoration(
         color: AdaptiveColors.surface(context),
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(
-          color: AdaptiveColors.divider(context).withValues(alpha: 0.5),
-        ),
+        border: Border.all(color: AdaptiveColors.divider(context).withValues(alpha: 0.5)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -562,16 +516,10 @@ class AllenChapterDetailScreen extends ConsumerWidget {
                     margin: const EdgeInsets.only(top: 2),
                     padding: const EdgeInsets.all(4),
                     decoration: BoxDecoration(
-                      color: AdaptiveColors.primary(
-                        context,
-                      ).withValues(alpha: 0.12),
+                      color: AdaptiveColors.primary(context).withValues(alpha: 0.12),
                       shape: BoxShape.circle,
                     ),
-                    child: Icon(
-                      Icons.check,
-                      size: 10,
-                      color: AdaptiveColors.primary(context),
-                    ),
+                    child: Icon(Icons.check, size: 10, color: AdaptiveColors.primary(context)),
                   ),
                   const SizedBox(width: 10),
                   Expanded(
@@ -600,9 +548,7 @@ class AllenChapterDetailScreen extends ConsumerWidget {
       decoration: BoxDecoration(
         color: AdaptiveColors.surface(context),
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(
-          color: AdaptiveColors.divider(context).withValues(alpha: 0.5),
-        ),
+        border: Border.all(color: AdaptiveColors.divider(context).withValues(alpha: 0.5)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -628,11 +574,7 @@ class AllenChapterDetailScreen extends ConsumerWidget {
                       'Use the practice button below to attempt them topic-wise.'
                 : 'Practice questions for this module will be added shortly. '
                       'You can still revise using the theory and illustrations above.',
-            style: TextStyle(
-              fontSize: 14,
-              height: 1.6,
-              color: AdaptiveColors.textPrimary(context),
-            ),
+            style: TextStyle(fontSize: 14, height: 1.6, color: AdaptiveColors.textPrimary(context)),
           ),
         ],
       ),
@@ -658,9 +600,7 @@ class AllenChapterDetailScreen extends ConsumerWidget {
         style: ElevatedButton.styleFrom(
           backgroundColor: AppColors.primary,
           foregroundColor: Colors.white,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(16),
-          ),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
           elevation: 0,
         ),
         child: Text(
