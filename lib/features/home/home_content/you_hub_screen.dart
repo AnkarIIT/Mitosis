@@ -34,20 +34,12 @@ class YouHubScreen extends ConsumerWidget {
                   child: ListTile(
                     contentPadding: const EdgeInsets.all(16),
                     leading: CircleAvatar(
-                      backgroundColor: Theme.of(
-                        context,
-                      ).colorScheme.primaryContainer,
-                      foregroundColor: Theme.of(
-                        context,
-                      ).colorScheme.onPrimaryContainer,
+                      backgroundColor: Theme.of(context).colorScheme.primaryContainer,
+                      foregroundColor: Theme.of(context).colorScheme.onPrimaryContainer,
                       child: Text(name.isEmpty ? 'S' : name[0].toUpperCase()),
                     ),
                     title: Text(name.isEmpty ? 'Student' : name),
-                    subtitle: Text(
-                      auth.isGuest
-                          ? 'Studying as a guest'
-                          : 'Your study profile',
-                    ),
+                    subtitle: Text(auth.isGuest ? 'Studying as a guest' : 'Your study profile'),
                     trailing: const Icon(Icons.chevron_right_rounded),
                     onTap: () => context.push('/profile'),
                   ),
@@ -59,26 +51,21 @@ class YouHubScreen extends ConsumerWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(
-                          'Your progress',
-                          style: Theme.of(context).textTheme.titleMedium,
-                        ),
+                        Text('Your progress', style: Theme.of(context).textTheme.titleMedium),
                         const SizedBox(height: 8),
                         if (!hasActivity)
                           Text(
                             'Your study history will appear here after your first practice session.',
-                            style: Theme.of(context).textTheme.bodyMedium
-                                ?.copyWith(
-                                  color: AdaptiveColors.textSecondary(context),
-                                ),
+                            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                              color: AdaptiveColors.textSecondary(context),
+                            ),
                           )
                         else ...[
                           Text(
                             'Across $attempts questions attempted',
-                            style: Theme.of(context).textTheme.bodySmall
-                                ?.copyWith(
-                                  color: AdaptiveColors.textSecondary(context),
-                                ),
+                            style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                              color: AdaptiveColors.textSecondary(context),
+                            ),
                           ),
                           const SizedBox(height: 16),
                           Row(
@@ -90,10 +77,7 @@ class YouHubScreen extends ConsumerWidget {
                                 ),
                               ),
                               Expanded(
-                                child: _Metric(
-                                  value: '$attempts',
-                                  label: 'Questions',
-                                ),
+                                child: _Metric(value: '$attempts', label: 'Questions'),
                               ),
                             ],
                           ),
@@ -108,10 +92,7 @@ class YouHubScreen extends ConsumerWidget {
                   ),
                 ),
                 const SizedBox(height: 24),
-                Text(
-                  'Your study',
-                  style: Theme.of(context).textTheme.titleMedium,
-                ),
+                Text('Your study', style: Theme.of(context).textTheme.titleMedium),
                 const SizedBox(height: 8),
                 Card(
                   clipBehavior: Clip.antiAlias,
@@ -171,11 +152,7 @@ class _YouLink extends StatelessWidget {
   final IconData icon;
   final String title;
   final VoidCallback onTap;
-  const _YouLink({
-    required this.icon,
-    required this.title,
-    required this.onTap,
-  });
+  const _YouLink({required this.icon, required this.title, required this.onTap});
 
   @override
   Widget build(BuildContext context) => ListTile(
