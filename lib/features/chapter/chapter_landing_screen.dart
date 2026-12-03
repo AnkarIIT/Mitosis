@@ -40,9 +40,7 @@ class ChapterLandingScreen extends ConsumerWidget {
         data: (ChapterProgress? progress) {
           final completedCount = progress?.completedLessonIds.length ?? 0;
           final totalLessons = chapter.lessons.length;
-          final progressFraction = totalLessons > 0
-              ? completedCount / totalLessons
-              : 0.0;
+          final progressFraction = totalLessons > 0 ? completedCount / totalLessons : 0.0;
 
           return CustomScrollView(
             slivers: [
@@ -51,9 +49,7 @@ class ChapterLandingScreen extends ConsumerWidget {
                   padding: const EdgeInsets.all(20),
                   decoration: BoxDecoration(
                     color: Theme.of(context).colorScheme.primaryContainer,
-                    borderRadius: const BorderRadius.vertical(
-                      bottom: Radius.circular(32),
-                    ),
+                    borderRadius: const BorderRadius.vertical(bottom: Radius.circular(32)),
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -67,25 +63,17 @@ class ChapterLandingScreen extends ConsumerWidget {
                               children: [
                                 Text(
                                   'Progress',
-                                  style: Theme.of(context).textTheme.labelLarge
-                                      ?.copyWith(
-                                        color: Theme.of(
-                                          context,
-                                        ).colorScheme.onPrimaryContainer,
-                                      ),
+                                  style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                                    color: Theme.of(context).colorScheme.onPrimaryContainer,
+                                  ),
                                 ),
                                 const SizedBox(height: 4),
                                 Text(
                                   '$completedCount / $totalLessons lessons',
-                                  style: Theme.of(context)
-                                      .textTheme
-                                      .headlineSmall
-                                      ?.copyWith(
-                                        color: Theme.of(
-                                          context,
-                                        ).colorScheme.onPrimaryContainer,
-                                        fontWeight: FontWeight.bold,
-                                      ),
+                                  style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                                    color: Theme.of(context).colorScheme.onPrimaryContainer,
+                                    fontWeight: FontWeight.bold,
+                                  ),
                                 ),
                               ],
                             ),
@@ -104,10 +92,9 @@ class ChapterLandingScreen extends ConsumerWidget {
                                   child: CircularProgressIndicator(
                                     value: progressFraction,
                                     strokeWidth: 6,
-                                    backgroundColor: Theme.of(context)
-                                        .colorScheme
-                                        .onPrimaryContainer
-                                        .withValues(alpha: .18),
+                                    backgroundColor: Theme.of(
+                                      context,
+                                    ).colorScheme.onPrimaryContainer.withValues(alpha: .18),
                                     valueColor: AlwaysStoppedAnimation(
                                       AdaptiveColors.primary(context),
                                     ),
@@ -116,9 +103,7 @@ class ChapterLandingScreen extends ConsumerWidget {
                                 Text(
                                   '${(progressFraction * 100).round()}%',
                                   style: TextStyle(
-                                    color: Theme.of(
-                                      context,
-                                    ).colorScheme.onPrimaryContainer,
+                                    color: Theme.of(context).colorScheme.onPrimaryContainer,
                                     fontWeight: FontWeight.bold,
                                     fontSize: 16,
                                   ),
@@ -135,22 +120,17 @@ class ChapterLandingScreen extends ConsumerWidget {
                         child: LinearProgressIndicator(
                           value: progressFraction,
                           minHeight: 8,
-                          backgroundColor: Theme.of(context)
-                              .colorScheme
-                              .onPrimaryContainer
-                              .withValues(alpha: .18),
-                          valueColor: AlwaysStoppedAnimation(
-                            AdaptiveColors.primary(context),
-                          ),
+                          backgroundColor: Theme.of(
+                            context,
+                          ).colorScheme.onPrimaryContainer.withValues(alpha: .18),
+                          valueColor: AlwaysStoppedAnimation(AdaptiveColors.primary(context)),
                         ),
                       ),
                       const SizedBox(height: 12),
                       Text(
                         '$completedCount/${chapter.lessons.length} lessons',
                         style: TextStyle(
-                          color: Theme.of(
-                            context,
-                          ).colorScheme.onPrimaryContainer,
+                          color: Theme.of(context).colorScheme.onPrimaryContainer,
                           fontWeight: FontWeight.w600,
                           fontSize: 13,
                         ),
@@ -191,18 +171,10 @@ class ChapterLandingScreen extends ConsumerWidget {
                   separatorBuilder: (_, _) => const SizedBox(height: 12),
                   itemBuilder: (BuildContext context, int index) {
                     final lesson = chapter.lessons[index];
-                    final isCompleted =
-                        progress?.completedLessonIds.contains(lesson.id) ??
-                        false;
+                    final isCompleted = progress?.completedLessonIds.contains(lesson.id) ?? false;
                     final isCurrent = progress?.currentLessonId == lesson.id;
 
-                    return _buildLessonTile(
-                      context,
-                      chapter,
-                      lesson,
-                      isCompleted,
-                      isCurrent,
-                    );
+                    return _buildLessonTile(context, chapter, lesson, isCompleted, isCurrent);
                   },
                 ),
               ),
@@ -220,16 +192,10 @@ class ChapterLandingScreen extends ConsumerWidget {
                         backgroundColor: AdaptiveColors.primary(context),
                         foregroundColor: AdaptiveColors.onPrimary(context),
                         padding: const EdgeInsets.symmetric(vertical: 16),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(16),
-                        ),
-                        textStyle: const TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.bold,
-                        ),
+                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                        textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
                       ),
-                      onPressed: () =>
-                          context.push('/chapter/${chapter.id}/quiz'),
+                      onPressed: () => context.push('/chapter/${chapter.id}/quiz'),
                     ),
                   ),
                 ),
@@ -246,9 +212,7 @@ class ChapterLandingScreen extends ConsumerWidget {
       child: Container(
         padding: const EdgeInsets.symmetric(vertical: 10),
         decoration: BoxDecoration(
-          color: Theme.of(
-            context,
-          ).colorScheme.onPrimaryContainer.withValues(alpha: 0.06),
+          color: Theme.of(context).colorScheme.onPrimaryContainer.withValues(alpha: 0.06),
           borderRadius: BorderRadius.circular(12),
         ),
         child: Row(
@@ -284,8 +248,7 @@ class ChapterLandingScreen extends ConsumerWidget {
         borderRadius: BorderRadius.circular(16),
         child: InkWell(
           borderRadius: BorderRadius.circular(16),
-          onTap: () =>
-              context.push('/chapter/${chapter.id}/lesson/${lesson.id}'),
+          onTap: () => context.push('/chapter/${chapter.id}/lesson/${lesson.id}'),
           child: Container(
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(borderRadius: BorderRadius.circular(16)),
@@ -295,10 +258,7 @@ class ChapterLandingScreen extends ConsumerWidget {
                 Container(
                   width: 40,
                   height: 40,
-                  decoration: BoxDecoration(
-                    color: Colors.transparent,
-                    shape: BoxShape.circle,
-                  ),
+                  decoration: BoxDecoration(color: Colors.transparent, shape: BoxShape.circle),
                   child: Icon(
                     Icons.play_arrow_rounded,
                     color: AdaptiveColors.textSecondary(context),
