@@ -1,6 +1,5 @@
 import 'package:flutter/foundation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
-
 import '../config/app_config.dart';
 import '../models/chat_context.dart';
 
@@ -37,24 +36,24 @@ class GeminiProxyResult {
   bool get isRateLimited => source == GeminiProxySource.rateLimited;
 }
 
+/// Hourly AI quota snapshot returned by `gemini-proxy`'s `action: "usage"`.
+class GeminiUsage {
+  const GeminiUsage({required this.used, required this.limit, required this.windowSeconds});
+
+  /// Calls already made in the current window.
+  final int used;
+
+  /// Total calls allowed in the window (30 signed-in / 5 guest by default).
+  final int limit;
+
+  /// Window length in seconds (always 3600 today).
+  final int windowSeconds;
+
+  int get remaining => (limit - used).clamp(0, limit);
+}
+
 /// Invokes a Supabase edge function and returns its decoded JSON `data`.
 typedef GeminiInvoker = Future<dynamic> Function(String name, {Object? body});
-
-Future<dynamic> _defaultInvoker(String name, {Object? body}) async {
-  if (!AppConfig.enableAiProxy) {
-    throw Exception('AI proxy is disabled');
-  }
-  try {
-    final res = await Supabase.instance.client.functions.invoke(
-      name,
-      body: body,
-    );
-    return res.data;
-  } on Exception catch (e) {
-    debugPrint('Supabase not initialized or function failed: $e');
-    rethrow;
-  }
-}
 
 /// Client for the `gemini-proxy` Supabase Edge Function.
 ///
@@ -66,29 +65,24 @@ Future<dynamic> _defaultInvoker(String name, {Object? body}) async {
 /// the caller, which owns the database handle.
 class GeminiProxyService {
   GeminiProxyService({GeminiInvoker? invoker, bool? configured})
-    : _invoker = invoker ?? _defaultInvoker,
-      _configured = configured;
+      : _invoker = invoker ?? _defaultInvoker,
+        _configured = configured;
 
   final GeminiInvoker _invoker;
   final bool? _configured;
 
   bool get isConfigured =>
-      _configured ??
-      (AppConfig.enableAiProxy && AppConfig.isCloudAuthConfigured);
+      _configured ?? (AppConfig.enableAiProxy && AppConfig.isCloudAuthConfigured);
 
   /// Build a context-aware system prompt for the AI tutor.
   String _buildSystemPrompt(ChatContext context) {
     final buffer = StringBuffer();
-    buffer.write(
-      'You are an expert NEET tutor for a ${context.userBatch} student. ',
-    );
+    buffer.write('You are an expert NEET tutor for a ${context.userBatch} student. ');
     buffer.write('They are currently studying ${context.currentChapter}. ');
 
     if (context.weakTopics.isNotEmpty) {
       buffer.write('Their weak topics are: ${context.weakTopics.join(', ')}. ');
-      buffer.write(
-        'Prioritize explaining these with extra examples and memory tricks. ',
-      );
+      buffer.write('Prioritize explaining these with extra examples and memory tricks. ');
     }
 
     buffer.write('They have ${context.daysToExam} days until NEET 2026. ');
@@ -106,9 +100,7 @@ class GeminiProxyService {
       );
     }
 
-    buffer.write(
-      'Use simple Hindi-English mix if the question is in Hinglish. ',
-    );
+    buffer.write('Use simple Hindi-English mix if the question is in Hinglish. ');
     buffer.write('For Biology: use mnemonics and diagrams descriptions. ');
     buffer.write('For Physics: show step-by-step formulas with units. ');
     buffer.write(
@@ -116,6 +108,20 @@ class GeminiProxyService {
     );
 
     return buffer.toString();
+  }
+
+  /// Invokes a Supabase edge function and returns its decoded JSON `data`.
+  static Future<dynamic> _defaultInvoker(String name, {Object? body}) async {
+    if (!AppConfig.enableAiProxy) {
+      throw Exception('AI proxy is disabled');
+    }
+    try {
+      final res = await Supabase.instance.client.functions.invoke(name, body: body);
+      return res.data;
+    } on Exception catch (e) {
+      debugPrint('Supabase not initialized or function failed: $e');
+      rethrow;
+    }
   }
 
   /// Sends [prompt] to the proxy. Never throws — errors are mapped onto
@@ -153,8 +159,7 @@ class GeminiProxyService {
           'prompt': prompt,
           if (finalSystemPrompt != null && finalSystemPrompt.isNotEmpty)
             'systemPrompt': finalSystemPrompt,
-          if (questionId != null && questionId.isNotEmpty)
-            'questionId': questionId,
+          if (questionId != null && questionId.isNotEmpty) 'questionId': questionId,
           'cacheable': !isPersonalised,
         },
       );
@@ -183,13 +188,34 @@ class GeminiProxyService {
       if (e.status == 429) {
         return const GeminiProxyResult('', GeminiProxySource.rateLimited);
       }
-      return GeminiProxyResult(
-        'AI service error (HTTP ${e.status}).',
-        GeminiProxySource.error,
-      );
+      return GeminiProxyResult('AI service error (HTTP ${e.status}).', GeminiProxySource.error);
     } catch (e) {
       debugPrint('❌ gemini-proxy unreachable: $e');
       return const GeminiProxyResult('', GeminiProxySource.offline);
+    }
+  }
+
+  /// Reads this caller's hourly quota state without consuming quota.
+  ///
+  /// Returns `null` when the proxy is unavailable, the response is malformed,
+  /// or the server errors — callers should hide the meter rather than show a
+  /// fabricated number.
+  Future<GeminiUsage?> getUsage() async {
+    if (!isConfigured) return null;
+    try {
+      final data = await _invoker('gemini-proxy', body: const {'action': 'usage'});
+      if (data is! Map) return null;
+      final used = data['used'];
+      final limit = data['limit'];
+      if (used is! num || limit is! num) return null;
+      return GeminiUsage(
+        used: used.toInt(),
+        limit: limit.toInt(),
+        windowSeconds: (data['windowSeconds'] as num?)?.toInt() ?? 3600,
+      );
+    } catch (e) {
+      debugPrint('❌ gemini-proxy usage lookup failed: $e');
+      return null;
     }
   }
 }
