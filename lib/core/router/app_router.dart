@@ -19,6 +19,7 @@ import '../../features/home/home_content/progress_tab.dart';
 import '../../features/topic_browser/topic_browser_screen.dart';
 import '../../features/topic_browser/topic_detail_screen.dart';
 import '../../features/quiz/enhanced_quiz_screen.dart';
+import '../../features/quiz/answer_review_screen.dart';
 import '../../features/test_series/test_series_screen.dart';
 import '../../features/test_series/test_result_screen.dart';
 import '../../features/test_series/question_paper_selector.dart';
@@ -39,6 +40,7 @@ import '../../features/error_book/error_book_screen.dart';
 import '../../features/mark_booster/mark_booster_screen.dart';
 import '../../features/flashcards/flashcard_study_screen.dart';
 import '../../features/flashcards/flashcard_generate_screen.dart';
+import '../../features/flashcards/flashcard_generation_request.dart';
 import '../../features/flashcards/flashcard_dashboard_screen.dart';
 import '../../features/chatbot/chatbot_screen.dart';
 import '../../features/settings/settings_screen.dart';
@@ -53,7 +55,6 @@ import '../../features/dpp/dpp_screen.dart';
 import '../../features/dpp/dpp_attempt_screen.dart';
 import '../../features/dpp/dpp_neet_screen.dart';
 import '../../features/pyq/pyq_download_screen.dart';
-import '../../features/test/test_module_screen.dart';
 import '../../features/chapter/chapter_landing_screen.dart';
 import '../../features/chapter/lesson_screen.dart';
 import '../../features/chapter/chapter_quiz_screen.dart';
@@ -68,8 +69,7 @@ const _publicRoutes = {'/auth', '/terms', '/privacy', '/help'};
 ///
 /// Extracted from the route table so a test can assert the screen is not
 /// reachable while the feature is disabled.
-String? pyqRouteRedirect() =>
-    FeatureFlags.pyqDownloads ? null : '/practice';
+String? pyqRouteRedirect() => FeatureFlags.pyqDownloads ? null : '/practice';
 
 final routerProvider = Provider<GoRouter>((ref) {
   final authState = ref.watch(authProvider);
@@ -154,7 +154,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       StatefulShellRoute.indexedStack(
         builder: (_, _, shell) => HomeShellScreen(navigationShell: shell),
         branches: [
-          // Today · Study · You. Secondary tools are grouped within the hubs.
+          // Keep these four branches in the same order as the phone tabs and rail.
           StatefulShellBranch(
             routes: [GoRoute(path: '/', builder: (_, _) => const HomeTab())],
           ),
@@ -165,6 +165,14 @@ final routerProvider = Provider<GoRouter>((ref) {
                 builder: (_, state) => StudyHubScreen(
                   initialSection: state.uri.queryParameters['section'],
                 ),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/tests',
+                builder: (_, _) => const TestSeriesScreen(),
               ),
             ],
           ),
@@ -255,21 +263,68 @@ final routerProvider = Provider<GoRouter>((ref) {
           final extra = state.extra as Map<String, dynamic>?;
           final initialPool = (extra?['initialPool'] as List<Question>?) ?? [];
           final subject = (extra?['subject'] as String?) ?? 'Biology';
-          return AdaptiveTestScreen(
-            initialPool: initialPool,
-            subject: subject,
-          );
+          return AdaptiveTestScreen(initialPool: initialPool, subject: subject);
         },
       ),
       GoRoute(
         path: '/quiz/result',
         redirect: (context, state) {
-          if (state.extra == null) return '/';
+          final args = state.extra as Map<String, dynamic>?;
+          if (args == null || args['attempt'] is! QuizAttempt) return '/';
           return null;
         },
         builder: (_, state) {
-          final attempt = state.extra as dynamic;
-          return TestResultScreen(attempt: attempt);
+          final args = state.extra as Map<String, dynamic>;
+          final rawQuestions = args['questions'];
+          final questions = rawQuestions is List
+              ? rawQuestions.whereType<Question>().toList()
+              : <Question>[];
+          final answerResults = <int, bool>{};
+          final rawResults = args['answerResults'];
+          if (rawResults is Map) {
+            for (final entry in rawResults.entries) {
+              if (entry.key is int && entry.value is bool) {
+                answerResults[entry.key as int] = entry.value as bool;
+              }
+            }
+          }
+          return TestResultScreen(
+            attempt: args['attempt'] as QuizAttempt,
+            questions: questions,
+            answerResults: answerResults,
+          );
+        },
+      ),
+      GoRoute(
+        path: '/quiz/review',
+        redirect: (context, state) {
+          final args = state.extra as Map<String, dynamic>?;
+          final rawQuestions = args?['questions'];
+          if (args == null ||
+              args['attempt'] is! QuizAttempt ||
+              rawQuestions is! List ||
+              rawQuestions.whereType<Question>().isEmpty) {
+            return '/';
+          }
+          return null;
+        },
+        builder: (_, state) {
+          final args = state.extra as Map<String, dynamic>;
+          final rawQuestions = args['questions'] as List;
+          final rawResults = args['answerResults'];
+          final answerResults = <int, bool>{};
+          if (rawResults is Map) {
+            for (final entry in rawResults.entries) {
+              if (entry.key is int && entry.value is bool) {
+                answerResults[entry.key as int] = entry.value as bool;
+              }
+            }
+          }
+          return AnswerReviewScreen(
+            attempt: args['attempt'] as QuizAttempt,
+            questions: rawQuestions.whereType<Question>().toList(),
+            answerResults: answerResults,
+          );
         },
       ),
       GoRoute(
@@ -292,8 +347,9 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/pdf',
         builder: (_, state) {
           final entryId = state.uri.queryParameters['entryId'] ?? '';
-          final initialPage =
-              int.tryParse(state.uri.queryParameters['initialPage'] ?? '');
+          final initialPage = int.tryParse(
+            state.uri.queryParameters['initialPage'] ?? '',
+          );
           return NcertPdfScreen(entryId: entryId, initialPage: initialPage);
         },
       ),
@@ -301,8 +357,9 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/user-pdf',
         builder: (_, state) {
           final pdfId = state.uri.queryParameters['pdfId'] ?? '';
-          final initialPage =
-              int.tryParse(state.uri.queryParameters['initialPage'] ?? '');
+          final initialPage = int.tryParse(
+            state.uri.queryParameters['initialPage'] ?? '',
+          );
           return UserPdfViewerScreen(pdfId: pdfId, initialPage: initialPage);
         },
       ),
@@ -369,7 +426,11 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: '/flashcards/generate',
-        builder: (_, _) => const FlashcardGenerateScreen(),
+        builder: (_, state) => FlashcardGenerateScreen(
+          request: state.extra is FlashcardGenerationRequest
+              ? state.extra as FlashcardGenerationRequest
+              : null,
+        ),
       ),
       GoRoute(
         path: '/flashcards/study',
@@ -477,7 +538,7 @@ final routerProvider = Provider<GoRouter>((ref) {
         redirect: (_, _) => pyqRouteRedirect(),
         builder: (_, _) => const PyqDownloadScreen(),
       ),
-      GoRoute(path: '/test', builder: (_, _) => const TestModuleScreen()),
+      GoRoute(path: '/test', redirect: (_, _) => '/tests'),
     ],
   );
 });
