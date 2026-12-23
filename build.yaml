@@ -4,9 +4,6 @@ targets:
       exclude:
         - lib/core/services/email_service.dart
         - lib/core/services/flashcard_scheduler_service.dart
-        - lib/core/theme/components.dart
-        - lib/features/exam/nta_exam_screen.dart
-        - lib/src/search/neet_term_map.dart
     builders:
       freezed:
         enabled: true
