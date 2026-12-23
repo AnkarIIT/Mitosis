@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Applies supabase/*.sql to a project, in filename order, via the Supabase
+ * Applies supabase/migrations/*.sql to a project, in filename order, via the Supabase
  * Management API.
  *
  * ## Why a script
@@ -37,7 +37,7 @@ import { fileURLToPath } from "node:url";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, "..");
-const SQL_DIR = join(ROOT, "supabase");
+const SQL_DIR = join(ROOT, "supabase", "migrations");
 
 const API = "https://api.supabase.com";
 
