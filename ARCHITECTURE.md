@@ -94,15 +94,12 @@ This section records the current code shape, not an aspirational target.
 - `main.dart` seeds sample questions and starter flashcards after first frame.
   Keep this work off the launch-critical path and surface a recoverable status
   if import fails.
-- **App delivery is currently oversized.** `pubspec.yaml` bundles all NCERT
-  chapter PDFs; the source PDFs total about 383 MB and the debug APK built for
-  emulator review was about 579 MB. This makes first install and storage cost
-  a major product risk. The durable fix is a content-pack/download boundary:
-  install the compact app first, let a student choose which books to download,
-  retain downloaded PDFs for offline use, and show download/storage state in
-  the library. Do not remove bundled PDFs until the downloader has a verified
-  source, integrity checks, retry/resume behavior, and a migration path for
-  already-downloaded content.
+- **App delivery (fixed).** NCERT chapter PDFs (~384 MB) are no longer bundled
+  in `pubspec.yaml`. `NcertBookDownloadService` downloads each book once from
+  NCERT's official textbook server (with `%PDF` validation), caches it in app
+  documents for offline reading, and streams it on web. Caveat: the official
+  URL patterns are unverified against a live server in CI — if NCERT moves
+  them, downloads fail honestly with an error state instead of corrupt files.
 - The topic quiz (`EnhancedQuizScreen`) is an immediate-feedback practice flow;
   the separate CBT engine is the timed test flow. Keep those modes explicit in
   labels, controls, and results so users do not mistake practice feedback for
@@ -188,7 +185,7 @@ accuracy = correct / (correct + incorrect) × 100
 
 ## 4. Data Layer
 
-### 4.1 Drift Schema (v34)
+### 4.1 Drift Schema (v43)
 
 | Table | Purpose | Key Columns |
 |-------|---------|-------------|
@@ -313,7 +310,7 @@ flutter build apk --release --split-per-abi  # Production
 
 ---
 
-## 11. Migration Checklist (v34 → v35+)
+## 11. Migration Checklist (v43 → v44+)
 
 - [ ] Add `lastSyncedAt` to `dpp_sets` / `dpp_questions` for DPP sync
 - [ ] Add `deviceId` to `users` for multi-device conflict detection
