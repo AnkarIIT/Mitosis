@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:google_fonts/google_fonts.dart';
+import 'package:sentry_flutter/sentry_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' as supabase;
 
@@ -62,7 +63,35 @@ void main() async {
     debugPrint('❌ Onboarding preload failed: $e');
   }
 
-  runApp(UncontrolledProviderScope(container: container, child: const MyApp()));
+  // Load any Cloud Config saved via Settings > Cloud Configuration. Nothing
+  // called this before, so credentials saved in a previous session were
+  // persisted to SharedPreferences but never read back: after a restart
+  // isCloudAuthConfigured was false and cloud sign-in silently stayed off.
+  try {
+    await AppConfig.initLocalConfig();
+  } catch (e) {
+    debugPrint('❌ Local cloud config load failed: $e');
+  }
+
+  // Crash reporting is opt-in via build define (no DSN in repo). Without a
+  // DSN the app runs exactly as before; with one, crashes land in Sentry.
+  const sentryDsn = String.fromEnvironment('SENTRY_DSN');
+  if (sentryDsn.isEmpty) {
+    runApp(
+      UncontrolledProviderScope(container: container, child: const MyApp()),
+    );
+  } else {
+    await SentryFlutter.init(
+      (options) {
+        options.dsn = sentryDsn;
+        options.tracesSampleRate = 1.0;
+        options.attachStacktrace = true;
+      },
+      appRunner: () => runApp(
+        UncontrolledProviderScope(container: container, child: const MyApp()),
+      ),
+    );
+  }
 
   // Defer Supabase initialization to background (non-blocking)
   _initSupabaseBackground(container);
@@ -240,17 +269,26 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
       themeMode: themeMode,
       routerConfig: ref.watch(routerProvider),
       builder: (context, child) {
-        if (_needsBiometric) {
-          return _BiometricLockOverlay(
-            onUnlock: () {
-              _lastUnlockTime = DateTime.now();
-              if (mounted) {
-                setState(() => _needsBiometric = false);
-              }
-            },
-          );
-        }
-        return child ?? const SizedBox.shrink();
+        final content = child ?? const SizedBox.shrink();
+        if (!_needsBiometric) return content;
+        // Overlay ON TOP of the router content. Returning the lock screen
+        // instead unmounts the Navigator subtree, discarding in-progress
+        // quiz/CBT screen state whenever the app locks.
+        return Stack(
+          children: [
+            content,
+            Positioned.fill(
+              child: _BiometricLockOverlay(
+                onUnlock: () {
+                  _lastUnlockTime = DateTime.now();
+                  if (mounted) {
+                    setState(() => _needsBiometric = false);
+                  }
+                },
+              ),
+            ),
+          ],
+        );
       },
     );
   }
@@ -355,120 +393,115 @@ class _BiometricLockOverlayState extends ConsumerState<_BiometricLockOverlay> {
 
   @override
   Widget build(BuildContext context) {
-    final themeMode = ref.watch(app_providers.themeProvider);
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      theme: AppTheme.lightTheme,
-      darkTheme: AppTheme.darkTheme,
-      themeMode: themeMode,
-      home: Scaffold(
-        body: Container(
-          width: double.infinity,
-          height: double.infinity,
-          decoration: BoxDecoration(
-            gradient: LinearGradient(
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter,
-              colors: [
-                AppColors.primary,
-                AppColors.primary.withValues(alpha: 0.8),
-              ],
-            ),
+    // Plain Scaffold (no nested MaterialApp): this is stacked over the real
+    // router content, which already provides theme and Material ancestors.
+    return Scaffold(
+      body: Container(
+        width: double.infinity,
+        height: double.infinity,
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [
+              AppColors.primary,
+              AppColors.primary.withValues(alpha: 0.8),
+            ],
           ),
-          child: SafeArea(
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Container(
-                  width: 88,
-                  height: 88,
-                  decoration: BoxDecoration(
-                    color: Colors.white.withValues(alpha: 0.15),
-                    borderRadius: BorderRadius.circular(20),
-                  ),
-                  child: const Icon(
-                    Icons.lock_outline,
-                    size: 48,
+        ),
+        child: SafeArea(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Container(
+                width: 88,
+                height: 88,
+                decoration: BoxDecoration(
+                  color: Colors.white.withValues(alpha: 0.15),
+                  borderRadius: BorderRadius.circular(20),
+                ),
+                child: const Icon(
+                  Icons.lock_outline,
+                  size: 48,
+                  color: Colors.white,
+                ),
+              ),
+              const SizedBox(height: 24),
+              const Text(
+                'App Locked',
+                style: TextStyle(
+                  fontSize: 24,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.white,
+                ),
+              ),
+              const SizedBox(height: 8),
+              Text(
+                'Authenticate to continue',
+                style: TextStyle(
+                  fontSize: 14,
+                  color: Colors.white.withValues(alpha: 0.7),
+                ),
+              ),
+              const SizedBox(height: 32),
+              if (_authenticating)
+                const SizedBox(
+                  width: 24,
+                  height: 24,
+                  child: CircularProgressIndicator(
+                    strokeWidth: 2.5,
                     color: Colors.white,
                   ),
-                ),
-                const SizedBox(height: 24),
-                const Text(
-                  'App Locked',
-                  style: TextStyle(
-                    fontSize: 24,
-                    fontWeight: FontWeight.bold,
-                    color: Colors.white,
-                  ),
-                ),
-                const SizedBox(height: 8),
-                Text(
-                  'Authenticate to continue',
-                  style: TextStyle(
-                    fontSize: 14,
-                    color: Colors.white.withValues(alpha: 0.7),
-                  ),
-                ),
-                const SizedBox(height: 32),
-                if (_authenticating)
-                  const SizedBox(
-                    width: 24,
-                    height: 24,
-                    child: CircularProgressIndicator(
-                      strokeWidth: 2.5,
-                      color: Colors.white,
-                    ),
-                  )
-                else ...[
-                  SizedBox(
-                    width: 220,
-                    child: ElevatedButton.icon(
-                      onPressed: _authenticate,
-                      icon: const Icon(Icons.fingerprint),
-                      label: const Text('UNLOCK'),
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: Colors.white,
-                        foregroundColor: AppColors.primary,
-                        padding: const EdgeInsets.symmetric(vertical: 14),
-                        textStyle: const TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.w600,
-                        ),
+                )
+              else ...[
+                SizedBox(
+                  width: 220,
+                  child: ElevatedButton.icon(
+                    onPressed: _authenticate,
+                    icon: const Icon(Icons.fingerprint),
+                    label: const Text('UNLOCK'),
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Colors.white,
+                      foregroundColor: AppColors.primary,
+                      padding: const EdgeInsets.symmetric(vertical: 14),
+                      textStyle: const TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w600,
                       ),
                     ),
                   ),
-                  const SizedBox(height: 12),
-                  SizedBox(
-                    width: 220,
-                    child: OutlinedButton.icon(
-                      onPressed: _authenticateWithDeviceCredential,
-                      icon: const Icon(Icons.pin_outlined, color: Colors.white),
-                      label: const Text(
-                        'USE PIN',
-                        style: TextStyle(color: Colors.white),
+                ),
+                const SizedBox(height: 12),
+                SizedBox(
+                  width: 220,
+                  child: OutlinedButton.icon(
+                    onPressed: _authenticateWithDeviceCredential,
+                    icon: const Icon(Icons.pin_outlined, color: Colors.white),
+                    label: const Text(
+                      'USE PIN',
+                      style: TextStyle(color: Colors.white),
+                    ),
+                    style: OutlinedButton.styleFrom(
+                      side: BorderSide(
+                        color: Colors.white.withValues(alpha: 0.4),
                       ),
-                      style: OutlinedButton.styleFrom(
-                        side: BorderSide(
-                          color: Colors.white.withValues(alpha: 0.4),
-                        ),
-                        padding: const EdgeInsets.symmetric(vertical: 14),
-                      ),
+                      padding: const EdgeInsets.symmetric(vertical: 14),
                     ),
                   ),
-                ],
-                if (_error != null) ...[
-                  const SizedBox(height: 16),
-                  Text(
-                    _error!,
-                    style: TextStyle(
-                      fontSize: 12,
-                      color: Colors.white.withValues(alpha: 0.8),
-                    ),
-                    textAlign: TextAlign.center,
-                  ),
-                ],
+                ),
               ],
-            ),
+              if (_error != null) ...[
+                const SizedBox(height: 16),
+                Text(
+                  _error!,
+                  style: TextStyle(
+                    fontSize: 12,
+                    color: Colors.white.withValues(alpha: 0.8),
+                  ),
+                  textAlign: TextAlign.center,
+                ),
+              ],
+            ],
           ),
         ),
       ),
