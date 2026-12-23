@@ -3,17 +3,18 @@
 #
 
 list(APPEND FLUTTER_PLUGIN_LIST
+  app_links_linux
   file_selector_linux
   flutter_secure_storage_linux
   flutter_timezone
-  gtk
+  sentry_flutter
+  sqlite3_flutter_libs
   syncfusion_pdfviewer_linux
   url_launcher_linux
 )
 
 list(APPEND FLUTTER_FFI_PLUGIN_LIST
   jni
-  tflite_flutter
 )
 
 set(PLUGIN_BUNDLED_LIBRARIES)
