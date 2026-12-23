@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
 /// Toggles Android's [WindowManager.LayoutParams.FLAG_SECURE] so that the
@@ -14,7 +15,7 @@ class SecureScreenService {
       // No-op on platforms without the native handler (e.g. iOS/tests).
       assert(() {
         // ignore: avoid_print
-        print('SecureScreenService.enable unsupported: ${e.message}');
+        debugPrint('SecureScreenService.enable unsupported: ${e.message}');
         return true;
       }());
     } on MissingPluginException {
@@ -29,7 +30,7 @@ class SecureScreenService {
     } on PlatformException catch (e) {
       assert(() {
         // ignore: avoid_print
-        print('SecureScreenService.disable unsupported: ${e.message}');
+        debugPrint('SecureScreenService.disable unsupported: ${e.message}');
         return true;
       }());
     } on MissingPluginException {
