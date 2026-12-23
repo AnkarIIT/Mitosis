@@ -12,7 +12,6 @@ dependencies:
   cupertino_icons: ^1.0.8
 
   # ML & AI
-  tflite_flutter: ^0.12.1
   google_generative_ai: ^0.4.7
   groq: ^1.1.1
 
@@ -64,6 +63,7 @@ dependencies:
   # Code generation annotations
   freezed_annotation: ^2.4.0
   json_annotation: ^4.9.0
+  sentry_flutter: ^10.9.0
 
 dev_dependencies:
   flutter_test:
@@ -80,17 +80,12 @@ flutter:
   uses-material-design: true
   assets:
     - assets/images/mitos-app-icon-1024.png
-    - assets/ml/
-    - assets/ncert_books/biology/Biology_Class_11/
-    - assets/ncert_books/biology/Biology_Class_12/
-    - assets/ncert_books/chemistry/Chemistry_Class_11_Part_1/
-    - assets/ncert_books/chemistry/Chemistry_Class_11_Part_2/
-    - assets/ncert_books/chemistry/Chemistry_Class_12_Part_1/
-    - assets/ncert_books/chemistry/Chemistry_Class_12_Part_2/
-    - assets/ncert_books/physics/Physics_Class_11_Part_1/
-    - assets/ncert_books/physics/Physics_Class_11_Part_2/
-    - assets/ncert_books/physics/Physics_Class_12_Part_1/
-    - assets/ncert_books/physics/Physics_Class_12_Part_2/
+    # NCERT chapter PDFs are deliberately NOT bundled (~384 MB). They are
+    # downloaded once from NCERT and cached on-device; see
+    # NcertBookDownloadService. The files stay in the repo for reference and
+    # for scripts/verify_ncert_mapping.py. Only the tiny checksum manifest
+    # ships, so downloads can be integrity-verified.
+    - assets/ncert_books/checksums.json
     - assets/questions/
     - assets/ncert_text/
   # ⚠️ `.env` is deliberately NOT an asset.
