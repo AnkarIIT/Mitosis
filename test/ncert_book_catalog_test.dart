@@ -25,6 +25,13 @@ void main() {
       )!;
       expect(livingWorld.assetPath, endsWith('kebo101.pdf'));
       expect(livingWorld.chapterNumber, 1);
+      // Biology is split into its Botany and Zoology parts.
+      expect(livingWorld.subject, 'Botany');
+
+      final animalKingdom = NcertBookCatalog.entryFor(
+        _chapter('bio_ch4', 'Animal Kingdom', 'bio', 'Class 11'),
+      )!;
+      expect(animalKingdom.subject, 'Zoology');
 
       final cellCycle = NcertBookCatalog.entryFor(
         _chapter('bio_ch10', 'Cell Cycle and Cell Division', 'bio', 'Class 11'),
@@ -88,6 +95,47 @@ void main() {
         _chapter('chem_ch2', 'Structure of Atom', 'chem', 'Class 11'),
       )!;
       expect(atom.assetPath, endsWith('kech102.pdf'));
+
+      // Chapters without an extracted-text index still resolve to the
+      // correct PDF under their subject (Redox is Unit 7, in Part 2).
+      final redox = NcertBookCatalog.entryFor(
+        _chapter('chem_ch8', 'Redox Reactions', 'chem', 'Class 11'),
+      )!;
+      expect(redox.assetPath, endsWith('kech201.pdf'));
+      expect(redox.chapterNumber, 7);
+
+      final solutions = NcertBookCatalog.entryFor(
+        _chapter('chem_ch16', 'Solutions', 'chem', 'Class 12'),
+      )!;
+      expect(solutions.assetPath, endsWith('lech101.pdf'));
+      expect(solutions.chapterNumber, 1);
+
+      final waves = NcertBookCatalog.entryFor(
+        _chapter('phys_ch15', 'Waves', 'phys', 'Class 11'),
+      )!;
+      expect(waves.assetPath, endsWith('keph207.pdf'));
+      expect(waves.chapterNumber, 14);
+
+      final semiconductor = NcertBookCatalog.entryFor(
+        _chapter('phys_ch29', 'Semiconductor Electronics', 'phys', 'Class 12'),
+      )!;
+      expect(semiconductor.assetPath, endsWith('leph206.pdf'));
+      expect(semiconductor.chapterNumber, 14);
+
+      // Removed by the rationalised NCERT: no PDF exists for these, and the
+      // name fallback must not serve a different chapter's PDF instead.
+      expect(
+        NcertBookCatalog.entryFor(
+          _chapter('chem_ch15', 'Solid State', 'chem', 'Class 12'),
+        ),
+        isNull,
+      );
+      expect(
+        NcertBookCatalog.entryFor(
+          _chapter('chem_ch21', 'p-Block Elements (15-18)', 'chem', 'Class 12'),
+        ),
+        isNull,
+      );
     });
 
     test('falls back to name matching when chapter id is unknown', () {
@@ -172,15 +220,19 @@ void main() {
       expect(entry, isNull);
     });
 
-    test('chaptersOfBook returns all chapters in NCERT order', () {
+    test('chaptersOfBook returns only that subject part, in NCERT order', () {
       final cell = NcertBookCatalog.entryFor(
         _chapter('bio_ch8', 'Cell: The Unit of Life', 'bio', 'Class 11'),
       )!;
       final book = NcertBookCatalog.chaptersOfBook(cell);
-      expect(book.length, 19);
+      // Cell is a Botany chapter, so only the 11 Botany chapters of
+      // Class 11 are listed — Zoology chapters of the same book are not.
+      expect(book.length, 11);
       expect(book.first.chapterNumber, 1);
-      expect(book.last.chapterNumber, 19);
+      expect(book.last.chapterNumber, 13);
       expect(book.first.chapterTitle, 'The Living World');
+      expect(book.last.chapterTitle, 'Plant Growth and Development');
+      expect(book.every((entry) => entry.subject == 'Botany'), isTrue);
     });
 
     test('isAvailable is true for mapped chapters and false otherwise', () {
