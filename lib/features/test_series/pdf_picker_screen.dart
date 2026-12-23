@@ -72,7 +72,7 @@ class _PdfPickerScreenState extends ConsumerState<PdfPickerScreen> {
     if (!gemini.isConfigured) {
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(const SnackBar(content: Text("Please configure Gemini API Key in Settings.")));
+      ).showSnackBar(const SnackBar(content: Text("AI is unavailable in this build. Configure cloud AI in Settings → Cloud Configuration.")));
       return;
     }
 
