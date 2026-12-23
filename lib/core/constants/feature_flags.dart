@@ -5,9 +5,9 @@
 class FeatureFlags {
   const FeatureFlags._();
 
-  /// The "PYQ Downloads" screen animates a progress bar and shows a success
-  /// snackbar without downloading anything. It stays off until it is wired to
-  /// `PyqPdfDownloaderService`, because a fake success message is worse than a
-  /// hidden feature.
+  /// The "PYQ Downloads" screen is now wired to the real
+  /// `PyqPdfDownloaderService` (verified-PDF sources only, 2015–2023). It stays
+  /// off by default until those third-party source URLs are re-verified live,
+  /// because a fake success message is worse than a hidden feature.
   static const bool pyqDownloads = bool.fromEnvironment('PYQ_DOWNLOADS', defaultValue: false);
 }
