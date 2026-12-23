@@ -4,8 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:neet_mitos/core/providers/providers.dart';
 import 'package:neet_mitos/core/services/question_inventory_service.dart';
 import 'package:neet_mitos/features/home/home_content/home_tab.dart';
-import 'package:neet_mitos/features/home/home_content/learn_hub_screen.dart';
-import 'package:neet_mitos/features/home/home_content/practice_hub_screen.dart';
+import 'package:neet_mitos/features/home/home_content/study_hub_screen.dart';
 import 'package:neet_mitos/features/flashcards/flashcard_dashboard_screen.dart';
 import 'package:neet_mitos/features/review/spaced_review_screen.dart';
 import 'package:neet_mitos/features/progress/progress_dashboard.dart';
@@ -45,22 +44,26 @@ void main() {
 
     testWidgets('Learn tab shows learn hub', (tester) async {
       await tester.pumpWidget(
-        const ProviderScope(child: MaterialApp(home: LearnHubScreen())),
+        const ProviderScope(
+          child: MaterialApp(home: StudyHubScreen(initialSection: 'learn')),
+        ),
       );
       await tester.pumpAndSettle();
 
-      expect(find.text('Learn'), findsOneWidget);
-      expect(find.text('Subjects & Chapters'), findsOneWidget);
+      expect(find.text('Learn'), findsWidgets);
+      expect(find.text('Browse subjects'), findsOneWidget);
     });
 
     testWidgets('Practice tab shows practice hub', (tester) async {
       await tester.pumpWidget(
-        const ProviderScope(child: MaterialApp(home: PracticeHubScreen())),
+        const ProviderScope(
+          child: MaterialApp(home: StudyHubScreen(initialSection: 'practice')),
+        ),
       );
       await tester.pumpAndSettle();
 
-      expect(find.text('Practice'), findsOneWidget);
-      expect(find.text('Daily Practice Paper'), findsOneWidget);
+      expect(find.text('Practice'), findsWidgets);
+      expect(find.text('Choose how to practice'), findsOneWidget);
     });
 
     testWidgets('Flashcards tab shows flashcard dashboard', (tester) async {
@@ -149,7 +152,6 @@ class _FakeAuthNotifier extends StateNotifier<AuthState>
   Future<bool> login({required String email, required String password}) async =>
       false;
 
-  @override
   Future<bool> signInWithGoogle() async => false;
 
   @override
