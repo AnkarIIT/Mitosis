@@ -1,4 +1,8 @@
+import 'dart:async';
 import 'dart:math';
+
+import 'package:sentry_flutter/sentry_flutter.dart';
+
 import '../models/question_model.dart';
 import '../utils/answer_normalizer.dart';
 
@@ -129,9 +133,15 @@ class ExamConfig {
     int? zoologyMinutes,
   }) {
     final defaultSectionSeconds = durationMinutes * 60 ~/ 4;
-    final physicsSec = physicsMinutes != null ? physicsMinutes * 60 : defaultSectionSeconds;
-    final chemistrySec = chemistryMinutes != null ? chemistryMinutes * 60 : defaultSectionSeconds;
-    final botanySec = botanyMinutes != null ? botanyMinutes * 60 : defaultSectionSeconds;
+    final physicsSec = physicsMinutes != null
+        ? physicsMinutes * 60
+        : defaultSectionSeconds;
+    final chemistrySec = chemistryMinutes != null
+        ? chemistryMinutes * 60
+        : defaultSectionSeconds;
+    final botanySec = botanyMinutes != null
+        ? botanyMinutes * 60
+        : defaultSectionSeconds;
     final zoologySec = zoologyMinutes != null
         ? zoologyMinutes * 60
         : durationMinutes * 60 - physicsSec - chemistrySec - botanySec;
@@ -259,9 +269,15 @@ class ExamConfig {
     int? zoologyMinutes,
   }) {
     final defaultSectionSeconds = durationMinutes * 60 ~/ 4;
-    final physicsSec = physicsMinutes != null ? physicsMinutes * 60 : defaultSectionSeconds;
-    final chemistrySec = chemistryMinutes != null ? chemistryMinutes * 60 : defaultSectionSeconds;
-    final botanySec = botanyMinutes != null ? botanyMinutes * 60 : defaultSectionSeconds;
+    final physicsSec = physicsMinutes != null
+        ? physicsMinutes * 60
+        : defaultSectionSeconds;
+    final chemistrySec = chemistryMinutes != null
+        ? chemistryMinutes * 60
+        : defaultSectionSeconds;
+    final botanySec = botanyMinutes != null
+        ? botanyMinutes * 60
+        : defaultSectionSeconds;
     final zoologySec = zoologyMinutes != null
         ? zoologyMinutes * 60
         : durationMinutes * 60 - physicsSec - chemistrySec - botanySec;
@@ -444,7 +460,8 @@ class ExamScore {
 
   double get accuracy => attempted == 0 ? 0 : (correct / attempted) * 100;
 
-  double get answeredAccuracy => maxScore == 0 ? 0 : (rawScore / maxScore * 100);
+  double get answeredAccuracy =>
+      maxScore == 0 ? 0 : (rawScore / maxScore * 100);
 
   List<QuestionResult> resultsFor(String subject) =>
       results.where((r) => r.question.subject == subject).toList();
@@ -473,14 +490,21 @@ class ExamEngineService {
   static List<Question> validatePool(List<Question> pool) {
     return pool.where((q) {
       if (q.questionText.trim().isEmpty) return false;
-      final opts = q.options.map((o) => o.trim()).where((o) => o.isNotEmpty).toList();
+      final opts = q.options
+          .map((o) => o.trim())
+          .where((o) => o.isNotEmpty)
+          .toList();
       if (opts.length < 2) return false;
       if (!AnswerNormalizer.isCorrect(q.correctAnswer, q)) return false;
       return true;
     }).toList();
   }
 
-  static List<Question> sampleQuestions(List<Question> pool, int count, {int? seed}) {
+  static List<Question> sampleQuestions(
+    List<Question> pool,
+    int count, {
+    int? seed,
+  }) {
     final shuffled = List<Question>.from(pool);
     shuffled.shuffle(Random(seed ?? DateTime.now().millisecondsSinceEpoch));
     return shuffled.take(count).toList();
@@ -492,10 +516,15 @@ class ExamEngineService {
     int? seed,
     Set<String>? excludedIds,
   }) {
-    var remaining = pool.where((q) => excludedIds == null || !excludedIds.contains(q.id)).toList();
+    var remaining = pool
+        .where((q) => excludedIds == null || !excludedIds.contains(q.id))
+        .toList();
     if (remaining.isEmpty) remaining = List<Question>.from(pool);
     remaining.shuffle(Random(seed ?? DateTime.now().millisecondsSinceEpoch));
-    final allocated = List.generate(config.sections.length, (_) => <Question>[]);
+    final allocated = List.generate(
+      config.sections.length,
+      (_) => <Question>[],
+    );
     final takenIds = <String>{};
 
     for (int s = 0; s < config.sections.length; s++) {
@@ -519,10 +548,30 @@ class ExamEngineService {
       }
       allocated[s] = taken;
     }
+    _crumb('exam.allocate', {
+      'poolSize': pool.length,
+      'sections': allocated.length,
+      'allocatedTotal': takenIds.length,
+      'seeded': seed != null,
+    });
     return allocated;
   }
 
-  static bool hasSufficientPool(List<Question> pool, ExamConfig config, {int? seed}) {
+  /// Fire-and-forget Sentry breadcrumb (no-op when Sentry is not
+  /// initialized, e.g. in tests or builds without a DSN).
+  static void _crumb(String message, Map<String, dynamic> data) {
+    unawaited(
+      Sentry.addBreadcrumb(
+        Breadcrumb(message: message, category: 'exam.lifecycle', data: data),
+      ),
+    );
+  }
+
+  static bool hasSufficientPool(
+    List<Question> pool,
+    ExamConfig config, {
+    int? seed,
+  }) {
     final allocation = allocateQuestions(pool, config, seed: seed);
     if (allocation.length != config.sections.length) return false;
     for (var i = 0; i < allocation.length; i++) {
@@ -579,7 +628,9 @@ class ExamEngineService {
           answeredSoFar++;
           if (answeredSoFar <= cap) {
             counted = true;
-            marks = isAnswerCorrect(answer, q) ? config.marksPerCorrect : config.marksPerWrong;
+            marks = isAnswerCorrect(answer, q)
+                ? config.marksPerCorrect
+                : config.marksPerWrong;
           } else {
             // Beyond the graded cap of an optional section → discarded.
             counted = false;
@@ -588,19 +639,31 @@ class ExamEngineService {
         }
 
         results.add(
-          QuestionResult(question: q, selectedAnswer: answer, marks: marks, counted: counted),
+          QuestionResult(
+            question: q,
+            selectedAnswer: answer,
+            marks: marks,
+            counted: counted,
+          ),
         );
         sectionIndexByResult.add(s);
         globalIndex++;
       }
     }
 
-    return ExamScore(
+    final score = ExamScore(
       config: config,
       results: results,
       maxScore: maxScore,
       sectionIndexByResult: sectionIndexByResult,
     );
+    _crumb('exam.grade', {
+      'rawScore': score.rawScore,
+      'maxScore': maxScore,
+      'correct': results.where((r) => r.marks > 0).length,
+      'incorrect': results.where((r) => r.counted && r.marks < 0).length,
+    });
+    return score;
   }
 
   /// Returns true if the exam config uses the NTA NEET 2024 A/B block structure.
