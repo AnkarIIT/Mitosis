@@ -40,7 +40,8 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
     ),
     OnboardingPage(
       title: 'Build steady progress',
-      description: 'Practice, review missed questions, and see where your study time is going.',
+      description:
+          'Practice, review missed questions, and see where your study time is going.',
       icon: Icons.show_chart_rounded,
       color: AppColors.brandTeal,
     ),
@@ -85,12 +86,19 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
             child: _currentPage == _pages.length
                 ? const SizedBox.shrink()
                 : Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 8,
+                      vertical: 4,
+                    ),
                     decoration: BoxDecoration(
                       color: AdaptiveColors.surface(context),
                       borderRadius: BorderRadius.circular(AppRadius.full),
-                      border: Border.all(color: AdaptiveColors.outlineVariant(context)),
-                      boxShadow: AppShadows.raised(AdaptiveColors.isDark(context)),
+                      border: Border.all(
+                        color: AdaptiveColors.outlineVariant(context),
+                      ),
+                      boxShadow: AppShadows.raised(
+                        AdaptiveColors.isDark(context),
+                      ),
                     ),
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -107,7 +115,9 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                             child: Text(
                               'SKIP',
                               style: TextStyle(
-                                color: Theme.of(context).colorScheme.onSurfaceVariant,
+                                color: Theme.of(
+                                  context,
+                                ).colorScheme.onSurfaceVariant,
                                 fontWeight: FontWeight.w600,
                               ),
                             ),
@@ -134,7 +144,10 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
 
                         if (_currentPage < _pages.length)
                           IconButton(
-                            icon: const Icon(Icons.arrow_forward, color: AppColors.primary),
+                            icon: const Icon(
+                              Icons.arrow_forward,
+                              color: AppColors.primary,
+                            ),
                             onPressed: () {
                               _pageController.nextPage(
                                 duration: const Duration(milliseconds: 300),
@@ -175,7 +188,9 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                   height: 156,
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    border: Border.all(color: page.color.withValues(alpha: 0.14)),
+                    border: Border.all(
+                      color: page.color.withValues(alpha: 0.14),
+                    ),
                   ),
                 ),
                 Container(
@@ -184,11 +199,17 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                   decoration: BoxDecoration(
                     color: AdaptiveColors.surface(context),
                     shape: BoxShape.circle,
-                    boxShadow: AppShadows.raised(AdaptiveColors.isDark(context)),
+                    boxShadow: AppShadows.raised(
+                      AdaptiveColors.isDark(context),
+                    ),
                   ),
                   child: Icon(page.icon, size: 52, color: page.color),
                 ),
-                Positioned(top: 30, right: 35, child: _onboardingDot(page.color, 11)),
+                Positioned(
+                  top: 30,
+                  right: 35,
+                  child: _onboardingDot(page.color, 11),
+                ),
                 Positioned(
                   bottom: 33,
                   left: 28,
@@ -200,9 +221,10 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
           const SizedBox(height: 34),
           Text(
             page.title,
-            style: Theme.of(
-              context,
-            ).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w700, letterSpacing: -0.35),
+            style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+              fontWeight: FontWeight.w700,
+              letterSpacing: -0.35,
+            ),
             textAlign: TextAlign.center,
           ),
           const SizedBox(height: 12),
@@ -227,7 +249,9 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
       decoration: BoxDecoration(
         color: color,
         shape: BoxShape.circle,
-        boxShadow: [BoxShadow(color: color.withValues(alpha: 0.25), blurRadius: 10)],
+        boxShadow: [
+          BoxShadow(color: color.withValues(alpha: 0.25), blurRadius: 10),
+        ],
       ),
     );
   }
@@ -238,7 +262,11 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          const Icon(Icons.settings_suggest, size: 80, color: AppColors.primary),
+          const Icon(
+            Icons.settings_suggest,
+            size: 80,
+            color: AppColors.primary,
+          ),
           const SizedBox(height: 24),
           const Text(
             'AI Tutor Ready',
@@ -250,9 +278,23 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
             'no API key needed on your device. Configure cloud credentials in '
             'Settings > Cloud Configuration to enable AI features.',
             textAlign: TextAlign.center,
-            style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant, height: 1.5),
+            style: TextStyle(
+              color: Theme.of(context).colorScheme.onSurfaceVariant,
+              height: 1.5,
+            ),
           ),
           const SizedBox(height: 40),
+          if (_saveError != null) ...[
+            Text(
+              _saveError!,
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                color: Theme.of(context).colorScheme.error,
+                height: 1.4,
+              ),
+            ),
+            const SizedBox(height: 16),
+          ],
           SizedBox(
             width: double.infinity,
             height: 56,
