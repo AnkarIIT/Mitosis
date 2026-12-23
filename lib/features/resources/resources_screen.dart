@@ -23,15 +23,23 @@ class _ResourcesScreenState extends ConsumerState<ResourcesScreen> {
 
   bool _matchesSubject(StudyResource resource) {
     if (_subject == 'All') return true;
-    if (_subject == 'Biology') {
-      return const {'Botany', 'Zoology', 'General Biology', 'Biology'}.contains(resource.subject);
+    // 'General Biology' is the aggregate of its two parts; the Botany and
+    // Zoology chips match only their own subject's resources.
+    if (_subject == 'Biology' || _subject == 'General Biology') {
+      return const {
+        'Botany',
+        'Zoology',
+        'General Biology',
+        'Biology',
+      }.contains(resource.subject);
     }
     return resource.subject == _subject;
   }
 
   @override
   Widget build(BuildContext context) {
-    final progress = ref.watch(resourceProgressProvider).valueOrNull ?? const {};
+    final progress =
+        ref.watch(resourceProgressProvider).valueOrNull ?? const {};
     final resources =
         ref.watch(studyResourcesProvider).where((resource) {
           final subjectMatches = _matchesSubject(resource);
@@ -67,7 +75,10 @@ class _ResourcesScreenState extends ConsumerState<ResourcesScreen> {
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Icon(Icons.info_outline_rounded, color: AdaptiveColors.primary(context)),
+                      Icon(
+                        Icons.info_outline_rounded,
+                        color: AdaptiveColors.primary(context),
+                      ),
                       const SizedBox(width: 10),
                       Expanded(
                         child: Column(
@@ -97,6 +108,19 @@ class _ResourcesScreenState extends ConsumerState<ResourcesScreen> {
               ),
             ),
           Padding(
+            padding: const EdgeInsets.fromLTRB(16, 4, 16, 0),
+            child: Card(
+              margin: EdgeInsets.zero,
+              child: ListTile(
+                leading: const Icon(Icons.download_done),
+                title: const Text('Downloaded Books'),
+                subtitle: const Text('Manage offline NCERT PDFs'),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => context.push('/pdf/downloaded'),
+              ),
+            ),
+          ),
+          Padding(
             padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
             child: TextField(
               onChanged: (value) => setState(() => _query = value),
@@ -117,18 +141,24 @@ class _ResourcesScreenState extends ConsumerState<ResourcesScreen> {
             child: ListView(
               padding: const EdgeInsets.symmetric(horizontal: 16),
               scrollDirection: Axis.horizontal,
-              children: ['All', 'Physics', 'Chemistry', 'Botany', 'Zoology', 'General Biology'].map(
-                (subject) {
-                  return Padding(
-                    padding: const EdgeInsets.only(right: 8),
-                    child: ChoiceChip(
-                      label: Text(subject),
-                      selected: _subject == subject,
-                      onSelected: (_) => setState(() => _subject = subject),
-                    ),
-                  );
-                },
-              ).toList(),
+              children:
+                  [
+                    'All',
+                    'Physics',
+                    'Chemistry',
+                    'Botany',
+                    'Zoology',
+                    'General Biology',
+                  ].map((subject) {
+                    return Padding(
+                      padding: const EdgeInsets.only(right: 8),
+                      child: ChoiceChip(
+                        label: Text(subject),
+                        selected: _subject == subject,
+                        onSelected: (_) => setState(() => _subject = subject),
+                      ),
+                    );
+                  }).toList(),
             ),
           ),
           const SizedBox(height: 8),
@@ -170,15 +200,24 @@ class _ResourcesScreenState extends ConsumerState<ResourcesScreen> {
             color: AppColors.primary,
           ),
         ),
-        title: Text(resource.chapterTitle, style: const TextStyle(fontWeight: FontWeight.w600)),
+        title: Text(
+          resource.chapterTitle,
+          style: const TextStyle(fontWeight: FontWeight.w600),
+        ),
         subtitle: Text(
           '${resource.subject} • ${resource.classLevel}\n'
           '${resource.source} • ${_resourceLabel(resource)}',
         ),
         isThreeLine: true,
         trailing: IconButton(
-          tooltip: state?.isBookmarked == true ? 'Remove bookmark' : 'Bookmark resource',
-          icon: Icon(state?.isBookmarked == true ? Icons.bookmark : Icons.bookmark_border),
+          tooltip: state?.isBookmarked == true
+              ? 'Remove bookmark'
+              : 'Bookmark resource',
+          icon: Icon(
+            state?.isBookmarked == true
+                ? Icons.bookmark
+                : Icons.bookmark_border,
+          ),
           onPressed: userId == null
               ? null
               : () async {
@@ -216,9 +255,13 @@ class _ResourcesScreenState extends ConsumerState<ResourcesScreen> {
           }
           if (!context.mounted) return;
           if (resource.type == StudyResourceType.ncertPdf) {
-            context.push('/pdf?entryId=${Uri.encodeComponent(resource.assetPath!)}');
+            context.push(
+              '/pdf?entryId=${Uri.encodeComponent(resource.assetPath!)}',
+            );
           } else if (resource.chapterId != null) {
-            context.push('/resources/notes?chapterId=${Uri.encodeComponent(resource.chapterId!)}');
+            context.push(
+              '/resources/notes?chapterId=${Uri.encodeComponent(resource.chapterId!)}',
+            );
           }
         },
       ),
@@ -234,7 +277,11 @@ class _ResourcesScreenState extends ConsumerState<ResourcesScreen> {
       case StudyResourceType.revisionSheet:
         return 'One-page revision';
       case StudyResourceType.formulaSheet:
-        return resource.subject == 'Biology' ? 'Fact sheet' : 'Formula sheet';
+        return resource.subject == 'Botany' ||
+                resource.subject == 'Zoology' ||
+                resource.subject == 'Biology'
+            ? 'Fact sheet'
+            : 'Formula sheet';
       case StudyResourceType.pyqSet:
         return 'Chapter practice';
       case StudyResourceType.diagramSheet:
