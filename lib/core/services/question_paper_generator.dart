@@ -1,4 +1,6 @@
 import 'dart:math';
+
+import 'package:flutter/foundation.dart';
 import '../models/question_model.dart';
 import '../models/question_paper_model.dart';
 import '../constants/neet_sample_data.dart';
@@ -58,8 +60,7 @@ class QuestionPaperGenerator {
 
       return paper;
     } catch (e) {
-      // ignore: avoid_print
-      print('Error generating paper: $e');
+      debugPrint('Error generating paper: $e');
       rethrow;
     }
   }
