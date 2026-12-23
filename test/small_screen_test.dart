@@ -13,8 +13,7 @@ import 'package:neet_mitos/features/error_book/error_book_screen.dart';
 import 'package:neet_mitos/features/exam_engine/cbt_instructions_screen.dart';
 import 'package:neet_mitos/features/flashcards/flashcard_study_screen.dart';
 import 'package:neet_mitos/features/home/home_content/home_tab.dart';
-import 'package:neet_mitos/features/home/home_content/learn_hub_screen.dart';
-import 'package:neet_mitos/features/home/home_content/practice_hub_screen.dart';
+import 'package:neet_mitos/features/home/home_content/study_hub_screen.dart';
 import 'package:neet_mitos/features/profile/profile_screen.dart';
 import 'package:neet_mitos/features/progress/progress_dashboard.dart';
 import 'package:neet_mitos/features/review/spaced_review_screen.dart';
@@ -83,13 +82,13 @@ void main() {
     });
 
     testWidgets('Learn and Practice hubs render', (tester) async {
-      await pumpSmall(tester, const LearnHubScreen());
-      expect(find.text('Subjects & Chapters'), findsOneWidget);
+      await pumpSmall(tester, const StudyHubScreen(initialSection: 'learn'));
+      expect(find.text('Browse subjects'), findsOneWidget);
     });
 
     testWidgets('Practice hub renders', (tester) async {
-      await pumpSmall(tester, const PracticeHubScreen());
-      expect(find.text('Daily Practice Paper'), findsOneWidget);
+      await pumpSmall(tester, const StudyHubScreen(initialSection: 'practice'));
+      expect(find.text('Choose how to practice'), findsOneWidget);
     });
 
     testWidgets('DPP setup renders with summary and start CTA', (tester) async {
@@ -182,7 +181,9 @@ void main() {
       // Fresh test env has no cloud config: the setup banner must
       // show instead of leaving the user to discover dialogs per tap.
       expect(
-        find.text('AI Tutor is unavailable. Please configure cloud credentials in Settings > Cloud Configuration.'),
+        find.text(
+          'AI Tutor is unavailable. Please configure cloud credentials in Settings > Cloud Configuration.',
+        ),
         findsOneWidget,
       );
     });
@@ -230,7 +231,6 @@ class _FakeAuthNotifier extends StateNotifier<AuthState>
   Future<bool> login({required String email, required String password}) async =>
       false;
 
-  @override
   Future<bool> signInWithGoogle() async => false;
 
   @override
