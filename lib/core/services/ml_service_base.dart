@@ -4,9 +4,9 @@ import 'dart:math';
 ///
 /// Holds the shared scoring logic (keyword + string-overlap fallbacks) and
 /// delegates the heavy semantic embedding to a platform implementation via
-/// the hooks below. Concrete implementations live in `ml_service_io.dart` and
-/// `ml_service_web.dart`; the actual class is chosen by a conditional import
-/// in `ml_service.dart`.
+/// the hooks below. (The former TFLite implementation was removed: its model
+/// file never shipped, so scoring always used the fallback below.) The
+/// concrete service is chosen in `ml_service.dart`.
 abstract class MLService {
   /// Loads any heavy ML artifacts. Implementation-dependent; may be a no-op.
   Future<void> initializeModels() async {}
