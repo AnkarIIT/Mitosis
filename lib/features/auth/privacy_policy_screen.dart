@@ -40,7 +40,7 @@ class PrivacyPolicyScreen extends StatelessWidget {
               _PolicySection(
                 title: 'Where information is stored',
                 body:
-                    'Study history and local account records are stored in an app database on your device. That database is not encrypted by the app; use your device lock and device encryption, and avoid sharing a device profile. The optional Gemini API key is stored using the platform secure-storage facility. On the web, app preferences use browser storage. When Supabase sign-in is configured, the Supabase Flutter SDK persists its authentication session in browser localStorage; localStorage is not a cookie and is accessible to scripts running on this site. Signing out removes the Supabase session.',
+                    'Study history and local account records are stored in an app database on your device. That database is not encrypted by the app; use your device lock and device encryption, and avoid sharing a device profile. On the web, app preferences use browser storage. When Supabase sign-in is configured, the Supabase Flutter SDK persists its authentication session in browser localStorage; localStorage is not a cookie and is accessible to scripts running on this site. Signing out removes the Supabase session.',
               ),
               _PolicySection(
                 title: 'Cloud sign-in and sync',
@@ -50,7 +50,7 @@ class PrivacyPolicyScreen extends StatelessWidget {
               _PolicySection(
                 title: 'AI features',
                 body:
-                    'When you use an AI feature, the text and study context you submit are sent to Google Gemini for a response. If you enter your own Gemini key, the request goes from your device to Google; Mitos stores that key in platform secure storage and does not send it to Mitos servers. If an app-managed AI proxy is enabled in a build, the request passes through a Supabase Edge Function before reaching Google. The proxy records a keyed pseudonymous rate-limit identifier and request time. Non-personal educational responses may be cached for up to 90 days; prompts are not stored in that cache. Google processes requests under its own terms and privacy policy.',
+                    'When you use an AI feature, the text and study context you submit are sent to Google Gemini for a response. AI is served only through an app-managed proxy (a Supabase Edge Function) when that feature is enabled in a build; the app itself holds no Gemini API key and never sends one anywhere. The proxy records a keyed pseudonymous rate-limit identifier and request time. Non-personal educational responses may be cached for up to 90 days; prompts are not stored in that cache. Google processes requests under its own terms and privacy policy.',
               ),
               _PolicySection(
                 title: 'Email and account security',
