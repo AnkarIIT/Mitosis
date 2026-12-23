@@ -4,7 +4,6 @@ import 'package:go_router/go_router.dart';
 import '../../core/models/question_model.dart';
 import '../../core/services/adaptive_engine_service.dart';
 import '../../core/theme/app_colors.dart';
-import '../../core/theme/app_theme.dart';
 
 class AdaptiveTestScreen extends ConsumerStatefulWidget {
   final List<Question> initialPool;
@@ -169,7 +168,6 @@ class _AdaptiveTestScreenState extends ConsumerState<AdaptiveTestScreen> {
             Expanded(
               child: ListView(
                 children: question.options.map((option) {
-                  final isSelected = _selectedOption == option;
                   return RadioListTile<String>(
                     title: Text(option),
                     value: option,
