@@ -40,8 +40,11 @@ python tools/parse_pyq_v3.py         # text -> per-year JSON + asset
 
 ## Next steps to production-grade
 
-1. Obtain official NTA answer keys (drop `KEY_<year>.pdf` into `NEET_PYQ/`)
-   and extend the parser to attach `correctAnswer` by question number.
+1. Obtain official NTA answer keys and drop `KEY_<year>.pdf` into `NEET_PYQ/`;
+   `python tools/enrich_with_keys.py [--apply]` then attaches `correctAnswer`
+   by (subject, question number). It refuses low-confidence years (≤50%
+   matched or conflicting duplicates) so a bad parse can never write guesses.
+   Still blocked on actually obtaining the official key PDFs.
 2. Add OCR (e.g. Tesseract) for 2020/2023/2024 scanned papers.
 3. Wire `assets/questions/pyq_official.json` into
    `QuestionRepository.importFromAsset()` **only after** keys exist, so zero
