@@ -50,19 +50,19 @@ already has the schema.
 
 Paste them one at a time, in this order, into Supabase → SQL Editor:
 
-1. `supabase/00_core_tables.sql`
-2. `supabase/01_content_catalog.sql`
-3. `supabase/02_user_data_sync.sql`
-4. `supabase/03_ai_proxy.sql`
-5. `supabase/04_user_profiles.sql`
-6. `supabase/05_learning_analytics.sql`
+1. `supabase/migrations/20260101000001_core_tables.sql`
+2. `supabase/migrations/20260101000002_content_catalog.sql`
+3. `supabase/migrations/20260101000003_user_data_sync.sql`
+4. `supabase/migrations/20260101000004_ai_proxy.sql`
+5. `supabase/migrations/20260101000005_user_profiles.sql`
+6. `supabase/migrations/20260101000006_learning_analytics.sql`
 
 ### If you would rather use psql
 
 Dashboard → Project Settings → Database → Connection string, then:
 
 ```bash
-for f in supabase/*.sql; do psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f "$f"; done
+for f in supabase/migrations/*.sql; do psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f "$f"; done
 ```
 
 ---
