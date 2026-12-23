@@ -602,7 +602,7 @@ class _ChatbotScreenState extends ConsumerState<ChatbotScreen> {
                     const SizedBox(width: 10),
                     const Expanded(
                       child: Text(
-                        'AI Tutor needs a free Gemini API key to answer.',
+                        'AI Tutor is unavailable in this build until cloud AI is configured (Settings → Cloud Configuration).',
                         style: TextStyle(fontSize: 12, height: 1.4),
                       ),
                     ),
