@@ -1223,7 +1223,7 @@ class _FlashcardGenerateScreenState
       final gemini = ref.read(geminiServiceProvider);
       if ((proxy == null || !proxy.isConfigured) && !gemini.isConfigured) {
         throw StateError(
-          'Flashcards are in beta. Add your Gemini API key in Settings first.',
+          'Flashcards are in beta. AI is not configured in this build — set up Cloud Configuration in Settings first.',
         );
       }
       final service = FlashcardGenerationService(
