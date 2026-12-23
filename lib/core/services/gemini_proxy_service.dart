@@ -160,7 +160,8 @@ class GeminiProxyService {
           if (finalSystemPrompt != null && finalSystemPrompt.isNotEmpty)
             'systemPrompt': finalSystemPrompt,
           if (questionId != null && questionId.isNotEmpty) 'questionId': questionId,
-          'cacheable': !isPersonalised,
+          // Edge treats cacheable:false as a warning; omit it unless opting in.
+          if (!isPersonalised) 'cacheable': true,
         },
       );
 
