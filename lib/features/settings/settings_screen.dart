@@ -19,6 +19,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
   bool _remindersEnabled = false;
   TimeOfDay _reminderTime = const TimeOfDay(hour: 20, minute: 0);
   bool _biometricEnabled = false;
+  bool _isImportingPyqs = false;
   BiometricStatus _biometricStatus = BiometricStatus.unavailable;
   String? _biometricUnavailableReason;
 
@@ -39,14 +40,22 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     if (!mounted) return;
     setState(() {
       _remindersEnabled = enabled;
-      if (hour != null && minute != null && hour >= 0 && hour < 24 && minute >= 0 && minute < 60) {
+      if (hour != null &&
+          minute != null &&
+          hour >= 0 &&
+          hour < 24 &&
+          minute >= 0 &&
+          minute < 60) {
         _reminderTime = TimeOfDay(hour: hour, minute: minute);
       }
     });
   }
 
   Future<void> _selectTime() async {
-    final TimeOfDay? picked = await showTimePicker(context: context, initialTime: _reminderTime);
+    final TimeOfDay? picked = await showTimePicker(
+      context: context,
+      initialTime: _reminderTime,
+    );
     if (picked != null && picked != _reminderTime) {
       setState(() {
         _reminderTime = picked;
@@ -64,12 +73,19 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     if (value) {
       final granted = await service.requestPermissions();
       if (granted) {
-        await service.scheduleDailyReminder(hour: _reminderTime.hour, minute: _reminderTime.minute);
+        await service.scheduleDailyReminder(
+          hour: _reminderTime.hour,
+          minute: _reminderTime.minute,
+        );
         setState(() => _remindersEnabled = true);
       } else {
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('Notification permissions are required for reminders.')),
+            const SnackBar(
+              content: Text(
+                'Notification permissions are required for reminders.',
+              ),
+            ),
           );
         }
       }
@@ -90,7 +106,8 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         reason = null;
         break;
       case BiometricStatus.enrolledButUnavailable:
-        reason = 'No fingerprint or face enrolled. Add one in device Settings to enable app lock.';
+        reason =
+            'No fingerprint or face enrolled. Add one in device Settings to enable app lock.';
         break;
       case BiometricStatus.unavailable:
         reason = 'This device does not support biometric authentication.';
@@ -115,14 +132,24 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
       final confirmed = await showDialog<bool>(
         context: context,
         builder: (context) => AlertDialog(
-          icon: Icon(Icons.fingerprint, size: 32, color: AdaptiveColors.primary(context)),
+          icon: Icon(
+            Icons.fingerprint,
+            size: 32,
+            color: AdaptiveColors.primary(context),
+          ),
           title: const Text('Enable Biometric Lock?'),
           content: const Text(
             'You will need to authenticate with your fingerprint, face, or device PIN every time you open the app.',
           ),
           actions: [
-            TextButton(onPressed: () => context.pop(false), child: const Text('CANCEL')),
-            TextButton(onPressed: () => context.pop(true), child: const Text('ENABLE')),
+            TextButton(
+              onPressed: () => context.pop(false),
+              child: const Text('CANCEL'),
+            ),
+            TextButton(
+              onPressed: () => context.pop(true),
+              child: const Text('ENABLE'),
+            ),
           ],
         ),
       );
@@ -135,9 +162,11 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           setState(() => _biometricEnabled = true);
         }
       } else if (mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(const SnackBar(content: Text('Authentication failed. Lock not enabled.')));
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Authentication failed. Lock not enabled.'),
+          ),
+        );
       }
     } else {
       await service.setBiometricEnabled(false);
@@ -161,8 +190,14 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           'Your local progress stays on this device. You can sign back in anytime.',
         ),
         actions: [
-          TextButton(onPressed: () => context.pop(false), child: const Text('CANCEL')),
-          TextButton(onPressed: () => context.pop(true), child: const Text('SIGN OUT')),
+          TextButton(
+            onPressed: () => context.pop(false),
+            child: const Text('CANCEL'),
+          ),
+          TextButton(
+            onPressed: () => context.pop(true),
+            child: const Text('SIGN OUT'),
+          ),
         ],
       ),
     );
@@ -182,7 +217,10 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           'A future update will add cloud backup for signed-in users. For now, your data stays safe on this device.',
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.of(context).pop(), child: const Text('OK')),
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(),
+            child: const Text('OK'),
+          ),
         ],
       ),
     );
@@ -190,7 +228,9 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
 
   void _showCloudConfigDialog() {
     final urlController = TextEditingController(text: AppConfig.supabaseUrl);
-    final keyController = TextEditingController(text: AppConfig.supabaseAnonKey);
+    final keyController = TextEditingController(
+      text: AppConfig.supabaseAnonKey,
+    );
     final formKey = GlobalKey<FormState>();
     bool isLoading = false;
 
@@ -200,7 +240,9 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
       builder: (context) => StatefulBuilder(
         builder: (context, setDialogState) => AlertDialog(
           icon: Icon(
-            AppConfig.isCloudAuthConfigured ? Icons.cloud_done : Icons.cloud_off,
+            AppConfig.isCloudAuthConfigured
+                ? Icons.cloud_done
+                : Icons.cloud_off,
             size: 32,
             color: AppConfig.isCloudAuthConfigured
                 ? Colors.green
@@ -216,7 +258,10 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                 children: [
                   Text(
                     'Enter your Supabase credentials to enable email sign-in and optional cloud sync.',
-                    style: TextStyle(fontSize: 13, color: AdaptiveColors.textSecondary(context)),
+                    style: TextStyle(
+                      fontSize: 13,
+                      color: AdaptiveColors.textSecondary(context),
+                    ),
                   ),
                   const SizedBox(height: 16),
                   TextFormField(
@@ -263,7 +308,11 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                     ),
                     child: Row(
                       children: [
-                        Icon(Icons.info_outline, size: 18, color: AdaptiveColors.primary(context)),
+                        Icon(
+                          Icons.info_outline,
+                          size: 18,
+                          color: AdaptiveColors.primary(context),
+                        ),
                         const SizedBox(width: 8),
                         Expanded(
                           child: Text(
@@ -296,7 +345,9 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                           Navigator.pop(context);
                           ScaffoldMessenger.of(context).showSnackBar(
                             const SnackBar(
-                              content: Text('Local config cleared. Restart app to apply.'),
+                              content: Text(
+                                'Local config cleared. Restart app to apply.',
+                              ),
                             ),
                           );
                         }
@@ -318,7 +369,9 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                       Navigator.pop(context);
                       ScaffoldMessenger.of(context).showSnackBar(
                         const SnackBar(
-                          content: Text('Cloud config saved! Restart app to connect.'),
+                          content: Text(
+                            'Cloud config saved! Restart app to connect.',
+                          ),
                         ),
                       );
                     },
@@ -347,7 +400,10 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           'Your current data is preserved as long as you don\'t uninstall the app.',
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.of(context).pop(), child: const Text('OK')),
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(),
+            child: const Text('OK'),
+          ),
         ],
       ),
     );
@@ -383,16 +439,23 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           'This will permanently delete your quiz history and topic progress. This action cannot be undone.',
         ),
         actions: [
-          TextButton(onPressed: () => context.pop(), child: const Text('CANCEL')),
+          TextButton(
+            onPressed: () => context.pop(),
+            child: const Text('CANCEL'),
+          ),
           TextButton(
             onPressed: () async {
               final messenger = ScaffoldMessenger.of(context);
               await ref.read(userProgressProvider.notifier).clearAllProgress();
               if (!context.mounted) return;
               context.pop();
-              messenger.showSnackBar(const SnackBar(content: Text('Progress has been reset.')));
+              messenger.showSnackBar(
+                const SnackBar(content: Text('Progress has been reset.')),
+              );
             },
-            style: TextButton.styleFrom(foregroundColor: AdaptiveColors.error(context)),
+            style: TextButton.styleFrom(
+              foregroundColor: AdaptiveColors.error(context),
+            ),
             child: const Text('RESET'),
           ),
         ],
@@ -409,7 +472,10 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           'This will permanently delete your account and all associated data. This action is IRREVERSIBLE.',
         ),
         actions: [
-          TextButton(onPressed: () => context.pop(), child: const Text('CANCEL')),
+          TextButton(
+            onPressed: () => context.pop(),
+            child: const Text('CANCEL'),
+          ),
           TextButton(
             onPressed: () async {
               final messenger = ScaffoldMessenger.of(context);
@@ -420,10 +486,14 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                 messenger.showSnackBar(SnackBar(content: Text(res.message)));
               } else {
                 context.pop();
-                messenger.showSnackBar(SnackBar(content: Text('Error: ${res.message}')));
+                messenger.showSnackBar(
+                  SnackBar(content: Text('Error: ${res.message}')),
+                );
               }
             },
-            style: TextButton.styleFrom(foregroundColor: AdaptiveColors.error(context)),
+            style: TextButton.styleFrom(
+              foregroundColor: AdaptiveColors.error(context),
+            ),
             child: const Text('DELETE PERMANENTLY'),
           ),
         ],
@@ -456,7 +526,9 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
       } else {
         messenger.showSnackBar(
           SnackBar(
-            content: const Text('No new questions downloaded. Sources may be unavailable.'),
+            content: const Text(
+              'No new questions downloaded. Sources may be unavailable.',
+            ),
             backgroundColor: AdaptiveColors.warning(context),
           ),
         );
@@ -472,9 +544,48 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     }
   }
 
+  Future<void> _importOfficialPyqs() async {
+    final messenger = ScaffoldMessenger.of(context);
+    final service = ref.read(pyqImportServiceProvider);
+
+    setState(() => _isImportingPyqs = true);
+    try {
+      final result = await service.importFromAsset();
+      if (!mounted) return;
+      ref.invalidate(allQuestionsProvider);
+      messenger.showSnackBar(
+        SnackBar(
+          content: Text(
+            result.inserted > 0
+                ? 'Imported ${result.inserted} PYQ questions!'
+                : result.skippedNoKey > 0
+                ? 'No questions imported yet: the PYQ bank has no answer keys '
+                      '(${result.skippedNoKey} skipped). Official keys are needed first.'
+                : 'No new PYQ questions to import.',
+          ),
+          backgroundColor: result.inserted > 0
+              ? AdaptiveColors.success(context)
+              : AdaptiveColors.warning(context),
+        ),
+      );
+    } catch (e) {
+      if (!mounted) return;
+      messenger.showSnackBar(
+        SnackBar(
+          content: Text('PYQ import failed: $e'),
+          backgroundColor: AdaptiveColors.error(context),
+        ),
+      );
+    } finally {
+      if (mounted) setState(() => _isImportingPyqs = false);
+    }
+  }
+
   Future<void> _showEnable2FADialog() async {
     final authStateLocal = ref.read(authProvider);
-    final emailController = TextEditingController(text: authStateLocal.user?.email ?? '');
+    final emailController = TextEditingController(
+      text: authStateLocal.user?.email ?? '',
+    );
     final codeController = TextEditingController();
     final formKey = GlobalKey<FormState>();
     bool codeSent = false;
@@ -486,7 +597,11 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
       barrierDismissible: false,
       builder: (context) => StatefulBuilder(
         builder: (context, setDialogState) => AlertDialog(
-          title: Text(codeSent ? 'Enter verification code' : 'Enable Two-Factor Authentication'),
+          title: Text(
+            codeSent
+                ? 'Enter verification code'
+                : 'Enable Two-Factor Authentication',
+          ),
           content: Form(
             key: formKey,
             child: Column(
@@ -545,13 +660,18 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                         if (!context.mounted) return;
                         if (success) {
                           ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(content: Text('Verification code sent to your email.')),
+                            const SnackBar(
+                              content: Text(
+                                'Verification code sent to your email.',
+                              ),
+                            ),
                           );
                         } else {
                           ScaffoldMessenger.of(context).showSnackBar(
                             SnackBar(
                               content: Text(
-                                ref.read(authProvider).error ?? 'Could not enable 2FA.',
+                                ref.read(authProvider).error ??
+                                    'Could not enable 2FA.',
                               ),
                             ),
                           );
@@ -571,13 +691,18 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                         if (success) {
                           Navigator.pop(context);
                           ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(content: Text('Two-factor authentication enabled.')),
+                            const SnackBar(
+                              content: Text(
+                                'Two-factor authentication enabled.',
+                              ),
+                            ),
                           );
                         } else {
                           ScaffoldMessenger.of(context).showSnackBar(
                             SnackBar(
                               content: Text(
-                                ref.read(authProvider).error ?? 'Invalid or expired code.',
+                                ref.read(authProvider).error ??
+                                    'Invalid or expired code.',
                               ),
                             ),
                           );
@@ -613,10 +738,15 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             ListTile(
               leading: CircleAvatar(
                 backgroundColor: AdaptiveColors.primaryContainer(context),
-                child: Icon(Icons.person, color: AdaptiveColors.primary(context)),
+                child: Icon(
+                  Icons.person,
+                  color: AdaptiveColors.primary(context),
+                ),
               ),
               title: Text(authState.user?.username ?? 'Guest User'),
-              subtitle: Text(authState.user?.email ?? 'Sign in to sync progress'),
+              subtitle: Text(
+                authState.user?.email ?? 'Sign in to sync progress',
+              ),
               trailing: TextButton(
                 onPressed: () {
                   context.push('/profile');
@@ -638,8 +768,12 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                         final confirmed = await showDialog<bool>(
                           context: context,
                           builder: (context) => AlertDialog(
-                            title: const Text('Disable Two-Factor Authentication?'),
-                            content: const Text('Your account will be less secure without 2FA.'),
+                            title: const Text(
+                              'Disable Two-Factor Authentication?',
+                            ),
+                            content: const Text(
+                              'Your account will be less secure without 2FA.',
+                            ),
                             actions: [
                               TextButton(
                                 onPressed: () => Navigator.pop(context, false),
@@ -656,7 +790,11 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                           await ref.read(authProvider.notifier).disable2FA();
                           if (context.mounted) {
                             ScaffoldMessenger.of(context).showSnackBar(
-                              const SnackBar(content: Text('Two-factor authentication disabled.')),
+                              const SnackBar(
+                                content: Text(
+                                  'Two-factor authentication disabled.',
+                                ),
+                              ),
                             );
                           }
                         }
@@ -671,7 +809,9 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           _buildSettingsCard([
             ListTile(
               leading: Icon(
-                AppConfig.isCloudAuthConfigured ? Icons.cloud_done : Icons.cloud_off,
+                AppConfig.isCloudAuthConfigured
+                    ? Icons.cloud_done
+                    : Icons.cloud_off,
                 color: AppConfig.isCloudAuthConfigured
                     ? Colors.green
                     : AdaptiveColors.textSecondary(context),
@@ -679,7 +819,9 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
               title: const Text('Email Sign-In & Cloud Sync'),
               subtitle: Text(AppConfig.cloudAuthHelpText),
               trailing: Icon(
-                AppConfig.isCloudAuthConfigured ? Icons.check_circle : Icons.settings,
+                AppConfig.isCloudAuthConfigured
+                    ? Icons.check_circle
+                    : Icons.settings,
                 color: AppConfig.isCloudAuthConfigured
                     ? Colors.green
                     : AdaptiveColors.primary(context),
@@ -703,9 +845,14 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             const Divider(height: 1),
             SwitchListTile(
               title: const Text('Biometric Lock'),
-              subtitle: Text(_biometricUnavailableReason ?? 'Unlock app with Fingerprint/FaceID'),
+              subtitle: Text(
+                _biometricUnavailableReason ??
+                    'Unlock app with Fingerprint/FaceID',
+              ),
               value: _biometricEnabled,
-              onChanged: _biometricStatus == BiometricStatus.available ? _toggleBiometric : null,
+              onChanged: _biometricStatus == BiometricStatus.available
+                  ? _toggleBiometric
+                  : null,
               secondary: Icon(
                 _biometricStatus == BiometricStatus.available
                     ? Icons.fingerprint
@@ -749,7 +896,8 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                 AppConfig.enableAiProxy && AppConfig.isCloudAuthConfigured
                     ? Icons.cloud_done
                     : Icons.cloud_off,
-                color: AppConfig.enableAiProxy && AppConfig.isCloudAuthConfigured
+                color:
+                    AppConfig.enableAiProxy && AppConfig.isCloudAuthConfigured
                     ? Colors.green
                     : AdaptiveColors.textSecondary(context),
               ),
@@ -763,12 +911,14 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                 AppConfig.enableAiProxy && AppConfig.isCloudAuthConfigured
                     ? Icons.check_circle
                     : Icons.warning,
-                color: AppConfig.enableAiProxy && AppConfig.isCloudAuthConfigured
+                color:
+                    AppConfig.enableAiProxy && AppConfig.isCloudAuthConfigured
                     ? Colors.green
                     : Colors.orange,
               ),
               onTap: () {
-                if (!AppConfig.enableAiProxy || !AppConfig.isCloudAuthConfigured) {
+                if (!AppConfig.enableAiProxy ||
+                    !AppConfig.isCloudAuthConfigured) {
                   _showCloudConfigDialog();
                 }
               },
@@ -792,7 +942,9 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                                     : Colors.orange,
                               ),
                             ),
-                            subtitle: Text('Resets in ${(usage.windowSeconds / 60).toInt()} minutes'),
+                            subtitle: Text(
+                              'Resets in ${(usage.windowSeconds / 60).toInt()} minutes',
+                            ),
                           )
                         : const ListTile(
                             leading: Icon(Icons.speed_outlined),
@@ -823,21 +975,30 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           _buildSectionHeader('Data Management'),
           _buildSettingsCard([
             ListTile(
-              leading: Icon(Icons.backup_outlined, color: AdaptiveColors.primary(context)),
+              leading: Icon(
+                Icons.backup_outlined,
+                color: AdaptiveColors.primary(context),
+              ),
               title: const Text('Backup Data'),
               subtitle: const Text('Export your quiz history and progress'),
               onTap: _showBackupInfo,
             ),
             const Divider(height: 1),
             ListTile(
-              leading: Icon(Icons.restore_outlined, color: AdaptiveColors.primary(context)),
+              leading: Icon(
+                Icons.restore_outlined,
+                color: AdaptiveColors.primary(context),
+              ),
               title: const Text('Restore Data'),
               subtitle: const Text('Import a previously exported backup'),
               onTap: _showRestoreInfo,
             ),
             const Divider(height: 1),
             ListTile(
-              leading: Icon(Icons.upload_file_outlined, color: AdaptiveColors.primary(context)),
+              leading: Icon(
+                Icons.upload_file_outlined,
+                color: AdaptiveColors.primary(context),
+              ),
               title: const Text('Import Questions'),
               subtitle: const Text('Bulk-load questions from JSON or CSV'),
               onTap: () {
@@ -846,14 +1007,34 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             ),
             const Divider(height: 1),
             ListTile(
-              leading: Icon(Icons.download_outlined, color: AdaptiveColors.primary(context)),
+              leading: Icon(
+                Icons.download_outlined,
+                color: AdaptiveColors.primary(context),
+              ),
               title: const Text('Download NEET PYQs'),
-              subtitle: const Text('Fetch previous year questions from configured sources'),
+              subtitle: const Text(
+                'Fetch previous year questions from configured sources',
+              ),
               onTap: _downloadPyqs,
             ),
             const Divider(height: 1),
             ListTile(
-              leading: Icon(Icons.delete_sweep_outlined, color: AdaptiveColors.error(context)),
+              leading: Icon(
+                Icons.library_books_outlined,
+                color: AdaptiveColors.primary(context),
+              ),
+              title: const Text('Import Official PYQ Bank'),
+              subtitle: const Text(
+                'Add the bundled previous-year questions to your practice bank',
+              ),
+              onTap: _isImportingPyqs ? null : _importOfficialPyqs,
+            ),
+            const Divider(height: 1),
+            ListTile(
+              leading: Icon(
+                Icons.delete_sweep_outlined,
+                color: AdaptiveColors.error(context),
+              ),
               title: const Text('Clear All Progress'),
               subtitle: const Text('Reset quiz scores and history'),
               onTap: _showResetConfirmation,
@@ -861,7 +1042,10 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             if (authState.user != null) ...[
               const Divider(height: 1),
               ListTile(
-                leading: Icon(Icons.person_remove_outlined, color: AdaptiveColors.error(context)),
+                leading: Icon(
+                  Icons.person_remove_outlined,
+                  color: AdaptiveColors.error(context),
+                ),
                 title: const Text('Delete Account'),
                 subtitle: const Text('Permanently remove all your data'),
                 onTap: _showDeleteAccountConfirmation,
@@ -869,7 +1053,10 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             ],
             const Divider(height: 1),
             ListTile(
-              leading: Icon(Icons.logout, color: AdaptiveColors.textSecondary(context)),
+              leading: Icon(
+                Icons.logout,
+                color: AdaptiveColors.textSecondary(context),
+              ),
               title: const Text('Sign Out'),
               onTap: _confirmSignOut,
             ),
@@ -953,7 +1140,9 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
       elevation: 0,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(12),
-        side: BorderSide(color: AdaptiveColors.divider(context).withValues(alpha: 0.5)),
+        side: BorderSide(
+          color: AdaptiveColors.divider(context).withValues(alpha: 0.5),
+        ),
       ),
       child: Column(children: children),
     );
