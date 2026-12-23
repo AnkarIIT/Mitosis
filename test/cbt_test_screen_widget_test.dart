@@ -491,7 +491,6 @@ class _FakeAuthNotifier extends StateNotifier<AuthState>
   Future<bool> login({required String email, required String password}) async =>
       false;
 
-  @override
   Future<bool> signInWithGoogle() async => false;
 
   @override
