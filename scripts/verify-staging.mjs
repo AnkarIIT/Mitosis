@@ -53,7 +53,7 @@ const KEY = arg("key") ?? process.env.SUPABASE_ANON_KEY ?? env.SUPABASE_ANON_KEY
 const EXPECT_RLS = process.argv.includes("--expect-rls");
 
 // ── Expected schema ──────────────────────────────────────────────────────────
-// Kept in lockstep with supabase/*.sql. If a table is added or renamed there, it
+// Kept in lockstep with supabase/migrations/*.sql. If a table is added or renamed there, it
 // must be added here too, or this script silently stops checking it.
 
 /** Tables a signed-in user owns. RLS must isolate these per user. */
@@ -231,15 +231,15 @@ async function main() {
       // and needs a config.toml, neither of which exists in this repo.
       `    node scripts/apply-migrations.mjs\n` +
       `  or paste each file, in order, into the Supabase SQL editor:\n` +
-      `    1. supabase/00_core_tables.sql\n` +
-      `    2. supabase/01_content_catalog.sql\n` +
-      `    3. supabase/02_user_data_sync.sql\n` +
-      `    4. supabase/03_ai_proxy.sql\n` +
-      `    5. supabase/04_user_profiles.sql\n` +
-      `    6. supabase/05_learning_analytics.sql\n` +
+      `    1. supabase/migrations/20260101000001_core_tables.sql\n` +
+      `    2. supabase/migrations/20260101000002_content_catalog.sql\n` +
+      `    3. supabase/migrations/20260101000003_user_data_sync.sql\n` +
+      `    4. supabase/migrations/20260101000004_ai_proxy.sql\n` +
+      `    5. supabase/migrations/20260101000005_user_profiles.sql\n` +
+      `    6. supabase/migrations/20260101000006_learning_analytics.sql\n` +
       // email_send_log is created here — omitting it left this script
       // permanently reporting that table as missing.
-      `    7. supabase/06_email_delivery.sql\n` +
+      `    7. supabase/migrations/20260101000007_email_delivery.sql\n` +
       `  Then re-run this script.\n` +
       `${DIM}  Note: a "blocked" result cannot be distinguished from a missing RLS\n` +
       `  policy by an anon client — both look like "no rows". Confirm policy\n` +
