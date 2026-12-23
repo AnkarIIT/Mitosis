@@ -2,6 +2,8 @@ import 'dart:io';
 import 'package:flutter/services.dart';
 import 'package:syncfusion_flutter_pdf/pdf.dart';
 
+import 'ncert_book_download_service.dart';
+
 class PdfParagraph {
   final int page;
   final String text;
@@ -11,13 +13,22 @@ class PdfParagraph {
 
 class PdfService {
   static Future<Uint8List> _loadAssetBytes(String assetPath) async {
-    final data = await rootBundle.load(assetPath);
-    return data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes);
+    try {
+      final data = await rootBundle.load(assetPath);
+      return data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes);
+    } catch (_) {
+      // Books are downloaded on demand now; fall back to the cached file.
+      final local = await NcertBookDownloadService().localFilePath(assetPath);
+      if (local == null) rethrow;
+      return File(local).readAsBytes();
+    }
   }
 
   static Future<String> extractText(File file) async {
     try {
-      final PdfDocument document = PdfDocument(inputBytes: await file.readAsBytes());
+      final PdfDocument document = PdfDocument(
+        inputBytes: await file.readAsBytes(),
+      );
       String text = PdfTextExtractor(document).extractText();
       document.dispose();
       return text;
@@ -46,7 +57,10 @@ class PdfService {
       final extractor = PdfTextExtractor(document);
       final paragraphs = <PdfParagraph>[];
       for (var page = start; page <= requestedEnd; page++) {
-        final text = extractor.extractText(startPageIndex: page - 1, endPageIndex: page - 1);
+        final text = extractor.extractText(
+          startPageIndex: page - 1,
+          endPageIndex: page - 1,
+        );
         paragraphs.addAll(segmentParagraphs(text, page));
       }
       return paragraphs;
@@ -109,7 +123,10 @@ class PdfService {
 
   /// Finds the first page (0-based) whose extracted text contains the given
   /// chapter title. Returns null when not found or the PDF cannot be parsed.
-  static Future<int?> findChapterStartPage(String assetPath, String chapterTitle) async {
+  static Future<int?> findChapterStartPage(
+    String assetPath,
+    String chapterTitle,
+  ) async {
     final bytes = await _loadAssetBytes(assetPath);
     final PdfDocument document = PdfDocument(inputBytes: bytes);
     try {
@@ -129,7 +146,10 @@ class PdfService {
 
   static List<Map<String, String>> splitByChapters(String fullText) {
     List<Map<String, String>> chapters = [];
-    final RegExp chapterRegex = RegExp(r'(Chapter\s+\d+[:\s]+[A-Za-z\s]+)', caseSensitive: false);
+    final RegExp chapterRegex = RegExp(
+      r'(Chapter\s+\d+[:\s]+[A-Za-z\s]+)',
+      caseSensitive: false,
+    );
 
     final matches = chapterRegex.allMatches(fullText).toList();
 
@@ -140,7 +160,9 @@ class PdfService {
 
     for (int i = 0; i < matches.length; i++) {
       int start = matches[i].start;
-      int end = (i + 1 < matches.length) ? matches[i + 1].start : fullText.length;
+      int end = (i + 1 < matches.length)
+          ? matches[i + 1].start
+          : fullText.length;
 
       chapters.add({
         'title': matches[i].group(0) ?? 'Unknown Chapter',
