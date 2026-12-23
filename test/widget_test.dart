@@ -8,6 +8,7 @@ import 'package:neet_mitos/core/models/subject_model.dart';
 import 'package:neet_mitos/core/providers/providers.dart';
 import 'package:neet_mitos/core/services/question_inventory_service.dart';
 import 'package:neet_mitos/core/services/connectivity_service.dart';
+import 'package:neet_mitos/features/progress/progress_dashboard.dart';
 import 'package:neet_mitos/features/settings/settings_screen.dart';
 import 'package:neet_mitos/features/profile/profile_screen.dart';
 import 'package:neet_mitos/features/study_plan/study_plan_screen.dart';
@@ -40,6 +41,11 @@ GoRouter _testRouter({required Widget child}) {
       ),
       GoRoute(
         path: '/test-series',
+        builder: (_, _) =>
+            const Scaffold(body: Center(child: Text('Test Series'))),
+      ),
+      GoRoute(
+        path: '/tests',
         builder: (_, _) =>
             const Scaffold(body: Center(child: Text('Test Series'))),
       ),
@@ -105,7 +111,11 @@ void main() {
       'Chemistry',
       'Physics',
     ]) {
-      expect(find.text(subject), findsOneWidget, reason: '$subject should be visible');
+      expect(
+        find.text(subject),
+        findsOneWidget,
+        reason: '$subject should be visible',
+      );
     }
   });
 
@@ -170,11 +180,29 @@ void main() {
 
     await tester.binding.setSurfaceSize(const Size(420, 900));
     await tester.pumpWidget(
-      ProviderScope(overrides: _homeOverrides(), child: const MyApp()),
+      ProviderScope(
+        overrides: [
+          ..._homeOverrides(),
+          // The progress snapshot only renders once the student has
+          // attempted questions; the empty test DB has none.
+          overallStatsProvider.overrideWith(
+            (ref) => {
+              'totalAttempted': 12,
+              'totalCorrect': 9,
+              'accuracy': 75.0,
+              'topicsCompleted': 1,
+              'quizCount': 2,
+            },
+          ),
+        ],
+        child: const MyApp(),
+      ),
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('Ongoing Progress'), findsOneWidget);
+    // The redesigned home tab shows a compact progress snapshot card.
+    await tester.scrollUntilVisible(find.text('Your progress'), 200);
+    expect(find.text('Your progress'), findsOneWidget);
   });
 
   testWidgets('Weak Topics quick action opens the progress dashboard', (
@@ -201,13 +229,14 @@ void main() {
             ],
           ),
         ],
-        child: const MyApp(),
+        // Weak topics now live on the progress dashboard ("Topics to
+        // revisit"), not in a home-tab banner.
+        child: const MaterialApp(home: ProgressDashboard()),
       ),
     );
     await tester.pumpAndSettle();
 
-    // The home tab should show the Weak Topics banner when weak topics exist
-    expect(find.text('Weak Topics'), findsOneWidget);
+    expect(find.text('Topics to revisit'), findsOneWidget);
     expect(find.text('Rotation'), findsOneWidget);
   });
 
@@ -294,11 +323,11 @@ void main() {
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 100));
 
-      expect(find.text('TRY TEST SERIES INSTEAD'), findsOneWidget);
+      expect(find.text('Browse mock tests'), findsOneWidget);
 
-      await tester.ensureVisible(find.text('TRY TEST SERIES INSTEAD'));
+      await tester.ensureVisible(find.text('Browse mock tests'));
       await tester.pump(const Duration(milliseconds: 100));
-      await tester.tap(find.text('TRY TEST SERIES INSTEAD'));
+      await tester.tap(find.text('Browse mock tests'));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 300));
 
@@ -385,7 +414,6 @@ class _FakeAuthNotifier extends StateNotifier<AuthState>
   Future<bool> login({required String email, required String password}) async =>
       false;
 
-  @override
   Future<bool> signInWithGoogle() async => false;
 
   @override
