@@ -71,28 +71,6 @@ final subjectCatalogByBatchProvider =
         ];
       }
 
-      const botanyIds = <String>{
-        'bio_ch1',
-        'bio_ch2',
-        'bio_ch3',
-        'bio_cls11_plant_growth',
-        'bio_ch5',
-        'bio_ch6',
-        'bio_ch8',
-        'bio_ch9',
-        'bio_ch10',
-        'bio_ch13',
-        'bio_ch14',
-        'bio_ch2_12',
-        'bio_ch5_12',
-        'bio_ch6_12',
-        'bio_ch10_12',
-        'bio_ch11_12',
-        'bio_ch12_12',
-        'bio_ch13_12',
-        'bio_ch14_12',
-        'bio_ch15_12',
-      };
       final biology = chaptersFor('bio');
       return [
         subject_model.Subject(
@@ -101,7 +79,9 @@ final subjectCatalogByBatchProvider =
           icon: '🌿',
           description: 'Plant diversity, structure, physiology and ecology',
           chapters: biology
-              .where((chapter) => botanyIds.contains(chapter.id))
+              .where(
+                (chapter) => NcertBookCatalog.isBotanyChapterId(chapter.id),
+              )
               .toList(),
         ),
         subject_model.Subject(
@@ -111,7 +91,9 @@ final subjectCatalogByBatchProvider =
           description:
               'Animal diversity, human biology, genetics and evolution',
           chapters: biology
-              .where((chapter) => !botanyIds.contains(chapter.id))
+              .where(
+                (chapter) => !NcertBookCatalog.isBotanyChapterId(chapter.id),
+              )
               .toList(),
         ),
         subject_model.Subject(
@@ -218,11 +200,18 @@ final studyResourcesProvider = Provider<List<StudyResource>>((ref) {
   for (final subject in subjects) {
     for (final chapter in subject.chapters) {
       if (chapter.topics.isEmpty) continue;
+      // Biology resources are split into their Botany/Zoology parts so each
+      // subject only ever lists its own chapters.
+      final resourceSubject = subject.id == 'bio'
+          ? (NcertBookCatalog.isBotanyChapterId(chapter.id)
+                ? 'Botany'
+                : 'Zoology')
+          : subject.name;
       resources.add(
         StudyResource(
           id: 'notes_${chapter.id}',
           title: 'Mitosis Notes: ${chapter.name}',
-          subject: subject.name,
+          subject: resourceSubject,
           classLevel: chapter.classLevel ?? 'NEET',
           chapterId: chapter.id,
           chapterTitle: chapter.name,
@@ -235,7 +224,7 @@ final studyResourcesProvider = Provider<List<StudyResource>>((ref) {
         StudyResource(
           id: 'revision_${chapter.id}',
           title: 'One-page revision: ${chapter.name}',
-          subject: subject.name,
+          subject: resourceSubject,
           classLevel: chapter.classLevel ?? 'NEET',
           chapterId: chapter.id,
           chapterTitle: chapter.name,
@@ -248,8 +237,8 @@ final studyResourcesProvider = Provider<List<StudyResource>>((ref) {
         StudyResource(
           id: 'formula_${chapter.id}',
           title:
-              '${subject.name == 'Biology' ? 'Fact' : 'Formula'} sheet: ${chapter.name}',
-          subject: subject.name,
+              '${resourceSubject == 'Botany' || resourceSubject == 'Zoology' ? 'Fact' : 'Formula'} sheet: ${chapter.name}',
+          subject: resourceSubject,
           classLevel: chapter.classLevel ?? 'NEET',
           chapterId: chapter.id,
           chapterTitle: chapter.name,
@@ -262,7 +251,7 @@ final studyResourcesProvider = Provider<List<StudyResource>>((ref) {
         StudyResource(
           id: 'pyq_${chapter.id}',
           title: 'PYQ practice: ${chapter.name}',
-          subject: subject.name,
+          subject: resourceSubject,
           classLevel: chapter.classLevel ?? 'NEET',
           chapterId: chapter.id,
           chapterTitle: chapter.name,
@@ -275,7 +264,7 @@ final studyResourcesProvider = Provider<List<StudyResource>>((ref) {
         StudyResource(
           id: 'diagrams_${chapter.id}',
           title: 'Diagram and flow revision: ${chapter.name}',
-          subject: subject.name,
+          subject: resourceSubject,
           classLevel: chapter.classLevel ?? 'NEET',
           chapterId: chapter.id,
           chapterTitle: chapter.name,
@@ -291,8 +280,27 @@ final studyResourcesProvider = Provider<List<StudyResource>>((ref) {
 
 final resourcesForSubjectProvider =
     Provider.family<List<StudyResource>, String>((ref, subject) {
-      return ref
-          .watch(studyResourcesProvider)
+      final all = ref.watch(studyResourcesProvider);
+      // The aggregate Biology subjects cover both of its parts; every other
+      // subject (Botany, Zoology, Physics, Chemistry) matches only its own.
+      if (const {
+        'bio',
+        'Biology',
+        'general_bio',
+        'General Biology',
+      }.contains(subject)) {
+        return all
+            .where(
+              (resource) => const {
+                'Botany',
+                'Zoology',
+                'Biology',
+                'General Biology',
+              }.contains(resource.subject),
+            )
+            .toList(growable: false);
+      }
+      return all
           .where((resource) => resource.subject == subject)
           .toList(growable: false);
     });
