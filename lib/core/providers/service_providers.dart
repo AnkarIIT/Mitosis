@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../config/app_config.dart';
 import '../services/biometric_service.dart';
+import '../services/ncert_book_download_service.dart';
 import '../services/notification_service.dart';
 import '../models/batch_model.dart';
 import '../services/gemini_proxy_service.dart';
@@ -9,6 +10,7 @@ import '../services/gemini_proxy_service.dart';
 import '../services/batch_service.dart';
 import '../services/exam_checkpoint_service.dart';
 import '../services/pyq_downloader_service.dart';
+import '../services/pyq_import_service.dart';
 import '../services/quiz_session_service.dart';
 import '../services/question_generation_service.dart';
 import '../services/dpp_streak_service.dart';
@@ -58,7 +60,9 @@ final aiUsageProvider = FutureProvider<GeminiUsage?>((ref) async {
   return proxy.getUsage();
 });
 
-final batchServiceProvider = StateNotifierProvider<BatchService, UserBatch?>((ref) {
+final batchServiceProvider = StateNotifierProvider<BatchService, UserBatch?>((
+  ref,
+) {
   return BatchService();
 });
 
@@ -71,7 +75,9 @@ final examCheckpointServiceProvider = Provider<ExamCheckpointService>((ref) {
 
 /// Presence + payload of an in-progress CBT attempt, backing the "Resume Mock
 /// Test" card. Invalidate after a test is submitted or discarded to refresh.
-final activeCbtCheckpointProvider = FutureProvider<ExamCheckpoint?>((ref) async {
+final activeCbtCheckpointProvider = FutureProvider<ExamCheckpoint?>((
+  ref,
+) async {
   final service = ref.watch(examCheckpointServiceProvider);
   return service.read();
 });
@@ -82,12 +88,19 @@ final pyqDownloaderProvider = Provider<PyqDownloaderService>((ref) {
   return PyqDownloaderService(repo);
 });
 
+final pyqImportServiceProvider = Provider<PyqImportService>((ref) {
+  final database = ref.watch(databaseProvider);
+  return PyqImportService(QuestionRepository(database));
+});
+
 final quizSessionServiceProvider = Provider<QuizSessionService>((ref) {
   final database = ref.watch(databaseProvider);
   return QuizSessionService(database);
 });
 
-final questionGenerationServiceProvider = Provider<QuestionGenerationService?>((ref) {
+final questionGenerationServiceProvider = Provider<QuestionGenerationService?>((
+  ref,
+) {
   final gemini = ref.watch(geminiServiceProvider);
   return QuestionGenerationService(gemini);
 });
@@ -100,3 +113,7 @@ final dppStreakServiceProvider = Provider<DppStreakService>((ref) {
 final examBlueprintServiceProvider = Provider<ExamBlueprintService>((ref) {
   return ExamBlueprintService();
 });
+
+final ncertBookDownloadServiceProvider = Provider<NcertBookDownloadService>(
+  (ref) => NcertBookDownloadService(),
+);
