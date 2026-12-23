@@ -80,7 +80,6 @@ class FlashcardScheduler {
     
     final result = FlashcardSchedulerService._scheduler.reviewCard(card, fsrsRating, reviewDateTime: time);
     final reviewed = result.card;
-    final reviewLog = result.reviewLog;
     
     final interval = reviewed.due.difference(time).inSeconds <= 0
         ? 0
