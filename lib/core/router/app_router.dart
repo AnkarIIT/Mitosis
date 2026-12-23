@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -9,6 +10,8 @@ import '../../features/auth/auth_screen.dart';
 import '../../features/auth/terms_screen.dart';
 import '../../features/auth/privacy_policy_screen.dart';
 import '../../features/auth/help_support_screen.dart';
+import '../../features/auth/cookies_storage_screen.dart';
+import '../../features/settings/keyboard_shortcuts_screen.dart';
 import '../../features/onboarding/onboarding_screen.dart';
 import '../../features/home/home_shell_screen.dart';
 import '../../features/home/home_content/home_tab.dart';
@@ -45,6 +48,7 @@ import '../../features/flashcards/flashcard_dashboard_screen.dart';
 import '../../features/chatbot/chatbot_screen.dart';
 import '../../features/settings/settings_screen.dart';
 import '../../features/settings/import_questions_screen.dart';
+import '../../features/pdf/downloaded_books_screen.dart';
 import '../../features/pdf/ncert_pdf_screen.dart';
 import '../../features/pdf/user_pdf_viewer_screen.dart';
 import '../../features/resources/resources_screen.dart';
@@ -72,11 +76,18 @@ const _publicRoutes = {'/auth', '/terms', '/privacy', '/help'};
 String? pyqRouteRedirect() => FeatureFlags.pyqDownloads ? null : '/practice';
 
 final routerProvider = Provider<GoRouter>((ref) {
-  final authState = ref.watch(authProvider);
+  // Do NOT ref.watch(authProvider) here: that recreates the GoRouter (resetting
+  // the navigation stack and leaking the old router) on every auth change.
+  // refreshListenable re-runs the redirect instead, keeping one router alive.
+  final refresh = ValueNotifier<int>(0);
+  ref.listen(authProvider, (_, _) => refresh.value++);
+  ref.onDispose(refresh.dispose);
 
-  return GoRouter(
+  final router = GoRouter(
+    refreshListenable: refresh,
     initialLocation: '/',
     redirect: (context, state) async {
+      final authState = ref.read(authProvider);
       final path = state.matchedLocation;
       final isAuthenticated = authState.status == AuthStatus.authenticated;
       final isLoading = authState.status == AuthStatus.loading;
@@ -149,6 +160,17 @@ final routerProvider = Provider<GoRouter>((ref) {
       // Public, like /terms and /privacy: a signed-out user may need to read
       // how to get help before they can sign in.
       GoRoute(path: '/help', builder: (_, _) => const HelpSupportScreen()),
+      // Settings links here ("Cookies & Browser Storage", "Keyboard
+      // shortcuts"); both screens existed but had no routes, so the taps
+      // hit go_router's error page.
+      GoRoute(
+        path: '/cookies',
+        builder: (_, _) => const CookiesStorageScreen(),
+      ),
+      GoRoute(
+        path: '/shortcuts',
+        builder: (_, _) => const KeyboardShortcutsScreen(),
+      ),
       GoRoute(path: '/onboarding', builder: (_, _) => const OnboardingScreen()),
 
       StatefulShellRoute.indexedStack(
@@ -342,6 +364,10 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (_, state) => ChapterNotesScreen(
           chapterId: state.uri.queryParameters['chapterId'] ?? '',
         ),
+      ),
+      GoRoute(
+        path: '/pdf/downloaded',
+        builder: (_, _) => const DownloadedBooksScreen(),
       ),
       GoRoute(
         path: '/pdf',
@@ -541,4 +567,6 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/test', redirect: (_, _) => '/tests'),
     ],
   );
+  ref.onDispose(router.dispose);
+  return router;
 });
