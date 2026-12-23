@@ -50,7 +50,7 @@ class TermsScreen extends StatelessWidget {
               _TermsSection(
                 title: 'AI and third-party services',
                 body:
-                    'AI responses may be incomplete or incorrect and should be checked against reliable study material. When you use AI, the text you submit is processed by Google Gemini, either directly with a key you provide or through an app-managed proxy when enabled. Google, Supabase, and our transactional email provider operate under their own terms and privacy notices.',
+                    'AI responses may be incomplete or incorrect and should be checked against reliable study material. When you use AI, the text you submit is processed by Google Gemini through an app-managed proxy when that feature is enabled in a build; the app accepts no personal API keys. Google, Supabase, and our transactional email provider operate under their own terms and privacy notices.',
               ),
               _TermsSection(
                 title: 'Content and intellectual property',
