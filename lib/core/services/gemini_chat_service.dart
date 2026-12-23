@@ -38,7 +38,8 @@ class GeminiChatService {
   /// callers that own a database handle.
   final GeminiProxyService _proxy;
 
-  GeminiChatService({GeminiProxyService? proxy}) : _proxy = proxy ?? GeminiProxyService();
+  GeminiChatService({GeminiProxyService? proxy})
+    : _proxy = proxy ?? GeminiProxyService();
 
   // ---------------------------------------------------------------------------
   // Lifecycle
@@ -120,8 +121,20 @@ class GeminiChatService {
       return "AI Tutor is unavailable. Please configure cloud credentials in Settings > Cloud Configuration.";
     }
 
+    // The proxy takes a single prompt, so fold the (bounded) conversation
+    // into it as a transcript — otherwise history was computed and dropped.
+    final historyText = lastN
+        .map(
+          (turn) =>
+              turn.isUser ? 'Student: ${turn.text}' : 'Tutor: ${turn.text}',
+        )
+        .join('\n');
+    final fullPrompt = historyText.isEmpty
+        ? text
+        : '$historyText\nStudent: $text';
+
     final result = await _proxy.generate(
-      prompt: text,
+      prompt: fullPrompt,
       systemPrompt: _systemPromptFor(mode),
     );
 
@@ -155,9 +168,28 @@ class GeminiChatService {
     }
 
     // Grounded mode uses a special system prompt that enforces citations
-    // The proxy will handle this request with appropriate rate limiting
+    // The proxy will handle this request with appropriate rate limiting.
+    // Prior turns (bounded) are folded in after the reference text so
+    // follow-up questions keep their context.
+    final lastN = history.length > maxHistoryTurns
+        ? history.sublist(history.length - maxHistoryTurns)
+        : history;
+    final historyText = lastN
+        .map(
+          (turn) =>
+              turn.isUser ? 'Student: ${turn.text}' : 'Tutor: ${turn.text}',
+        )
+        .join('\n');
+    final fullPrompt = historyText.isEmpty
+        ? contextualText + '\n\n---\n\nStudent question: ' + prompt
+        : contextualText +
+              '\n\n---\n\nConversation so far:\n' +
+              historyText +
+              '\n\nStudent question: ' +
+              prompt;
+
     final result = await _proxy.generate(
-      prompt: contextualText + '\n\n---\n\nStudent question: ' + prompt,
+      prompt: fullPrompt,
       systemPrompt: groundedSystemPrompt(sourceLabel),
     );
 
@@ -202,7 +234,10 @@ class GeminiChatService {
   }
 
   /// Generate a study plan based on weak topics.
-  Future<String> generateStudyPlan(List<String> weakTopics, int daysAvailable) async {
+  Future<String> generateStudyPlan(
+    List<String> weakTopics,
+    int daysAvailable,
+  ) async {
     if (!_proxy.isConfigured) {
       return "AI Tutor is unavailable. Please configure cloud credentials in Settings > Cloud Configuration.";
     }
@@ -221,7 +256,8 @@ Make it practical and achievable for a NEET student.''';
 
     final result = await _proxy.generate(
       prompt: prompt,
-      systemPrompt: 'You are a NEET expert study planner. Create practical, achievable study plans.',
+      systemPrompt:
+          'You are a NEET expert study planner. Create practical, achievable study plans.',
     );
 
     switch (result.source) {
@@ -266,11 +302,13 @@ Return the response as a JSON array of objects with this EXACT structure:
     try {
       final result = await _proxy.generate(
         prompt: prompt,
-        systemPrompt: 'You are an expert NEET question setter. Generate accurate, NCERT-based questions. '
+        systemPrompt:
+            'You are an expert NEET question setter. Generate accurate, NCERT-based questions. '
             'For mcq, provide 4 distinct options. For shortAnswer, provide a model answer.',
       );
 
-      if (result.source == GeminiProxySource.offline || result.source == GeminiProxySource.error) {
+      if (result.source == GeminiProxySource.offline ||
+          result.source == GeminiProxySource.error) {
         return [];
       }
 
@@ -318,9 +356,15 @@ Return the response as a JSON array of objects with this EXACT structure:
       if (correctAnswer is! String || correctAnswer.trim().isEmpty) continue;
 
       final options = item['options'];
-      final optionList = options is List ? options.whereType<String>().toList() : <String>[];
-      final type = item['type'] is String ? (item['type'] as String).toLowerCase() : 'mcq';
-      final difficulty = item['difficulty'] is String ? (item['difficulty'] as String) : 'Medium';
+      final optionList = options is List
+          ? options.whereType<String>().toList()
+          : <String>[];
+      final type = item['type'] is String
+          ? (item['type'] as String).toLowerCase()
+          : 'mcq';
+      final difficulty = item['difficulty'] is String
+          ? (item['difficulty'] as String)
+          : 'Medium';
 
       result.add({
         'questionText': questionText.trim(),
@@ -329,7 +373,9 @@ Return the response as a JSON array of objects with this EXACT structure:
         'type': type,
         'difficulty': difficulty,
         'explanation': item['explanation'] is String ? item['explanation'] : '',
-        'ncertReference': item['ncertReference'] is String ? item['ncertReference'] : '',
+        'ncertReference': item['ncertReference'] is String
+            ? item['ncertReference']
+            : '',
       });
     }
 
@@ -351,7 +397,10 @@ Return the response as a JSON array of objects with this EXACT structure:
 
   /// Direct-Gemini text generation using a custom system prompt.
   /// Uses the proxy for generation.
-  Future<String> generateWithSystemPrompt(String text, String systemPrompt) async {
+  Future<String> generateWithSystemPrompt(
+    String text,
+    String systemPrompt,
+  ) async {
     if (!_proxy.isConfigured) {
       return "AI Tutor is unavailable. Please configure cloud credentials in Settings > Cloud Configuration.";
     }
