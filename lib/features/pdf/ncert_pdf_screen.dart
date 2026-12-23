@@ -1,3 +1,6 @@
+import 'dart:io';
+
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -6,6 +9,7 @@ import 'package:syncfusion_flutter_pdfviewer/pdfviewer.dart';
 import '../../core/models/question_model.dart';
 import '../../core/providers/providers.dart';
 import '../../core/services/ncert_book_catalog.dart';
+import '../../core/services/ncert_book_download_service.dart';
 import '../../core/services/pdf_service.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_theme.dart';
@@ -37,10 +41,23 @@ class _NcertPdfScreenState extends ConsumerState<NcertPdfScreen> {
   String? _scanningChapter;
   int? _savedPage;
 
+  // Books are no longer bundled (384 MB); they download once from NCERT and
+  // are then read from local storage. Null path + not resolving = not
+  // downloaded yet, so the body shows the download prompt.
+  final NcertBookDownloadService _downloadService = NcertBookDownloadService();
+  String? _localPdfPath;
+  bool _resolvingPdf = true;
+  bool _downloadingBook = false;
+  String? _bookError;
+  int _downloadReceived = 0;
+  int _downloadTotal = -1;
+
   NcertBookEntry? get _resolvedEntry {
     final entry = NcertBookCatalog.entryByChapterKey(widget.entryId);
     if (entry != null) return entry;
-    return NcertBookCatalog.allEntries.where((e) => e.assetPath == widget.entryId).firstOrNull;
+    return NcertBookCatalog.allEntries
+        .where((e) => e.assetPath == widget.entryId)
+        .firstOrNull;
   }
 
   NcertBookEntry get _entry => _resolvedEntry!;
@@ -50,6 +67,41 @@ class _NcertPdfScreenState extends ConsumerState<NcertPdfScreen> {
     super.initState();
     _bookChapters = NcertBookCatalog.chaptersOfBook(_entry);
     _restoreProgress();
+    _resolvePdf();
+  }
+
+  Future<void> _resolvePdf() async {
+    final path = await _downloadService.localFilePath(_entry.assetPath);
+    if (!mounted) return;
+    setState(() {
+      _localPdfPath = path;
+      _resolvingPdf = false;
+    });
+  }
+
+  Future<void> _downloadBook() async {
+    setState(() {
+      _downloadingBook = true;
+      _bookError = null;
+      _downloadReceived = 0;
+      _downloadTotal = -1;
+    });
+    final result = await _downloadService.download(
+      _entry.assetPath,
+      onProgress: (received, total) {
+        if (!mounted) return;
+        setState(() {
+          _downloadReceived = received;
+          _downloadTotal = total;
+        });
+      },
+    );
+    if (!mounted) return;
+    setState(() {
+      _downloadingBook = false;
+      _localPdfPath = result.filePath;
+      _bookError = result.error;
+    });
   }
 
   Future<void> _restoreProgress() async {
@@ -126,6 +178,112 @@ class _NcertPdfScreenState extends ConsumerState<NcertPdfScreen> {
     );
   }
 
+  Widget _buildPdfBody() {
+    if (_resolvingPdf) {
+      return const Center(child: CircularProgressIndicator());
+    }
+
+    final viewerParams = (
+      controller: _controller,
+      onDocumentLoaded: (details) {
+        setState(() {
+          _loaded = true;
+          _currentPage = _savedPage ?? 1;
+        });
+        if (_savedPage != null) {
+          _controller.jumpToPage(_savedPage!);
+        }
+      },
+      onPageChanged: (details) {
+        setState(() => _currentPage = details.newPageNumber);
+        _savePage(details.newPageNumber);
+      },
+    );
+
+    // Downloaded book on disk (native), streamed book on web, otherwise
+    // offer the one-time download.
+    if (_localPdfPath != null) {
+      return SfPdfViewer.file(
+        File(_localPdfPath!),
+        controller: viewerParams.controller,
+        canShowScrollHead: true,
+        canShowScrollStatus: true,
+        canShowPaginationDialog: true,
+        onDocumentLoaded: viewerParams.onDocumentLoaded,
+        onPageChanged: viewerParams.onPageChanged,
+      );
+    }
+    if (kIsWeb) {
+      return SfPdfViewer.network(
+        NcertBookDownloadService.downloadUrlsFor(_entry.assetPath).first,
+        controller: viewerParams.controller,
+        canShowScrollHead: true,
+        canShowScrollStatus: true,
+        canShowPaginationDialog: true,
+        onDocumentLoaded: viewerParams.onDocumentLoaded,
+        onPageChanged: viewerParams.onPageChanged,
+      );
+    }
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.all(24),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Icon(Icons.cloud_download_outlined, size: 48),
+            const SizedBox(height: 16),
+            Text(
+              'Download “${_entry.bookName}” to read offline.',
+              textAlign: TextAlign.center,
+            ),
+            const SizedBox(height: 8),
+            const Text(
+              'Books download once from NCERT (needs internet), then stay on this device.',
+              textAlign: TextAlign.center,
+            ),
+            if (_bookError != null) ...[
+              const SizedBox(height: 12),
+              Text(
+                _bookError!,
+                textAlign: TextAlign.center,
+                style: const TextStyle(color: Colors.red),
+              ),
+            ],
+            const SizedBox(height: 20),
+            if (_downloadingBook) ...[
+              SizedBox(
+                width: 260,
+                child: LinearProgressIndicator(
+                  value: _downloadTotal > 0
+                      ? (_downloadReceived / _downloadTotal).clamp(0.0, 1.0)
+                      : null,
+                ),
+              ),
+              const SizedBox(height: 8),
+              Text(
+                _downloadTotal > 0
+                    ? '${(_downloadReceived / 1024).round()} KB of ${(_downloadTotal / 1024).round()} KB'
+                    : 'Downloading…',
+              ),
+              const SizedBox(height: 16),
+            ],
+            FilledButton.icon(
+              onPressed: _downloadingBook ? null : _downloadBook,
+              icon: _downloadingBook
+                  ? const SizedBox(
+                      width: 18,
+                      height: 18,
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    )
+                  : const Icon(Icons.download),
+              label: Text(_downloadingBook ? 'Downloading…' : 'Download book'),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
   Future<void> _jumpToChapterStart() async {
     if (!_loaded) return;
     final cached = _chapterPageCache[_entry.assetPath];
@@ -134,7 +292,10 @@ class _NcertPdfScreenState extends ConsumerState<NcertPdfScreen> {
       return;
     }
     setState(() => _scanningChapter = _entry.chapterTitle);
-    final page = await PdfService.findChapterStartPage(_entry.assetPath, _entry.chapterTitle);
+    final page = await PdfService.findChapterStartPage(
+      _entry.assetPath,
+      _entry.chapterTitle,
+    );
     if (!mounted) return;
     setState(() => _scanningChapter = null);
     if (page != null) {
@@ -142,7 +303,9 @@ class _NcertPdfScreenState extends ConsumerState<NcertPdfScreen> {
       _controller.jumpToPage(page + 1);
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Could not find the chapter start automatically.')),
+        const SnackBar(
+          content: Text('Could not find the chapter start automatically.'),
+        ),
       );
     }
   }
@@ -196,7 +359,10 @@ class _NcertPdfScreenState extends ConsumerState<NcertPdfScreen> {
             Text(
               '${_entry.subject} • ${_entry.classLevel} • '
               'Chapter ${_entry.chapterNumber}',
-              style: TextStyle(fontSize: 11, color: AdaptiveColors.textSecondary(context)),
+              style: TextStyle(
+                fontSize: 11,
+                color: AdaptiveColors.textSecondary(context),
+              ),
             ),
           ],
         ),
@@ -255,7 +421,9 @@ class _NcertPdfScreenState extends ConsumerState<NcertPdfScreen> {
                         entry.chapterTitle,
                         style: TextStyle(
                           fontSize: 13,
-                          fontWeight: isCurrent ? FontWeight.bold : FontWeight.normal,
+                          fontWeight: isCurrent
+                              ? FontWeight.bold
+                              : FontWeight.normal,
                           color: isCurrent
                               ? AppColors.primary
                               : AdaptiveColors.textPrimary(context),
@@ -263,7 +431,9 @@ class _NcertPdfScreenState extends ConsumerState<NcertPdfScreen> {
                       ),
                       trailing: isActiveChapter
                           ? Text(
-                              _scanningChapter != null ? 'Scanning…' : 'Page $_currentPage',
+                              _scanningChapter != null
+                                  ? 'Scanning…'
+                                  : 'Page $_currentPage',
                               style: TextStyle(
                                 fontSize: 11,
                                 color: AdaptiveColors.textSecondary(context),
@@ -285,28 +455,7 @@ class _NcertPdfScreenState extends ConsumerState<NcertPdfScreen> {
       ),
       body: Column(
         children: [
-          Expanded(
-            child: SfPdfViewer.asset(
-              _entry.assetPath,
-              controller: _controller,
-              canShowScrollHead: true,
-              canShowScrollStatus: true,
-              canShowPaginationDialog: true,
-              onDocumentLoaded: (details) {
-                setState(() {
-                  _loaded = true;
-                  _currentPage = _savedPage ?? 1;
-                });
-                if (_savedPage != null) {
-                  _controller.jumpToPage(_savedPage!);
-                }
-              },
-              onPageChanged: (details) {
-                setState(() => _currentPage = details.newPageNumber);
-                _savePage(details.newPageNumber);
-              },
-            ),
-          ),
+          Expanded(child: _buildPdfBody()),
           if (chapterQuestions.isNotEmpty)
             Container(
               color: AdaptiveColors.surface(context),
@@ -343,7 +492,9 @@ class _NcertPdfScreenState extends ConsumerState<NcertPdfScreen> {
                       onPressed: () => _openQuestionPool(chapterQuestions),
                       icon: const Icon(Icons.quiz, size: 18),
                       label: const Text('View'),
-                      style: FilledButton.styleFrom(backgroundColor: AppColors.primary),
+                      style: FilledButton.styleFrom(
+                        backgroundColor: AppColors.primary,
+                      ),
                     ),
                   ],
                 ),
