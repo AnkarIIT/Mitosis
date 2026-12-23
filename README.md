@@ -52,7 +52,9 @@ build. Authentication uses email and password; Google OAuth has been removed.
 Cloud sync and remote AI remain disabled until their backend contracts are
 deployed and reviewed.
 
-NCERT textbook PDFs and extracted textbook text are kept out of the app bundle.
+NCERT textbook PDFs are not bundled in the app (they download once from
+NCERT and are cached on-device; see `NcertBookDownloadService`). Extracted
+NCERT chapter text used for grounded chat answers is bundled (~1 MB).
 NCERT terms prohibit redistribution inside software without written permission.
 The app can open user-imported PDFs.
 
@@ -73,7 +75,7 @@ flutter build web --dart-define-from-file=.dart-defines.local.json
 
 ```bash
 dart analyze lib test      # application/test sources
-flutter test               # 181 tests (unit + widget), all passing
+flutter test               # 477 tests (unit + widget), all passing
 dart format --set-exit-if-changed .
 ```
 
