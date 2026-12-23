@@ -128,7 +128,7 @@ class _FlashcardStudyScreenState extends ConsumerState<FlashcardStudyScreen>
     final service = ref.read(geminiServiceProvider);
     if (!service.isConfigured) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Rewrite is in beta. Add your Gemini key in Settings.')),
+        const SnackBar(content: Text('Rewrite is in beta. AI is not configured — see Settings → Cloud Configuration.')),
       );
       return;
     }
