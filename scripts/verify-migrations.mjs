@@ -28,7 +28,7 @@ import { fileURLToPath } from "node:url";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, "..");
-const SQL_DIR = join(ROOT, "supabase");
+const SQL_DIR = join(ROOT, "supabase", "migrations");
 
 const RED = "\x1b[31m";
 const GREEN = "\x1b[32m";
@@ -50,7 +50,7 @@ const files = readdirSync(SQL_DIR)
   .sort(); // filename order == apply order
 
 if (files.length === 0) {
-  console.error(`${RED}No .sql files found in supabase/${OFF}`);
+  console.error(`${RED}No .sql files found in supabase/migrations/${OFF}`);
   process.exit(1);
 }
 
