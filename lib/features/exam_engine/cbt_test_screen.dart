@@ -12,6 +12,7 @@ import '../../core/services/question_inventory_service.dart';
 import '../../core/services/test_analytics_service.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_theme.dart';
+import '../../core/utils/exam_submit_gate.dart';
 
 import 'package:go_router/go_router.dart';
 import 'nta_palette.dart';
@@ -84,7 +85,7 @@ class _CbtTestScreenState extends ConsumerState<CbtTestScreen> with WidgetsBindi
   int _currentSection = 0;
   int _currentIndex = 0;
   bool _submitting = false;
-  bool _submitted = false;
+  final ExamSubmitGate _submitGate = ExamSubmitGate();
   bool _confirmDialogOpen = false;
   bool _warningOpen = false;
 
@@ -356,7 +357,7 @@ class _CbtTestScreenState extends ConsumerState<CbtTestScreen> with WidgetsBindi
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (!_ready || _questions.isEmpty || _submitted) return;
+    if (!_ready || _questions.isEmpty || _submitGate.submitted) return;
 
     if (state == AppLifecycleState.paused ||
         state == AppLifecycleState.hidden ||
@@ -371,7 +372,10 @@ class _CbtTestScreenState extends ConsumerState<CbtTestScreen> with WidgetsBindi
       // terminate the test.
       final isFullBackground =
           state == AppLifecycleState.paused || state == AppLifecycleState.detached;
-      if (isFullBackground && _phase == _SessionPhase.taking && !_submitting && !_submitted) {
+      if (isFullBackground &&
+          _phase == _SessionPhase.taking &&
+          !_submitting &&
+          !_submitGate.submitted) {
         _violations++;
         if (mounted) setState(() {});
       }
@@ -522,7 +526,7 @@ class _CbtTestScreenState extends ConsumerState<CbtTestScreen> with WidgetsBindi
   void _initSectionDeadline() => _armSectionDeadlineFor(_currentSection);
 
   Future<void> _onTick(Timer timer) async {
-    if (!_ready || !mounted || _submitted) return;
+    if (!_ready || !mounted || _submitGate.submitted) return;
 
     if (_phase == _SessionPhase.break_) {
       if (_breakRemainingSeconds <= 0) {
@@ -556,7 +560,7 @@ class _CbtTestScreenState extends ConsumerState<CbtTestScreen> with WidgetsBindi
   /// popup, and short drills are not the exam the warning prepares you for.
   void _maybeWarnTimeLeft() {
     if (!_checkpointable ||
-        _submitted ||
+        _submitGate.submitted ||
         _submitting ||
         _warningOpen ||
         _confirmDialogOpen ||
@@ -631,7 +635,7 @@ class _CbtTestScreenState extends ConsumerState<CbtTestScreen> with WidgetsBindi
   /// sees. `score` is computed synchronously at submit, but the *live* `_answers`
   /// map is handed to the result screen — so a post-submit edit showed a
   /// different answer from the one that was actually scored.
-  bool get _locked => _submitting || _submitted;
+  bool get _locked => _submitting || _submitGate.submitted;
 
   Future<void> _selectAnswer(String option) async {
     if (_locked) return;
@@ -907,7 +911,10 @@ class _CbtTestScreenState extends ConsumerState<CbtTestScreen> with WidgetsBindi
   bool _checkpointDirty = false;
 
   Future<bool> _saveCheckpoint() {
-    if (!_checkpointable || _submitted || !mounted || _questions.isEmpty) {
+    if (!_checkpointable ||
+        _submitGate.submitted ||
+        !mounted ||
+        _questions.isEmpty) {
       return Future<bool>.value(false);
     }
     if (_checkpointWriteInFlight) {
@@ -919,7 +926,7 @@ class _CbtTestScreenState extends ConsumerState<CbtTestScreen> with WidgetsBindi
     _checkpointWriteInFlight = true;
     return _writeCheckpoint().whenComplete(() {
       _checkpointWriteInFlight = false;
-      if (_checkpointDirty && !_submitted && mounted) {
+      if (_checkpointDirty && !_submitGate.submitted && mounted) {
         _checkpointDirty = false;
         unawaited(_saveCheckpoint());
       }
@@ -970,7 +977,7 @@ class _CbtTestScreenState extends ConsumerState<CbtTestScreen> with WidgetsBindi
   }
 
   Future<void> _confirmSubmit() async {
-    if (_submitting || _submitted || _warningOpen) return;
+    if (_submitting || _submitGate.submitted || _warningOpen) return;
     _confirmDialogOpen = true;
     final summary = _summaryFor(List<int>.generate(_questions.length, (i) => i));
     final confirmed = await showDialog<bool>(
@@ -1111,7 +1118,7 @@ class _CbtTestScreenState extends ConsumerState<CbtTestScreen> with WidgetsBindi
     );
     _confirmDialogOpen = false;
     // The deadline may have fired (auto-submit) while the dialog was open.
-    if (_submitted || !mounted) return;
+    if (_submitGate.submitted || !mounted) return;
     if (confirmed == true) {
       await _submitTest();
     }
@@ -1167,8 +1174,9 @@ class _CbtTestScreenState extends ConsumerState<CbtTestScreen> with WidgetsBindi
   }
 
   Future<void> _submitTest({bool auto = false}) async {
-    if (_submitted) return;
-    _submitted = true; // synchronous guard — exactly one submit per session
+    // Synchronous guard — exactly one submit per session. Manual submit,
+    // timer expiry, and lifecycle events can all race for this slot.
+    if (!_submitGate.tryBegin()) return;
     _accrueTimeOnLeave();
     _questionEnteredAt = null;
     _ticker?.cancel();
@@ -1250,7 +1258,7 @@ class _CbtTestScreenState extends ConsumerState<CbtTestScreen> with WidgetsBindi
           // checkpoint this comment says to preserve.
           setState(() {
             _submitting = false;
-            _submitted = false;
+            _submitGate.release();
           });
           return;
         } else {

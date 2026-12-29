@@ -240,6 +240,32 @@ void main() {
   });
 
   group('ExamEngineService.grade', () {
+    test('a replaced answer grades as the final selection only', () {
+      final questions = _pool().take(2).toList();
+      final config = ExamConfig.practice(questionCount: 2, durationMinutes: 10);
+      final correct = questions[0].correctAnswer;
+      final wrong = questions[0].options.firstWhere((o) => o != correct);
+
+      final first = ExamEngineService.grade(
+        config: config,
+        sectionQuestions: [questions],
+        answersByIndex: {0: wrong},
+      );
+      expect(first.correct, 0);
+      expect(first.incorrect, 1);
+
+      // The candidate replaces the wrong answer before submitting: only the
+      // final map state may count — never the stale first selection.
+      final replaced = ExamEngineService.grade(
+        config: config,
+        sectionQuestions: [questions],
+        answersByIndex: {0: correct},
+      );
+      expect(replaced.correct, 1);
+      expect(replaced.incorrect, 0);
+      expect(replaced.rawScore, 4);
+    });
+
     test('applies +4, -1, and 0 marking on a compulsory section', () {
       final questions = _pool().take(3).toList();
       final config = ExamConfig.practice(questionCount: 3, durationMinutes: 10);

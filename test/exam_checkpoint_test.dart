@@ -75,6 +75,32 @@ ExamCheckpoint _sample({int? deadlineEpochMs}) {
   );
 }
 
+ExamCheckpoint _cpWith({
+  required int currentSection,
+  required Map<int, String?> answers,
+  int? sectionDeadlineEpochMs,
+}) {
+  return ExamCheckpoint(
+    attemptId: 'attempt-sec',
+    configJson: ExamConfig.neet().toJson(),
+    sectionQuestionIds: const [
+      ['1', '2'],
+      ['3', '4'],
+    ],
+    sectionQuestions: const [],
+    answersByIndex: answers,
+    flagged: const <int>[],
+    visited: const <int>[],
+    currentIndex: answers.isEmpty ? 0 : answers.keys.last,
+    currentSection: currentSection,
+    phase: 'taking',
+    deadlineEpochMs: 1893499200000,
+    startedAtEpochMs: 1893495600000,
+    savedAtEpochMs: 1893495700000,
+    sectionDeadlineEpochMs: sectionDeadlineEpochMs,
+  );
+}
+
 void main() {
   group('ExamCheckpoint', () {
     test('JSON round-trips through encode/decode', () {
@@ -269,6 +295,35 @@ void main() {
     test('checkpoint version is 3', () {
       final cp = _sample();
       expect(cp.version, 3);
+    });
+  });
+
+  group('ExamCheckpoint — Section & Answer State', () {
+    test('section position and section deadline survive a round-trip', () {
+      final cp = _cpWith(
+        currentSection: 1,
+        answers: const {2: 'Motion', 3: null},
+        sectionDeadlineEpochMs: 1893497000000,
+      );
+
+      final restored = ExamCheckpoint.fromJson(cp.toJson());
+
+      expect(restored.currentSection, 1);
+      expect(restored.sectionDeadlineEpochMs, 1893497000000);
+      expect(restored.phase, 'taking');
+      expect(restored.currentIndex, 3);
+    });
+
+    test('a replaced answer carries only the final selection across saves', () {
+      final first = _cpWith(currentSection: 0, answers: const {0: 'Inertia'});
+      final second = _cpWith(currentSection: 0, answers: const {0: 'F=ma'});
+
+      final restoredFirst = ExamCheckpoint.fromJson(first.toJson());
+      final restoredSecond = ExamCheckpoint.fromJson(second.toJson());
+
+      expect(restoredFirst.answersByIndex[0], 'Inertia');
+      expect(restoredSecond.answersByIndex[0], 'F=ma');
+      expect(restoredSecond.answersByIndex.length, 1);
     });
   });
 }

@@ -35,6 +35,44 @@ void main() {
     expect(notifier.state.incorrectCount, 0);
   });
 
+  test('replacing an answer grades only the final selection', () {
+    final notifier = QuizNotifier(_FakeQuizSessionService(), guestOwnerId);
+    addTearDown(notifier.dispose);
+    notifier.initializeQuiz([_question()], seed: 7);
+
+    final question = notifier.state.questions.single;
+    final correctIndex = question.options.indexOf(question.correctAnswer);
+    final correctLabel = String.fromCharCode('A'.codeUnitAt(0) + correctIndex);
+    final wrongLabel = correctLabel == 'A' ? 'B' : 'A';
+
+    // Wrong first: score 0, one incorrect.
+    notifier.selectAnswer(0, wrongLabel, 1);
+    expect(notifier.state.score, 0);
+    expect(notifier.state.incorrectCount, 1);
+    expect(notifier.state.answerResults[0], isFalse);
+
+    // Replace with the correct answer: the wrong contribution must be
+    // removed, not stacked.
+    notifier.selectAnswer(0, correctLabel, 2);
+    expect(notifier.state.score, 1);
+    expect(notifier.state.incorrectCount, 0);
+    expect(notifier.state.answerResults[0], isTrue);
+    expect(notifier.state.selectedAnswers[0], correctLabel);
+
+    // Replace again with a wrong answer: contributions must not accumulate
+    // across replacements.
+    notifier.selectAnswer(0, wrongLabel, 3);
+    expect(notifier.state.score, 0);
+    expect(notifier.state.incorrectCount, 1);
+
+    // And back to correct one final time.
+    notifier.selectAnswer(0, correctLabel, 4);
+    expect(notifier.state.score, 1);
+    expect(notifier.state.incorrectCount, 0);
+    expect(notifier.state.answerResults.length, 1);
+    expect(notifier.state.selectedAnswers.length, 1);
+  });
+
   test('restoring a quiz preserves its randomized option order', () async {
     final service = _FakeQuizSessionService();
     final original = QuizNotifier(service, guestOwnerId);
