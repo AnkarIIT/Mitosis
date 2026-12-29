@@ -1,5 +1,7 @@
 import 'dart:math';
+import 'dart:convert';
 
+import 'package:drift/drift.dart' show Value;
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:neet_mitos/core/database/drift_database.dart' as db;
@@ -56,6 +58,109 @@ String _normalizeDifficulty(String difficulty) {
   if (d == 'hard' || d == 'difficult' || d == 'tough') return 'Hard';
   return 'Medium';
 }
+
+/// Shared user id for the weak-topic-bias and repeat-exclusion tests.
+const _uid = 1;
+
+// Bank: 1 weak topic (12 questions, 20% accuracy) + 35 strong topics
+// (2 questions each, 90% accuracy) = 82 questions across 36 topics.
+// MasteryService returns at most the 20 weakest topics, so the last 16
+// strong topics (32 questions) fall outside the weak set — making the
+// "weak topics first" bias observable.
+List<Question> _biasBank() {
+  final questions = <Question>[];
+  for (int i = 0; i < 12; i++) {
+    questions.add(_q('weak_$i', 'Physics', 'Medium', topicId: 'weak_topic'));
+  }
+  for (int t = 0; t < 35; t++) {
+    for (int i = 0; i < 2; i++) {
+      questions.add(
+        _q('strong_${t}_$i', 'Physics', 'Medium', topicId: 'strong_topic_$t'),
+      );
+    }
+  }
+  return questions;
+}
+
+Future<db.AppDatabase> _seedBiasBank(List<Question> questions) async {
+  final database = await _createTestDatabase(questions);
+  await database.upsertTopicProgress(
+    db.TopicProgressEntriesCompanion.insert(
+      userId: _uid,
+      topicId: 'weak_topic',
+      questionsAttempted: const Value(10),
+      questionsCorrect: const Value(2),
+      lastAttempted: DateTime.now(),
+    ),
+  );
+  for (int i = 0; i < 35; i++) {
+    await database.upsertTopicProgress(
+      db.TopicProgressEntriesCompanion.insert(
+        userId: _uid,
+        topicId: 'strong_topic_$i',
+        questionsAttempted: const Value(10),
+        questionsCorrect: const Value(9),
+        lastAttempted: DateTime.now(),
+      ),
+    );
+  }
+  return database;
+}
+
+DppConfig _biasConfig({required bool includeWeakTopics}) => DppConfig(
+  subjects: const ['Physics'],
+  totalQuestions: 10,
+  durationMinutes: 10,
+  easyPercent: 0,
+  mediumPercent: 100,
+  hardPercent: 0,
+  includeWeakTopics: includeWeakTopics,
+  useChapterWeights: false,
+  deduplicateConcepts: false,
+);
+
+Future<db.AppDatabase> _seedExclusionBank() => _createTestDatabase([
+  for (int i = 0; i < 30; i++) _q('q$i', 'Physics', 'Medium'),
+]);
+
+Future<void> _seedAttempt(db.AppDatabase database, List<String> ids) {
+  return database.insertQuizAttempt(
+    db.QuizAttemptsCompanion.insert(
+      userId: Value(_uid),
+      topicId: 'mix',
+      subject: 'Physics',
+      score: 0,
+      totalQuestions: ids.length,
+      timeSpentSeconds: 60,
+      // 8 days ago: older than every cooldown window (Easy 1 / Medium 3 /
+      // Hard 7 days), so only full-history exclusion can catch these.
+      attemptedAt: DateTime.now().subtract(const Duration(days: 8)),
+      selectedAnswers: '[]',
+      questionIds: Value(jsonEncode(ids)),
+      testType: Value('topic'),
+    ),
+  );
+}
+
+DppConfig _exclusionConfig() => DppConfig(
+  subjects: const ['Physics'],
+  totalQuestions: 10,
+  durationMinutes: 10,
+  easyPercent: 0,
+  mediumPercent: 100,
+  hardPercent: 0,
+  useChapterWeights: false,
+  deduplicateConcepts: false,
+);
+
+DppEngine _engine(db.AppDatabase database) => DppEngine(
+  database,
+  QuestionRepository(database),
+  QuestionHistoryService(database, userId: _uid),
+  MasteryService(database, Future.value([]), userId: _uid),
+  random: Random(11),
+  userId: _uid,
+);
 
 // ─────────────────────────────────────────────────────────────
 // DPP Engine Tests
@@ -476,6 +581,105 @@ void main() {
 
       expect(correct, 2);
       expect(incorrect, 1);
+    });
+  });
+
+  group('DPP Engine — Weak-Topic Bias', () {
+    test('bias on: every pick comes from a top-20 weakest topic', () async {
+      final questions = _biasBank();
+      final database = await _seedBiasBank(questions);
+      final engine = DppEngine(
+        database,
+        QuestionRepository(database),
+        QuestionHistoryService(database, userId: _uid),
+        MasteryService(database, Future.value(questions), userId: _uid),
+        random: Random(7),
+        userId: _uid,
+      );
+
+      final result = await engine.generate(
+        _biasConfig(includeWeakTopics: true),
+      );
+
+      final weakTopicIds = await MasteryService(
+        database,
+        Future.value(questions),
+        userId: _uid,
+      ).weakTopicIds(const ['Physics'], limit: 20);
+
+      expect(result.questions.length, 10);
+      final outside = result.questions
+          .where((q) => !weakTopicIds.contains(q.topicId))
+          .toList();
+      expect(
+        outside,
+        isEmpty,
+        reason:
+            'with weak-topic bias on, no question outside the 20 weakest '
+            'topics may be picked',
+      );
+    });
+
+    test('bias off: paper still fills to size with unique questions', () async {
+      final questions = _biasBank();
+      final database = await _seedBiasBank(questions);
+      final engine = DppEngine(
+        database,
+        QuestionRepository(database),
+        QuestionHistoryService(database, userId: _uid),
+        MasteryService(database, Future.value(questions), userId: _uid),
+        random: Random(7),
+        userId: _uid,
+      );
+
+      final result = await engine.generate(
+        _biasConfig(includeWeakTopics: false),
+      );
+
+      expect(result.questions.length, 10);
+      expect(result.questions.map((q) => q.id).toSet().length, 10);
+    });
+  });
+
+  group('DPP Engine — Repeat Exclusion', () {
+    test(
+      'history questions are excluded even outside cooldown windows',
+      () async {
+        final database = await _seedExclusionBank();
+        final seen = [for (int i = 0; i < 10; i++) 'q$i'];
+        await _seedAttempt(database, seen);
+
+        final result = await _engine(database).generate(_exclusionConfig());
+
+        expect(result.questions.length, 10);
+        final leaked = result.questions
+            .where((q) => seen.contains(q.id))
+            .toList();
+        expect(
+          leaked,
+          isEmpty,
+          reason:
+              'full-history exclusion must drop previously attempted '
+              'questions regardless of attempt age',
+        );
+      },
+    );
+
+    test('exclusion relaxes when fewer than half the bank is unseen', () async {
+      final database = await _seedExclusionBank();
+      final seen = [for (int i = 0; i < 26; i++) 'q$i'];
+      await _seedAttempt(database, seen);
+
+      final result = await _engine(database).generate(_exclusionConfig());
+
+      // Only 4 questions are unseen; without relaxation the paper would be
+      // stuck at 4. Relaxation must bring seen questions back so the paper
+      // fills to the requested size.
+      expect(result.questions.length, 10);
+      final seenCount = result.questions
+          .where((q) => seen.contains(q.id))
+          .length;
+      expect(seenCount, greaterThanOrEqualTo(6));
     });
   });
 }

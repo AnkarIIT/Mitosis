@@ -361,8 +361,20 @@ class DppEngine {
     }
 
     final excludedIds = await _history.getRecentSeenQuestionIds();
+    // Compute the weak-topic set once and hand it to the sampler: the bias
+    // must be applied where selection happens, because samplers shuffle the
+    // pool (a pool-level ordering alone is cancelled and the bias becomes a
+    // no-op).
+    final weakTopicIds = config.includeWeakTopics
+        ? (await _getWeakTopicIds(config.subjects)).toSet()
+        : const <String>{};
     final pool = await _buildPool(config, excludedIds);
-    final selected = _sample(pool, config.totalQuestions, config);
+    final selected = _sample(
+      pool,
+      config.totalQuestions,
+      config,
+      weakTopicIds: weakTopicIds,
+    );
 
     // Persist the DPP set.
     final today = DateTime.now();
@@ -464,8 +476,8 @@ class DppEngine {
       pool = pool.where((q) => !cooldownIds.contains(q.id)).toList();
     }
 
-    // If too few unseen questions remain, relax the exclusion to avoid
-    // an empty pool (but keep cooldown).
+    // If too few unseen questions remain, relax the seen-question exclusion
+    // to avoid a short/empty paper. Cooldown exclusions always stay.
     if (pool.length < config.totalQuestions ~/ 2) {
       pool = all
           .where(
@@ -474,9 +486,6 @@ class DppEngine {
             ),
           )
           .toList();
-      if (excludedIds.isNotEmpty) {
-        pool = pool.where((q) => !excludedIds.contains(q.id)).toList();
-      }
       if (cooldownIds.isNotEmpty) {
         pool = pool.where((q) => !cooldownIds.contains(q.id)).toList();
       }
@@ -496,23 +505,32 @@ class DppEngine {
       pool = _applyChapterWeights(pool);
     }
 
-    // Bias toward weak topics when configured.
-    if (config.includeWeakTopics) {
-      final weakTopicIds = await _getWeakTopicIds(config.subjects);
-      if (weakTopicIds.isNotEmpty) {
-        final weak = pool
-            .where((q) => weakTopicIds.contains(q.topicId))
-            .toList();
-        final others = pool
-            .where((q) => !weakTopicIds.contains(q.topicId))
-            .toList();
-        weak.shuffle(_random);
-        others.shuffle(_random);
-        pool = [...weak, ...others];
+    return pool;
+  }
+
+  /// Orders candidates so weak-topic questions come first, each group
+  /// internally shuffled. This is where the documented "weak topics first"
+  /// bias is actually applied — samplers shuffle buckets, so any ordering
+  /// imposed only on the pool would be cancelled.
+  List<Question> _orderedWeakFirst(
+    List<Question> candidates,
+    Set<String> weakTopicIds,
+  ) {
+    if (weakTopicIds.isEmpty) {
+      return (List<Question>.from(candidates))..shuffle(_random);
+    }
+    final weak = <Question>[];
+    final rest = <Question>[];
+    for (final q in candidates) {
+      if (weakTopicIds.contains(q.topicId)) {
+        weak.add(q);
+      } else {
+        rest.add(q);
       }
     }
-
-    return pool;
+    weak.shuffle(_random);
+    rest.shuffle(_random);
+    return [...weak, ...rest];
   }
 
   /// Applies NEET chapter frequency weights to boost high-yield chapters.
@@ -585,12 +603,22 @@ class DppEngine {
     return cooldownIds;
   }
 
-  List<Question> _sample(List<Question> pool, int count, DppConfig config) {
+  List<Question> _sample(
+    List<Question> pool,
+    int count,
+    DppConfig config, {
+    Set<String> weakTopicIds = const <String>{},
+  }) {
     if (pool.isEmpty) return [];
 
     // If subject weights are specified, sample per subject
     if (config.subjectWeights != null && config.subjectWeights!.isNotEmpty) {
-      return _sampleBySubject(pool, count, config);
+      return _sampleBySubject(
+        pool,
+        count,
+        config,
+        weakTopicIds: weakTopicIds,
+      );
     }
 
     // Otherwise, use difficulty-based sampling
@@ -632,9 +660,8 @@ class DppEngine {
     final targets = [easy, medium, hard];
 
     for (int i = 0; i < 3; i++) {
-      buckets[i].shuffle(_random);
       var taken = 0;
-      for (final q in buckets[i]) {
+      for (final q in _orderedWeakFirst(buckets[i], weakTopicIds)) {
         if (taken >= targets[i]) break;
         if (!pickedIds.add(q.id)) continue;
         // Concept deduplication: skip if we already have a question with same concept
@@ -650,8 +677,10 @@ class DppEngine {
 
     // Backfill if we're short.
     if (picked.length < count) {
-      final remaining = pool.where((q) => !pickedIds.contains(q.id)).toList();
-      remaining.shuffle(_random);
+      final remaining = _orderedWeakFirst(
+        pool.where((q) => !pickedIds.contains(q.id)).toList(),
+        weakTopicIds,
+      );
       for (final q in remaining) {
         if (picked.length >= count) break;
         if (!pickedIds.add(q.id)) continue;
@@ -685,6 +714,9 @@ class DppEngine {
     List<Question> pool,
     int totalCount,
     DppConfig config,
+    {
+    Set<String> weakTopicIds = const <String>{},
+    }
   ) {
     final weights = config.subjectWeights!;
     final picked = <Question>[];
@@ -758,9 +790,8 @@ class DppEngine {
 
       final targetsPerDiff = [easy, medium, hard];
       for (int i = 0; i < 3; i++) {
-        buckets[i].shuffle(_random);
         var taken = 0;
-        for (final q in buckets[i]) {
+        for (final q in _orderedWeakFirst(buckets[i], weakTopicIds)) {
           if (taken >= targetsPerDiff[i]) break;
           if (pickedIds.contains(q.id)) continue;
           // Concept deduplication
@@ -779,10 +810,10 @@ class DppEngine {
       // Backfill if short for this subject
       final currentSubjectCount = subjectPickedCount[subject] ?? 0;
       if (currentSubjectCount < target) {
-        final remaining = subjectPool
-            .where((q) => !pickedIds.contains(q.id))
-            .toList();
-        remaining.shuffle(_random);
+        final remaining = _orderedWeakFirst(
+          subjectPool.where((q) => !pickedIds.contains(q.id)).toList(),
+          weakTopicIds,
+        );
         final needed = target - currentSubjectCount;
         var backfillTaken = 0;
         for (final q in remaining) {
@@ -803,8 +834,10 @@ class DppEngine {
 
     // If still short overall, backfill from all subjects
     if (picked.length < totalCount) {
-      final remaining = pool.where((q) => !pickedIds.contains(q.id)).toList();
-      remaining.shuffle(_random);
+      final remaining = _orderedWeakFirst(
+        pool.where((q) => !pickedIds.contains(q.id)).toList(),
+        weakTopicIds,
+      );
       for (final q in remaining) {
         if (picked.length >= totalCount) break;
         if (config.deduplicateConcepts && _hasConceptOverlap(q, usedConcepts)) {
