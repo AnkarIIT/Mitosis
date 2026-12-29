@@ -21,6 +21,7 @@ Question _question() => Question(
 void main() {
   test('quiz answer selection normalizes labels and indexes', () {
     final notifier = QuizNotifier(_FakeQuizSessionService(), guestOwnerId);
+    addTearDown(notifier.dispose);
     notifier.initializeQuiz([_question()], seed: 7);
 
     final correctIndex = notifier.state.questions.first.options.indexOf(
@@ -32,6 +33,49 @@ void main() {
     expect(notifier.state.answerResults[0], isTrue);
     expect(notifier.state.score, 1);
     expect(notifier.state.incorrectCount, 0);
+  });
+
+  test('restoring a quiz preserves its randomized option order', () async {
+    final service = _FakeQuizSessionService();
+    final original = QuizNotifier(service, guestOwnerId);
+    final restored = QuizNotifier(service, guestOwnerId);
+    addTearDown(original.dispose);
+    addTearDown(restored.dispose);
+
+    original.initializeQuiz([_question()], seed: 7, sessionId: 'session-1');
+    final question = original.state.questions.single;
+    final correctIndex = question.options.indexOf(question.correctAnswer);
+    final correctLabel = String.fromCharCode('A'.codeUnitAt(0) + correctIndex);
+    original.selectAnswer(0, correctLabel, 3);
+
+    await restored.restoreSession(
+      QuizSessionData(
+        sessionId: 'session-1',
+        topicId: 'speed',
+        subject: 'Physics',
+        testType: 'topic',
+        quizMode: 'practice',
+        timeLimitSeconds: 60,
+        seed: original.state.seed,
+        currentIndex: original.state.currentIndex,
+        selectedAnswers: original.state.selectedAnswers,
+        answerResults: original.state.answerResults,
+        timeSpentPerQuestion: original.state.timeSpentPerQuestion,
+        flaggedQuestions: original.state.flaggedQuestions,
+        visitedQuestions: original.state.visitedQuestions,
+        score: original.state.score,
+        incorrectCount: original.state.incorrectCount,
+        elapsedSeconds: original.state.timeElapsedSeconds,
+        isCompleted: original.state.isCompleted,
+        questionIds: [question.id],
+        questions: original.state.questions,
+      ),
+    );
+
+    expect(restored.state.questions.single.options, question.options);
+    expect(restored.state.selectedAnswers[0], correctLabel);
+    expect(restored.state.answerResults[0], isTrue);
+    expect(restored.state.score, 1);
   });
 }
 

@@ -164,6 +164,36 @@ void main() {
     });
   });
 
+  group('DPP Engine — Weighted Sampling', () {
+    test('chapter weighting never selects the same question twice', () async {
+      final questions = [
+        _q('high-yield-hard', 'Biology', 'Hard', chapter: 'Human Physiology'),
+      ];
+      final database = await _createTestDatabase(questions);
+      final engine = DppEngine(
+        database,
+        QuestionRepository(database),
+        QuestionHistoryService(database),
+        MasteryService(database, Future.value(questions)),
+        random: Random(42),
+        userId: 1,
+      );
+
+      final result = await engine.generate(
+        DppConfig.single(
+          subject: 'Biology',
+          totalQuestions: 10,
+          includeWeakTopics: false,
+          deduplicateConcepts: false,
+        ),
+      );
+
+      expect(result.questions.map((q) => q.id).toSet(), {'high-yield-hard'});
+      expect(result.questions, hasLength(1));
+      await database.close();
+    });
+  });
+
   group('DPP Engine — Insufficient Pool Fallback', () {
     test(
       'returns available questions when pool is smaller than requested',

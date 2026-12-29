@@ -90,12 +90,14 @@ class QuizState {
   int get remaining => questions.length - selectedAnswers.length;
 
   bool get hasTimeLimit => timeLimitSeconds > 0;
-  int get remainingTime => (timeLimitSeconds - timeElapsedSeconds).clamp(0, timeLimitSeconds);
+  int get remainingTime =>
+      (timeLimitSeconds - timeElapsedSeconds).clamp(0, timeLimitSeconds);
   bool get isTimeUp => hasTimeLimit && remainingTime <= 0;
 }
 
 class QuizNotifier extends StateNotifier<QuizState> {
-  QuizNotifier(this._sessionService, this._userId) : super(QuizState(questions: const []));
+  QuizNotifier(this._sessionService, this._userId)
+    : super(QuizState(questions: const []));
   final QuizSessionService _sessionService;
   final int _userId;
   Timer? _autoSaveTimer;
@@ -123,7 +125,8 @@ class QuizNotifier extends StateNotifier<QuizState> {
     if (quizMode != null) _quizMode = quizMode.name;
     if (timeLimitSeconds != null) _timeLimitSeconds = timeLimitSeconds;
 
-    final random = Random(seed ?? DateTime.now().microsecondsSinceEpoch);
+    final actualSeed = seed ?? DateTime.now().microsecondsSinceEpoch;
+    final random = Random(actualSeed);
     final randomizedQuestions = questions.map((q) {
       final shuffledOptions = List<String>.from(q.options)..shuffle(random);
       return Question(
@@ -146,7 +149,7 @@ class QuizNotifier extends StateNotifier<QuizState> {
     }).toList();
     state = QuizState(
       questions: randomizedQuestions,
-      seed: seed ?? random.nextInt(1 << 30),
+      seed: actualSeed,
       quizMode: quizMode ?? QuizMode.practice,
       timeLimitSeconds: timeLimitSeconds ?? 0,
     );
@@ -161,29 +164,12 @@ class QuizNotifier extends StateNotifier<QuizState> {
     _quizMode = session.quizMode;
     _timeLimitSeconds = session.timeLimitSeconds;
 
-    final random = Random(session.seed);
     List<Question> questions;
     if (session.questions != null) {
-      questions = session.questions!.map((q) {
-        final shuffledOptions = List<String>.from(q.options)..shuffle(random);
-        return Question(
-          id: q.id,
-          subject: q.subject,
-          chapter: q.chapter,
-          topic: q.topic,
-          topicId: q.topicId,
-          questionText: q.questionText,
-          options: shuffledOptions,
-          correctAnswer: q.correctAnswer,
-          explanation: q.explanation,
-          ncertReference: q.ncertReference,
-          year: q.year,
-          difficulty: q.difficulty,
-          tags: q.tags,
-          imageUrl: q.imageUrl,
-          type: q.type,
-        );
-      }).toList();
+      // Session snapshots already contain the randomized option order. Keep
+      // it intact so saved answers and answer labels still refer to the same
+      // options after a restart.
+      questions = session.questions!;
     } else {
       // Fallback: questions not stored, would need to reload
       questions = [];
@@ -270,12 +256,18 @@ class QuizNotifier extends StateNotifier<QuizState> {
     super.dispose();
   }
 
-  void selectAnswer(int questionIndex, String answer, int timeSpent, {bool? isCorrect}) {
+  void selectAnswer(
+    int questionIndex,
+    String answer,
+    int timeSpent, {
+    bool? isCorrect,
+  }) {
     if (state.isCompleted) return;
     if (questionIndex < 0 || questionIndex >= state.questions.length) return;
 
     final question = state.questions[questionIndex];
-    final markedCorrect = isCorrect ?? AnswerNormalizer.isCorrect(answer, question);
+    final markedCorrect =
+        isCorrect ?? AnswerNormalizer.isCorrect(answer, question);
 
     int score = state.score;
     int incorrectCount = state.incorrectCount;
@@ -314,8 +306,12 @@ class QuizNotifier extends StateNotifier<QuizState> {
 
   void nextQuestion() {
     if (state.currentIndex < state.questions.length - 1) {
-      final visited = Set<int>.from(state.visitedQuestions)..add(state.currentIndex + 1);
-      state = state.copyWith(currentIndex: state.currentIndex + 1, visitedQuestions: visited);
+      final visited = Set<int>.from(state.visitedQuestions)
+        ..add(state.currentIndex + 1);
+      state = state.copyWith(
+        currentIndex: state.currentIndex + 1,
+        visitedQuestions: visited,
+      );
     } else {
       state = state.copyWith(isCompleted: true);
     }
@@ -418,12 +414,13 @@ class BookmarksNotifier extends StateNotifier<List<db.Bookmark>> {
   }
 }
 
-final bookmarksProvider = StateNotifierProvider<BookmarksNotifier, List<db.Bookmark>>((ref) {
-  final database = ref.watch(databaseProvider);
-  final user = ref.watch(authProvider).user;
-  final userId = user?.id ?? guestOwnerId;
-  return BookmarksNotifier(database, userId);
-});
+final bookmarksProvider =
+    StateNotifierProvider<BookmarksNotifier, List<db.Bookmark>>((ref) {
+      final database = ref.watch(databaseProvider);
+      final user = ref.watch(authProvider).user;
+      final userId = user?.id ?? guestOwnerId;
+      return BookmarksNotifier(database, userId);
+    });
 
 // ============= ERROR BOOK =============
 final errorBookProvider = FutureProvider<List<Question>>((ref) async {
@@ -436,7 +433,9 @@ final errorBookProvider = FutureProvider<List<Question>>((ref) async {
   for (var entry in entries) {
     if (!entry.isResolved) {
       try {
-        final question = allQuestions.firstWhere((q) => q.id == entry.questionId);
+        final question = allQuestions.firstWhere(
+          (q) => q.id == entry.questionId,
+        );
         errorQuestions.add(question);
       } catch (e) {
         debugPrint('⚠️ Question ${entry.questionId} not found for Error Book');

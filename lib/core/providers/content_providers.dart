@@ -376,6 +376,12 @@ final flashcardsFromDbProvider = FutureProvider<List<Flashcard>>((ref) async {
           subject: r.subject,
           topicId: r.topicId,
           imageUrl: r.imageUrl,
+          deckId: r.deckId,
+          deckName: r.deckName,
+          cardType: r.cardType,
+          importance: r.importance,
+          failedReviews: r.failedReviews,
+          fsrsState: r.fsrsState,
           chapterId: r.chapterId,
           ncertReference: r.ncertReference,
           sourcePage: r.sourcePage,
@@ -388,6 +394,7 @@ final flashcardsFromDbProvider = FutureProvider<List<Flashcard>>((ref) async {
           lapses: r.lapses,
           dueAt: r.dueAt,
           lastReviewedAt: r.lastReviewedAt,
+          introducedAt: r.introducedAt,
         ),
       )
       .toList();
@@ -410,6 +417,12 @@ final dueFlashcardsProvider = FutureProvider<List<Flashcard>>((ref) async {
           subject: r.subject,
           topicId: r.topicId,
           imageUrl: r.imageUrl,
+          deckId: r.deckId,
+          deckName: r.deckName,
+          cardType: r.cardType,
+          importance: r.importance,
+          failedReviews: r.failedReviews,
+          fsrsState: r.fsrsState,
           chapterId: r.chapterId,
           ncertReference: r.ncertReference,
           sourcePage: r.sourcePage,
@@ -422,6 +435,7 @@ final dueFlashcardsProvider = FutureProvider<List<Flashcard>>((ref) async {
           lapses: r.lapses,
           dueAt: r.dueAt,
           lastReviewedAt: r.lastReviewedAt,
+          introducedAt: r.introducedAt,
         ),
       )
       .toList();
