@@ -41,7 +41,8 @@ def extract_text(path: Path) -> str:
         except ImportError:
             PdfReader = None  # type: ignore
     if PdfReader is not None:
-        return "\n".join((page.extract_text() or "") for page in PdfReader(str(path)))
+        reader = PdfReader(str(path))
+        return "\n".join((page.extract_text() or "") for page in reader.pages)
     proc = subprocess.run(
         ["pdftotext", "-layout", str(path), "-"],
         capture_output=True, text=True, check=True,
@@ -66,6 +67,34 @@ PATTERNS = [
     re.compile(r"(?m)^\s*(?:Q\.?\s*)?(\d{1,3})\s*[.):\-]\s*\(?([1-4A-Da-d])\)?"),
 ]
 
+# NTA book-code pages list answers as a flat grid of "qnum answer" pairs on
+# one line, e.g. " 1   1   51   4   101   3   151   2". A line qualifies only
+# when every token is a bare question number or a bare answer, alternating
+# number-first and ending on an answer — headers, dates and page numbers
+# (which contain words, dots or pipes) therefore never qualify.
+GRID_TOKEN = re.compile(r"^\(?(?:\d{1,3}|[1-4A-Da-d])\)?$")
+
+
+def parse_grid_line(line: str) -> list[tuple[int, int]]:
+    """Return [(qnum, option_number), ...] when the line is a pure answer grid."""
+    tokens = line.split()
+    if len(tokens) < 2 or len(tokens) % 2 != 0:
+        return []
+    for token in tokens:
+        if not GRID_TOKEN.match(token):
+            return []
+    pairs: list[tuple[int, int]] = []
+    for i in range(0, len(tokens), 2):
+        qnum = int(tokens[i].strip("()"))
+        digit = normalise_digit(tokens[i + 1])
+        # Anomalous entries (NTA has printed "5"/"E" for withdrawn or
+        # disputed questions) skip their pair only; the rest of the row
+        # still parses. Those questions simply stay unkeyed.
+        if digit is None or not 1 <= qnum <= 200:
+            continue
+        pairs.append((qnum, digit))
+    return pairs
+
 
 def parse_key_text(text: str) -> dict[tuple[str, int], int]:
     """Parse key text into {(subject, qnum): option_number}.
@@ -84,6 +113,16 @@ def parse_key_text(text: str) -> dict[tuple[str, int], int]:
             if upper == name.upper() or upper.startswith(name.upper() + " SECTION"):
                 subject = name
                 break
+        grid = parse_grid_line(stripped)
+        if grid:
+            for qnum, digit in grid:
+                key = (subject, qnum)
+                if key in answers and answers[key] != digit:
+                    raise ValueError(
+                        f"conflicting answers for {key}: {answers[key]} vs {digit}"
+                    )
+                answers[key] = digit
+            continue
         matched = None
         for pattern in PATTERNS:
             matched = pattern.match(line)
@@ -123,6 +162,15 @@ def apply_keys(bank: dict, keys_by_year: dict[int, dict]) -> dict:
             digit = keys.get((q["subject"], q["qnum"]))
             if digit is None:
                 digit = keys.get(("", q["qnum"]))
+            if digit is None:
+                # CBSE-era keys label the biology section "Biology" while the
+                # bank splits it into Botany/Zoology; a qnum is unique within
+                # a year, so adopt it when exactly one section carries it.
+                carriers = {
+                    s: d for (s, n), d in keys.items() if n == q["qnum"] and s
+                }
+                if len(carriers) == 1:
+                    digit = next(iter(carriers.values()))
             answer_text = (q.get("options") or {}).get(str(digit)) if digit else None
             if answer_text:
                 pending.append((q, answer_text))

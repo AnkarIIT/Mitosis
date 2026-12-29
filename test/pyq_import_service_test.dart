@@ -61,9 +61,10 @@ void main() {
   });
 
   test('a bank with no answer keys imports nothing', () async {
-    // Mirrors today's shipped pyq_official.json: every correctAnswer null.
-    // The service must insert zero rather than poison the gradable bank
-    // with unkeyed questions.
+    // Null correctAnswer rows must import nothing: the service never poisons
+    // the gradable bank with unkeyed questions. The shipped pyq_official.json
+    // is partially keyed (2021/2022); its remaining null rows rely on this
+    // same skip.
     const unkeyed = '''
 {
   "questions": [

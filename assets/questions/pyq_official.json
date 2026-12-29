@@ -1,7 +1,11 @@
 {
  "name": "NEET official PYQ bank (text-complete subset)",
  "source": "NEET_PYQ/ PDFs 2015-2022 (2019 excluded: solutions book without question paper)",
- "answer_keys": "PENDING - correctAnswer is null; auto-grading disabled until an official key source is added",
+ "answer_keys": "255/817 keyed (2021: 177, 2022: 78) from official NTA final keys via tools/enrich_with_keys.py; 2015-2018 pending official CBSE-era keys (correctAnswer null, review-only)",
+ "key_sources": {
+  "2021": "NEET_PYQ/KEY_2021.pdf - NTA 'Final Answer Keys ... Result Declared on 01.11.2021', BOOK O1 page (paper booklet code O1); source https://nta.ac.in/Download/Notice/Notice_20211101205130.pdf",
+  "2022": "NEET_PYQ/KEY_2022.pdf - NTA 'Final Answer Keys of NEET (UG) - 2022', SET R6 page (paper booklet code R6); source https://cdnbbsr.s3waas.gov.in/s37bc1ec1d9c3426357e69acd5bf320061/uploads/2022/09/2022090743.pdf"
+ },
  "count": 817,
  "by_year": {
   "2015": 168,
@@ -8454,7 +8458,7 @@
     "4": "DNA"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "DNA",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -8469,7 +8473,7 @@
     "4": "7-nucleate and 8-celled 15 O1  1103. Which of the following is an incorrect ln k v/s of firststatement ?  T"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "8-nucleate and 7-celled",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -8484,7 +8488,7 @@
     "4": "NAA"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "2, 4-D",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -8499,7 +8503,7 @@
     "4": "(iv) (iii) (ii) (i)"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "(ii) (iv) (i) (iii)",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -8514,7 +8518,7 @@
     "4": "Gene amplification"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "Purification of isolated protein",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -8529,7 +8533,7 @@
     "4": "Stroma lamellae have PS I only and lack NADP reductase. chromosome 137. Select the correct pair."
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "Cyclic photophosphorylation involves both PS I and PS II.",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -8544,7 +8548,7 @@
     "4": "RNA polymerase binds with Rho factor to terminate the process of transcription in bacteria."
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "RNA polymerase binds with Rho factor to terminate the process of transcription in bacteria.",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -8559,7 +8563,7 @@
     "4": "(iv) (ii) (iii) (i)"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "(iv) (i) (ii) (iii)",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -8574,7 +8578,7 @@
     "4": "sp3 and 6"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "sp2 and 6",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -8589,7 +8593,7 @@
     "4": "Cr2O3+2Al ∆→ Al2O3+2Cr"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "Cr2O3+2Al ∆→ Al2O3+2Cr",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -8604,7 +8608,7 @@
     "4": "C3H8O"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "C4H10O",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -8619,7 +8623,7 @@
     "4": "5.50"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "7.75",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -8634,7 +8638,7 @@
     "4": "Linear in both"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "Chain and dimer, respectively",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -8649,7 +8653,7 @@
     "4": "diagonal relationship"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "lanthanoid contraction",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -8664,7 +8668,7 @@
     "4": "219.2 m 9 O1"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "219.3 m",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -8679,7 +8683,7 @@
     "4": "CH2"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "CH3",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -8694,7 +8698,7 @@
     "4": "Unidentate ligand"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "Hexadentate ligand with four “O” and two “N” donor atoms",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -8709,7 +8713,7 @@
     "4": "Strontium chloride"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "Beryllium chloride",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -8724,7 +8728,7 @@
     "4": "Glucose solution"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "Starch solution",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -8739,7 +8743,7 @@
     "4": "390.71 S cm2 mol−1"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "390.71 S cm2 mol−1",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -8754,7 +8758,7 @@
     "4": "(a)-(ii), (b)-(iii), (c)-(iv), (d)-(i) 13 O1"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "(a)-(iv), (b)-(iii), (c)-(i), (d)-(ii)",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -8769,7 +8773,7 @@
     "4": "(a)-(iii), (b)-(ii), (c)-(i), (d)-(iv)"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "(a)-(ii), (b)-(iii), (c)-(iv), (d)-(i)",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -8784,7 +8788,7 @@
     "4": "α, β+, β−"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "β+, α, β−",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -8799,7 +8803,7 @@
     "4": "acquire a dipole moment only in the presence of electric field due to displacement of charges."
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "having a permanent electric dipole moment.",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -8814,7 +8818,7 @@
     "4": "0.5 Ω"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "4 Ω",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -8829,7 +8833,7 @@
     "4": "(A)-(R), (B)-(S), (C)-(Q), (D)-(P) 2"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "(A)-(R), (B)-(S), (C)-(P), (D)-(Q)",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -8844,7 +8848,7 @@
     "4": "2C"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "2C",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -8859,7 +8863,7 @@
     "4": "21.6 cm"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "60 cm",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -8874,7 +8878,7 @@
     "4": "2 v"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "4 v",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -8889,7 +8893,7 @@
     "4": "13 t 5"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "13 t 5",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -8904,7 +8908,7 @@
     "4": "I cos td V= ω0 ωC"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "Id=V0 ωCcosωt",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -8919,7 +8923,7 @@
     "4": "8"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "4 7",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -8934,7 +8938,7 @@
     "4": "50 rad/s and 25 rad/s"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "46 rad/s and 54 rad/s",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -8949,7 +8953,7 @@
     "4": "3 Ia2 and Ia2"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "3 Ia2 and 3 Ia2",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -8964,7 +8968,7 @@
     "4": "0.4 A"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "0.2 A",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -8979,7 +8983,7 @@
     "4": "2n 1+"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "2n 1+",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -8994,7 +8998,7 @@
     "4": "[ F ] [ A ] [ T2 ]"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "[ F ] [ A ] [ T2 ]",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -9009,7 +9013,7 @@
     "4": "6.28 s 3 O1"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "0.628 s",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -9024,7 +9028,7 @@
     "4": "S , 3gS 4 2"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "S 3gS, 4 2",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -9039,7 +9043,7 @@
     "4": "all of the above."
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "all of the above.",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -9054,7 +9058,7 @@
     "4": "15"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "15",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -9069,7 +9073,7 @@
     "4": "8π×10−20 N"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "8×10−20 N",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -9084,7 +9088,7 @@
     "4": "[ M ] [ L−1 ] [ T−1 ]"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "[ M2 ] [ L−1 ] [ T0 ]",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -9099,7 +9103,7 @@
     "4": "Mg"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "2",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -9114,7 +9118,7 @@
     "4": "current in p-type > current in n-type. 4"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "current in n-type > current in p-type.",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -9129,7 +9133,7 @@
     "4": "0.026 cm"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "0.052 cm",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -9144,7 +9148,7 @@
     "4": "1017"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "1016",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -9159,7 +9163,7 @@
     "4": "8.1 kW"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "8.1 kW",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -9174,7 +9178,7 @@
     "4": "(A) - (Q), (B) - (R), (C) - (S), (D) - (P)"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "(A) - (Q), (B) - (P), (C) - (S), (D) - (R)",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -9189,7 +9193,7 @@
     "4": "9.4 MeV 5 O1"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "216 MeV",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -9204,7 +9208,7 @@
     "4": "30/c=−4× by ideal gas"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "60/c=−4× M",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -9219,7 +9223,7 @@
     "4": "towards the right as its potential energy will decrease."
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "towards the right as its potential energy will decrease.",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -9234,7 +9238,7 @@
     "4": "(A) and (B) both are incorrect."
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "(A) is correct and (B) is incorrect.",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -9249,7 +9253,7 @@
     "4": "2 2"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "2 2",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -9264,7 +9268,7 @@
     "4": "5 2 Ω"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "5 Ω",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -9279,7 +9283,7 @@
     "4": "2n 6 Section - B (Physics)"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "2n 6 Section - B (Physics)",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -9294,7 +9298,7 @@
     "4": "1320 V"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "1980 V",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -9309,7 +9313,7 @@
     "4": "R1"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "R1 R1",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -9324,7 +9328,7 @@
     "4": "R   1 k+ 7 O1"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "2 1 k− 2  k",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -9339,7 +9343,7 @@
     "4": "1 kg 3 2"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "1 kg 12 1",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -9354,7 +9358,7 @@
     "4": "4.2 kg m/s"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "4.2 kg m/s",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -9369,7 +9373,7 @@
     "4": "θ=cos    gT2  "
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "θ=sin  2  πR   2 12 −1  gT",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -9384,7 +9388,7 @@
     "4": "∧ ∧ ∧ − − −6 6 8i j k 8"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "∧ ∧ ∧ − − −6 6 8i j k 8",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -9399,7 +9403,7 @@
     "4": "20 m/s, 0"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "20 2 m/s, 10 m/s2",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -9414,7 +9418,7 @@
     "4": "r r2 3+"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "r r2 3+",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -9429,7 +9433,7 @@
     "4": "30 cm from the lens, it would be a real image."
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "20 cm from the plane mirror, it would be a virtual image.",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -9444,7 +9448,7 @@
     "4": "5"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "3",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -9459,7 +9463,7 @@
     "4": "Nylon-66"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "Teflon",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -9474,7 +9478,7 @@
     "4": "pentan-2-ol 10"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "2-methyl butan-2-ol",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -9489,7 +9493,7 @@
     "4": "(a)-(ii), (b)-(iii), (c)-(iv), (d)-(i)"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "(a)-(iv), (b)-(iii), (c)-(i), (d)-(ii)",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -9504,7 +9508,7 @@
     "4": "Most of the trivalent Lanthanoid ions are colorless in the solid state."
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "Most of the trivalent Lanthanoid ions are colorless in the solid state.",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -9519,7 +9523,7 @@
     "4": "CH3−F > CH3−Cl > CH3−Br > CH3−I"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "CH3−F > CH3−Cl > CH3−Br > CH3−I",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -9534,7 +9538,7 @@
     "4": "Alpha (α) 11 O1"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "Beta (β−)",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -9549,7 +9553,7 @@
     "4": "Both Statement I and Statement II are false."
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "Both Statement I and Statement II are true.",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -9564,7 +9568,7 @@
     "4": "Both Statement I and Statement II are false."
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "Both Statement I and Statement II are false.",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -9579,7 +9583,7 @@
     "4": "CP−CV=R"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "CP−CV=R",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -9594,7 +9598,7 @@
     "4": "upto 2200 K"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "upto 2200 K",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -9609,7 +9613,7 @@
     "4": "Vitamin B6 12"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "Vitamin B12",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -9624,7 +9628,7 @@
     "4": "6, 12"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "12, 6",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -9639,7 +9643,7 @@
     "4": "Noble gases have very high melting and boiling points. Chromatography"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "Noble gases have very high melting and boiling points. Chromatography",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -9654,7 +9658,7 @@
     "4": "Hund’s Rule"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "Saytzeff’s Rule",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -9669,7 +9673,7 @@
     "4": "P1 > P2 > P3 Section - B (Chemistry)"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "P2 > P1 > P3",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -9684,7 +9688,7 @@
     "4": "2.602"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "25.18",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -9699,7 +9703,7 @@
     "4": "168 mm of Hg"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "336 mm of Hg",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -9714,7 +9718,7 @@
     "4": "14"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "SbCl5",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -9729,7 +9733,7 @@
     "4": "CH3CH2OH"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "CH3CH2OH",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -9744,7 +9748,7 @@
     "4": "(a)-(ii), (b)-(iv), (c)-(iii), (d)-(i)"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "(a)-(iv), (b)-(i), (c)-(ii), (d)-(iii)",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -9759,7 +9763,7 @@
     "4": "Na+, Mg2+"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "Fe2+, Mn2+",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -9774,7 +9778,7 @@
     "4": "∆U ≠ 0, ∆Stotal ≠ 0"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "∆U=0, ∆Stotal ≠ 0",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -9789,7 +9793,7 @@
     "4": "2.50×10−4 mol L−1 CH2O"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "1.75×10−5 mol L−1",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -9804,7 +9808,7 @@
     "4": "83.0 kJ mol−1"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "41.5 kJ mol−1",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -9819,7 +9823,7 @@
     "4": "Red Phosphorus"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "CaO",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -9834,7 +9838,7 @@
     "4": "H2O < H2S : Increasing pKa < H2Se < H2Te values Section - A (Biology : Botany)"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "H2O < H2S : Increasing pKa < H2Se < H2Te values Section - A (Biology : Botany)",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -9849,7 +9853,7 @@
     "4": "Denaturation, Extension, Annealing"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "Denaturation, Annealing, Extension",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -9864,7 +9868,7 @@
     "4": "Gene therapy"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "Gene therapy",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -9879,7 +9883,7 @@
     "4": "Infrared rays"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "Gamma rays",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -9894,7 +9898,7 @@
     "4": "Brown algae"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "Red algae",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -9909,7 +9913,7 @@
     "4": "Citrus"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "Pea",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -9924,7 +9928,7 @@
     "4": "Pyramid of biomass in sea is generally"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "Pyramid of biomass in sea is generally",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -9939,7 +9943,7 @@
     "4": "Amino acids, glucose 16"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "Amino acids, glucose 16",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -9954,7 +9958,7 @@
     "4": "Pteridophytes"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "Some Liverworts",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -9969,7 +9973,7 @@
     "4": "Telocentric"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "Metacentric",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -9984,7 +9988,7 @@
     "4": "Genetic recombination"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "Genetic drift",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -9999,7 +10003,7 @@
     "4": "Heterosorus"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "Heterosporous",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -10014,7 +10018,7 @@
     "4": "Retardation factor"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "Respiration losses",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -10029,7 +10033,7 @@
     "4": "Chara upright."
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "Chara upright.",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -10044,7 +10048,7 @@
     "4": "Climax community"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "Standing state",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -10059,7 +10063,7 @@
     "4": "Geitonogamy"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "Xenogamy",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -10074,7 +10078,7 @@
     "4": "(iii) (i) (iv) (ii)"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "(iii) (i) (iv) (ii)",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -10089,7 +10093,7 @@
     "4": "Bright orange bands"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "Bright orange bands",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -10104,7 +10108,7 @@
     "4": "Metaphase II"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "Anaphase II",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -10119,7 +10123,7 @@
     "4": "Punch square 17 O1"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "Punnett square",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -10134,7 +10138,7 @@
     "4": "Flexibility"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "Plasticity",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -10149,7 +10153,7 @@
     "4": "Species A (+) ; Species B (+) (b) Cork cambium (ii) Suberin deposition"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "Species A (−) ; Species B",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -10164,7 +10168,7 @@
     "4": "(ii) (i) (iv) (iii)"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "(ii) (i) (iv) (iii)",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -10179,7 +10183,7 @@
     "4": "Competitive release"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "Resource partitioning",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -10194,7 +10198,7 @@
     "4": "Gracilaria"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "Ectocarpus",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -10209,7 +10213,7 @@
     "4": "Stem"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "Leaf",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -10224,7 +10228,7 @@
     "4": "Oxaloacetic acid"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "Oxaloacetic acid",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -10239,7 +10243,7 @@
     "4": "(i) (iv) (iii) (ii)"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "(iii) (iv) (i) (ii)",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -10254,7 +10258,7 @@
     "4": "(a)-Translation; (b)-Replication; (c)-Transcription; (d)-Transduction"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "(a)-Replication; (b)-Transcription; (c)-Translation; (d)-Protein",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -10269,7 +10273,7 @@
     "4": "(iv) (iii) (ii) (i) 18 Section - B (Biology : Botany)"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "(ii) (iv) (i) (iii)",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -10284,7 +10288,7 @@
     "4": "(i) (ii) (iii) (iv)"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "(ii) (iv) (i) (iii)",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -10299,7 +10303,7 @@
     "4": "(i) (iv) (iii) (ii) 19 O1"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "(iv) (i) (ii) (iii)",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -10314,7 +10318,7 @@
     "4": "In ETC (Electron Transport Chain), one molecule of NADH+H+ gives rise to 2 ATP molecules, and one FADH2 gives rise to 3 ATP molecules. (a) (b) (c) (d)"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "In ETC (Electron Transport Chain), one molecule of NADH+H+ gives rise to 2 ATP molecules, and one FADH2 gives rise to 3 ATP molecules. (a) (b) (c) (d)",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -10329,7 +10333,7 @@
     "4": "Repetitive DNA (ii) Liliaceae 145. Which of the following statements is correct ? (iii) Fabaceae"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "Repetitive DNA (ii) Liliaceae 145. Which of the following statements is correct ? (iii) Fabaceae",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -10344,7 +10348,7 @@
     "4": "mutated gene completely and clearly appears on a photographic film."
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "mutated gene does not appear on a photographic film as the probe has no complimentarity with it.",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -10359,7 +10363,7 @@
     "4": "the transformed cells will have the ability β-galactoside."
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "it will not be able to confer ampicillin resistance to the host cell.",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -10374,7 +10378,7 @@
     "4": "Poaceae ; Leguminosae"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "Rosaceae ; Leguminosae",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -10389,7 +10393,7 @@
     "4": "Transcribes tRNA, 5s rRNA and snRNA"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "Transcribes tRNA, 5s rRNA and snRNA",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -10404,7 +10408,7 @@
     "4": "The base of exponential logarithms Section - A (Biology : Zoology)"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "The base of natural logarithms",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -10419,7 +10423,7 @@
     "4": "(i) (iii) (ii) (iv)"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "(i) (iii) (ii) (iv)",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -10434,7 +10438,7 @@
     "4": "tRNA"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "siRNA",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -10449,7 +10453,7 @@
     "4": "Toxin - Abrin"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "Drugs - Ricin",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -10464,7 +10468,7 @@
     "4": "Okazaki sequences"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "Palindromic Nucleotide sequences",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -10479,7 +10483,7 @@
     "4": "Improve resistance to diseases"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "Improve resistance to diseases",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -10494,7 +10498,7 @@
     "4": "Muscular dystrophy 21 O1"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "Myasthenia gravis",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -10509,7 +10513,7 @@
     "4": "Grasshopper (c) Vasectomy (iii) Phagocytosis of sperms within the Uterus"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "House fly",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -10524,7 +10528,7 @@
     "4": "pO2=40 and pCO2=45 (iii)"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "pO2=104 and pCO2=40",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -10539,7 +10543,7 @@
     "4": "Extension - Concanavalin A 165. Which enzyme is responsible for the conversion of inactive fibrinogens to fibrins ?"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "Denaturation",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -10554,7 +10558,7 @@
     "4": "Endoplasmic reticulum, Golgi complex, Lysosomes and Vacuoles"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "Endoplasmic reticulum, Golgi complex, Lysosomes and Vacuoles",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -10569,7 +10573,7 @@
     "4": "LNG 20"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "LNG 20",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -10584,7 +10588,7 @@
     "4": "Intestinal juice"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "Intestinal juice",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -10599,7 +10603,7 @@
     "4": "Low pO2, high pCO2, more H+, higher temperature"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "High pO2, low pCO2, less H+, lower",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -10614,7 +10618,7 @@
     "4": "(b), (c) and (d) only"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "(b) and (c) only",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -10629,7 +10633,7 @@
     "4": "T : 20 ; G : 20 ; C : 30 22"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "T : 30 ; G : 20 ; C : 20",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -10644,7 +10648,7 @@
     "4": "Hemidactylus"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "Neophron",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -10659,7 +10663,7 @@
     "4": "DNA dependent RNA polymerase temperature"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "DNA dependent RNA polymerase temperature",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -10674,7 +10678,7 @@
     "4": "(iv) (i) (iii) (ii)"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "(ii) (iii) (iv) (i)",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -10689,7 +10693,7 @@
     "4": "Zygotene 4"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "Diakinesis",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -10704,7 +10708,7 @@
     "4": "Stratosphere"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "Ozone",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -10719,7 +10723,7 @@
     "4": "Junction of hepato-pancreatic duct and duodenum"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "Junction of hepato-pancreatic duct and duodenum",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -10734,7 +10738,7 @@
     "4": "Absence of antigens A and B in plasma"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "Absence of antibodies, anti-A and anti-B, in plasma",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -10749,7 +10753,7 @@
     "4": "Hypopharynx lies within the cavity enclosed by the mouth parts."
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "A ring of gastric caeca is present at the junction of midgut and hind gut.",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -10764,7 +10768,7 @@
     "4": "The cells of rostral adenohypophysis"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "Juxtaglomerular cells of the kidney",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -10779,7 +10783,7 @@
     "4": "(i) (ii) (iii) (iv) 23 O1"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "(iii) (i) (iv) (ii)",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -10794,7 +10798,7 @@
     "4": "Vitelline membrane 75%"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "Zona pellucida",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -10809,7 +10813,7 @@
     "4": "Southern Blotting Technique Section - B (Biology : Zoology)"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "ELISA Technique",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -10824,7 +10828,7 @@
     "4": "Cow yields about 6-8 eggs at a time"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "Cow is administered hormone having LH like activity for super ovulation",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -10839,7 +10843,7 @@
     "4": "Corpus luteum"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "Corpus luteum",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -10854,7 +10858,7 @@
     "4": "The pH of histones is slightly acidic."
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "The pH of histones is slightly acidic.",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -10869,7 +10873,7 @@
     "4": "Tight junctions and Gap junctions, respectively. 24"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "Tight junctions and Gap junctions, respectively. 24",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -10884,7 +10888,7 @@
     "4": "(c) and (d) only"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "(b) and (c) only",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -10899,7 +10903,7 @@
     "4": "(iii) (iv) (i) (ii)"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "(iii) (iv) (i) (ii)",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -10914,7 +10918,7 @@
     "4": "(a), (b), (c), (d) only"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "(a), (c), (d), (e) only",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -10929,7 +10933,7 @@
     "4": "Both (A) and (R) are true but (R) is not the correct explanation of (A)"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "Both (A) and (R) are true and (R) is the correct explanation of (A)",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -10944,7 +10948,7 @@
     "4": "(a), (b) and (d) are correct 25 O1"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "(a), (b) and (c) are correct",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -10959,7 +10963,7 @@
     "4": "Parkinson’s disease"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "Dysfunction of Immune system",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -10974,7 +10978,7 @@
     "4": "(iv) (i) (iii) (ii) Bones of forelimbs in Man"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "(iv) (i) (ii) (iii)",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -10989,7 +10993,7 @@
     "4": "Synthesis of prostaglandins - o 0 o - (a) (b) (c) (d) (iv) (iii) (i) (iv) (iii) (ii) (iv) (iii) (ii) (i) (iv) it can crawl."
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "Release of Prolactin",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -11004,7 +11008,7 @@
     "4": "(a), (b) and (c) are correct 20"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "(b), (c) and (e) are correct",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -11019,7 +11023,7 @@
     "4": "(iii) (iv) (i) (ii)"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "(iii) (iv) (ii) (i)",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -11034,7 +11038,7 @@
     "4": "They are involuntary muscles"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "Communication among the cells is performed by intercalated discs",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -11049,7 +11053,7 @@
     "4": "Prophase"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "S-phase",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -11064,7 +11068,7 @@
     "4": "(b) and (c) only"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "(a), (c) and (d) only",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -11079,7 +11083,7 @@
     "4": "Both Statement I and Statement II are false"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "Statement I is incorrect but Statement II is true",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -11094,7 +11098,7 @@
     "4": "(ii) (iii) (iv) (i)"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "(iv) (iii) (ii) (i)",
    "source": "NEET_PYQ/NEET_2021.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -11109,7 +11113,7 @@
     "4": "The movement is aided by cytoplasmic streaming"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "The movement is aided by cytoplasmic streaming",
    "source": "NEET_PYQ/NEET_2022.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -11124,7 +11128,7 @@
     "4": "Pairing of homologous chromosomes carrageen is obtained from Hydrocolloid CN ()LiAlIH,"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "Pairing of homologous chromosomes carrageen is obtained from Hydrocolloid CN ()LiAlIH,",
    "source": "NEET_PYQ/NEET_2022.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -11139,7 +11143,7 @@
     "4": "Fe(s)"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "2CuSO4(aq) +2Ag(s)->2Cu(s)+Ag,SOg(aq)",
    "source": "NEET_PYQ/NEET_2022.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -11154,7 +11158,7 @@
     "4": "49.8 In the light of the above statements, choose the most 90. Given below are two statements appropriate answer from the options given below: Statement I:"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "2.5 Assertion (A):ICl is more reactive than I",
    "source": "NEET_PYQ/NEET_2022.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -11169,7 +11173,7 @@
     "4": "Statement I is correct but Statement II 15 incorrect."
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "Both Statement I and Statement II are",
    "source": "NEET_PYQ/NEET_2022.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -11184,7 +11188,7 @@
     "4": "1:4 Two hollow conducting spheres of radii R and R2 (R>R)have equal charges. The potential would be:"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "2:1",
    "source": "NEET_PYQ/NEET_2022.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -11199,7 +11203,7 @@
     "4": "-(iv)"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "(a)-(i), (b) - (ii), (c)-(iv), (d)-(i)",
    "source": "NEET_PYQ/NEET_2022.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -11214,7 +11218,7 @@
     "4": "increases for conductors but decreases for semiconductors ) If the initial tension on a stretched string is doubled, then the ratio of the initial and final speeds of a P"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "resistance",
    "source": "NEET_PYQ/NEET_2022.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -11229,7 +11233,7 @@
     "2": "zero"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "zero",
    "source": "NEET_PYQ/NEET_2022.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -11244,7 +11248,7 @@
     "4": "5.6x 10-3 m (2 50 N/kg"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "5.6 m A body of mass 60 g experiences a gravitational force vanish away is of 3.0 N, when placed at a particular point. The",
    "source": "NEET_PYQ/NEET_2022.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -11259,7 +11263,7 @@
     "4": "tan-1(0.500)"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "sin-1(0.750)",
    "source": "NEET_PYQ/NEET_2022.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -11274,7 +11278,7 @@
     "4": "1:3:5:7 3 Two objects of mass 10 kg and 20 kg respectively are R6 connected to the two ends of a rigid rod of length 10m with negligible mass. The distance of the center of mass of the system from the 10 kg mass is: light in vacuum)"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "1:3:5:7 3 Two objects of mass 10 kg and 20 kg respectively are R6 connected to the two ends of a rigid rod of length 10m with negligible mass. The distance of the center of mass of the system from the 10 kg mass is: light in vacuum)",
    "source": "NEET_PYQ/NEET_2022.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -11289,7 +11293,7 @@
     "3": "36 x 104 J 103 J"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "36x107J",
    "source": "NEET_PYQ/NEET_2022.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -11304,7 +11308,7 @@
     "4": "34500"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "34500",
    "source": "NEET_PYQ/NEET_2022.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -11319,7 +11323,7 @@
     "2": "3:1"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "2/2",
    "source": "NEET_PYQ/NEET_2022.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -11334,7 +11338,7 @@
     "3": "B"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "B",
    "source": "NEET_PYQ/NEET_2022.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -11349,7 +11353,7 @@
     "4": "12T"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "4T () Circuit (b) only",
    "source": "NEET_PYQ/NEET_2022.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -11364,7 +11368,7 @@
     "4": "2times the rms value of the ac source square law of charge q, with the former being related to the field produced by a scalar source, Idl while 24. The dimensions [MLT-2A-2] belong to the: the latter being produced by a vector source, q"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "2times the rms value of the ac source square law of charge q, with the former being related to the field produced by a scalar source, Idl while 24. The dimensions [MLT-2A-2] belong to the: the latter being produced by a vector source, q",
    "source": "NEET_PYQ/NEET_2022.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -11379,7 +11383,7 @@
     "4": "4:9 (2 Units but no dimensions A long solenoid of radius 1 mm has 100 turns per 35. mm. If 1 A current flows in the solenoid, the magnetic field strength at the centre of the solenoid is"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "1 weber R6 5 of an electron in the first the energy 34 Let T, andT2 be and second excited states of hydrogen atom, an respectively. According to the Bohr's model of T2is: atom, the ratio T:",
    "source": "NEET_PYQ/NEET_2022.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -11394,7 +11398,7 @@
     "4": "(a)-(i), (b) -(iv), (c)- (ii), (d)-() 2 Both (A) and (R) are true and (R) is the correct"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "(a)-(iü), (b)- (iv), (c) -(), (d)- (ii)",
    "source": "NEET_PYQ/NEET_2022.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -11409,7 +11413,7 @@
     "2": "Vo =50 Hz 44 A 3)V.-v= Hz 50 (4 V -Hz,v=50 Hz B-"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "Both (A) and (R) are true and (R) is not the resonant voltage, V = 200 sin(100 t) volt. If the correct explanation of (A) frequency frequency of the LCR circuit is v, and the of the ac source is v, then:",
    "source": "NEET_PYQ/NEET_2022.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -11424,7 +11428,7 @@
     "4": "5 ms-1 1"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "53 ms-1",
    "source": "NEET_PYQ/NEET_2022.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -11439,7 +11443,7 @@
     "4": "A B C a linearly increasing function of distance r 1 upto the boundary of the wire and then 0 1 0 decreasing one with 1/r dependence for the"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "A B C a linearly increasing function of distance r 1 upto the boundary of the wire and then 0 1 0 decreasing one with 1/r dependence for the",
    "source": "NEET_PYQ/NEET_2022.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -11454,7 +11458,7 @@
     "4": "5:4"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "5:4",
    "source": "NEET_PYQ/NEET_2022.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -11469,7 +11473,7 @@
     "4": "1382.5"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "14x 102",
    "source": "NEET_PYQ/NEET_2022.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -11484,7 +11488,7 @@
     "4": "R"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "R3 precise measurement of X, the resistances P and Q:",
    "source": "NEET_PYQ/NEET_2022.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -11499,7 +11503,7 @@
     "4": "2.25x 106J Section-A (Chemistry)"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "2.25x 106J Section-A (Chemistry)",
    "source": "NEET_PYQ/NEET_2022.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -11514,7 +11518,7 @@
     "4": "Statement I is correct but Statement II is 61. incorrect."
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "Statement I is correct but Statement II is 61. incorrect.",
    "source": "NEET_PYQ/NEET_2022.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -11529,7 +11533,7 @@
     "4": "RCOO X+"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "RCOO-MgtX",
    "source": "NEET_PYQ/NEET_2022.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -11544,7 +11548,7 @@
     "4": "3.65 g"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "1.32 8",
    "source": "NEET_PYQ/NEET_2022.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -11559,7 +11563,7 @@
     "3": "Diamond is covalent and graphite is ionic. sphybridized. incorrect. Given below are two statements: one is labelledlas Assertion (A) and the other is labelled as Reason R). is not correct about Assertion (A): In a particular point defect, an ionic solid is electrically neutral, even if few of its cations are"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "Diamond is sps hybridised and graphite is",
    "source": "NEET_PYQ/NEET_2022.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -11574,7 +11578,7 @@
     "3": "(a)-(ii), (b)- (iv), (¢)-(üi), (d) -"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "(a)-(i), (b) - (ii), (c) - (i), (d)- (iv)",
    "source": "NEET_PYQ/NEET_2022.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -11589,7 +11593,7 @@
     "4": "Enantiomers are superimposable mirror images on each other."
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "Enantiomers are superimposable mirror images on each other.",
    "source": "NEET_PYQ/NEET_2022.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -11604,7 +11608,7 @@
     "2": "hydroxides. Alkali metals react with water to form their is +4. ) The oxidation number of K in KO, zero order (y=concentration andx= time),"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "Statement I is correct but Statement II is incorrect. 74 Identify the incorrect statement from the following",
    "source": "NEET_PYQ/NEET_2022.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -11619,7 +11623,7 @@
     "3": "3.57 gas in gaseous mixture"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "diaquasilver() dicyanidoargentate()",
    "source": "NEET_PYQ/NEET_2022.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -11634,7 +11638,7 @@
     "4": "(a)-(), (b)- (ii), ()-i), (d)-(iv) R6"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "(a)-(iv),(b)-(ii), (o)-(i),",
    "source": "NEET_PYQ/NEET_2022.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -11649,7 +11653,7 @@
     "4": "Given below"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "Given below",
    "source": "NEET_PYQ/NEET_2022.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -11664,7 +11668,7 @@
     "4": "incorrect. Statement II Statement I is correct but incorrect."
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "Both Statement I and Statement Statement II are",
    "source": "NEET_PYQ/NEET_2022.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -11679,7 +11683,7 @@
     "4": "increase in molar mass. In the light of the above statements, choose the most 87. For a first order reaction A > Products, initial appropriate answer from the options given below: concentration of A is 0.1 M, which becomes 0.001 M"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "2-Methylbut-2-ene",
    "source": "NEET_PYQ/NEET_2022.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -11694,7 +11698,7 @@
     "4": "List - II."
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "1.9x 10-63",
    "source": "NEET_PYQ/NEET_2022.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -11709,7 +11713,7 @@
     "4": "(C)>(A)> (B) which one of the following is not formed when (Composition) 97. acetone reacts with 2-pentanone in the presence of dilute NaOH followed by heating? CH3 (ii) [AlOH)4 SiOsl CH3 CHa"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "(C)>(A)> (B) which one of the following is not formed when (Composition) 97. acetone reacts with 2-pentanone in the presence of dilute NaOH followed by heating? CH3 (ii) [AlOH)4 SiOsl CH3 CHa",
    "source": "NEET_PYQ/NEET_2022.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -11724,7 +11728,7 @@
     "4": "Production of"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "(b)(c) Only",
    "source": "NEET_PYQ/NEET_2022.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -11739,7 +11743,7 @@
     "4": "Porphyra show Which one of (d), ()Only the following plants does not"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "UlothrixMannitol",
    "source": "NEET_PYQ/NEET_2022.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -11754,7 +11758,7 @@
     "4": "Rhodospirillum Cleistogamy is disadvantageous as there is no chance for cross pollination Inthe lightof the above statements, choose the correct"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "Frankia Statement II:",
    "source": "NEET_PYQ/NEET_2022.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -11769,7 +11773,7 @@
     "4": "Statement I is correct but Statement II is flowering incorrect"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "() Moths and butterflies are the most dominant Both Statement I and Statement II are correct pollinating agents among insects Both Statement I and Statement II are",
    "source": "NEET_PYQ/NEET_2022.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -11784,7 +11788,7 @@
     "4": "Micropropagation Statement I is incorrect but Statement II is correct"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "National Parks",
    "source": "NEET_PYQ/NEET_2022.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -11799,7 +11803,7 @@
     "4": "Both the interacting species are negatively and (d) Only impacted"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "Both the interacting species are negatively and (d) Only impacted",
    "source": "NEET_PYQ/NEET_2022.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -11814,7 +11818,7 @@
     "4": "About 10%"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "Less than 7%",
    "source": "NEET_PYQ/NEET_2022.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -11829,7 +11833,7 @@
     "4": "Two 17 - II. R6"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "Two 17 - II. R6",
    "source": "NEET_PYQ/NEET_2022.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -11844,7 +11848,7 @@
     "4": "Grasshoppers"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "(a)-(iv),",
    "source": "NEET_PYQ/NEET_2022.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -11859,7 +11863,7 @@
     "4": "Biodiversity loss Statement I: Decomposition is a process in which the detritus is degraded into simpler substances by microbes. 132. The process of translation of mRNA to proteins begins as soon as the"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "Biodiversity loss Statement I: Decomposition is a process in which the detritus is degraded into simpler substances by microbes. 132. The process of translation of mRNA to proteins begins as soon as the",
    "source": "NEET_PYQ/NEET_2022.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -11874,7 +11878,7 @@
     "4": "make its water potential zero o18"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "lower its water potential",
    "source": "NEET_PYQ/NEET_2022.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -11889,7 +11893,7 @@
     "4": "Weathering of rocks"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "Both Statement I and Statement II are phosphorus cycle ? (2 Burning of fosil fuels",
    "source": "NEET_PYQ/NEET_2022.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -11904,7 +11908,7 @@
     "4": "It is cheaper than diesel"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "The same diesel engine is used in CNG buses making the cost of conversion low",
    "source": "NEET_PYQ/NEET_2022.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -11919,7 +11923,7 @@
     "4": "Haemophilia gametophyte"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "Myotonic dystrophy reduced male or female",
    "source": "NEET_PYQ/NEET_2022.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -11934,7 +11938,7 @@
     "4": "Expressed sequence tags"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "Sequence annotation",
    "source": "NEET_PYQ/NEET_2022.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -11949,7 +11953,7 @@
     "4": "5 CTCAGT3; 3GAGTCA5"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "Gene silencing",
    "source": "NEET_PYQ/NEET_2022.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -11964,7 +11968,7 @@
     "4": "(a-(i),6)-Gi), (c)-(iv), (d)-)"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "(a)-(i),",
    "source": "NEET_PYQ/NEET_2022.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -11979,7 +11983,7 @@
     "4": "Gemmules"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "Conidia",
    "source": "NEET_PYQ/NEET_2022.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -11994,7 +11998,7 @@
     "4": "Hippocampus"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "Pavo",
    "source": "NEET_PYQ/NEET_2022.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -12009,7 +12013,7 @@
     "4": "(A) is correct but (R) is not correct"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "correct Both (A) and (R) are correct and (R) is the explanation of (A)",
    "source": "NEET_PYQ/NEET_2022.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -12024,7 +12028,7 @@
     "4": "Non-Medicated IUD"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "Non-Medicated IUD",
    "source": "NEET_PYQ/NEET_2022.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -12039,7 +12043,7 @@
     "4": "Cartilage is labelled as"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "Neuroglia Blood",
    "source": "NEET_PYQ/NEET_2022.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -12054,7 +12058,7 @@
     "4": "C2H22011"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "b),(c)and (e) only",
    "source": "NEET_PYQ/NEET_2022.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -12069,7 +12073,7 @@
     "4": "Aspergillus niger"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "Trichoderma polysporum",
    "source": "NEET_PYQ/NEET_2022.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -12084,7 +12088,7 @@
     "4": "Metathorax"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "Mesothorax",
    "source": "NEET_PYQ/NEET_2022.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -12099,7 +12103,7 @@
     "4": "Lubrication"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "by secretions from salivary glands? Digestion of disaccharides mouth bacterial population in",
    "source": "NEET_PYQ/NEET_2022.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -12114,7 +12118,7 @@
     "4": "Statement I is correct but Statement II 5 incorrect Catla, Columba, Crocodilus )"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "Statement I is correct but Statement II 5 incorrect Catla, Columba, Crocodilus )",
    "source": "NEET_PYQ/NEET_2022.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -12129,7 +12133,7 @@
     "3": "z, y, a genes will be transcribed animals ? arrangement in ascending order is correct in case of"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "It clears inhaled air from foreign particles",
    "source": "NEET_PYQ/NEET_2022.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -12144,7 +12148,7 @@
     "3": "5 ml"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "5 ml",
    "source": "NEET_PYQ/NEET_2022.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -12159,7 +12163,7 @@
     "4": "3.3x 106 bp"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "3.3x10 bp",
    "source": "NEET_PYQ/NEET_2022.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -12174,7 +12178,7 @@
     "4": "Chemical synapses use neurotransmitters synapse. Devices and ovulation following parturition"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "Impulse transmission across a chemical 25 R6 synapse is always faster than that across an of Contraception and their respective actions",
    "source": "NEET_PYQ/NEET_2022.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -12189,7 +12193,7 @@
     "4": "Statement I is correct but Statement II is"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "(a)-(ii), (b)-(i), ()-0.(d)-(v) particles.",
    "source": "NEET_PYQ/NEET_2022.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -12204,7 +12208,7 @@
     "3": "Presence of a marker gene Presence of single restriction enzyme site"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "Presence of two or morerecognition sites 200. Which of the following is a correct statement ?",
    "source": "NEET_PYQ/NEET_2022.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -12219,7 +12223,7 @@
     "1": "Statement I is incorrect but Statement II is correct (2 Both Statement I and Statement II are correct Both Statement I and Statement II are"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "chromosome (ii) Centromere in the middle Meiosis-II (C) Sub- metacentric forming two equal arms of",
    "source": "NEET_PYQ/NEET_2022.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -12234,7 +12238,7 @@
     "4": "a, b, c,d"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "a,c,b, d",
    "source": "NEET_PYQ/NEET_2022.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -12249,7 +12253,7 @@
     "4": "duringjoint Blood moves freely from atrium to the ventricle diastole. 24"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "duringjoint Blood moves freely from atrium to the ventricle diastole. 24",
    "source": "NEET_PYQ/NEET_2022.pdf (layout-mode extraction, pypdf)"
   },
   {
@@ -12264,7 +12268,7 @@
     "4": ")and (d) only (iv) Ciliated Epithelium"
    },
    "incomplete": false,
-   "correctAnswer": null,
+   "correctAnswer": "(b) only",
    "source": "NEET_PYQ/NEET_2022.pdf (layout-mode extraction, pypdf)"
   }
  ]
