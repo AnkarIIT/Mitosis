@@ -1,9 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:drift/native.dart';
 import 'package:go_router/go_router.dart';
 import 'package:neet_mitos/core/models/question_model.dart';
 import 'package:neet_mitos/core/providers/providers.dart';
+import 'package:neet_mitos/core/database/drift_database.dart' as db;
+import 'package:neet_mitos/core/database/question_repository.dart';
+import 'package:neet_mitos/core/services/question_inventory_service.dart';
 import 'package:neet_mitos/core/services/exam_engine_service.dart';
 import 'package:neet_mitos/core/services/exam_checkpoint_service.dart';
 import 'package:neet_mitos/features/exam_engine/cbt_test_screen.dart';
@@ -52,10 +56,18 @@ Future<void> _pumpCbt(
   ExamConfig? config,
   List<Question>? questionPool,
   ExamCheckpoint? resume,
+  List<Override> extraOverrides = const [],
+  bool settle = true,
+  bool fromHome = false,
 }) async {
   final router = GoRouter(
-    initialLocation: '/cbt',
+    initialLocation: fromHome ? '/' : '/cbt',
     routes: [
+      GoRoute(
+        path: '/',
+        builder: (_, _) =>
+            const Scaffold(body: Center(child: Text('Home marker'))),
+      ),
       GoRoute(
         path: '/cbt',
         builder: (_, _) => CbtTestScreen(
@@ -83,11 +95,44 @@ Future<void> _pumpCbt(
         // The candidate strip reads the signed-in user. Without this override
         // the real notifier would open the database and secure storage.
         authProvider.overrideWith((ref) => _FakeAuthNotifier()),
+        ...extraOverrides,
       ],
       child: MaterialApp.router(routerConfig: router),
     ),
   );
-  await tester.pumpAndSettle();
+  if (fromHome) {
+    // Push /cbt onto a real navigation stack: the screen's Cancel path pops
+    // the route, which fails with "nothing to pop" when /cbt is the only
+    // route (as with a cold deep link).
+    router.push('/cbt');
+    await tester.pump();
+  }
+  if (settle) {
+    await tester.pumpAndSettle();
+  } else {
+    // The taking-phase ticker reschedules a frame every second, so
+    // pumpAndSettle never settles; callers drive bounded pumps instead.
+    await tester.pump();
+  }
+}
+
+/// Inventory stub reporting the NEET 2024 pool as insufficient. The
+/// underlying repository is never queried: `checkNeet2024Readiness` is the
+/// only method the CBT screen's pre-start gate calls.
+class _FakeShortInventory extends QuestionInventoryService {
+  _FakeShortInventory()
+    : super(QuestionRepository(db.AppDatabase(NativeDatabase.memory())));
+
+  @override
+  Future<MockInventoryResult> checkNeet2024Readiness() async {
+    return const MockInventoryResult(
+      mockName: 'NEET 2024',
+      requirements: MockRequirements.neet2024,
+      available: {'Physics': 1, 'Chemistry': 1, 'Botany': 0, 'Zoology': 0},
+      shortages: {'Physics': 49, 'Chemistry': 49, 'Botany': 50, 'Zoology': 50},
+      isReady: false,
+    );
+  }
 }
 
 void main() {
@@ -293,6 +338,68 @@ void main() {
     // in-flight spinner would make pumpAndSettle time out. The declaration
     // gate is the behaviour this test exists to protect.
   });
+
+  testWidgets(
+    'NEET 2024 mock with insufficient inventory warns and Cancel blocks start',
+    (tester) async {
+      await _pumpCbt(
+        tester,
+        config: ExamConfig.neet2024(),
+        settle: false,
+        fromHome: true,
+        extraOverrides: [
+          questionInventoryServiceProvider.overrideWith(
+            (ref) => _FakeShortInventory(),
+          ),
+        ],
+      );
+
+      // Resolve the async readiness check and let the dialog animate in.
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 400));
+
+      // The pre-start gate shows a visible warning with shortage details.
+      final dialog = find.byType(AlertDialog);
+      expect(
+        find.descendant(
+          of: dialog,
+          matching: find.text('Insufficient Questions'),
+        ),
+        findsOneWidget,
+      );
+      expect(
+        find.descendant(
+          of: dialog,
+          matching: find.textContaining('Not enough questions available'),
+        ),
+        findsOneWidget,
+      );
+      expect(
+        find.descendant(of: dialog, matching: find.textContaining('Physics')),
+        findsWidgets,
+      );
+
+      // Cancel must NOT start the paper: the screen pops off the router
+      // without allocating or rendering any question.
+      await tester.tap(find.text('Cancel'));
+      // The dialog exit and the route pop are sequential animations (the
+      // route pop only starts once the dialog's exit future resolves), so
+      // step the clock instead of one big jump.
+      for (
+        var i = 0;
+        i < 10 && find.text('Insufficient Questions').evaluate().isNotEmpty;
+        i++
+      ) {
+        await tester.pump(const Duration(milliseconds: 200));
+      }
+      await tester.pump(const Duration(milliseconds: 400));
+
+      expect(find.text('Insufficient Questions'), findsNothing);
+      expect(find.text('CBT Practice'), findsNothing);
+      // Cancel landed the candidate back on the route beneath /cbt.
+      expect(find.text('Home marker'), findsOneWidget);
+    },
+  );
 
   testWidgets('section-locked paper explains why a tab cannot be opened', (
     tester,
