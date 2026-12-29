@@ -129,14 +129,23 @@ test files). Covered today: snapshot/resume/kill, checkpoint retry + failure,
 wall-clock timer, grading determinism, per-user isolation, NTA scoring,
 Section-B caps, DPP determinism/quota/dedup, quiz option-order persistence.
 
-| # | Gap | Where to add |
+**Status: ✅ ALL GAPS CLOSED 2026-12-29** — suite 480 → **492 tests, all
+green**. Two gaps turned out to be real bugs, proven red-green before fixing.
+
+| # | Gap | Outcome |
 |---|---|---|
-| G1 | DPP weak-topic bias has no engine-level test (only mark_booster covers weak topics) | `dpp_engine_test.dart` |
-| G2 | DPP repeat exclusion (`QuestionHistoryService` window) untested | `dpp_engine_test.dart` |
-| G3 | Answer replacement → only final answer graded (quiz + exam) untested | `quiz_scoring_test.dart` / exam tests |
-| G4 | Duplicate submit event → single attempt/result (idempotency beyond "same result") | `exam_engine_lifecycle_test.dart` |
-| G5 | Section transition → saved position + allocation on transition | exam lifecycle / CBT widget tests |
-| G6 | Insufficient pool → invalid paper cannot start + visible warning (engine handles shortfall; UI gate untested) | CBT widget tests |
+| G1 | DPP weak-topic bias | **Bug found + fixed**: bias was a no-op (pool ordering cancelled by sampler re-shuffles). Bias now applied in selection (`_orderedWeakFirst`); test pins picks ⊆ weakest-20 topics. `d1c7699` |
+| G2 | DPP repeat exclusion | **Bug found + fixed**: "relax when pool < 50%" re-applied the same exclusion (no-op) → short papers for heavily-practiced students. Relaxation now drops seen-exclusion, keeps cooldown; full-history exclusion pinned separately. `d1c7699` |
+| G3 | Answer replacement grading | Pinned: quiz `selectAnswer` decrement-then-add cycle (wrong→correct→wrong→correct), exam `grade()` reads final map, checkpoint carries only replaced answer. `5b095d2` |
+| G4 | Duplicate submit idempotency | Extracted `ExamSubmitGate` (single-use `tryBegin` + `release` for the persistence-failure recovery path) from the bare `_submitted` flag; unit-tested; wired into `cbt_test_screen` (12 sites, all 16 widget tests green). `5b095d2` |
+| G5 | Section-transition position | Checkpoint round-trip pins `currentSection`, `phase`, `sectionDeadlineEpochMs`, answer maps. Widget-level full transition stays in the **device matrix** (test-binding platform-channel limitation). `5b095d2` |
+| G6 | Insufficient-pool start gate | Widget test: NEET 2024 mock + not-ready inventory → "Insufficient Questions" warning with shortages; Cancel returns to the route beneath without starting. `a99bc8e` |
+
+**Findings filed for later:**
+- Cold deep link to `/cbt` + Cancel throws "nothing to pop" (single-route
+  stack) — worth a `context.canPop()` hardening pass in production.
+- Widget-level full double-submit and section-transition flows remain
+  assigned to Phase 5's real-device matrix.
 
 | Matrix scenario | Test coverage today | Action |
 |---|---|---|
