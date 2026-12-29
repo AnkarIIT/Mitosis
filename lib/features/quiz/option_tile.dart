@@ -71,7 +71,9 @@ class OptionTile extends ConsumerWidget {
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
       child: AnimatedContainer(
-        duration: MediaQuery.of(context).disableAnimations ? Duration.zero : AppDuration.fast,
+        duration: MediaQuery.of(context).disableAnimations
+            ? Duration.zero
+            : AppDuration.fast,
         decoration: BoxDecoration(
           color: bgColor,
           borderRadius: BorderRadius.circular(AppRadius.md),
@@ -88,7 +90,10 @@ class OptionTile extends ConsumerWidget {
             child: ConstrainedBox(
               constraints: const BoxConstraints(minHeight: 64),
               child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: 16,
+                ),
                 child: Row(
                   children: [
                     Container(
@@ -120,10 +125,13 @@ class OptionTile extends ConsumerWidget {
                         children: [
                           Text(
                             option,
-                            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                              color: textColor,
-                              fontWeight: isSelected ? FontWeight.w600 : null,
-                            ),
+                            style: Theme.of(context).textTheme.bodyMedium
+                                ?.copyWith(
+                                  color: textColor,
+                                  fontWeight: isSelected
+                                      ? FontWeight.w600
+                                      : null,
+                                ),
                           ),
                           if (resultLabel != null) ...[
                             const SizedBox(height: 4),
@@ -131,7 +139,9 @@ class OptionTile extends ConsumerWidget {
                               mainAxisSize: MainAxisSize.min,
                               children: [
                                 Icon(
-                                  isCorrect ? Icons.check_circle_outline : Icons.cancel_outlined,
+                                  isCorrect
+                                      ? Icons.check_circle_outline
+                                      : Icons.cancel_outlined,
                                   size: 16,
                                   color: isCorrect
                                       ? AdaptiveColors.success(context)
@@ -141,11 +151,14 @@ class OptionTile extends ConsumerWidget {
                                 Flexible(
                                   child: Text(
                                     resultLabel,
-                                    style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                                      color: isCorrect
-                                          ? AdaptiveColors.success(context)
-                                          : AdaptiveColors.error(context),
-                                    ),
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .labelMedium
+                                        ?.copyWith(
+                                          color: isCorrect
+                                              ? AdaptiveColors.success(context)
+                                              : AdaptiveColors.error(context),
+                                        ),
                                   ),
                                 ),
                               ],
@@ -154,7 +167,8 @@ class OptionTile extends ConsumerWidget {
                         ],
                       ),
                     ),
-                    if (isSelected && !isAnswered) Icon(Icons.check_rounded, color: scheme.primary),
+                    if (isSelected && !isAnswered)
+                      Icon(Icons.check_rounded, color: scheme.primary),
                   ],
                 ),
               ),

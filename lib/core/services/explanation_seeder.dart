@@ -47,7 +47,8 @@ class SeederResult {
 }
 
 typedef GetQuestions = Future<List<Question>> Function();
-typedef UpdateExplanation = Future<void> Function(String questionId, String explanation);
+typedef UpdateExplanation =
+    Future<void> Function(String questionId, String explanation);
 
 class ExplanationSeeder {
   ExplanationSeeder({
@@ -80,11 +81,18 @@ class ExplanationSeeder {
   Future<SeederResult> seedAll({bool forceRefresh = false}) async {
     final effectiveProxy = proxy;
     if (effectiveProxy == null || !effectiveProxy.isConfigured) {
-      return const SeederResult(total: 0, generated: 0, failed: 0, rateLimited: 0);
+      return const SeederResult(
+        total: 0,
+        generated: 0,
+        failed: 0,
+        rateLimited: 0,
+      );
     }
     _cancelled = false;
     final all = await getQuestions();
-    final needsExplanation = forceRefresh ? all : all.where((q) => _needsExplanation(q)).toList();
+    final needsExplanation = forceRefresh
+        ? all
+        : all.where((q) => _needsExplanation(q)).toList();
 
     var generated = 0;
     var failed = 0;

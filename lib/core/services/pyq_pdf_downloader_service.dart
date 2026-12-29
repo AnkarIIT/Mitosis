@@ -137,7 +137,11 @@ class PyqPdfDownloaderService {
         // A file written before the magic-byte check below may be an HTML page
         // saved with a .pdf name; treat that as a cache miss.
         if (_looksLikePdf(await file.readAsBytes())) {
-          return PdfDownloadResult(success: true, filePath: filePath, fromCache: true);
+          return PdfDownloadResult(
+            success: true,
+            filePath: filePath,
+            fromCache: true,
+          );
         }
         await file.delete();
       }
@@ -153,7 +157,10 @@ class PyqPdfDownloaderService {
           .timeout(const Duration(seconds: 60));
 
       if (response.statusCode != 200) {
-        return PdfDownloadResult(success: false, error: 'HTTP ${response.statusCode}');
+        return PdfDownloadResult(
+          success: false,
+          error: 'HTTP ${response.statusCode}',
+        );
       }
 
       final bytes = response.bodyBytes;
@@ -168,7 +175,11 @@ class PyqPdfDownloaderService {
       }
 
       await file.writeAsBytes(bytes);
-      return PdfDownloadResult(success: true, filePath: filePath, sizeBytes: bytes.length);
+      return PdfDownloadResult(
+        success: true,
+        filePath: filePath,
+        sizeBytes: bytes.length,
+      );
     } catch (e) {
       return PdfDownloadResult(success: false, error: e.toString());
     }
@@ -234,7 +245,8 @@ class PyqPdfDownloaderService {
 
   int get availableYears => neetPdfSources.length;
 
-  int get officialYears => neetPdfSources.where((source) => source.isOfficial).length;
+  int get officialYears =>
+      neetPdfSources.where((source) => source.isOfficial).length;
 
   int _extractYear(String path) {
     final match = RegExp(r'neet_(\d+)').firstMatch(path);

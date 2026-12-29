@@ -9,5 +9,8 @@ class FeatureFlags {
   /// `PyqPdfDownloaderService` (verified-PDF sources only, 2015–2023). It stays
   /// off by default until those third-party source URLs are re-verified live,
   /// because a fake success message is worse than a hidden feature.
-  static const bool pyqDownloads = bool.fromEnvironment('PYQ_DOWNLOADS', defaultValue: false);
+  static const bool pyqDownloads = bool.fromEnvironment(
+    'PYQ_DOWNLOADS',
+    defaultValue: false,
+  );
 }

@@ -19,15 +19,21 @@ class ExamQuestion {
 
   void updateStatus(String? answer) {
     selectedAnswer = answer;
-    status = isMarkedForReview ? QuestionStatus.attemptedReview : QuestionStatus.attempted;
+    status = isMarkedForReview
+        ? QuestionStatus.attemptedReview
+        : QuestionStatus.attempted;
   }
 
   void toggleReview() {
     isMarkedForReview = !isMarkedForReview;
     if (selectedAnswer != null) {
-      status = isMarkedForReview ? QuestionStatus.attemptedReview : QuestionStatus.attempted;
+      status = isMarkedForReview
+          ? QuestionStatus.attemptedReview
+          : QuestionStatus.attempted;
     } else {
-      status = isMarkedForReview ? QuestionStatus.markedReview : QuestionStatus.unanswered;
+      status = isMarkedForReview
+          ? QuestionStatus.markedReview
+          : QuestionStatus.unanswered;
     }
   }
 }
@@ -66,7 +72,8 @@ class ExamSession {
     int unanswered = 0;
 
     for (var q in questions) {
-      if (q.status == QuestionStatus.attempted || q.status == QuestionStatus.attemptedReview) {
+      if (q.status == QuestionStatus.attempted ||
+          q.status == QuestionStatus.attemptedReview) {
         attempted++;
         if (q.selectedAnswer == q.question.correctAnswer) {
           correct++;

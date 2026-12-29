@@ -66,15 +66,29 @@ class FlashcardDraft {
   factory FlashcardDraft.fromJson(Map<String, dynamic> json) {
     FlashcardDraftSource mode;
     try {
-      mode = FlashcardDraftSource.values.byName(json['sourceMode'] as String? ?? '');
+      mode = FlashcardDraftSource.values.byName(
+        json['sourceMode'] as String? ?? '',
+      );
     } on ArgumentError {
       mode = FlashcardDraftSource.files;
     }
     return FlashcardDraft(
-      density: _enumOr(json['density'], FlashcardDensity.standard, FlashcardDensity.values),
-      difficulty: _enumOr(json['difficulty'], FlashcardDifficulty.medium, FlashcardDifficulty.values),
+      density: _enumOr(
+        json['density'],
+        FlashcardDensity.standard,
+        FlashcardDensity.values,
+      ),
+      difficulty: _enumOr(
+        json['difficulty'],
+        FlashcardDifficulty.medium,
+        FlashcardDifficulty.values,
+      ),
       includeImages: json['includeImages'] as bool? ?? true,
-      language: _enumOr(json['language'], FlashcardLanguage.english, FlashcardLanguage.values),
+      language: _enumOr(
+        json['language'],
+        FlashcardLanguage.english,
+        FlashcardLanguage.values,
+      ),
       subject: json['subject'] as String? ?? 'Biology',
       deckName: json['deckName'] as String? ?? '',
       sourceMode: mode,
@@ -87,7 +101,8 @@ class FlashcardDraft {
       pastedText: json['pastedText'] as String? ?? '',
       startPage: (json['startPage'] as num?)?.toInt() ?? 1,
       endPage: (json['endPage'] as num?)?.toInt(),
-      savedAt: DateTime.tryParse(json['savedAt'] as String? ?? '') ?? DateTime.now(),
+      savedAt:
+          DateTime.tryParse(json['savedAt'] as String? ?? '') ?? DateTime.now(),
     );
   }
 

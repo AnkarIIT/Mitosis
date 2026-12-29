@@ -24,10 +24,14 @@ final geminiServiceProvider = Provider<GeminiChatService>((ref) {
 
 /// Lazy loader for the extracted NCERT chapter text (`assets/ncert_text/`).
 /// Feeds the grounded AI tutor in the chat.
-final ncertTextIndexProvider = Provider<NcertTextIndexService>((ref) => NcertTextIndexService());
+final ncertTextIndexProvider = Provider<NcertTextIndexService>(
+  (ref) => NcertTextIndexService(),
+);
 
 /// Service for managing user-uploaded PDF indices (grounding source).
-final userPdfIndexProvider = Provider<UserPdfIndexService>((ref) => UserPdfIndexService());
+final userPdfIndexProvider = Provider<UserPdfIndexService>(
+  (ref) => UserPdfIndexService(),
+);
 
 final connectivityServiceProvider = Provider<ConnectivityService>((ref) {
   final service = ConnectivityService.instance;

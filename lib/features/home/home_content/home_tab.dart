@@ -32,13 +32,16 @@ class HomeTab extends ConsumerWidget {
     final accuracy = (stats['accuracy'] as num).toDouble();
     final preferences = ref.watch(userPreferencesProvider);
     final selectedBatch = preferences.batch;
-    final catalogBatch = selectedBatch == 'Class 11' || selectedBatch == 'Class 12'
+    final catalogBatch =
+        selectedBatch == 'Class 11' || selectedBatch == 'Class 12'
         ? selectedBatch!
         : 'Dropper';
     final subjects = ref.watch(subjectCatalogByBatchProvider(catalogBatch));
     final progress = ref.watch(userProgressProvider);
     final recommendations = ref.watch(learningRecommendationsProvider);
-    final recommendation = attempted == 0 || recommendations.isEmpty ? null : recommendations.first;
+    final recommendation = attempted == 0 || recommendations.isEmpty
+        ? null
+        : recommendations.first;
     final dailyGoal = ref.watch(dailyGoalProvider);
     final goalTarget = preferences.dailyCommitmentMinutes == null
         ? null
@@ -69,9 +72,9 @@ class HomeTab extends ConsumerWidget {
                 const SizedBox(height: 4),
                 Text(
                   DateFormat('EEEE, d MMMM').format(DateTime.now()),
-                  style: Theme.of(
-                    context,
-                  ).textTheme.bodyMedium?.copyWith(color: AdaptiveColors.textSecondary(context)),
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    color: AdaptiveColors.textSecondary(context),
+                  ),
                 ),
                 const SizedBox(height: 20),
                 _NextStepCard(
@@ -97,7 +100,10 @@ class HomeTab extends ConsumerWidget {
                   onAction: () => context.go('/study?section=learn'),
                 ),
                 const SizedBox(height: 12),
-                _SubjectRow(subjects: subjects, attemptedTopics: progress.topicProgress),
+                _SubjectRow(
+                  subjects: subjects,
+                  attemptedTopics: progress.topicProgress,
+                ),
                 const SizedBox(height: 26),
                 _TodayPlanCard(
                   commitmentMinutes: preferences.dailyCommitmentMinutes,
@@ -105,7 +111,10 @@ class HomeTab extends ConsumerWidget {
                   completed: goalCompleted,
                   recommendation: recommendation,
                 ),
-                if (dueCount > 0) ...[const SizedBox(height: 12), _DueReviewCard(count: dueCount)],
+                if (dueCount > 0) ...[
+                  const SizedBox(height: 12),
+                  _DueReviewCard(count: dueCount),
+                ],
                 if (attempted > 0) ...[
                   const SizedBox(height: 24),
                   _ProgressSnapshot(
@@ -122,13 +131,18 @@ class HomeTab extends ConsumerWidget {
     );
   }
 
-  void _openNextStep(BuildContext context, LearningRecommendation? recommendation) {
+  void _openNextStep(
+    BuildContext context,
+    LearningRecommendation? recommendation,
+  ) {
     if (recommendation == null) {
       context.go('/study?section=learn');
       return;
     }
     if (recommendation.primaryAction == LearningActionType.revise) {
-      context.push('/resources/notes?chapterId=${Uri.encodeComponent(recommendation.chapterId)}');
+      context.push(
+        '/resources/notes?chapterId=${Uri.encodeComponent(recommendation.chapterId)}',
+      );
       return;
     }
     context.push(
@@ -164,15 +178,16 @@ class _HomeHeader extends StatelessWidget {
             children: [
               Text(
                 'Mitos',
-                style: Theme.of(
-                  context,
-                ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800, height: 1.05),
+                style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                  fontWeight: FontWeight.w800,
+                  height: 1.05,
+                ),
               ),
               Text(
                 'NEET preparation',
-                style: Theme.of(
-                  context,
-                ).textTheme.labelMedium?.copyWith(color: AdaptiveColors.textSecondary(context)),
+                style: Theme.of(context).textTheme.labelMedium?.copyWith(
+                  color: AdaptiveColors.textSecondary(context),
+                ),
               ),
             ],
           ),
@@ -255,7 +270,10 @@ class _NextStepCard extends StatelessWidget {
               Row(
                 children: [
                   Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 10,
+                      vertical: 6,
+                    ),
                     decoration: BoxDecoration(
                       color: Colors.white.withValues(alpha: 0.16),
                       borderRadius: BorderRadius.circular(AppRadius.full),
@@ -312,7 +330,9 @@ class _NextStepCard extends StatelessWidget {
                           value: mastery!.clamp(0.0, 1.0),
                           minHeight: 7,
                           backgroundColor: Colors.white.withValues(alpha: 0.24),
-                          valueColor: const AlwaysStoppedAnimation(Colors.white),
+                          valueColor: const AlwaysStoppedAnimation(
+                            Colors.white,
+                          ),
                         ),
                       ),
                     ),
@@ -350,11 +370,18 @@ class _NextStepCard extends StatelessWidget {
                       child: Text(
                         label,
                         overflow: TextOverflow.ellipsis,
-                        style: TextStyle(color: AppColors.primary, fontWeight: FontWeight.w700),
+                        style: TextStyle(
+                          color: AppColors.primary,
+                          fontWeight: FontWeight.w700,
+                        ),
                       ),
                     ),
                     const SizedBox(width: 8),
-                    Icon(Icons.arrow_forward_rounded, color: AppColors.primary, size: 19),
+                    Icon(
+                      Icons.arrow_forward_rounded,
+                      color: AppColors.primary,
+                      size: 19,
+                    ),
                   ],
                 ),
               ),
@@ -372,14 +399,22 @@ class _QuickAccessGrid extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final items = <_QuickItem>[
-      _QuickItem('Notes', Icons.menu_book_outlined, () => context.go('/study?section=learn')),
+      _QuickItem(
+        'Notes',
+        Icons.menu_book_outlined,
+        () => context.go('/study?section=learn'),
+      ),
       _QuickItem(
         'Practice',
         Icons.track_changes_outlined,
         () => context.go('/study?section=practice'),
       ),
       _QuickItem('Test', Icons.fact_check_outlined, () => context.go('/tests')),
-      _QuickItem('AI Tutor', Icons.auto_awesome_outlined, () => context.push('/chat')),
+      _QuickItem(
+        'AI Tutor',
+        Icons.auto_awesome_outlined,
+        () => context.push('/chat'),
+      ),
     ];
     return Row(
       children: [
@@ -452,9 +487,10 @@ class _SectionHeading extends StatelessWidget {
       Expanded(
         child: Text(
           title,
-          style: Theme.of(
-            context,
-          ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700, letterSpacing: -0.2),
+          style: Theme.of(context).textTheme.titleLarge?.copyWith(
+            fontWeight: FontWeight.w700,
+            letterSpacing: -0.2,
+          ),
         ),
       ),
       if (actionLabel != null)
@@ -481,7 +517,9 @@ class _SubjectRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (subjects.isEmpty) {
-      return const _EmptyPanel(message: 'Subjects are loading. Please check back in a moment.');
+      return const _EmptyPanel(
+        message: 'Subjects are loading. Please check back in a moment.',
+      );
     }
     return LayoutBuilder(
       builder: (context, constraints) {
@@ -598,7 +636,9 @@ class _TodayPlanCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final hasGoal = commitmentMinutes != null && target != null;
-    final percent = hasGoal && target! > 0 ? (completed / target!).clamp(0.0, 1.0) : 0.0;
+    final percent = hasGoal && target! > 0
+        ? (completed / target!).clamp(0.0, 1.0)
+        : 0.0;
     return Card(
       child: Padding(
         padding: const EdgeInsets.all(18),
@@ -614,14 +654,20 @@ class _TodayPlanCard extends StatelessWidget {
                     color: AppColors.primarySoft,
                     borderRadius: BorderRadius.circular(12),
                   ),
-                  child: const Icon(Icons.event_note_outlined, color: AppColors.primary),
+                  child: const Icon(
+                    Icons.event_note_outlined,
+                    color: AppColors.primary,
+                  ),
                 ),
                 const SizedBox(width: 12),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text("Today's plan", style: Theme.of(context).textTheme.titleMedium),
+                      Text(
+                        "Today's plan",
+                        style: Theme.of(context).textTheme.titleMedium,
+                      ),
                       Text(
                         hasGoal
                             ? '$commitmentMinutes minutes · at your pace'
@@ -742,7 +788,11 @@ class _ProgressSnapshot extends StatelessWidget {
   final double accuracy;
   final int attempted;
   final VoidCallback onTap;
-  const _ProgressSnapshot({required this.accuracy, required this.attempted, required this.onTap});
+  const _ProgressSnapshot({
+    required this.accuracy,
+    required this.attempted,
+    required this.onTap,
+  });
 
   @override
   Widget build(BuildContext context) => Card(
@@ -754,13 +804,20 @@ class _ProgressSnapshot extends StatelessWidget {
         padding: const EdgeInsets.all(18),
         child: Row(
           children: [
-            const Icon(Icons.insights_outlined, color: AppColors.primary, size: 25),
+            const Icon(
+              Icons.insights_outlined,
+              color: AppColors.primary,
+              size: 25,
+            ),
             const SizedBox(width: 12),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Your progress', style: Theme.of(context).textTheme.titleSmall),
+                  Text(
+                    'Your progress',
+                    style: Theme.of(context).textTheme.titleSmall,
+                  ),
                   Text(
                     'Across $attempted questions attempted',
                     style: Theme.of(context).textTheme.bodySmall,
@@ -802,9 +859,15 @@ class _ResumeMockCard extends ConsumerWidget {
       color: AdaptiveColors.surface(context),
       child: ListTile(
         contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
-        leading: const Icon(Icons.play_circle_outline_rounded, color: AppColors.primary, size: 28),
+        leading: const Icon(
+          Icons.play_circle_outline_rounded,
+          color: AppColors.primary,
+          size: 28,
+        ),
         title: const Text('Continue your mock'),
-        subtitle: Text('$answered of $total answered · about $minutes min left'),
+        subtitle: Text(
+          '$answered of $total answered · about $minutes min left',
+        ),
         trailing: const Icon(Icons.chevron_right_rounded),
         onTap: () async {
           final questions = ref.read(allQuestionsProvider).valueOrNull ?? [];

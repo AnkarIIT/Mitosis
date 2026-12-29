@@ -6,8 +6,10 @@ class UserPdfPage {
 
   const UserPdfPage({required this.page, required this.text});
 
-  factory UserPdfPage.fromJson(Map<String, dynamic> json) =>
-      UserPdfPage(page: (json['page'] as num?)?.toInt() ?? 0, text: json['text'] as String? ?? '');
+  factory UserPdfPage.fromJson(Map<String, dynamic> json) => UserPdfPage(
+    page: (json['page'] as num?)?.toInt() ?? 0,
+    text: json['text'] as String? ?? '',
+  );
 
   Map<String, dynamic> toJson() => {'page': page, 'text': text};
 }
@@ -40,7 +42,8 @@ class UserPdfIndex {
     pages: (json['pages'] as List? ?? const [])
         .map((e) => UserPdfPage.fromJson(e as Map<String, dynamic>))
         .toList(),
-    createdAt: DateTime.tryParse(json['createdAt'] as String? ?? '') ?? DateTime.now(),
+    createdAt:
+        DateTime.tryParse(json['createdAt'] as String? ?? '') ?? DateTime.now(),
   );
 
   Map<String, dynamic> toJson() => {
@@ -62,8 +65,12 @@ class UserPdfIndex {
     buffer
       ..writeln('REFERENCE TEXT — Your uploaded document: $originalName.')
       ..writeln('Answer STRICTLY from this text.')
-      ..writeln('If the answer is not here, say so plainly instead of guessing.')
-      ..writeln('Every page is marked; cite page numbers as [p.N] in your answer.');
+      ..writeln(
+        'If the answer is not here, say so plainly instead of guessing.',
+      )
+      ..writeln(
+        'Every page is marked; cite page numbers as [p.N] in your answer.',
+      );
     for (final page in pages.take(maxPages)) {
       final text = page.text.trim();
       if (text.isEmpty) continue;

@@ -19,7 +19,10 @@ class CookiesStorageScreen extends StatelessWidget {
           child: ListView(
             padding: const EdgeInsets.fromLTRB(20, 16, 20, 40),
             children: [
-              Text('Cookies & Browser Storage', style: theme.textTheme.headlineSmall),
+              Text(
+                'Cookies & Browser Storage',
+                style: theme.textTheme.headlineSmall,
+              ),
               const SizedBox(height: 12),
               Text(
                 'NEET Mitos does not use advertising, analytics, or cross-site tracking cookies.',

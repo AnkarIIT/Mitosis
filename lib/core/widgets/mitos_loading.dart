@@ -8,13 +8,19 @@ class MitosLoading extends StatefulWidget {
   final double size;
   final bool compact;
 
-  const MitosLoading({super.key, this.label = 'Loading', this.size = 44, this.compact = false});
+  const MitosLoading({
+    super.key,
+    this.label = 'Loading',
+    this.size = 44,
+    this.compact = false,
+  });
 
   @override
   State<MitosLoading> createState() => _MitosLoadingState();
 }
 
-class _MitosLoadingState extends State<MitosLoading> with SingleTickerProviderStateMixin {
+class _MitosLoadingState extends State<MitosLoading>
+    with SingleTickerProviderStateMixin {
   late final AnimationController _controller = AnimationController(
     vsync: this,
     duration: const Duration(milliseconds: 1250),
@@ -62,7 +68,11 @@ class _MitosLoaderPainter extends CustomPainter {
   final Color color;
   final Color track;
 
-  const _MitosLoaderPainter({required this.progress, required this.color, required this.track});
+  const _MitosLoaderPainter({
+    required this.progress,
+    required this.color,
+    required this.track,
+  });
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -78,7 +88,8 @@ class _MitosLoaderPainter extends CustomPainter {
       ..strokeCap = StrokeCap.round;
     canvas.drawLine(left, right, stroke);
 
-    final leftPaint = Paint()..color = color.withValues(alpha: 0.68 + phase * 0.25);
+    final leftPaint = Paint()
+      ..color = color.withValues(alpha: 0.68 + phase * 0.25);
     final rightPaint = Paint()..color = color;
     canvas.drawCircle(left, radius * (0.92 + phase * 0.08), leftPaint);
     canvas.drawCircle(right, radius * (1.08 - phase * 0.08), rightPaint);
@@ -88,5 +99,7 @@ class _MitosLoaderPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _MitosLoaderPainter oldDelegate) =>
-      oldDelegate.progress != progress || oldDelegate.color != color || oldDelegate.track != track;
+      oldDelegate.progress != progress ||
+      oldDelegate.color != color ||
+      oldDelegate.track != track;
 }

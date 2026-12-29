@@ -48,7 +48,8 @@ void main() {
         sourceMode: FlashcardDraftSource.paste,
         filePaths: ['/a/notes.pdf', '/b/slides.pdf'],
         fileNames: ['notes.pdf', 'slides.pdf'],
-        pastedText: 'The cerebellum coordinates voluntary movement and balance.',
+        pastedText:
+            'The cerebellum coordinates voluntary movement and balance.',
         startPage: 4,
         endPage: 12,
         savedAt: DateTime(2026, 11, 3, 9, 30),
@@ -100,30 +101,33 @@ void main() {
       expect(expectedAiCallsFor(50), 25);
     });
 
-    test('FlashcardGenerationRequest.expectedAiCalls matches the meter math', () {
-      FlashcardGenerationRequest request(FlashcardDensity density) =>
-          FlashcardGenerationRequest(
-            sourceMode: FlashcardDraftSource.files,
-            filePaths: const [],
-            fileNames: const [],
-            pastedText: '',
-            density: density,
-            difficulty: FlashcardDifficulty.medium,
-            includeImages: true,
-            language: FlashcardLanguage.english,
-            subject: 'Biology',
-            deckName: 'Deck',
-            startPage: 1,
-          );
+    test(
+      'FlashcardGenerationRequest.expectedAiCalls matches the meter math',
+      () {
+        FlashcardGenerationRequest request(FlashcardDensity density) =>
+            FlashcardGenerationRequest(
+              sourceMode: FlashcardDraftSource.files,
+              filePaths: const [],
+              fileNames: const [],
+              pastedText: '',
+              density: density,
+              difficulty: FlashcardDifficulty.medium,
+              includeImages: true,
+              language: FlashcardLanguage.english,
+              subject: 'Biology',
+              deckName: 'Deck',
+              startPage: 1,
+            );
 
-      expect(request(FlashcardDensity.lean).expectedAiCalls, 11);
-      expect(request(FlashcardDensity.standard).expectedAiCalls, 21);
-      expect(request(FlashcardDensity.deep).expectedAiCalls, 25);
-      expect(
-        request(FlashcardDensity.standard).expectedAiCalls,
-        expectedAiCallsFor(FlashcardDensity.standard.defaultCount),
-      );
-    });
+        expect(request(FlashcardDensity.lean).expectedAiCalls, 11);
+        expect(request(FlashcardDensity.standard).expectedAiCalls, 21);
+        expect(request(FlashcardDensity.deep).expectedAiCalls, 25);
+        expect(
+          request(FlashcardDensity.standard).expectedAiCalls,
+          expectedAiCallsFor(FlashcardDensity.standard.defaultCount),
+        );
+      },
+    );
   });
 
   group('settings are threaded into the generation prompt', () {

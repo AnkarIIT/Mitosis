@@ -71,7 +71,8 @@ class AppDatabase extends _$AppDatabase {
     return _instance!;
   }
 
-  AppDatabase._internal([QueryExecutor? executor]) : super(executor ?? conn.connect());
+  AppDatabase._internal([QueryExecutor? executor])
+    : super(executor ?? conn.connect());
 
   @override
   int get schemaVersion => 43;
@@ -97,8 +98,16 @@ class AppDatabase extends _$AppDatabase {
         await _addColumnSafely(m, questions, (questions as dynamic).imageUrl);
       }
       if (from < 4) {
-        await _addColumnSafely(m, quizAttempts, (quizAttempts as dynamic).testType);
-        await _addColumnSafely(m, quizAttempts, (quizAttempts as dynamic).subjectScores);
+        await _addColumnSafely(
+          m,
+          quizAttempts,
+          (quizAttempts as dynamic).testType,
+        );
+        await _addColumnSafely(
+          m,
+          quizAttempts,
+          (quizAttempts as dynamic).subjectScores,
+        );
       }
       if (from < 5) {
         await m.createTable(chats);
@@ -110,7 +119,11 @@ class AppDatabase extends _$AppDatabase {
         await m.createTable(users);
       }
       if (from < 8) {
-        await _addColumnSafely(m, quizAttempts, (quizAttempts as dynamic).incorrectCount);
+        await _addColumnSafely(
+          m,
+          quizAttempts,
+          (quizAttempts as dynamic).incorrectCount,
+        );
       }
       if (from < 9) {
         await m.createTable(errorBook);
@@ -151,7 +164,11 @@ class AppDatabase extends _$AppDatabase {
         // Timestamp-first cloud sync: every user-data row carries a local
         // last-modified marker so the sync layer can reconcile Drift writes
         // with Supabase upserts instead of blindly last-writer-wins.
-        await _addColumnSafely(m, quizAttempts, (quizAttempts as dynamic).updatedAt);
+        await _addColumnSafely(
+          m,
+          quizAttempts,
+          (quizAttempts as dynamic).updatedAt,
+        );
         await _addColumnSafely(
           m,
           topicProgressEntries,
@@ -205,7 +222,9 @@ class AppDatabase extends _$AppDatabase {
             "SELECT id, CAST(question_id AS TEXT), subject, topic_id, added_at, is_resolved, notes FROM error_book",
           );
           await m.deleteTable('error_book');
-          await customStatement('ALTER TABLE error_book_new RENAME TO error_book');
+          await customStatement(
+            'ALTER TABLE error_book_new RENAME TO error_book',
+          );
         } catch (_) {}
         try {
           await customStatement(
@@ -228,7 +247,9 @@ class AppDatabase extends _$AppDatabase {
             "SELECT id, CAST(question_id AS TEXT), subject, topic_id, box, ease_factor, interval_days, repetitions, lapses, due_at, last_reviewed_at FROM spaced_repetition",
           );
           await m.deleteTable('spaced_repetition');
-          await customStatement('ALTER TABLE spaced_repetition_new RENAME TO spaced_repetition');
+          await customStatement(
+            'ALTER TABLE spaced_repetition_new RENAME TO spaced_repetition',
+          );
         } catch (_) {}
         try {
           await customStatement(
@@ -246,7 +267,9 @@ class AppDatabase extends _$AppDatabase {
             "SELECT CAST(question_id AS TEXT), subject, topic_id, bookmarked_at, updated_at FROM bookmarks",
           );
           await m.deleteTable('bookmarks');
-          await customStatement('ALTER TABLE bookmarks_new RENAME TO bookmarks');
+          await customStatement(
+            'ALTER TABLE bookmarks_new RENAME TO bookmarks',
+          );
           await customStatement(
             'CREATE UNIQUE INDEX IF NOT EXISTS bookmarks_question_id_unique '
             'ON bookmarks(question_id)',
@@ -256,13 +279,25 @@ class AppDatabase extends _$AppDatabase {
       if (from < 22) {
         // Persist real ±marks on each attempt (single source of truth for the
         // NEET score, instead of re-deriving with a hardcoded 4/−1 formula).
-        await _addColumnSafely(m, quizAttempts, (quizAttempts as dynamic).rawScore);
-        await _addColumnSafely(m, quizAttempts, (quizAttempts as dynamic).maxMarks);
+        await _addColumnSafely(
+          m,
+          quizAttempts,
+          (quizAttempts as dynamic).rawScore,
+        );
+        await _addColumnSafely(
+          m,
+          quizAttempts,
+          (quizAttempts as dynamic).maxMarks,
+        );
       }
       if (from < 23) {
         // Track which question IDs were presented per attempt so later
         // sessions can exclude them and avoid repeats across quizzes/mocks.
-        await _addColumnSafely(m, quizAttempts, (quizAttempts as dynamic).questionIds);
+        await _addColumnSafely(
+          m,
+          quizAttempts,
+          (quizAttempts as dynamic).questionIds,
+        );
         // Mark the origin of each question: bundled sample, downloaded PYQ,
         // generated DPP, or user-imported file.
         await _addColumnSafely(m, questions, (questions as dynamic).source);
@@ -277,8 +312,12 @@ class AppDatabase extends _$AppDatabase {
           'DELETE FROM bookmarks WHERE id NOT IN '
           '(SELECT MAX(id) FROM bookmarks GROUP BY user_id, question_id)',
         );
-        await customStatement('DROP INDEX IF EXISTS bookmarks_question_id_unique');
-        await customStatement('DROP INDEX IF EXISTS bookmarks_user_question_uidx');
+        await customStatement(
+          'DROP INDEX IF EXISTS bookmarks_question_id_unique',
+        );
+        await customStatement(
+          'DROP INDEX IF EXISTS bookmarks_user_question_uidx',
+        );
         await customStatement(
           'CREATE UNIQUE INDEX IF NOT EXISTS bookmarks_user_question_unique '
           'ON bookmarks(user_id, question_id)',
@@ -292,7 +331,11 @@ class AppDatabase extends _$AppDatabase {
         // sharing that exact timestamp because the next query is a strict `gt`,
         // so the cursor becomes a (timestamp, id) tuple. Nullable so rows
         // written by older builds load unchanged.
-        await _addColumnSafely(m, syncWatermarks, (syncWatermarks as dynamic).cursorId);
+        await _addColumnSafely(
+          m,
+          syncWatermarks,
+          (syncWatermarks as dynamic).cursorId,
+        );
         // Composite index matching the sync page query's ORDER BY, so the
         // catalog delta scan is index-ordered instead of sorted per page.
         await customStatement(
@@ -307,9 +350,21 @@ class AppDatabase extends _$AppDatabase {
         // query, so both 2FA and reset codes were brute-forceable from a copy of
         // the local database. These bring reset codes in line with the now
         // enforced 2FA path.
-        await _addColumnSafely(m, users, (users as dynamic).passwordResetAttempts);
-        await _addColumnSafely(m, users, (users as dynamic).passwordResetLockedUntil);
-        await _addColumnSafely(m, users, (users as dynamic).passwordResetLastSentAt);
+        await _addColumnSafely(
+          m,
+          users,
+          (users as dynamic).passwordResetAttempts,
+        );
+        await _addColumnSafely(
+          m,
+          users,
+          (users as dynamic).passwordResetLockedUntil,
+        );
+        await _addColumnSafely(
+          m,
+          users,
+          (users as dynamic).passwordResetLastSentAt,
+        );
       }
       if (from < 39) {
         // Persisted consent records.
@@ -328,12 +383,20 @@ class AppDatabase extends _$AppDatabase {
       if (from < 25) {
         // DPP-specific duration so DPP sets are not forced into the 180-minute
         // NEET mock timer.
-        await _addColumnSafely(m, dppSets, (dppSets as dynamic).durationMinutes);
+        await _addColumnSafely(
+          m,
+          dppSets,
+          (dppSets as dynamic).durationMinutes,
+        );
       }
       if (from < 26) {
         // Password reset fields for local auth.
         await _addColumnSafely(m, users, (users as dynamic).passwordResetCode);
-        await _addColumnSafely(m, users, (users as dynamic).passwordResetExpiresAt);
+        await _addColumnSafely(
+          m,
+          users,
+          (users as dynamic).passwordResetExpiresAt,
+        );
       }
       if (from < 27) {
         // Email OTP two-factor authentication fields.
@@ -386,13 +449,19 @@ class AppDatabase extends _$AppDatabase {
             'FROM questions',
           );
           await m.deleteTable('questions');
-          await customStatement('ALTER TABLE questions_new RENAME TO questions');
+          await customStatement(
+            'ALTER TABLE questions_new RENAME TO questions',
+          );
         } catch (_) {}
       }
       if (from < 31) {
         // Add user_id columns to all user-scoped tables for account isolation
         // QuizAttempts
-        await _addColumnSafely(m, quizAttempts, (quizAttempts as dynamic).userId);
+        await _addColumnSafely(
+          m,
+          quizAttempts,
+          (quizAttempts as dynamic).userId,
+        );
         // Chats
         await _addColumnSafely(m, chats, (chats as dynamic).userId);
         // Bookmarks
@@ -414,7 +483,9 @@ class AppDatabase extends _$AppDatabase {
             'SELECT 1, question_id, added_at, retry_count, is_resolved FROM error_book',
           );
           await m.deleteTable('error_book');
-          await customStatement('ALTER TABLE error_book_new RENAME TO error_book');
+          await customStatement(
+            'ALTER TABLE error_book_new RENAME TO error_book',
+          );
         } catch (_) {}
         // SpacedRepetition - recreate table with new primary key
         try {
@@ -438,7 +509,9 @@ class AppDatabase extends _$AppDatabase {
             'SELECT 1, question_id, box, ease_factor, interval_days, repetitions, lapses, due_at, last_reviewed_at, updated_at FROM spaced_repetition',
           );
           await m.deleteTable('spaced_repetition');
-          await customStatement('ALTER TABLE spaced_repetition_new RENAME TO spaced_repetition');
+          await customStatement(
+            'ALTER TABLE spaced_repetition_new RENAME TO spaced_repetition',
+          );
         } catch (_) {}
         // TopicProgressEntries - recreate table with new primary key
         try {
@@ -497,7 +570,9 @@ class AppDatabase extends _$AppDatabase {
             'SELECT 1, id, front, back, subject, topic_id, image_url, chapter_id, ncert_reference, source_page, difficulty, is_generated, box, ease_factor, interval_days, repetitions, lapses, due_at, last_reviewed_at, created_at FROM flashcards',
           );
           await m.deleteTable('flashcards');
-          await customStatement('ALTER TABLE flashcards_new RENAME TO flashcards');
+          await customStatement(
+            'ALTER TABLE flashcards_new RENAME TO flashcards',
+          );
         } catch (_) {}
         // DailyGoals - recreate table with new primary key
         try {
@@ -516,12 +591,18 @@ class AppDatabase extends _$AppDatabase {
             'SELECT 1, date, target, completed, status FROM daily_goals',
           );
           await m.deleteTable('daily_goals');
-          await customStatement('ALTER TABLE daily_goals_new RENAME TO daily_goals');
+          await customStatement(
+            'ALTER TABLE daily_goals_new RENAME TO daily_goals',
+          );
         } catch (_) {}
         // DppSets
         await _addColumnSafely(m, dppSets, (dppSets as dynamic).userId);
         // DppQuestions
-        await _addColumnSafely(m, dppQuestions, (dppQuestions as dynamic).userId);
+        await _addColumnSafely(
+          m,
+          dppQuestions,
+          (dppQuestions as dynamic).userId,
+        );
         // QuizSessions - recreate table with new primary key
         try {
           await customStatement(
@@ -556,7 +637,9 @@ class AppDatabase extends _$AppDatabase {
             'SELECT 1, session_id, topic_id, subject, test_type, quiz_mode, time_limit_seconds, seed, current_index, selected_answers, answer_results, time_spent_per_question, flagged_questions, visited_questions, score, incorrect_count, elapsed_seconds, is_completed, question_ids, question_data, created_at, updated_at FROM quiz_sessions',
           );
           await m.deleteTable('quiz_sessions');
-          await customStatement('ALTER TABLE quiz_sessions_new RENAME TO quiz_sessions');
+          await customStatement(
+            'ALTER TABLE quiz_sessions_new RENAME TO quiz_sessions',
+          );
         } catch (_) {}
         // Evaluations
         await _addColumnSafely(m, evaluations, (evaluations as dynamic).userId);
@@ -600,7 +683,11 @@ class AppDatabase extends _$AppDatabase {
 
   /// Safely attempts to add a column, ignoring 'duplicate column' errors.
   /// This handles cases where the user's local DB is in a partial state.
-  Future<void> _addColumnSafely(Migrator m, TableInfo table, GeneratedColumn column) async {
+  Future<void> _addColumnSafely(
+    Migrator m,
+    TableInfo table,
+    GeneratedColumn column,
+  ) async {
     try {
       await m.addColumn(table, column);
     } catch (e) {
@@ -617,16 +704,22 @@ class AppDatabase extends _$AppDatabase {
   Future<void> addToErrorBook(ErrorBookCompanion entry) =>
       into(errorBook).insertOnConflictUpdate(entry);
 
-  Future<void> removeFromErrorBook(String questionId, {int userId = -1}) => (delete(
-    errorBook,
-  )..where((t) => t.questionId.equals(questionId) & t.userId.equals(userId))).go();
+  Future<void> removeFromErrorBook(String questionId, {int userId = -1}) =>
+      (delete(errorBook)..where(
+            (t) => t.questionId.equals(questionId) & t.userId.equals(userId),
+          ))
+          .go();
 
   Future<List<ErrorBookData>> getErrorBookEntries({int userId = -1}) =>
       (select(errorBook)..where((t) => t.userId.equals(userId))).get();
 
-  Future<void> resolveErrorBookEntry(String questionId, {int userId = -1}) async {
-    await (update(errorBook)
-          ..where((t) => t.questionId.equals(questionId) & t.userId.equals(userId)))
+  Future<void> resolveErrorBookEntry(
+    String questionId, {
+    int userId = -1,
+  }) async {
+    await (update(errorBook)..where(
+          (t) => t.questionId.equals(questionId) & t.userId.equals(userId),
+        ))
         .write(const ErrorBookCompanion(isResolved: Value(true)));
   }
 
@@ -683,9 +776,9 @@ class AppDatabase extends _$AppDatabase {
       (select(users)..where((t) => t.id.equals(id))).getSingleOrNull();
 
   Future<void> updateLastLogin(int userId) async {
-    await (update(
-      users,
-    )..where((t) => t.id.equals(userId))).write(UsersCompanion(lastLogin: Value(DateTime.now())));
+    await (update(users)..where((t) => t.id.equals(userId))).write(
+      UsersCompanion(lastLogin: Value(DateTime.now())),
+    );
   }
 
   Future<void> incrementFailedLoginAttempts(int userId) async {
@@ -699,14 +792,19 @@ class AppDatabase extends _$AppDatabase {
     await (update(users)..where((t) => t.id.equals(userId))).write(
       UsersCompanion(
         failedLoginAttempts: Value(attempts),
-        lockedUntil: lockedUntil != null ? Value(lockedUntil) : const Value.absent(),
+        lockedUntil: lockedUntil != null
+            ? Value(lockedUntil)
+            : const Value.absent(),
       ),
     );
   }
 
   Future<void> resetFailedLoginAttempts(int userId) async {
     await (update(users)..where((t) => t.id.equals(userId))).write(
-      const UsersCompanion(failedLoginAttempts: Value(0), lockedUntil: Value(null)),
+      const UsersCompanion(
+        failedLoginAttempts: Value(0),
+        lockedUntil: Value(null),
+      ),
     );
   }
 
@@ -717,30 +815,34 @@ class AppDatabase extends _$AppDatabase {
   }
 
   Future<void> setSupabaseId(int userId, String supabaseId) async {
-    await (update(
-      users,
-    )..where((t) => t.id.equals(userId))).write(UsersCompanion(supabaseId: Value(supabaseId)));
+    await (update(users)..where((t) => t.id.equals(userId))).write(
+      UsersCompanion(supabaseId: Value(supabaseId)),
+    );
   }
 
   Future<void> verifyUserEmail(int userId) async {
-    await (update(
-      users,
-    )..where((t) => t.id.equals(userId))).write(const UsersCompanion(isEmailVerified: Value(true)));
+    await (update(users)..where((t) => t.id.equals(userId))).write(
+      const UsersCompanion(isEmailVerified: Value(true)),
+    );
   }
 
   Future<void> verifyUserPhone(int userId) async {
-    await (update(
-      users,
-    )..where((t) => t.id.equals(userId))).write(const UsersCompanion(isPhoneVerified: Value(true)));
+    await (update(users)..where((t) => t.id.equals(userId))).write(
+      const UsersCompanion(isPhoneVerified: Value(true)),
+    );
   }
 
   Future<void> updateTwoFactorStatus(int userId, bool enabled) async {
-    await (update(
-      users,
-    )..where((t) => t.id.equals(userId))).write(UsersCompanion(isTwoFactorEnabled: Value(enabled)));
+    await (update(users)..where((t) => t.id.equals(userId))).write(
+      UsersCompanion(isTwoFactorEnabled: Value(enabled)),
+    );
   }
 
-  Future<void> setTwoFactorCode(int userId, String code, DateTime expiresAt) async {
+  Future<void> setTwoFactorCode(
+    int userId,
+    String code,
+    DateTime expiresAt,
+  ) async {
     final codeHash = SecurityUtils.hashPassword(code);
     await (update(users)..where((t) => t.id.equals(userId))).write(
       UsersCompanion(
@@ -770,7 +872,9 @@ class AppDatabase extends _$AppDatabase {
   /// A 6-digit code is 10^6 candidates; without this the local SQLite file is
   /// enough to brute-force it offline.
   Future<bool> isTwoFactorLockedOut(int userId) async {
-    final row = await (select(users)..where((t) => t.id.equals(userId))).getSingleOrNull();
+    final row = await (select(
+      users,
+    )..where((t) => t.id.equals(userId))).getSingleOrNull();
     if (row == null) return false;
     final lockedUntil = row.twoFactorLockedUntil;
     if (lockedUntil == null) return false;
@@ -785,7 +889,9 @@ class AppDatabase extends _$AppDatabase {
     int userId, {
     Duration cooldown = const Duration(seconds: 60),
   }) async {
-    final row = await (select(users)..where((t) => t.id.equals(userId))).getSingleOrNull();
+    final row = await (select(
+      users,
+    )..where((t) => t.id.equals(userId))).getSingleOrNull();
     if (row == null) return false;
     final lastSent = row.twoFactorLastSentAt;
     if (lastSent == null) return false;
@@ -811,8 +917,12 @@ class AppDatabase extends _$AppDatabase {
     int maxAttempts = 5,
     Duration lockout = const Duration(minutes: 15),
   }) async {
-    final row = await (select(users)..where((t) => t.id.equals(userId))).getSingleOrNull();
-    if (row == null || row.twoFactorCode == null || row.twoFactorExpiresAt == null) {
+    final row = await (select(
+      users,
+    )..where((t) => t.id.equals(userId))).getSingleOrNull();
+    if (row == null ||
+        row.twoFactorCode == null ||
+        row.twoFactorExpiresAt == null) {
       return OtpAttemptOutcome.noActiveCode;
     }
 
@@ -834,7 +944,9 @@ class AppDatabase extends _$AppDatabase {
     await (update(users)..where((t) => t.id.equals(userId))).write(
       UsersCompanion(
         twoFactorAttempts: Value(attempts),
-        twoFactorLockedUntil: Value(attempts >= maxAttempts ? now.add(lockout) : null),
+        twoFactorLockedUntil: Value(
+          attempts >= maxAttempts ? now.add(lockout) : null,
+        ),
       ),
     );
     return OtpAttemptOutcome.wrongCode;
@@ -856,12 +968,16 @@ class AppDatabase extends _$AppDatabase {
   }
 
   Future<void> updateUserPassword(int userId, String passwordHash) async {
-    await (update(
-      users,
-    )..where((t) => t.id.equals(userId))).write(UsersCompanion(passwordHash: Value(passwordHash)));
+    await (update(users)..where((t) => t.id.equals(userId))).write(
+      UsersCompanion(passwordHash: Value(passwordHash)),
+    );
   }
 
-  Future<void> updateUserPasswordReset(int userId, String code, DateTime expiresAt) async {
+  Future<void> updateUserPasswordReset(
+    int userId,
+    String code,
+    DateTime expiresAt,
+  ) async {
     final codeHash = SecurityUtils.hashPassword(code);
     await (update(users)..where((t) => t.id.equals(userId))).write(
       UsersCompanion(
@@ -876,7 +992,9 @@ class AppDatabase extends _$AppDatabase {
 
   /// True when password-reset code guessing is currently locked out.
   Future<bool> isPasswordResetLockedOut(int userId) async {
-    final row = await (select(users)..where((t) => t.id.equals(userId))).getSingleOrNull();
+    final row = await (select(
+      users,
+    )..where((t) => t.id.equals(userId))).getSingleOrNull();
     if (row == null) return false;
     final lockedUntil = row.passwordResetLockedUntil;
     if (lockedUntil == null) return false;
@@ -891,7 +1009,9 @@ class AppDatabase extends _$AppDatabase {
     int userId, {
     Duration cooldown = const Duration(seconds: 60),
   }) async {
-    final row = await (select(users)..where((t) => t.id.equals(userId))).getSingleOrNull();
+    final row = await (select(
+      users,
+    )..where((t) => t.id.equals(userId))).getSingleOrNull();
     if (row == null) return false;
     final lastSent = row.passwordResetLastSentAt;
     if (lastSent == null) return false;
@@ -916,8 +1036,12 @@ class AppDatabase extends _$AppDatabase {
     int maxAttempts = 5,
     Duration lockout = const Duration(minutes: 15),
   }) async {
-    final row = await (select(users)..where((t) => t.id.equals(userId))).getSingleOrNull();
-    if (row == null || row.passwordResetCode == null || row.passwordResetExpiresAt == null) {
+    final row = await (select(
+      users,
+    )..where((t) => t.id.equals(userId))).getSingleOrNull();
+    if (row == null ||
+        row.passwordResetCode == null ||
+        row.passwordResetExpiresAt == null) {
       return OtpAttemptOutcome.noActiveCode;
     }
 
@@ -938,18 +1062,22 @@ class AppDatabase extends _$AppDatabase {
     await (update(users)..where((t) => t.id.equals(userId))).write(
       UsersCompanion(
         passwordResetAttempts: Value(attempts),
-        passwordResetLockedUntil: Value(attempts >= maxAttempts ? now.add(lockout) : null),
+        passwordResetLockedUntil: Value(
+          attempts >= maxAttempts ? now.add(lockout) : null,
+        ),
       ),
     );
     return OtpAttemptOutcome.wrongCode;
   }
 
-  Future<({int userId, String code, DateTime expiresAt})?> getActivePasswordReset(
-    int userId,
-    String providedCode,
-  ) async {
-    final row = await (select(users)..where((t) => t.id.equals(userId))).getSingleOrNull();
-    if (row == null || row.passwordResetCode == null || row.passwordResetExpiresAt == null) {
+  Future<({int userId, String code, DateTime expiresAt})?>
+  getActivePasswordReset(int userId, String providedCode) async {
+    final row = await (select(
+      users,
+    )..where((t) => t.id.equals(userId))).getSingleOrNull();
+    if (row == null ||
+        row.passwordResetCode == null ||
+        row.passwordResetExpiresAt == null) {
       return null;
     }
     if (row.passwordResetExpiresAt!.isBefore(DateTime.now())) {
@@ -959,7 +1087,11 @@ class AppDatabase extends _$AppDatabase {
     if (!SecurityUtils.verifyPassword(providedCode, row.passwordResetCode!)) {
       return null;
     }
-    return (userId: row.id, code: providedCode, expiresAt: row.passwordResetExpiresAt!);
+    return (
+      userId: row.id,
+      code: providedCode,
+      expiresAt: row.passwordResetExpiresAt!,
+    );
   }
 
   Future<void> clearPasswordReset(int userId) async {
@@ -976,11 +1108,15 @@ class AppDatabase extends _$AppDatabase {
   Future<void> clearAllUserData(int userId) async {
     // Delete all user-scoped data
     await (delete(quizAttempts)..where((t) => t.userId.equals(userId))).go();
-    await (delete(topicProgressEntries)..where((t) => t.userId.equals(userId))).go();
+    await (delete(
+      topicProgressEntries,
+    )..where((t) => t.userId.equals(userId))).go();
     await (delete(bookmarks)..where((t) => t.userId.equals(userId))).go();
     await (delete(chats)..where((t) => t.userId.equals(userId))).go();
     await (delete(errorBook)..where((t) => t.userId.equals(userId))).go();
-    await (delete(spacedRepetition)..where((t) => t.userId.equals(userId))).go();
+    await (delete(
+      spacedRepetition,
+    )..where((t) => t.userId.equals(userId))).go();
     await (delete(flashcards)..where((t) => t.userId.equals(userId))).go();
     await (delete(dailyGoals)..where((t) => t.userId.equals(userId))).go();
     await (delete(dppSets)..where((t) => t.userId.equals(userId))).go();
@@ -988,9 +1124,15 @@ class AppDatabase extends _$AppDatabase {
     await (delete(quizSessions)..where((t) => t.userId.equals(userId))).go();
     await (delete(evaluations)..where((t) => t.userId.equals(userId))).go();
     await (delete(mistakeEvents)..where((t) => t.userId.equals(userId))).go();
-    await (delete(retentionReviews)..where((t) => t.userId.equals(userId))).go();
-    await (delete(resourceProgress)..where((t) => t.userId.equals(userId))).go();
-    await (delete(chapterProgressTable)..where((t) => t.userId.equals(userId))).go();
+    await (delete(
+      retentionReviews,
+    )..where((t) => t.userId.equals(userId))).go();
+    await (delete(
+      resourceProgress,
+    )..where((t) => t.userId.equals(userId))).go();
+    await (delete(
+      chapterProgressTable,
+    )..where((t) => t.userId.equals(userId))).go();
     // Finally delete the user
     await (delete(users)..where((t) => t.id.equals(userId))).go();
   }
@@ -1006,18 +1148,23 @@ class AppDatabase extends _$AppDatabase {
 
   Future<DailyGoal?> getDailyGoal(DateTime date) async {
     final dateOnly = DateTime(date.year, date.month, date.day);
-    return (select(dailyGoals)..where((t) => t.date.equals(dateOnly))).getSingleOrNull();
+    return (select(
+      dailyGoals,
+    )..where((t) => t.date.equals(dateOnly))).getSingleOrNull();
   }
 
   Future<List<DailyGoal>> getDailyGoalsRange(DateTime from, DateTime to) =>
       (select(dailyGoals)
             ..where((t) => t.date.isBetween(Variable(from), Variable(to)))
-            ..orderBy([(t) => OrderingTerm(expression: t.date, mode: OrderingMode.desc)]))
+            ..orderBy([
+              (t) => OrderingTerm(expression: t.date, mode: OrderingMode.desc),
+            ]))
           .get();
 
   // ============= CHATS =============
 
-  Future<void> insertChatMessage(ChatsCompanion message) => into(chats).insert(message);
+  Future<void> insertChatMessage(ChatsCompanion message) =>
+      into(chats).insert(message);
 
   Future<List<Chat>> getAllChats({int userId = -1}) =>
       (select(chats)
@@ -1039,7 +1186,12 @@ class AppDatabase extends _$AppDatabase {
   Future<List<MistakeEvent>> getMistakeEvents({int userId = -1}) =>
       (select(mistakeEvents)
             ..where((t) => t.userId.equals(userId))
-            ..orderBy([(t) => OrderingTerm(expression: t.createdAt, mode: OrderingMode.desc)]))
+            ..orderBy([
+              (t) => OrderingTerm(
+                expression: t.createdAt,
+                mode: OrderingMode.desc,
+              ),
+            ]))
           .get();
 
   Future<void> recordRetentionReview(RetentionReviewsCompanion review) =>
@@ -1048,7 +1200,12 @@ class AppDatabase extends _$AppDatabase {
   Future<List<RetentionReview>> getRetentionReviews({int userId = -1}) =>
       (select(retentionReviews)
             ..where((t) => t.userId.equals(userId))
-            ..orderBy([(t) => OrderingTerm(expression: t.checkedAt, mode: OrderingMode.desc)]))
+            ..orderBy([
+              (t) => OrderingTerm(
+                expression: t.checkedAt,
+                mode: OrderingMode.desc,
+              ),
+            ]))
           .get();
 
   Future<void> upsertQuizAttempt(QuizAttemptsCompanion attempt) async {
@@ -1067,17 +1224,23 @@ class AppDatabase extends _$AppDatabase {
     }
 
     for (final row in existing) {
-      await (update(quizAttempts)..where((t) => t.id.equals(row.id))).write(attempt);
+      await (update(
+        quizAttempts,
+      )..where((t) => t.id.equals(row.id))).write(attempt);
     }
   }
 
   Future<List<QuizAttempt>> getAllQuizAttempts({int userId = -1}) =>
       (select(quizAttempts)..where((t) => t.userId.equals(userId))).get();
 
-  Future<List<QuizAttempt>> getQuizAttemptsBySubject(String subjectName, {int userId = -1}) =>
-      (select(
-        quizAttempts,
-      )..where((t) => t.subject.equals(subjectName) & t.userId.equals(userId))).get();
+  Future<List<QuizAttempt>> getQuizAttemptsBySubject(
+    String subjectName, {
+    int userId = -1,
+  }) =>
+      (select(quizAttempts)..where(
+            (t) => t.subject.equals(subjectName) & t.userId.equals(userId),
+          ))
+          .get();
 
   // ============= TOPIC PROGRESS =============
 
@@ -1085,42 +1248,60 @@ class AppDatabase extends _$AppDatabase {
       into(topicProgressEntries).insertOnConflictUpdate(entry);
 
   Future<List<TopicProgressEntry>> getAllTopicProgress({int userId = -1}) =>
-      (select(topicProgressEntries)..where((t) => t.userId.equals(userId))).get();
+      (select(
+        topicProgressEntries,
+      )..where((t) => t.userId.equals(userId))).get();
 
-  Future<TopicProgressEntry?> getTopicProgress(String topicId, {int userId = -1}) => (select(
-    topicProgressEntries,
-  )..where((t) => t.topicId.equals(topicId) & t.userId.equals(userId))).getSingleOrNull();
+  Future<TopicProgressEntry?> getTopicProgress(
+    String topicId, {
+    int userId = -1,
+  }) =>
+      (select(topicProgressEntries)
+            ..where((t) => t.topicId.equals(topicId) & t.userId.equals(userId)))
+          .getSingleOrNull();
 
   // ============= BOOKMARKS =============
 
   /// Upserts by the `question_id` unique index so repeated cloud pulls never
   /// duplicate a bookmark.
-  Future<void> insertBookmark(BookmarksCompanion bookmark) => into(bookmarks).insert(
-    bookmark,
-    onConflict: DoUpdate((_) => bookmark, target: [bookmarks.userId, bookmarks.questionId]),
-  );
+  Future<void> insertBookmark(BookmarksCompanion bookmark) =>
+      into(bookmarks).insert(
+        bookmark,
+        onConflict: DoUpdate(
+          (_) => bookmark,
+          target: [bookmarks.userId, bookmarks.questionId],
+        ),
+      );
 
-  Future<void> removeBookmark(String questionId, {int userId = -1}) => (delete(
-    bookmarks,
-  )..where((t) => t.questionId.equals(questionId) & t.userId.equals(userId))).go();
+  Future<void> removeBookmark(String questionId, {int userId = -1}) =>
+      (delete(bookmarks)..where(
+            (t) => t.questionId.equals(questionId) & t.userId.equals(userId),
+          ))
+          .go();
 
   Future<List<Bookmark>> getAllBookmarks({int userId = -1}) =>
       (select(bookmarks)..where((t) => t.userId.equals(userId))).get();
 
   Future<bool> isBookmarked(String questionId, {int userId = -1}) async {
-    final result = await (select(
-      bookmarks,
-    )..where((t) => t.questionId.equals(questionId) & t.userId.equals(userId))).get();
+    final result =
+        await (select(bookmarks)..where(
+              (t) => t.questionId.equals(questionId) & t.userId.equals(userId),
+            ))
+            .get();
     return result.isNotEmpty;
   }
 
   Future<List<ResourceProgressData>> getResourceProgress({int userId = -1}) =>
       (select(resourceProgress)..where((t) => t.userId.equals(userId))).get();
 
-  Future<ResourceProgressData?> getResourceProgressFor(String resourceId, {int userId = -1}) =>
-      (select(
-        resourceProgress,
-      )..where((t) => t.resourceId.equals(resourceId) & t.userId.equals(userId))).getSingleOrNull();
+  Future<ResourceProgressData?> getResourceProgressFor(
+    String resourceId, {
+    int userId = -1,
+  }) =>
+      (select(resourceProgress)..where(
+            (t) => t.resourceId.equals(resourceId) & t.userId.equals(userId),
+          ))
+          .getSingleOrNull();
 
   Future<void> upsertResourceProgress(ResourceProgressCompanion progress) =>
       into(resourceProgress).insert(
@@ -1161,24 +1342,31 @@ class AppDatabase extends _$AppDatabase {
   /// remote-id component. Passing both lets the next run resume exactly where
   /// this one stopped instead of re-reading rows that share the final
   /// timestamp.
-  Future<void> setSyncTimestamp(String tableName, DateTime timestamp, {String? cursorId}) =>
-      into(syncWatermarks).insertOnConflictUpdate(
-        SyncWatermarksCompanion.insert(
-          remoteTable: tableName,
-          lastSyncedAt: timestamp.toUtc(),
-          cursorId: Value(cursorId),
-        ),
-      );
+  Future<void> setSyncTimestamp(
+    String tableName,
+    DateTime timestamp, {
+    String? cursorId,
+  }) => into(syncWatermarks).insertOnConflictUpdate(
+    SyncWatermarksCompanion.insert(
+      remoteTable: tableName,
+      lastSyncedAt: timestamp.toUtc(),
+      cursorId: Value(cursorId),
+    ),
+  );
 
   /// Local ids of every remote-sourced (catalog) question, used to reconcile
   /// rows that were removed/deactivated on the server.
   Future<List<String>> getRemoteQuestionLocalIds() async {
-    final rows = await (select(questions)..where((t) => t.remoteId.isNotNull())).get();
+    final rows = await (select(
+      questions,
+    )..where((t) => t.remoteId.isNotNull())).get();
     return rows.map((r) => r.id).toList();
   }
 
   Future<String?> getRemoteQuestionIdByLocalId(String localId) async {
-    final row = await (select(questions)..where((t) => t.id.equals(localId))).getSingleOrNull();
+    final row = await (select(
+      questions,
+    )..where((t) => t.id.equals(localId))).getSingleOrNull();
     return row?.remoteId;
   }
 
@@ -1188,7 +1376,9 @@ class AppDatabase extends _$AppDatabase {
   /// Sync checks every incoming row for a surrogate-key collision. Doing that
   /// one SELECT per row meant 1000 extra round-trips per page; this collapses
   /// it to one query per chunk regardless of page size.
-  Future<Map<String, String>> getRemoteIdMapForLocalIds(List<String> localIds) async {
+  Future<Map<String, String>> getRemoteIdMapForLocalIds(
+    List<String> localIds,
+  ) async {
     if (localIds.isEmpty) return const {};
     final rows = await (select(
       questions,
@@ -1209,7 +1399,8 @@ class AppDatabase extends _$AppDatabase {
   /// [Question.remoteId].
   Future<int> deactivateQuestionsByRemoteIds(List<String> remoteIds) async {
     if (remoteIds.isEmpty) return 0;
-    return (update(questions)..where((t) => t.remoteId.isIn(remoteIds) & t.isActive.equals(true)))
+    return (update(questions)
+          ..where((t) => t.remoteId.isIn(remoteIds) & t.isActive.equals(true)))
         .write(const QuestionsCompanion(isActive: Value(false)));
   }
 
@@ -1251,7 +1442,9 @@ class AppDatabase extends _$AppDatabase {
     final row =
         await (select(consentRecords)..where(
               (t) =>
-                  t.userId.equals(userId) & t.document.equals(document) & t.version.equals(version),
+                  t.userId.equals(userId) &
+                  t.document.equals(document) &
+                  t.version.equals(version),
             ))
             .getSingleOrNull();
     return row != null;
@@ -1265,24 +1458,36 @@ class AppDatabase extends _$AppDatabase {
   Future<void> upsertSpacedRepetition(Insertable<SpacedRepetitionData> entry) =>
       into(spacedRepetition).insertOnConflictUpdate(entry);
 
-  Future<List<SpacedRepetitionData>> getSpacedRepetitionCards({int userId = -1}) =>
-      (select(spacedRepetition)..where((t) => t.userId.equals(userId))).get();
+  Future<List<SpacedRepetitionData>> getSpacedRepetitionCards({
+    int userId = -1,
+  }) => (select(spacedRepetition)..where((t) => t.userId.equals(userId))).get();
 
-  Future<SpacedRepetitionData?> getSpacedRepetition(String questionId, {int userId = -1}) =>
-      (select(
-        spacedRepetition,
-      )..where((t) => t.questionId.equals(questionId) & t.userId.equals(userId))).getSingleOrNull();
+  Future<SpacedRepetitionData?> getSpacedRepetition(
+    String questionId, {
+    int userId = -1,
+  }) =>
+      (select(spacedRepetition)..where(
+            (t) => t.questionId.equals(questionId) & t.userId.equals(userId),
+          ))
+          .getSingleOrNull();
 
-  Future<List<SpacedRepetitionData>> getDueSpacedRepetition(DateTime now, {int userId = -1}) {
+  Future<List<SpacedRepetitionData>> getDueSpacedRepetition(
+    DateTime now, {
+    int userId = -1,
+  }) {
     final query = select(spacedRepetition)
-      ..where((t) => t.dueAt.isSmallerOrEqualValue(now) & t.userId.equals(userId))
+      ..where(
+        (t) => t.dueAt.isSmallerOrEqualValue(now) & t.userId.equals(userId),
+      )
       ..orderBy([(t) => OrderingTerm(expression: t.dueAt)]);
     return query.get();
   }
 
-  Future<void> removeSpacedRepetition(String questionId, {int userId = -1}) => (delete(
-    spacedRepetition,
-  )..where((t) => t.questionId.equals(questionId) & t.userId.equals(userId))).go();
+  Future<void> removeSpacedRepetition(String questionId, {int userId = -1}) =>
+      (delete(spacedRepetition)..where(
+            (t) => t.questionId.equals(questionId) & t.userId.equals(userId),
+          ))
+          .go();
 
   // ============= FLASHCARDS =============
 
@@ -1290,18 +1495,26 @@ class AppDatabase extends _$AppDatabase {
       into(flashcards).insert(card, mode: InsertMode.insertOrReplace);
 
   Future<void> insertFlashcardsBatch(List<FlashcardsCompanion> cards) async {
-    await batch((b) => b.insertAll(flashcards, cards, mode: InsertMode.insertOrReplace));
+    await batch(
+      (b) => b.insertAll(flashcards, cards, mode: InsertMode.insertOrReplace),
+    );
   }
 
   Future<List<Flashcard>> getAllFlashcards({int userId = -1}) =>
       (select(flashcards)..where((t) => t.userId.equals(userId))).get();
 
-  Future<List<Flashcard>> getFlashcardsBySubject(String subject, {int userId = -1}) =>
-      (select(flashcards)..where((t) => t.subject.equals(subject) & t.userId.equals(userId))).get();
+  Future<List<Flashcard>> getFlashcardsBySubject(
+    String subject, {
+    int userId = -1,
+  }) => (select(
+    flashcards,
+  )..where((t) => t.subject.equals(subject) & t.userId.equals(userId))).get();
 
   Future<List<Flashcard>> getDueFlashcards(DateTime now, {int userId = -1}) {
     final query = select(flashcards)
-      ..where((t) => t.dueAt.isSmallerOrEqualValue(now) & t.userId.equals(userId))
+      ..where(
+        (t) => t.dueAt.isSmallerOrEqualValue(now) & t.userId.equals(userId),
+      )
       ..orderBy([(t) => OrderingTerm(expression: t.dueAt)]);
     return query.get();
   }
@@ -1337,7 +1550,9 @@ class AppDatabase extends _$AppDatabase {
     DateTime? introducedAt,
     int userId = -1,
   }) async {
-    await (update(flashcards)..where((t) => t.id.equals(id) & t.userId.equals(userId))).write(
+    await (update(
+      flashcards,
+    )..where((t) => t.id.equals(id) & t.userId.equals(userId))).write(
       FlashcardsCompanion(
         box: Value(box),
         easeFactor: Value(easeFactor),
@@ -1347,8 +1562,12 @@ class AppDatabase extends _$AppDatabase {
         dueAt: Value(dueAt),
         lastReviewedAt: Value(lastReviewedAt),
         fsrsState: Value(fsrsState),
-        failedReviews: failedReviews == null ? const Value.absent() : Value(failedReviews),
-        introducedAt: introducedAt == null ? const Value.absent() : Value(introducedAt),
+        failedReviews: failedReviews == null
+            ? const Value.absent()
+            : Value(failedReviews),
+        introducedAt: introducedAt == null
+            ? const Value.absent()
+            : Value(introducedAt),
       ),
     );
   }
@@ -1359,9 +1578,9 @@ class AppDatabase extends _$AppDatabase {
     required String back,
     int userId = -1,
   }) async {
-    await (update(flashcards)..where((t) => t.id.equals(id) & t.userId.equals(userId))).write(
-      FlashcardsCompanion(front: Value(front), back: Value(back)),
-    );
+    await (update(flashcards)
+          ..where((t) => t.id.equals(id) & t.userId.equals(userId)))
+        .write(FlashcardsCompanion(front: Value(front), back: Value(back)));
   }
 
   Future<void> deleteFlashcard(String id) =>
@@ -1373,25 +1592,38 @@ class AppDatabase extends _$AppDatabase {
   // ============= CHAPTER PROGRESS =============
 
   /// Gets or creates chapter progress for a user.
-  Future<ChapterProgressTableData?> getChapterProgress(String chapterId, int userId) async {
-    final row = await (select(
-      chapterProgressTable,
-    )..where((t) => t.chapterId.equals(chapterId) & t.userId.equals(userId))).getSingleOrNull();
+  Future<ChapterProgressTableData?> getChapterProgress(
+    String chapterId,
+    int userId,
+  ) async {
+    final row =
+        await (select(chapterProgressTable)..where(
+              (t) => t.chapterId.equals(chapterId) & t.userId.equals(userId),
+            ))
+            .getSingleOrNull();
     return row;
   }
 
   /// Creates or updates chapter progress.
-  Future<void> upsertChapterProgress(ChapterProgressTableCompanion progress) async {
+  Future<void> upsertChapterProgress(
+    ChapterProgressTableCompanion progress,
+  ) async {
     await into(chapterProgressTable).insertOnConflictUpdate(progress);
   }
 
   /// Marks a lesson as completed for a user in a chapter.
-  Future<void> markLessonCompleted(String chapterId, int userId, String lessonId) async {
+  Future<void> markLessonCompleted(
+    String chapterId,
+    int userId,
+    String lessonId,
+  ) async {
     final existing = await getChapterProgress(chapterId, userId);
     final completedIds = <String>{};
     if (existing != null) {
       try {
-        completedIds.addAll(List<String>.from(JsonDecoder().convert(existing.completedLessonIds)));
+        completedIds.addAll(
+          List<String>.from(JsonDecoder().convert(existing.completedLessonIds)),
+        );
       } catch (_) {}
     }
     completedIds.add(lessonId);
@@ -1409,7 +1641,11 @@ class AppDatabase extends _$AppDatabase {
   }
 
   /// Updates the current lesson for a user in a chapter.
-  Future<void> updateCurrentLesson(String chapterId, int userId, String lessonId) async {
+  Future<void> updateCurrentLesson(
+    String chapterId,
+    int userId,
+    String lessonId,
+  ) async {
     await upsertChapterProgress(
       ChapterProgressTableCompanion(
         chapterId: Value(chapterId),
@@ -1431,7 +1667,11 @@ class AppDatabase extends _$AppDatabase {
     final scores = <String, int>{};
     if (existing != null) {
       try {
-        scores.addAll(Map<String, int>.from(JsonDecoder().convert(existing.quickCheckScores)));
+        scores.addAll(
+          Map<String, int>.from(
+            JsonDecoder().convert(existing.quickCheckScores),
+          ),
+        );
       } catch (_) {}
     }
     scores[lessonId] = score;
@@ -1467,12 +1707,17 @@ class AppDatabase extends _$AppDatabase {
 
   Future<List> getRecentQuizAttempts(int maxAttempts) async {
     final query = select(quizAttempts)
-      ..orderBy([(t) => OrderingTerm(expression: t.attemptedAt, mode: OrderingMode.desc)])
+      ..orderBy([
+        (t) => OrderingTerm(expression: t.attemptedAt, mode: OrderingMode.desc),
+      ])
       ..limit(maxAttempts);
     return query.get();
   }
 
-  Future<void> updateQuizAttemptQuestionIds(int attemptId, String questionIdsJson) async {
+  Future<void> updateQuizAttemptQuestionIds(
+    int attemptId,
+    String questionIdsJson,
+  ) async {
     await (update(quizAttempts)..where((t) => t.id.equals(attemptId))).write(
       QuizAttemptsCompanion(questionIds: Value(questionIdsJson)),
     );
@@ -1487,7 +1732,12 @@ class AppDatabase extends _$AppDatabase {
     final dateStr =
         '${today.year}-${today.month.toString().padLeft(2, '0')}-${today.day.toString().padLeft(2, '0')}';
     final query = select(dppSets)
-      ..where((t) => t.date.equals(dateStr) & t.subject.equals(subject) & t.userId.equals(userId))
+      ..where(
+        (t) =>
+            t.date.equals(dateStr) &
+            t.subject.equals(subject) &
+            t.userId.equals(userId),
+      )
       // Older builds could leave more than one row per day; prefer the newest
       // instead of throwing on a single-row lookup.
       ..orderBy([(t) => OrderingTerm.desc(t.createdAt)])
@@ -1495,7 +1745,8 @@ class AppDatabase extends _$AppDatabase {
     return query.getSingleOrNull();
   }
 
-  Future<int> insertDppSet(DppSetsCompanion dppSet) => into(dppSets).insert(dppSet);
+  Future<int> insertDppSet(DppSetsCompanion dppSet) =>
+      into(dppSets).insert(dppSet);
 
   /// Removes a DPP set and its questions.
   ///
@@ -1503,7 +1754,9 @@ class AppDatabase extends _$AppDatabase {
   /// two sets for the same day and subject. Regeneration replaces the old one.
   Future<void> deleteDppSet(int dppSetId) async {
     await transaction(() async {
-      await (delete(dppQuestions)..where((t) => t.dppSetId.equals(dppSetId))).go();
+      await (delete(
+        dppQuestions,
+      )..where((t) => t.dppSetId.equals(dppSetId))).go();
       await (delete(dppSets)..where((t) => t.id.equals(dppSetId))).go();
     });
   }
@@ -1513,7 +1766,8 @@ class AppDatabase extends _$AppDatabase {
   }
 
   Future<List<DppQuestion>> getDppQuestions(int dppSetId) async {
-    final query = select(dppQuestions)..where((t) => t.dppSetId.equals(dppSetId));
+    final query = select(dppQuestions)
+      ..where((t) => t.dppSetId.equals(dppSetId));
     return query.get();
   }
 
@@ -1528,19 +1782,28 @@ class AppDatabase extends _$AppDatabase {
   Future<void> upsertQuizSession(QuizSessionsCompanion session) =>
       into(quizSessions).insertOnConflictUpdate(session);
 
-  Future<QuizSession?> getQuizSession(String sessionId, {int userId = -1}) => (select(
-    quizSessions,
-  )..where((t) => t.sessionId.equals(sessionId) & t.userId.equals(userId))).getSingleOrNull();
+  Future<QuizSession?> getQuizSession(String sessionId, {int userId = -1}) =>
+      (select(quizSessions)..where(
+            (t) => t.sessionId.equals(sessionId) & t.userId.equals(userId),
+          ))
+          .getSingleOrNull();
 
   Future<List<QuizSession>> getAllQuizSessions({int userId = -1}) =>
       (select(quizSessions)
             ..where((t) => t.userId.equals(userId))
-            ..orderBy([(t) => OrderingTerm(expression: t.updatedAt, mode: OrderingMode.desc)]))
+            ..orderBy([
+              (t) => OrderingTerm(
+                expression: t.updatedAt,
+                mode: OrderingMode.desc,
+              ),
+            ]))
           .get();
 
-  Future<void> deleteQuizSession(String sessionId, {int userId = -1}) => (delete(
-    quizSessions,
-  )..where((t) => t.sessionId.equals(sessionId) & t.userId.equals(userId))).go();
+  Future<void> deleteQuizSession(String sessionId, {int userId = -1}) =>
+      (delete(quizSessions)..where(
+            (t) => t.sessionId.equals(sessionId) & t.userId.equals(userId),
+          ))
+          .go();
 
   Future<void> deleteCompletedQuizSessions({int userId = -1}) => (delete(
     quizSessions,
@@ -1551,15 +1814,21 @@ class AppDatabase extends _$AppDatabase {
   Future<void> clearAllProgress({int userId = -1}) async {
     await transaction(() async {
       await (delete(quizAttempts)..where((t) => t.userId.equals(userId))).go();
-      await (delete(topicProgressEntries)..where((t) => t.userId.equals(userId))).go();
+      await (delete(
+        topicProgressEntries,
+      )..where((t) => t.userId.equals(userId))).go();
       await (delete(bookmarks)..where((t) => t.userId.equals(userId))).go();
       await (delete(dailyGoals)..where((t) => t.userId.equals(userId))).go();
-      await (delete(spacedRepetition)..where((t) => t.userId.equals(userId))).go();
+      await (delete(
+        spacedRepetition,
+      )..where((t) => t.userId.equals(userId))).go();
       await (delete(errorBook)..where((t) => t.userId.equals(userId))).go();
       await (delete(flashcards)..where((t) => t.userId.equals(userId))).go();
       await (delete(dppSets)..where((t) => t.userId.equals(userId))).go();
       await (delete(dppQuestions)..where((t) => t.userId.equals(userId))).go();
-      await (delete(resourceProgress)..where((t) => t.userId.equals(userId))).go();
+      await (delete(
+        resourceProgress,
+      )..where((t) => t.userId.equals(userId))).go();
     });
   }
 }

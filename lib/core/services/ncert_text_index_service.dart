@@ -63,8 +63,12 @@ class NcertChapterText {
         'REFERENCE TEXT — NCERT $className $subject, '
         'Chapter $title. Answer STRICTLY from this text.',
       )
-      ..writeln('If the answer is not here, say so plainly instead of guessing.')
-      ..writeln('Every page is marked; cite page numbers as [p.N] in your answer.');
+      ..writeln(
+        'If the answer is not here, say so plainly instead of guessing.',
+      )
+      ..writeln(
+        'Every page is marked; cite page numbers as [p.N] in your answer.',
+      );
     for (final page in pages.take(maxPages)) {
       final text = page.text.trim();
       if (text.isEmpty) continue;
@@ -108,7 +112,9 @@ class NcertTextIndexService {
 
   Future<NcertChapterText?> _readChapter(String chapterId) async {
     try {
-      final raw = await rootBundle.loadString('assets/ncert_text/$chapterId.json');
+      final raw = await rootBundle.loadString(
+        'assets/ncert_text/$chapterId.json',
+      );
       return NcertChapterText.fromJson(jsonDecode(raw) as Map<String, dynamic>);
     } catch (_) {
       // Missing or unreadable index — the caller must surface this honestly,

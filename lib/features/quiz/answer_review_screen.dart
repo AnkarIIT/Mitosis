@@ -51,7 +51,8 @@ class _AnswerReviewScreenState extends State<AnswerReviewScreen> {
     if (recorded != null) return recorded;
     final question = widget.questions[index];
     if (question.options.isEmpty) {
-      return answer.trim().toLowerCase() == question.correctAnswer.trim().toLowerCase();
+      return answer.trim().toLowerCase() ==
+          question.correctAnswer.trim().toLowerCase();
     }
     return AnswerNormalizer.isCorrect(answer, question);
   }
@@ -68,8 +69,13 @@ class _AnswerReviewScreenState extends State<AnswerReviewScreen> {
   @override
   Widget build(BuildContext context) {
     final correct = widget.attempt.score;
-    final answered = widget.attempt.selectedAnswers.where((a) => a.trim().isNotEmpty).length;
-    final skipped = (widget.questions.length - answered).clamp(0, widget.questions.length);
+    final answered = widget.attempt.selectedAnswers
+        .where((a) => a.trim().isNotEmpty)
+        .length;
+    final skipped = (widget.questions.length - answered).clamp(
+      0,
+      widget.questions.length,
+    );
     final incorrect = (answered - correct).clamp(0, answered);
 
     return Scaffold(
@@ -92,16 +98,29 @@ class _AnswerReviewScreenState extends State<AnswerReviewScreen> {
                 padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
                 sliver: SliverList.list(
                   children: [
-                    _SummaryCard(correct: correct, incorrect: incorrect, skipped: skipped),
+                    _SummaryCard(
+                      correct: correct,
+                      incorrect: incorrect,
+                      skipped: skipped,
+                    ),
                     const SizedBox(height: 20),
                     SingleChildScrollView(
                       scrollDirection: Axis.horizontal,
                       child: Row(
                         children: [
                           _filterChip(_ReviewFilter.all, 'All'),
-                          _filterChip(_ReviewFilter.incorrect, 'Incorrect ($incorrect)'),
-                          _filterChip(_ReviewFilter.correct, 'Correct ($correct)'),
-                          _filterChip(_ReviewFilter.skipped, 'Skipped ($skipped)'),
+                          _filterChip(
+                            _ReviewFilter.incorrect,
+                            'Incorrect ($incorrect)',
+                          ),
+                          _filterChip(
+                            _ReviewFilter.correct,
+                            'Correct ($correct)',
+                          ),
+                          _filterChip(
+                            _ReviewFilter.skipped,
+                            'Skipped ($skipped)',
+                          ),
                         ],
                       ),
                     ),
@@ -114,7 +133,9 @@ class _AnswerReviewScreenState extends State<AnswerReviewScreen> {
                           index: index,
                           question: widget.questions[index],
                           selectedAnswer: _answerAt(index),
-                          correct: _answerAt(index) != null && _isCorrect(index, _answerAt(index)!),
+                          correct:
+                              _answerAt(index) != null &&
+                              _isCorrect(index, _answerAt(index)!),
                         ),
                         const SizedBox(height: 12),
                       ],
@@ -134,7 +155,11 @@ class _SummaryCard extends StatelessWidget {
   final int incorrect;
   final int skipped;
 
-  const _SummaryCard({required this.correct, required this.incorrect, required this.skipped});
+  const _SummaryCard({
+    required this.correct,
+    required this.incorrect,
+    required this.skipped,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -150,14 +175,18 @@ class _SummaryCard extends StatelessWidget {
         children: [
           Row(
             children: [
-              const Icon(Icons.fact_check_outlined, color: AppColors.primary, size: 24),
+              const Icon(
+                Icons.fact_check_outlined,
+                color: AppColors.primary,
+                size: 24,
+              ),
               const SizedBox(width: 10),
               Expanded(
                 child: Text(
                   'Your answers, with explanations',
-                  style: Theme.of(
-                    context,
-                  ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
+                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
               ),
             ],
@@ -165,8 +194,16 @@ class _SummaryCard extends StatelessWidget {
           const SizedBox(height: 16),
           Row(
             children: [
-              _ReviewMetric(label: 'Correct', value: correct, color: AppColors.success),
-              _ReviewMetric(label: 'Incorrect', value: incorrect, color: AppColors.error),
+              _ReviewMetric(
+                label: 'Correct',
+                value: correct,
+                color: AppColors.success,
+              ),
+              _ReviewMetric(
+                label: 'Incorrect',
+                value: incorrect,
+                color: AppColors.error,
+              ),
               _ReviewMetric(
                 label: 'Skipped',
                 value: skipped,
@@ -184,7 +221,11 @@ class _ReviewMetric extends StatelessWidget {
   final String label;
   final int value;
   final Color color;
-  const _ReviewMetric({required this.label, required this.value, required this.color});
+  const _ReviewMetric({
+    required this.label,
+    required this.value,
+    required this.color,
+  });
 
   @override
   Widget build(BuildContext context) => Expanded(
@@ -193,15 +234,16 @@ class _ReviewMetric extends StatelessWidget {
       children: [
         Text(
           '$value',
-          style: Theme.of(
-            context,
-          ).textTheme.titleLarge?.copyWith(color: color, fontWeight: FontWeight.w700),
+          style: Theme.of(context).textTheme.titleLarge?.copyWith(
+            color: color,
+            fontWeight: FontWeight.w700,
+          ),
         ),
         Text(
           label,
-          style: Theme.of(
-            context,
-          ).textTheme.labelSmall?.copyWith(color: AdaptiveColors.textSecondary(context)),
+          style: Theme.of(context).textTheme.labelSmall?.copyWith(
+            color: AdaptiveColors.textSecondary(context),
+          ),
         ),
       ],
     ),
@@ -242,7 +284,10 @@ class _QuestionReviewCard extends StatelessWidget {
           children: [
             Row(
               children: [
-                Text('Question ${index + 1}', style: Theme.of(context).textTheme.labelLarge),
+                Text(
+                  'Question ${index + 1}',
+                  style: Theme.of(context).textTheme.labelLarge,
+                ),
                 const Spacer(),
                 Icon(
                   selectedAnswer == null
@@ -257,7 +302,9 @@ class _QuestionReviewCard extends StatelessWidget {
                 Flexible(
                   child: Text(
                     label,
-                    style: Theme.of(context).textTheme.labelMedium?.copyWith(color: verdictColor),
+                    style: Theme.of(
+                      context,
+                    ).textTheme.labelMedium?.copyWith(color: verdictColor),
                     textAlign: TextAlign.end,
                   ),
                 ),
@@ -266,21 +313,39 @@ class _QuestionReviewCard extends StatelessWidget {
             const SizedBox(height: 12),
             Text(
               question.questionText,
-              style: Theme.of(context).textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.w600),
+              style: Theme.of(
+                context,
+              ).textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.w600),
             ),
             const SizedBox(height: 14),
             if (question.options.isNotEmpty)
-              for (var optionIndex = 0; optionIndex < question.options.length; optionIndex++)
+              for (
+                var optionIndex = 0;
+                optionIndex < question.options.length;
+                optionIndex++
+              )
                 _OptionReviewRow(
                   text: question.options[optionIndex],
-                  isSelected: AnswerNormalizer.optionIndex(selectedAnswer, question) == optionIndex,
+                  isSelected:
+                      AnswerNormalizer.optionIndex(selectedAnswer, question) ==
+                      optionIndex,
                   isAnswer:
-                      AnswerNormalizer.optionIndex(question.correctAnswer, question) == optionIndex,
+                      AnswerNormalizer.optionIndex(
+                        question.correctAnswer,
+                        question,
+                      ) ==
+                      optionIndex,
                 )
             else ...[
-              _AnswerText(label: 'Your answer', value: selectedAnswer ?? 'Not answered'),
+              _AnswerText(
+                label: 'Your answer',
+                value: selectedAnswer ?? 'Not answered',
+              ),
               const SizedBox(height: 8),
-              _AnswerText(label: 'Expected answer', value: question.correctAnswer),
+              _AnswerText(
+                label: 'Expected answer',
+                value: question.correctAnswer,
+              ),
             ],
             if ((question.explanation ?? '').trim().isNotEmpty) ...[
               const SizedBox(height: 14),
@@ -296,10 +361,16 @@ class _QuestionReviewCard extends StatelessWidget {
                   children: [
                     Text('Why', style: Theme.of(context).textTheme.labelLarge),
                     const SizedBox(height: 5),
-                    Text(question.explanation!, style: Theme.of(context).textTheme.bodyMedium),
+                    Text(
+                      question.explanation!,
+                      style: Theme.of(context).textTheme.bodyMedium,
+                    ),
                     if ((question.ncertReference ?? '').trim().isNotEmpty) ...[
                       const SizedBox(height: 8),
-                      Text(question.ncertReference!, style: Theme.of(context).textTheme.bodySmall),
+                      Text(
+                        question.ncertReference!,
+                        style: Theme.of(context).textTheme.bodySmall,
+                      ),
                     ],
                   ],
                 ),
@@ -317,7 +388,11 @@ class _OptionReviewRow extends StatelessWidget {
   final bool isSelected;
   final bool isAnswer;
 
-  const _OptionReviewRow({required this.text, required this.isSelected, required this.isAnswer});
+  const _OptionReviewRow({
+    required this.text,
+    required this.isSelected,
+    required this.isAnswer,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -345,7 +420,10 @@ class _OptionReviewRow extends StatelessWidget {
       decoration: BoxDecoration(
         color: fill,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: color, width: isAnswer || isSelected ? 1.4 : 1),
+        border: Border.all(
+          color: color,
+          width: isAnswer || isSelected ? 1.4 : 1,
+        ),
       ),
       child: Row(
         children: [
@@ -359,10 +437,17 @@ class _OptionReviewRow extends StatelessWidget {
             size: 20,
           ),
           const SizedBox(width: 10),
-          Expanded(child: Text(text, style: Theme.of(context).textTheme.bodyMedium)),
+          Expanded(
+            child: Text(text, style: Theme.of(context).textTheme.bodyMedium),
+          ),
           if (label != null) ...[
             const SizedBox(width: 8),
-            Text(label, style: Theme.of(context).textTheme.labelSmall?.copyWith(color: color)),
+            Text(
+              label,
+              style: Theme.of(
+                context,
+              ).textTheme.labelSmall?.copyWith(color: color),
+            ),
           ],
         ],
       ),
@@ -381,8 +466,13 @@ class _AnswerText extends StatelessWidget {
     child: Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        SizedBox(width: 110, child: Text(label, style: Theme.of(context).textTheme.labelMedium)),
-        Expanded(child: Text(value, style: Theme.of(context).textTheme.bodyMedium)),
+        SizedBox(
+          width: 110,
+          child: Text(label, style: Theme.of(context).textTheme.labelMedium),
+        ),
+        Expanded(
+          child: Text(value, style: Theme.of(context).textTheme.bodyMedium),
+        ),
       ],
     ),
   );

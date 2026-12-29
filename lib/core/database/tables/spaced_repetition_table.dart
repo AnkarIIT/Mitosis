@@ -17,7 +17,8 @@ class SpacedRepetition extends Table {
   IntColumn get lapses => integer().withDefault(const Constant(0))();
   DateTimeColumn get dueAt => dateTime()();
   DateTimeColumn get lastReviewedAt => dateTime().nullable()();
-  DateTimeColumn get updatedAt => dateTime().nullable().clientDefault(() => DateTime.now())();
+  DateTimeColumn get updatedAt =>
+      dateTime().nullable().clientDefault(() => DateTime.now())();
 
   @override
   Set<Column> get primaryKey => {userId, questionId};

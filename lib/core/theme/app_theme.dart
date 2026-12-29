@@ -11,63 +11,82 @@ import 'tokens.dart';
 class AdaptiveColors {
   const AdaptiveColors._();
 
-  static Color background(BuildContext context) => Theme.of(context).scaffoldBackgroundColor;
+  static Color background(BuildContext context) =>
+      Theme.of(context).scaffoldBackgroundColor;
 
-  static Color surface(BuildContext context) => Theme.of(context).colorScheme.surface;
+  static Color surface(BuildContext context) =>
+      Theme.of(context).colorScheme.surface;
 
   static Color surfaceWarm(BuildContext context) =>
       Theme.of(context).colorScheme.surfaceContainerHighest;
 
-  static Color cardBackground(BuildContext context) => Theme.of(context).cardColor;
+  static Color cardBackground(BuildContext context) =>
+      Theme.of(context).cardColor;
 
-  static Color onSurface(BuildContext context) => Theme.of(context).colorScheme.onSurface;
+  static Color onSurface(BuildContext context) =>
+      Theme.of(context).colorScheme.onSurface;
 
   static Color onSurfaceVariant(BuildContext context) =>
       Theme.of(context).colorScheme.onSurfaceVariant;
 
-  static Color textPrimary(BuildContext context) => Theme.of(context).colorScheme.onSurface;
+  static Color textPrimary(BuildContext context) =>
+      Theme.of(context).colorScheme.onSurface;
 
   static Color textSecondary(BuildContext context) =>
       Theme.of(context).colorScheme.onSurfaceVariant;
 
-  static Color textTertiary(BuildContext context) => Theme.of(context).colorScheme.onSurfaceVariant;
+  static Color textTertiary(BuildContext context) =>
+      Theme.of(context).colorScheme.onSurfaceVariant;
 
   static Color divider(BuildContext context) => Theme.of(context).dividerColor;
 
-  static Color primary(BuildContext context) => Theme.of(context).colorScheme.primary;
+  static Color primary(BuildContext context) =>
+      Theme.of(context).colorScheme.primary;
 
   static Color primaryContainer(BuildContext context) =>
       Theme.of(context).colorScheme.primaryContainer;
 
-  static Color onPrimary(BuildContext context) => Theme.of(context).colorScheme.onPrimary;
+  static Color onPrimary(BuildContext context) =>
+      Theme.of(context).colorScheme.onPrimary;
 
-  static Color secondary(BuildContext context) => Theme.of(context).colorScheme.secondary;
+  static Color secondary(BuildContext context) =>
+      Theme.of(context).colorScheme.secondary;
 
-  static Color error(BuildContext context) => Theme.of(context).colorScheme.error;
+  static Color error(BuildContext context) =>
+      Theme.of(context).colorScheme.error;
 
   static Color warning(BuildContext context) =>
-      Theme.of(context).brightness == Brightness.dark ? const Color(0xFFFBBF24) : AppColors.warning;
+      Theme.of(context).brightness == Brightness.dark
+      ? const Color(0xFFFBBF24)
+      : AppColors.warning;
 
   static Color success(BuildContext context) =>
-      Theme.of(context).brightness == Brightness.dark ? const Color(0xFF34D399) : AppColors.success;
+      Theme.of(context).brightness == Brightness.dark
+      ? const Color(0xFF34D399)
+      : AppColors.success;
 
   static Color surfaceContainerHighest(BuildContext context) =>
       Theme.of(context).colorScheme.surfaceContainerHighest;
 
-  static Color outline(BuildContext context) => Theme.of(context).colorScheme.outline;
+  static Color outline(BuildContext context) =>
+      Theme.of(context).colorScheme.outline;
 
-  static Color outlineVariant(BuildContext context) => Theme.of(context).colorScheme.outlineVariant;
+  static Color outlineVariant(BuildContext context) =>
+      Theme.of(context).colorScheme.outlineVariant;
 
   static Color onPrimaryContainer(BuildContext context) =>
       Theme.of(context).colorScheme.onPrimaryContainer;
 
-  static bool isDark(BuildContext context) => Theme.of(context).brightness == Brightness.dark;
+  static bool isDark(BuildContext context) =>
+      Theme.of(context).brightness == Brightness.dark;
 }
 
 class AppTheme {
   static TextTheme _textTheme(Color primary, Color subtle) {
     final isIOS = defaultTargetPlatform == TargetPlatform.iOS;
-    return Typography.material2021(platform: defaultTargetPlatform).black.copyWith(
+    return Typography.material2021(
+      platform: defaultTargetPlatform,
+    ).black.copyWith(
       displayLarge: TextStyle(
         color: primary,
         fontSize: isIOS ? 34 : 40,
@@ -80,7 +99,11 @@ class AppTheme {
         fontWeight: FontWeight.w700,
         letterSpacing: -0.4,
       ),
-      displaySmall: TextStyle(color: primary, fontSize: 32, fontWeight: FontWeight.w700),
+      displaySmall: TextStyle(
+        color: primary,
+        fontSize: 32,
+        fontWeight: FontWeight.w700,
+      ),
       headlineLarge: TextStyle(
         color: primary,
         fontSize: isIOS ? 34 : 32,
@@ -96,14 +119,42 @@ class AppTheme {
         fontSize: isIOS ? 20 : 24,
         fontWeight: FontWeight.w600,
       ),
-      titleLarge: TextStyle(color: primary, fontSize: 22, fontWeight: FontWeight.w600),
-      titleMedium: TextStyle(color: primary, fontSize: 20, fontWeight: FontWeight.w600),
-      titleSmall: TextStyle(color: primary, fontSize: 16, fontWeight: FontWeight.w500),
+      titleLarge: TextStyle(
+        color: primary,
+        fontSize: 22,
+        fontWeight: FontWeight.w600,
+      ),
+      titleMedium: TextStyle(
+        color: primary,
+        fontSize: 20,
+        fontWeight: FontWeight.w600,
+      ),
+      titleSmall: TextStyle(
+        color: primary,
+        fontSize: 16,
+        fontWeight: FontWeight.w500,
+      ),
       bodyLarge: TextStyle(color: primary, fontSize: 18, height: 1.55),
-      bodyMedium: TextStyle(color: primary, fontSize: isIOS ? 17 : 16, height: 1.5),
-      bodySmall: TextStyle(color: subtle, fontSize: isIOS ? 15 : 14, height: 1.45),
-      labelLarge: TextStyle(color: subtle, fontSize: isIOS ? 17 : 14, fontWeight: FontWeight.w600),
-      labelMedium: TextStyle(color: subtle, fontSize: isIOS ? 15 : 13, fontWeight: FontWeight.w500),
+      bodyMedium: TextStyle(
+        color: primary,
+        fontSize: isIOS ? 17 : 16,
+        height: 1.5,
+      ),
+      bodySmall: TextStyle(
+        color: subtle,
+        fontSize: isIOS ? 15 : 14,
+        height: 1.45,
+      ),
+      labelLarge: TextStyle(
+        color: subtle,
+        fontSize: isIOS ? 17 : 14,
+        fontWeight: FontWeight.w600,
+      ),
+      labelMedium: TextStyle(
+        color: subtle,
+        fontSize: isIOS ? 15 : 13,
+        fontWeight: FontWeight.w500,
+      ),
       labelSmall: TextStyle(
         color: subtle,
         fontSize: 12,
@@ -211,7 +262,9 @@ class AppTheme {
         elevation: 0,
         scrolledUnderElevation: 0,
         centerTitle: false,
-        systemOverlayStyle: isDark ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark,
+        systemOverlayStyle: isDark
+            ? SystemUiOverlayStyle.light
+            : SystemUiOverlayStyle.dark,
         titleTextStyle: TextStyle(
           color: scheme.onSurface,
           fontSize: defaultTargetPlatform == TargetPlatform.iOS ? 22 : 20,
@@ -241,7 +294,9 @@ class AppTheme {
             horizontal: defaultTargetPlatform == TargetPlatform.iOS ? 20 : 24,
             vertical: 14,
           ),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.md)),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(AppRadius.md),
+          ),
           textStyle: TextStyle(
             fontWeight: FontWeight.w600,
             fontSize: defaultTargetPlatform == TargetPlatform.iOS ? 17 : 16,
@@ -257,7 +312,9 @@ class AppTheme {
             horizontal: defaultTargetPlatform == TargetPlatform.iOS ? 20 : 24,
             vertical: 14,
           ),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.md)),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(AppRadius.md),
+          ),
           textStyle: TextStyle(
             fontWeight: FontWeight.w600,
             fontSize: defaultTargetPlatform == TargetPlatform.iOS ? 17 : 16,
@@ -270,7 +327,9 @@ class AppTheme {
           side: BorderSide(color: scheme.primary.withValues(alpha: 0.45)),
           minimumSize: const Size(48, 52),
           padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.md)),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(AppRadius.md),
+          ),
           textStyle: TextStyle(
             fontWeight: FontWeight.w600,
             fontSize: defaultTargetPlatform == TargetPlatform.iOS ? 17 : 15,
@@ -289,7 +348,10 @@ class AppTheme {
         fillColor: isDark ? AppColors.surfaceMutedDark : AppColors.surfaceWarm,
         hintStyle: TextStyle(color: scheme.onSurfaceVariant),
         labelStyle: TextStyle(color: scheme.onSurfaceVariant),
-        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 16,
+          vertical: 16,
+        ),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(AppRadius.lg),
           borderSide: BorderSide(color: scheme.outline),
@@ -333,16 +395,26 @@ class AppTheme {
         }),
       ),
       chipTheme: ChipThemeData(
-        backgroundColor: isDark ? AppColors.surfaceMutedDark : AppColors.surfaceWarm,
+        backgroundColor: isDark
+            ? AppColors.surfaceMutedDark
+            : AppColors.surfaceWarm,
         selectedColor: scheme.primary.withValues(alpha: 0.14),
         side: BorderSide(color: divider),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.full)),
-        labelStyle: TextStyle(fontSize: 13, fontWeight: FontWeight.w500, color: scheme.onSurface),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppRadius.full),
+        ),
+        labelStyle: TextStyle(
+          fontSize: 13,
+          fontWeight: FontWeight.w500,
+          color: scheme.onSurface,
+        ),
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
       ),
       dialogTheme: DialogThemeData(
         backgroundColor: card,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.xl)),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppRadius.xl),
+        ),
         elevation: 8,
         titleTextStyle: TextStyle(
           fontSize: 18,
@@ -353,7 +425,9 @@ class AppTheme {
       snackBarTheme: SnackBarThemeData(
         backgroundColor: isDark ? AppColors.cardBgDark : AppColors.textDark,
         behavior: SnackBarBehavior.floating,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.md)),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppRadius.md),
+        ),
         contentTextStyle: TextStyle(fontSize: 14, color: Colors.white),
       ),
       bottomSheetTheme: BottomSheetThemeData(
@@ -367,7 +441,9 @@ class AppTheme {
         backgroundColor: scheme.primary,
         foregroundColor: scheme.onPrimary,
         elevation: 2,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.lg)),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppRadius.lg),
+        ),
       ),
       progressIndicatorTheme: ProgressIndicatorThemeData(
         color: scheme.primary,
@@ -396,7 +472,9 @@ class AppTheme {
       listTileTheme: ListTileThemeData(
         iconColor: scheme.onSurfaceVariant,
         textColor: scheme.onSurface,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.md)),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppRadius.md),
+        ),
       ),
     );
   }

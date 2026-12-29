@@ -23,7 +23,10 @@ void main() {
 
     test('counts reflect the verified source list', () {
       final service = PyqPdfDownloaderService();
-      expect(service.availableYears, PyqPdfDownloaderService.neetPdfSources.length);
+      expect(
+        service.availableYears,
+        PyqPdfDownloaderService.neetPdfSources.length,
+      );
       expect(
         service.officialYears,
         PyqPdfDownloaderService.neetPdfSources
@@ -77,7 +80,17 @@ void main() {
       final years = PyqPdfDownloaderService.neetPdfSources
           .map((s) => s.year)
           .toList();
-      expect(years.toSet(), {2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023});
+      expect(years.toSet(), {
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+      });
       expect(years.toSet().length, years.length);
     });
 

@@ -61,7 +61,8 @@ class SupabaseCatalogSource implements CatalogSource {
   final SupabaseClient _client;
   final String _table;
 
-  SupabaseCatalogSource(this._client, {String table = 'questions'}) : _table = table;
+  SupabaseCatalogSource(this._client, {String table = 'questions'})
+    : _table = table;
 
   @override
   Future<CatalogPage> fetchPage({
@@ -72,7 +73,11 @@ class SupabaseCatalogSource implements CatalogSource {
     // Builder-type note: `.or()` lives on PostgrestFilterBuilder, which
     // `.order()` / `.limit()` replace with a PostgrestTransformBuilder. So the
     // tuple predicate must be applied *before* ordering, and ordering last.
-    var query = _client.from(_table).select().eq('is_active', true).lte('updated_at', boundaryIso);
+    var query = _client
+        .from(_table)
+        .select()
+        .eq('is_active', true)
+        .lte('updated_at', boundaryIso);
 
     final cursorUpdatedAt = cursor.updatedAt;
     if (cursorUpdatedAt != null) {
@@ -189,11 +194,16 @@ class ContentSyncCursor {
   factory ContentSyncCursor.decode(String stored) {
     final separator = stored.indexOf('|');
     if (separator == -1) {
-      return ContentSyncCursor(id: '', updatedAt: ContentSyncService.parseUtcTimestamp(stored));
+      return ContentSyncCursor(
+        id: '',
+        updatedAt: ContentSyncService.parseUtcTimestamp(stored),
+      );
     }
     return ContentSyncCursor(
       id: stored.substring(separator + 1),
-      updatedAt: ContentSyncService.parseUtcTimestamp(stored.substring(0, separator)),
+      updatedAt: ContentSyncService.parseUtcTimestamp(
+        stored.substring(0, separator),
+      ),
     );
   }
 
@@ -205,7 +215,9 @@ class ContentSyncCursor {
 
   @override
   bool operator ==(Object other) =>
-      other is ContentSyncCursor && other.id == id && other.updatedAt == updatedAt;
+      other is ContentSyncCursor &&
+      other.id == id &&
+      other.updatedAt == updatedAt;
 
   @override
   int get hashCode => Object.hash(id, updatedAt);
@@ -264,7 +276,8 @@ class ContentSyncService {
   /// Builds a service over an arbitrary [CatalogSource].
   ///
   /// This is the seam the integration tests drive.
-  ContentSyncService.withSource(this._localDb, CatalogSource? source) : _source = source;
+  ContentSyncService.withSource(this._localDb, CatalogSource? source)
+    : _source = source;
 
   /// Pulls a bounded delta since the local cursor and reconciles soft deletes.
   ///
@@ -274,7 +287,12 @@ class ContentSyncService {
   Future<ContentSyncReport> syncCatalog() async {
     final source = _source;
     if (source == null) {
-      return const ContentSyncReport(pulled: 0, failed: 0, watermark: null, partial: false);
+      return const ContentSyncReport(
+        pulled: 0,
+        failed: 0,
+        watermark: null,
+        partial: false,
+      );
     }
 
     final diagnostics = <String>[];
@@ -308,7 +326,8 @@ class ContentSyncService {
         // one could validate its rows against the other's map.
         final pageRemoteIds = await _loadExistingRemoteIds([
           for (final row in rows)
-            if ((row['id']?.toString() ?? '').isNotEmpty) _remoteToLocalId(row['id'].toString()),
+            if ((row['id']?.toString() ?? '').isNotEmpty)
+              _remoteToLocalId(row['id'].toString()),
         ]);
 
         // Map rows, isolating per-row failures.
@@ -325,7 +344,10 @@ class ContentSyncService {
             }
           } catch (error) {
             pageFailed++;
-            _addDiagnostic(diagnostics, 'row ${row['id']}: ${error.runtimeType}');
+            _addDiagnostic(
+              diagnostics,
+              'row ${row['id']}: ${error.runtimeType}',
+            );
           }
         }
 
@@ -390,9 +412,15 @@ class ContentSyncService {
   /// [boundary] is always non-null in practice: it falls back to the sync
   /// boundary (then to "now") when a row somehow lacks the column, so the cursor
   /// can never regress and re-pull the same page forever.
-  static ContentSyncCursor _cursorFrom(Map<String, dynamic> row, [DateTime? boundary]) {
+  static ContentSyncCursor _cursorFrom(
+    Map<String, dynamic> row, [
+    DateTime? boundary,
+  ]) {
     final id = row['id']?.toString() ?? '';
-    final updatedAt = parseUtcTimestamp(row['updated_at']) ?? boundary ?? DateTime.now().toUtc();
+    final updatedAt =
+        parseUtcTimestamp(row['updated_at']) ??
+        boundary ??
+        DateTime.now().toUtc();
     return ContentSyncCursor(id: id, updatedAt: updatedAt);
   }
 
@@ -407,12 +435,18 @@ class ContentSyncService {
   /// Returns the map instead of storing it: as an instance field it was
   /// reassigned on every page, so concurrent [syncCatalog] runs overwrote each
   /// other and rows could be validated against the wrong map.
-  Future<Map<String, String>> _loadExistingRemoteIds(List<String> candidateLocalIds) async {
+  Future<Map<String, String>> _loadExistingRemoteIds(
+    List<String> candidateLocalIds,
+  ) async {
     if (candidateLocalIds.isEmpty) return const {};
     final map = <String, String>{};
     for (var i = 0; i < candidateLocalIds.length; i += _lookupChunk) {
       final end = (i + _lookupChunk).clamp(0, candidateLocalIds.length);
-      map.addAll(await _localDb.getRemoteIdMapForLocalIds(candidateLocalIds.sublist(i, end)));
+      map.addAll(
+        await _localDb.getRemoteIdMapForLocalIds(
+          candidateLocalIds.sublist(i, end),
+        ),
+      );
     }
     return map;
   }
@@ -423,13 +457,18 @@ class ContentSyncService {
   /// missing id. Throws for rows that are malformed (no options) or that hit a
   /// surrogate collision — both are counted and reported by the caller so the
   /// run stays diagnosable without being fatal.
-  db.QuestionsCompanion? _mapRow(Map<String, dynamic> row, Map<String, String> existingRemoteIds) {
+  db.QuestionsCompanion? _mapRow(
+    Map<String, dynamic> row,
+    Map<String, String> existingRemoteIds,
+  ) {
     final remoteId = row['id']?.toString() ?? '';
     if (remoteId.isEmpty) return null;
 
     final options = encodeOptions(row['options']);
     if (options.isEmpty) {
-      throw const FormatException('options missing or empty — question would be ungradable');
+      throw const FormatException(
+        'options missing or empty — question would be ungradable',
+      );
     }
 
     final localId = _remoteToLocalId(remoteId);
@@ -444,7 +483,9 @@ class ContentSyncService {
     return db.QuestionsCompanion(
       id: Value(localId),
       subject: Value(_asString(row['subject'], fallback: 'General')),
-      chapter: Value(_asString(row['chapter_name'], fallback: row['chapter_id'])),
+      chapter: Value(
+        _asString(row['chapter_name'], fallback: row['chapter_id']),
+      ),
       topic: Value(_asString(row['topic_name'], fallback: 'General')),
       topicId: Value(_asString(row['topic_id'], fallback: row['chapter_id'])),
       questionText: Value(_asString(row['question_text'])),
@@ -497,7 +538,9 @@ class ContentSyncService {
 
           final updatedAt = parseUtcTimestamp(row['updated_at']);
           final cursorAt = cursor.updatedAt;
-          if (cursorAt != null && updatedAt != null && updatedAt.isAfter(cursorAt)) {
+          if (cursorAt != null &&
+              updatedAt != null &&
+              updatedAt.isAfter(cursorAt)) {
             continue;
           }
           inactiveIds.add(id);
@@ -509,7 +552,8 @@ class ContentSyncService {
         final next = _cursorFrom(last);
         // Defensive: a source that returns a full page without advancing the
         // cursor would otherwise loop forever.
-        if (next.id == pageCursor.id && next.updatedAt == pageCursor.updatedAt) {
+        if (next.id == pageCursor.id &&
+            next.updatedAt == pageCursor.updatedAt) {
           break;
         }
         pageCursor = next;
@@ -550,7 +594,10 @@ class ContentSyncService {
       return const ContentSyncCursor.empty();
     }
 
-    return ContentSyncCursor(id: (storedId ?? '').trim(), updatedAt: storedAt.toUtc());
+    return ContentSyncCursor(
+      id: (storedId ?? '').trim(),
+      updatedAt: storedAt.toUtc(),
+    );
   }
 
   static void _addDiagnostic(List<String> sink, String message) {

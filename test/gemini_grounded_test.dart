@@ -56,7 +56,10 @@ void main() {
         contextualText: '[p.1]\nChapter text.',
         sourceLabel: 'Class 11 Biology — The Living World',
       );
-      expect(reply, contains('AI Tutor is unavailable. Please configure cloud credentials'));
+      expect(
+        reply,
+        contains('AI Tutor is unavailable. Please configure cloud credentials'),
+      );
     });
 
     test('maxHistoryTurns bounded to keep token cost sane', () {

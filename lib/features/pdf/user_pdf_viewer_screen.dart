@@ -16,7 +16,8 @@ class UserPdfViewerScreen extends ConsumerStatefulWidget {
   const UserPdfViewerScreen({super.key, required this.pdfId, this.initialPage});
 
   @override
-  ConsumerState<UserPdfViewerScreen> createState() => _UserPdfViewerScreenState();
+  ConsumerState<UserPdfViewerScreen> createState() =>
+      _UserPdfViewerScreenState();
 }
 
 class _UserPdfViewerScreenState extends ConsumerState<UserPdfViewerScreen> {
@@ -49,7 +50,11 @@ class _UserPdfViewerScreenState extends ConsumerState<UserPdfViewerScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(index.originalName, maxLines: 1, overflow: TextOverflow.ellipsis),
+        title: Text(
+          index.originalName,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+        ),
         actions: [
           if (index.pages.isNotEmpty)
             PopupMenuButton<int>(
@@ -88,7 +93,10 @@ class _UserPdfViewerScreenState extends ConsumerState<UserPdfViewerScreen> {
                   const SizedBox(height: 16),
                   const Text('PDF file not found'),
                   const SizedBox(height: 16),
-                  FilledButton(onPressed: () => context.pop(), child: const Text('Go back')),
+                  FilledButton(
+                    onPressed: () => context.pop(),
+                    child: const Text('Go back'),
+                  ),
                 ],
               ),
             ),

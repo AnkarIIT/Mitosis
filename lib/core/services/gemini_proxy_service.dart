@@ -38,7 +38,11 @@ class GeminiProxyResult {
 
 /// Hourly AI quota snapshot returned by `gemini-proxy`'s `action: "usage"`.
 class GeminiUsage {
-  const GeminiUsage({required this.used, required this.limit, required this.windowSeconds});
+  const GeminiUsage({
+    required this.used,
+    required this.limit,
+    required this.windowSeconds,
+  });
 
   /// Calls already made in the current window.
   final int used;
@@ -65,24 +69,29 @@ typedef GeminiInvoker = Future<dynamic> Function(String name, {Object? body});
 /// the caller, which owns the database handle.
 class GeminiProxyService {
   GeminiProxyService({GeminiInvoker? invoker, bool? configured})
-      : _invoker = invoker ?? _defaultInvoker,
-        _configured = configured;
+    : _invoker = invoker ?? _defaultInvoker,
+      _configured = configured;
 
   final GeminiInvoker _invoker;
   final bool? _configured;
 
   bool get isConfigured =>
-      _configured ?? (AppConfig.enableAiProxy && AppConfig.isCloudAuthConfigured);
+      _configured ??
+      (AppConfig.enableAiProxy && AppConfig.isCloudAuthConfigured);
 
   /// Build a context-aware system prompt for the AI tutor.
   String _buildSystemPrompt(ChatContext context) {
     final buffer = StringBuffer();
-    buffer.write('You are an expert NEET tutor for a ${context.userBatch} student. ');
+    buffer.write(
+      'You are an expert NEET tutor for a ${context.userBatch} student. ',
+    );
     buffer.write('They are currently studying ${context.currentChapter}. ');
 
     if (context.weakTopics.isNotEmpty) {
       buffer.write('Their weak topics are: ${context.weakTopics.join(', ')}. ');
-      buffer.write('Prioritize explaining these with extra examples and memory tricks. ');
+      buffer.write(
+        'Prioritize explaining these with extra examples and memory tricks. ',
+      );
     }
 
     buffer.write('They have ${context.daysToExam} days until NEET 2026. ');
@@ -100,7 +109,9 @@ class GeminiProxyService {
       );
     }
 
-    buffer.write('Use simple Hindi-English mix if the question is in Hinglish. ');
+    buffer.write(
+      'Use simple Hindi-English mix if the question is in Hinglish. ',
+    );
     buffer.write('For Biology: use mnemonics and diagrams descriptions. ');
     buffer.write('For Physics: show step-by-step formulas with units. ');
     buffer.write(
@@ -116,7 +127,10 @@ class GeminiProxyService {
       throw Exception('AI proxy is disabled');
     }
     try {
-      final res = await Supabase.instance.client.functions.invoke(name, body: body);
+      final res = await Supabase.instance.client.functions.invoke(
+        name,
+        body: body,
+      );
       return res.data;
     } on Exception catch (e) {
       debugPrint('Supabase not initialized or function failed: $e');
@@ -159,7 +173,8 @@ class GeminiProxyService {
           'prompt': prompt,
           if (finalSystemPrompt != null && finalSystemPrompt.isNotEmpty)
             'systemPrompt': finalSystemPrompt,
-          if (questionId != null && questionId.isNotEmpty) 'questionId': questionId,
+          if (questionId != null && questionId.isNotEmpty)
+            'questionId': questionId,
           // Edge treats cacheable:false as a warning; omit it unless opting in.
           if (!isPersonalised) 'cacheable': true,
         },
@@ -189,7 +204,10 @@ class GeminiProxyService {
       if (e.status == 429) {
         return const GeminiProxyResult('', GeminiProxySource.rateLimited);
       }
-      return GeminiProxyResult('AI service error (HTTP ${e.status}).', GeminiProxySource.error);
+      return GeminiProxyResult(
+        'AI service error (HTTP ${e.status}).',
+        GeminiProxySource.error,
+      );
     } catch (e) {
       debugPrint('❌ gemini-proxy unreachable: $e');
       return const GeminiProxyResult('', GeminiProxySource.offline);
@@ -204,7 +222,10 @@ class GeminiProxyService {
   Future<GeminiUsage?> getUsage() async {
     if (!isConfigured) return null;
     try {
-      final data = await _invoker('gemini-proxy', body: const {'action': 'usage'});
+      final data = await _invoker(
+        'gemini-proxy',
+        body: const {'action': 'usage'},
+      );
       if (data is! Map) return null;
       final used = data['used'];
       final limit = data['limit'];

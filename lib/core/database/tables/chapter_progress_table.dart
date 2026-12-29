@@ -14,7 +14,8 @@ class ChapterProgressTable extends Table {
   TextColumn get currentLessonId => text().withDefault(const Constant(''))();
 
   /// JSON array of completed lesson IDs.
-  TextColumn get completedLessonIds => text().withDefault(const Constant('[]'))();
+  TextColumn get completedLessonIds =>
+      text().withDefault(const Constant('[]'))();
 
   /// JSON map of lessonId -> quick check score (0-100).
   TextColumn get quickCheckScores => text().withDefault(const Constant('{}'))();

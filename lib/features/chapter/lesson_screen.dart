@@ -15,7 +15,11 @@ class LessonScreen extends ConsumerWidget {
   final String chapterId;
   final String lessonId;
 
-  const LessonScreen({super.key, required this.chapterId, required this.lessonId});
+  const LessonScreen({
+    super.key,
+    required this.chapterId,
+    required this.lessonId,
+  });
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -55,8 +59,9 @@ class LessonScreen extends ConsumerWidget {
             IconButton(
               icon: const Icon(Icons.picture_as_pdf_rounded),
               tooltip: 'Open NCERT PDF at page ${lesson.ncertPage}',
-              onPressed: () =>
-                  context.push('/pdf?entryId=${Uri.encodeComponent(chapter.pdfEntryId)}'),
+              onPressed: () => context.push(
+                '/pdf?entryId=${Uri.encodeComponent(chapter.pdfEntryId)}',
+              ),
             ),
         ],
       ),
@@ -74,15 +79,21 @@ class LessonScreen extends ConsumerWidget {
                       Expanded(
                         child: Text(
                           'Lesson ${lesson.order} of ${chapter.lessons.length}',
-                          style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                            color: AdaptiveColors.textSecondary(context),
-                          ),
+                          style: Theme.of(context).textTheme.labelMedium
+                              ?.copyWith(
+                                color: AdaptiveColors.textSecondary(context),
+                              ),
                         ),
                       ),
                       Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 10,
+                          vertical: 4,
+                        ),
                         decoration: BoxDecoration(
-                          color: _subjectColor(chapter.subject).withValues(alpha: 0.1),
+                          color: _subjectColor(
+                            chapter.subject,
+                          ).withValues(alpha: 0.1),
                           borderRadius: BorderRadius.circular(12),
                         ),
                         child: Text(
@@ -105,7 +116,9 @@ class LessonScreen extends ConsumerWidget {
                       value: (lessonIndex + 1) / chapter.lessons.length,
                       minHeight: 4,
                       backgroundColor: AdaptiveColors.divider(context),
-                      valueColor: AlwaysStoppedAnimation(_subjectColor(chapter.subject)),
+                      valueColor: AlwaysStoppedAnimation(
+                        _subjectColor(chapter.subject),
+                      ),
                     ),
                   ),
                 ],
@@ -132,10 +145,14 @@ class LessonScreen extends ConsumerWidget {
                   Container(
                     padding: const EdgeInsets.all(12),
                     decoration: BoxDecoration(
-                      color: _subjectColor(chapter.subject).withValues(alpha: 0.1),
+                      color: _subjectColor(
+                        chapter.subject,
+                      ).withValues(alpha: 0.1),
                       borderRadius: BorderRadius.circular(12),
                       border: Border.all(
-                        color: _subjectColor(chapter.subject).withValues(alpha: 0.3),
+                        color: _subjectColor(
+                          chapter.subject,
+                        ).withValues(alpha: 0.3),
                       ),
                     ),
                     child: Row(
@@ -170,7 +187,10 @@ class LessonScreen extends ConsumerWidget {
                           ),
                         ),
                         IconButton(
-                          icon: const Icon(Icons.picture_as_pdf_rounded, size: 20),
+                          icon: const Icon(
+                            Icons.picture_as_pdf_rounded,
+                            size: 20,
+                          ),
                           onPressed: () => context.push(
                             '/pdf?entryId=${Uri.encodeComponent(chapter.pdfEntryId)}',
                           ),
@@ -184,43 +204,57 @@ class LessonScreen extends ConsumerWidget {
                   // Lesson content (Markdown)
                   MarkdownBody(
                     data: lesson.content,
-                    styleSheet: MarkdownStyleSheet.fromTheme(Theme.of(context)).copyWith(
-                      p: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                        color: AdaptiveColors.textPrimary(context),
-                        height: 1.6,
-                      ),
-                      h1: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                        fontWeight: FontWeight.bold,
-                        color: AdaptiveColors.textPrimary(context),
-                      ),
-                      h2: Theme.of(context).textTheme.titleLarge?.copyWith(
-                        fontWeight: FontWeight.bold,
-                        color: AdaptiveColors.textPrimary(context),
-                      ),
-                      h3: Theme.of(context).textTheme.titleMedium?.copyWith(
-                        fontWeight: FontWeight.w600,
-                        color: AdaptiveColors.textPrimary(context),
-                      ),
-                      code: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                        fontFamily: 'monospace',
-                        backgroundColor: AdaptiveColors.surfaceContainerHighest(context),
-                      ),
-                      codeblockDecoration: BoxDecoration(
-                        color: AdaptiveColors.surfaceContainerHighest(context),
-                        borderRadius: BorderRadius.circular(8),
-                      ),
-                      blockquote: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                        color: AdaptiveColors.textSecondary(context),
-                        fontStyle: FontStyle.italic,
-                      ),
-                      blockquoteDecoration: BoxDecoration(
-                        color: AdaptiveColors.surfaceContainerHighest(context),
-                        borderRadius: BorderRadius.circular(8),
-                        border: Border(
-                          left: BorderSide(color: _subjectColor(chapter.subject), width: 4),
+                    styleSheet: MarkdownStyleSheet.fromTheme(Theme.of(context))
+                        .copyWith(
+                          p: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                            color: AdaptiveColors.textPrimary(context),
+                            height: 1.6,
+                          ),
+                          h1: Theme.of(context).textTheme.headlineSmall
+                              ?.copyWith(
+                                fontWeight: FontWeight.bold,
+                                color: AdaptiveColors.textPrimary(context),
+                              ),
+                          h2: Theme.of(context).textTheme.titleLarge?.copyWith(
+                            fontWeight: FontWeight.bold,
+                            color: AdaptiveColors.textPrimary(context),
+                          ),
+                          h3: Theme.of(context).textTheme.titleMedium?.copyWith(
+                            fontWeight: FontWeight.w600,
+                            color: AdaptiveColors.textPrimary(context),
+                          ),
+                          code: Theme.of(context).textTheme.bodyMedium
+                              ?.copyWith(
+                                fontFamily: 'monospace',
+                                backgroundColor:
+                                    AdaptiveColors.surfaceContainerHighest(
+                                      context,
+                                    ),
+                              ),
+                          codeblockDecoration: BoxDecoration(
+                            color: AdaptiveColors.surfaceContainerHighest(
+                              context,
+                            ),
+                            borderRadius: BorderRadius.circular(8),
+                          ),
+                          blockquote: Theme.of(context).textTheme.bodyLarge
+                              ?.copyWith(
+                                color: AdaptiveColors.textSecondary(context),
+                                fontStyle: FontStyle.italic,
+                              ),
+                          blockquoteDecoration: BoxDecoration(
+                            color: AdaptiveColors.surfaceContainerHighest(
+                              context,
+                            ),
+                            borderRadius: BorderRadius.circular(8),
+                            border: Border(
+                              left: BorderSide(
+                                color: _subjectColor(chapter.subject),
+                                width: 4,
+                              ),
+                            ),
+                          ),
                         ),
-                      ),
-                    ),
                   ),
                   const SizedBox(height: 24),
 
@@ -233,16 +267,24 @@ class LessonScreen extends ConsumerWidget {
                       color: Colors.amber,
                       child: MarkdownBody(
                         data: lesson.workedExample,
-                        styleSheet: MarkdownStyleSheet.fromTheme(Theme.of(context)).copyWith(
-                          p: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                            color: AdaptiveColors.textPrimary(context),
-                            height: 1.5,
-                          ),
-                          code: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                            fontFamily: 'monospace',
-                            backgroundColor: AdaptiveColors.surfaceContainerHighest(context),
-                          ),
-                        ),
+                        styleSheet:
+                            MarkdownStyleSheet.fromTheme(
+                              Theme.of(context),
+                            ).copyWith(
+                              p: Theme.of(context).textTheme.bodyMedium
+                                  ?.copyWith(
+                                    color: AdaptiveColors.textPrimary(context),
+                                    height: 1.5,
+                                  ),
+                              code: Theme.of(context).textTheme.bodyMedium
+                                  ?.copyWith(
+                                    fontFamily: 'monospace',
+                                    backgroundColor:
+                                        AdaptiveColors.surfaceContainerHighest(
+                                          context,
+                                        ),
+                                  ),
+                            ),
                       ),
                     ),
                     const SizedBox(height: 16),
@@ -277,7 +319,11 @@ class LessonScreen extends ConsumerWidget {
                       ),
                     ),
                     const SizedBox(height: 12),
-                    ..._buildQuickCheckCards(context, lesson.quickChecks, lesson.id),
+                    ..._buildQuickCheckCards(
+                      context,
+                      lesson.quickChecks,
+                      lesson.id,
+                    ),
                     const SizedBox(height: 16),
                   ],
 
@@ -287,8 +333,9 @@ class LessonScreen extends ConsumerWidget {
                     child: OutlinedButton.icon(
                       icon: const Icon(Icons.picture_as_pdf_rounded),
                       label: Text('Open NCERT Page ${lesson.ncertPage}'),
-                      onPressed: () =>
-                          context.push('/pdf?entryId=${Uri.encodeComponent(chapter.pdfEntryId)}'),
+                      onPressed: () => context.push(
+                        '/pdf?entryId=${Uri.encodeComponent(chapter.pdfEntryId)}',
+                      ),
                     ),
                   ),
                   const SizedBox(height: 40),
@@ -298,7 +345,14 @@ class LessonScreen extends ConsumerWidget {
           ),
         ],
       ),
-      bottomNavigationBar: _buildBottomNav(context, ref, chapter, lesson, isFirst, isLast),
+      bottomNavigationBar: _buildBottomNav(
+        context,
+        ref,
+        chapter,
+        lesson,
+        isFirst,
+        isLast,
+      ),
     );
   }
 
@@ -307,7 +361,9 @@ class LessonScreen extends ConsumerWidget {
     List<QuickCheck> quickChecks,
     String lessonId,
   ) {
-    return quickChecks.map((qc) => _buildQuickCheckCard(context, qc, lessonId)).toList();
+    return quickChecks
+        .map((qc) => _buildQuickCheckCard(context, qc, lessonId))
+        .toList();
   }
 
   Widget _buildCard(
@@ -330,7 +386,9 @@ class LessonScreen extends ConsumerWidget {
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
               color: color.withValues(alpha: 0.15),
-              borderRadius: const BorderRadius.vertical(top: Radius.circular(16)),
+              borderRadius: const BorderRadius.vertical(
+                top: Radius.circular(16),
+              ),
             ),
             child: Row(
               children: [
@@ -338,7 +396,11 @@ class LessonScreen extends ConsumerWidget {
                 const SizedBox(width: 10),
                 Text(
                   title,
-                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: color),
+                  style: TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.bold,
+                    color: color,
+                  ),
                 ),
               ],
             ),
@@ -349,7 +411,11 @@ class LessonScreen extends ConsumerWidget {
     );
   }
 
-  Widget _buildQuickCheckCard(BuildContext context, QuickCheck qc, String lessonId) {
+  Widget _buildQuickCheckCard(
+    BuildContext context,
+    QuickCheck qc,
+    String lessonId,
+  ) {
     final List<Widget> children = <Widget>[];
 
     // Add option buttons
@@ -380,7 +446,9 @@ class LessonScreen extends ConsumerWidget {
                     style: TextStyle(
                       fontSize: 11,
                       fontWeight: FontWeight.bold,
-                      color: isCorrectOption ? Colors.green : AdaptiveColors.textSecondary(context),
+                      color: isCorrectOption
+                          ? Colors.green
+                          : AdaptiveColors.textSecondary(context),
                     ),
                   ),
                 ),
@@ -401,7 +469,10 @@ class LessonScreen extends ConsumerWidget {
         const SizedBox(height: 4),
         Text(
           'Explanation',
-          style: TextStyle(fontWeight: FontWeight.bold, color: AppColors.primary),
+          style: TextStyle(
+            fontWeight: FontWeight.bold,
+            color: AppColors.primary,
+          ),
         ),
         const SizedBox(height: 4),
         Text(qc.explanation),
@@ -418,7 +489,10 @@ class LessonScreen extends ConsumerWidget {
         children: [
           Padding(
             padding: const EdgeInsets.all(16),
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: children),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: children,
+            ),
           ),
         ],
       ),
@@ -443,7 +517,11 @@ class LessonScreen extends ConsumerWidget {
   /// Persists "this lesson is done" so the chapter landing screen's progress
   /// reflects reality. Fire-and-forget from the caller's perspective: a failure
   /// here must never block navigation.
-  Future<void> _recordLessonComplete(WidgetRef ref, Chapter chapter, Lesson lesson) async {
+  Future<void> _recordLessonComplete(
+    WidgetRef ref,
+    Chapter chapter,
+    Lesson lesson,
+  ) async {
     try {
       final userId = ref.read(currentLocalUserIdProvider) ?? guestOwnerId;
       final db = ref.read(databaseProvider);
@@ -494,7 +572,9 @@ class LessonScreen extends ConsumerWidget {
                         // (which calls context.pop()) then throws
                         // "There is nothing to pop" â€” the only way out of the
                         // screen was broken by navigating forward.
-                        context.pushReplacement('/chapter/${chapter.id}/lesson/${prevLesson.id}');
+                        context.pushReplacement(
+                          '/chapter/${chapter.id}/lesson/${prevLesson.id}',
+                        );
                       }
                     },
               child: const Text('Previous'),
@@ -516,13 +596,17 @@ class LessonScreen extends ConsumerWidget {
                       await _recordLessonComplete(ref, chapter, lesson);
                       final nextLesson = chapter.getNextLesson(lesson.id);
                       if (nextLesson == null || !context.mounted) return;
-                      context.pushReplacement('/chapter/${chapter.id}/lesson/${nextLesson.id}');
+                      context.pushReplacement(
+                        '/chapter/${chapter.id}/lesson/${nextLesson.id}',
+                      );
                     },
               style: ElevatedButton.styleFrom(
                 backgroundColor: _subjectColor(chapter.subject),
                 foregroundColor: Colors.white,
                 padding: const EdgeInsets.symmetric(vertical: 14),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
               ),
               child: Text(isLast ? 'Finish Lesson' : 'Next'),
             ),

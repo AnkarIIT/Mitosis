@@ -122,9 +122,9 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
       return;
     }
 
-    ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(const SnackBar(content: Text('Invalid or expired verification code.')));
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text('Invalid or expired verification code.')),
+    );
   }
 
   Future<void> _handleResend2FA() async {
@@ -132,7 +132,11 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
     if (!mounted) return;
 
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(success ? 'Verification code resent.' : 'Could not resend code.')),
+      SnackBar(
+        content: Text(
+          success ? 'Verification code resent.' : 'Could not resend code.',
+        ),
+      ),
     );
   }
 
@@ -140,7 +144,9 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
     final email = _emailController.text.trim();
     final password = _passwordController.text.trim();
 
-    final success = await ref.read(authProvider.notifier).login(email: email, password: password);
+    final success = await ref
+        .read(authProvider.notifier)
+        .login(email: email, password: password);
 
     if (success && mounted) {
       final authState = ref.read(authProvider);
@@ -162,7 +168,12 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
 
     final success = await ref
         .read(authProvider.notifier)
-        .register(email: email, username: username, password: password, fullName: fullName);
+        .register(
+          email: email,
+          username: username,
+          password: password,
+          fullName: fullName,
+        );
 
     if (success && mounted) {
       context.go('/');
@@ -173,7 +184,9 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
     final email = _emailController.text.trim();
     if (email.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Enter your email first to reset your password.')),
+        const SnackBar(
+          content: Text('Enter your email first to reset your password.'),
+        ),
       );
       return;
     }
@@ -332,15 +345,22 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
                 margin: const EdgeInsets.symmetric(horizontal: 8),
                 decoration: BoxDecoration(
                   color: scheme.surface,
-                  borderRadius: const BorderRadius.vertical(top: Radius.circular(30)),
-                  border: Border.all(color: scheme.outlineVariant.withValues(alpha: 0.45)),
+                  borderRadius: const BorderRadius.vertical(
+                    top: Radius.circular(30),
+                  ),
+                  border: Border.all(
+                    color: scheme.outlineVariant.withValues(alpha: 0.45),
+                  ),
                   boxShadow: AppShadows.raised(AdaptiveColors.isDark(context)),
                 ),
               ),
             ),
             SafeArea(
               child: SingleChildScrollView(
-                padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 20,
+                  vertical: 24,
+                ),
                 child: Form(
                   key: _formKey,
                   child: Center(
@@ -379,7 +399,9 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
                                   Text(
                                     'A calmer way to prepare for NEET.',
                                     style: TextStyle(
-                                      color: Colors.white.withValues(alpha: 0.78),
+                                      color: Colors.white.withValues(
+                                        alpha: 0.78,
+                                      ),
                                       fontSize: 14,
                                       letterSpacing: 0.15,
                                     ),
@@ -391,17 +413,19 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
                             ),
                             Text(
                               _title,
-                              style: Theme.of(
-                                context,
-                              ).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w700),
+                              style: Theme.of(context).textTheme.headlineSmall
+                                  ?.copyWith(fontWeight: FontWeight.w700),
                               textAlign: TextAlign.center,
                             ),
                             const SizedBox(height: 8),
                             Text(
                               _subtitle,
-                              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                                color: AdaptiveColors.textSecondary(context),
-                              ),
+                              style: Theme.of(context).textTheme.bodyMedium
+                                  ?.copyWith(
+                                    color: AdaptiveColors.textSecondary(
+                                      context,
+                                    ),
+                                  ),
                               textAlign: TextAlign.center,
                             ),
                             const SizedBox(height: 28),
@@ -472,12 +496,15 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
                                           ? Icons.visibility_off_outlined
                                           : Icons.visibility_outlined,
                                     ),
-                                    onPressed: () =>
-                                        setState(() => _obscurePassword = !_obscurePassword),
+                                    onPressed: () => setState(
+                                      () =>
+                                          _obscurePassword = !_obscurePassword,
+                                    ),
                                   ),
                                 ),
                                 validator: (value) {
-                                  if (value == null || value.trim().length < 6) {
+                                  if (value == null ||
+                                      value.trim().length < 6) {
                                     return 'Password must be at least 6 characters';
                                   }
                                   return null;
@@ -491,7 +518,9 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
                                 child: TextButton(
                                   onPressed: isAuthLoading
                                       ? null
-                                      : () => setState(() => _mode = AuthMode.forgotPassword),
+                                      : () => setState(
+                                          () => _mode = AuthMode.forgotPassword,
+                                        ),
                                   child: const Text('Forgot password?'),
                                 ),
                               ),
@@ -499,16 +528,20 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
                               TextFormField(
                                 controller: _resetCodeController,
                                 keyboardType: TextInputType.number,
-                                autofillHints: const [AutofillHints.oneTimeCode],
+                                autofillHints: const [
+                                  AutofillHints.oneTimeCode,
+                                ],
                                 textInputAction: TextInputAction.next,
                                 maxLength: 6,
                                 decoration: _fieldDecoration(
                                   label: 'Reset Code',
                                   icon: Icons.pin_outlined,
-                                  helperText: 'Check your email for the 6-digit code',
+                                  helperText:
+                                      'Check your email for the 6-digit code',
                                 ),
                                 validator: (value) {
-                                  if (value == null || value.trim().length != 6) {
+                                  if (value == null ||
+                                      value.trim().length != 6) {
                                     return 'Enter the 6-digit code';
                                   }
                                   return null;
@@ -518,7 +551,9 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
                               TextFormField(
                                 controller: _newPasswordController,
                                 obscureText: _obscurePassword,
-                                autofillHints: const [AutofillHints.newPassword],
+                                autofillHints: const [
+                                  AutofillHints.newPassword,
+                                ],
                                 textInputAction: TextInputAction.done,
                                 onFieldSubmitted: (_) {
                                   if (_canSubmit && !isAuthLoading) {
@@ -534,12 +569,15 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
                                           ? Icons.visibility_off_outlined
                                           : Icons.visibility_outlined,
                                     ),
-                                    onPressed: () =>
-                                        setState(() => _obscurePassword = !_obscurePassword),
+                                    onPressed: () => setState(
+                                      () =>
+                                          _obscurePassword = !_obscurePassword,
+                                    ),
                                   ),
                                 ),
                                 validator: (value) {
-                                  if (value == null || value.trim().length < 6) {
+                                  if (value == null ||
+                                      value.trim().length < 6) {
                                     return 'Password must be at least 6 characters';
                                   }
                                   return null;
@@ -551,7 +589,9 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
                               TextFormField(
                                 controller: _twoFactorController,
                                 keyboardType: TextInputType.number,
-                                autofillHints: const [AutofillHints.oneTimeCode],
+                                autofillHints: const [
+                                  AutofillHints.oneTimeCode,
+                                ],
                                 textInputAction: TextInputAction.done,
                                 onFieldSubmitted: (_) {
                                   if (_canSubmit && !isAuthLoading) {
@@ -562,10 +602,12 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
                                 decoration: _fieldDecoration(
                                   label: 'Verification Code',
                                   icon: Icons.pin_outlined,
-                                  helperText: 'Check your email for the 6-digit code',
+                                  helperText:
+                                      'Check your email for the 6-digit code',
                                 ),
                                 validator: (value) {
-                                  if (value == null || value.trim().length != 6) {
+                                  if (value == null ||
+                                      value.trim().length != 6) {
                                     return 'Enter the 6-digit code';
                                   }
                                   return null;
@@ -573,7 +615,9 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
                               ),
                               const SizedBox(height: 8),
                               TextButton.icon(
-                                onPressed: isAuthLoading ? null : _handleResend2FA,
+                                onPressed: isAuthLoading
+                                    ? null
+                                    : _handleResend2FA,
                                 icon: const Icon(Icons.refresh_rounded),
                                 label: const Text('Resend code'),
                               ),
@@ -585,28 +629,42 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
                                   Checkbox(
                                     value: _termsAccepted,
                                     onChanged: (value) {
-                                      setState(() => _termsAccepted = value ?? false);
+                                      setState(
+                                        () => _termsAccepted = value ?? false,
+                                      );
                                     },
                                   ),
                                   Expanded(
                                     child: GestureDetector(
-                                      onTap: () => setState(() => _termsAccepted = !_termsAccepted),
+                                      onTap: () => setState(
+                                        () => _termsAccepted = !_termsAccepted,
+                                      ),
                                       child: RichText(
                                         text: TextSpan(
-                                          style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                                            color: AdaptiveColors.textSecondary(context),
-                                          ),
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .bodySmall
+                                              ?.copyWith(
+                                                color:
+                                                    AdaptiveColors.textSecondary(
+                                                      context,
+                                                    ),
+                                              ),
                                           children: [
-                                            const TextSpan(text: 'I agree to the '),
+                                            const TextSpan(
+                                              text: 'I agree to the ',
+                                            ),
                                             TextSpan(
                                               text: 'Terms',
                                               style: TextStyle(
                                                 color: scheme.primary,
                                                 fontWeight: FontWeight.w600,
-                                                decoration: TextDecoration.underline,
+                                                decoration:
+                                                    TextDecoration.underline,
                                               ),
                                               recognizer: TapGestureRecognizer()
-                                                ..onTap = () => context.push('/terms'),
+                                                ..onTap = () =>
+                                                    context.push('/terms'),
                                             ),
                                             const TextSpan(text: ' and '),
                                             TextSpan(
@@ -614,10 +672,12 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
                                               style: TextStyle(
                                                 color: scheme.primary,
                                                 fontWeight: FontWeight.w600,
-                                                decoration: TextDecoration.underline,
+                                                decoration:
+                                                    TextDecoration.underline,
                                               ),
                                               recognizer: TapGestureRecognizer()
-                                                ..onTap = () => context.push('/privacy'),
+                                                ..onTap = () =>
+                                                    context.push('/privacy'),
                                             ),
                                           ],
                                         ),
@@ -632,7 +692,9 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
                               width: double.infinity,
                               height: 52,
                               child: ElevatedButton(
-                                onPressed: _canSubmit && !isAuthLoading ? _handleSubmit : null,
+                                onPressed: _canSubmit && !isAuthLoading
+                                    ? _handleSubmit
+                                    : null,
                                 child: isAuthLoading
                                     ? SizedBox(
                                         width: 20,
@@ -665,7 +727,9 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
                             ],
                             const SizedBox(height: 16),
                             OutlinedButton(
-                              onPressed: isAuthLoading ? null : _handleGuestContinue,
+                              onPressed: isAuthLoading
+                                  ? null
+                                  : _handleGuestContinue,
                               child: const Text('Continue as Guest'),
                             ),
                           ],

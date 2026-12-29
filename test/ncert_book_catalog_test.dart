@@ -179,14 +179,20 @@ void main() {
         ),
       ]) {
         expect(NcertBookCatalog.entryFor(removed), isNull, reason: removed.id);
-        expect(NcertBookCatalog.isAvailable(removed), isFalse, reason: removed.id);
+        expect(
+          NcertBookCatalog.isAvailable(removed),
+          isFalse,
+          reason: removed.id,
+        );
       }
     });
 
     test('placeholder chapters have no PDF', () {
       for (final id in ['bio_ch20', 'bio_ch21', 'bio_ch22']) {
         expect(
-          NcertBookCatalog.entryFor(_chapter(id, 'Chapter 20', 'bio', 'Class 11')),
+          NcertBookCatalog.entryFor(
+            _chapter(id, 'Chapter 20', 'bio', 'Class 11'),
+          ),
           isNull,
           reason: id,
         );

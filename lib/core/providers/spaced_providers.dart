@@ -11,32 +11,43 @@ import 'quiz_providers.dart';
 import 'current_user_provider.dart';
 
 // ============= SPACED REPETITION =============
-final spacedRepetitionCardsProvider = FutureProvider<List<db.SpacedRepetitionData>>((ref) {
-  final owner = ref.watch(currentLocalUserIdProvider);
-  if (owner == null) return Future.value(const <db.SpacedRepetitionData>[]);
-  return ref.watch(databaseProvider).getSpacedRepetitionCards(userId: owner);
-});
+final spacedRepetitionCardsProvider =
+    FutureProvider<List<db.SpacedRepetitionData>>((ref) {
+      final owner = ref.watch(currentLocalUserIdProvider);
+      if (owner == null) return Future.value(const <db.SpacedRepetitionData>[]);
+      return ref
+          .watch(databaseProvider)
+          .getSpacedRepetitionCards(userId: owner);
+    });
 
-final spacedRepetitionSummaryProvider = FutureProvider<SpacedRepetitionSummary>((ref) async {
-  final cards = await ref.watch(spacedRepetitionCardsProvider.future);
-  final now = DateTime.now();
-  return SpacedRepetitionSummary(
-    totalCards: cards.length,
-    dueCount: cards.where((c) => !c.dueAt.isAfter(now)).length,
-    inLearning: cards.where((c) => c.box <= 1).length,
-    mastered: cards.where((c) => c.box >= 4).length,
-  );
-});
+final spacedRepetitionSummaryProvider = FutureProvider<SpacedRepetitionSummary>(
+  (ref) async {
+    final cards = await ref.watch(spacedRepetitionCardsProvider.future);
+    final now = DateTime.now();
+    return SpacedRepetitionSummary(
+      totalCards: cards.length,
+      dueCount: cards.where((c) => !c.dueAt.isAfter(now)).length,
+      inLearning: cards.where((c) => c.box <= 1).length,
+      mastered: cards.where((c) => c.box >= 4).length,
+    );
+  },
+);
 
 final dueCardsProvider = FutureProvider<List<Question>>((ref) async {
   final dbInstance = ref.watch(databaseProvider);
   final owner = ref.watch(currentLocalUserIdProvider);
   if (owner == null) return const [];
-  final due = await dbInstance.getDueSpacedRepetition(DateTime.now(), userId: owner);
+  final due = await dbInstance.getDueSpacedRepetition(
+    DateTime.now(),
+    userId: owner,
+  );
   if (due.isEmpty) return const [];
   final allQuestions = await ref.watch(allQuestionsProvider.future);
   final byId = {for (final q in allQuestions) q.id: q};
-  return due.map((card) => byId[card.questionId]).whereType<Question>().toList();
+  return due
+      .map((card) => byId[card.questionId])
+      .whereType<Question>()
+      .toList();
 });
 
 final spacedReviewRecorderProvider = Provider<SpacedReviewRecorder>((ref) {
@@ -47,10 +58,16 @@ class SpacedReviewRecorder {
   SpacedReviewRecorder(this._ref);
   final Ref _ref;
 
-  Future<void> recordAnswer({required String questionId, required bool isCorrect}) async {
+  Future<void> recordAnswer({
+    required String questionId,
+    required bool isCorrect,
+  }) async {
     final dbInstance = _ref.read(databaseProvider);
     final userId = _ref.read(currentLocalUserIdProvider) ?? guestOwnerId;
-    final card = await dbInstance.getSpacedRepetition(questionId, userId: userId);
+    final card = await dbInstance.getSpacedRepetition(
+      questionId,
+      userId: userId,
+    );
     final next = SpacedRepetitionService.review(
       questionId: questionId,
       card: card,
@@ -66,7 +83,8 @@ class SpacedReviewRecorder {
         break;
       }
     }
-    if (reviewedQuestion != null && const [3, 7, 14].contains(next.intervalDays)) {
+    if (reviewedQuestion != null &&
+        const [3, 7, 14].contains(next.intervalDays)) {
       await dbInstance.recordRetentionReview(
         db.RetentionReviewsCompanion.insert(
           userId: Value(userId),

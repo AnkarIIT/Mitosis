@@ -11,7 +11,8 @@ class QuestionPaperSelector extends ConsumerStatefulWidget {
   const QuestionPaperSelector({super.key});
 
   @override
-  ConsumerState<QuestionPaperSelector> createState() => _QuestionPaperSelectorState();
+  ConsumerState<QuestionPaperSelector> createState() =>
+      _QuestionPaperSelectorState();
 }
 
 class _QuestionPaperSelectorState extends ConsumerState<QuestionPaperSelector> {
@@ -113,9 +114,13 @@ class _QuestionPaperSelectorState extends ConsumerState<QuestionPaperSelector> {
             SizedBox(
               width: double.infinity,
               child: ElevatedButton.icon(
-                onPressed: selectedSubjects.isEmpty || _isGenerating ? null : _generatePaper,
+                onPressed: selectedSubjects.isEmpty || _isGenerating
+                    ? null
+                    : _generatePaper,
                 icon: const Icon(Icons.flash_on),
-                label: Text(_isGenerating ? 'Generating...' : 'Generate Question Paper'),
+                label: Text(
+                  _isGenerating ? 'Generating...' : 'Generate Question Paper',
+                ),
               ),
             ),
           ],
@@ -124,7 +129,10 @@ class _QuestionPaperSelectorState extends ConsumerState<QuestionPaperSelector> {
     );
   }
 
-  Widget _buildSection({required String title, required List<Widget> children}) {
+  Widget _buildSection({
+    required String title,
+    required List<Widget> children,
+  }) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -143,11 +151,15 @@ class _QuestionPaperSelectorState extends ConsumerState<QuestionPaperSelector> {
       margin: const EdgeInsets.only(bottom: 10),
       decoration: BoxDecoration(
         border: Border.all(
-          color: isSelected ? AppColors.primary : AdaptiveColors.outline(context),
+          color: isSelected
+              ? AppColors.primary
+              : AdaptiveColors.outline(context),
           width: isSelected ? 2 : 1,
         ),
         borderRadius: BorderRadius.circular(12),
-        color: isSelected ? AppColors.primary.withValues(alpha: 0.08) : Colors.transparent,
+        color: isSelected
+            ? AppColors.primary.withValues(alpha: 0.08)
+            : Colors.transparent,
       ),
       child: Material(
         color: Colors.transparent,
@@ -159,8 +171,12 @@ class _QuestionPaperSelectorState extends ConsumerState<QuestionPaperSelector> {
             child: Row(
               children: [
                 Icon(
-                  isSelected ? Icons.radio_button_checked : Icons.radio_button_unchecked,
-                  color: isSelected ? AppColors.primary : AdaptiveColors.textSecondary(context),
+                  isSelected
+                      ? Icons.radio_button_checked
+                      : Icons.radio_button_unchecked,
+                  color: isSelected
+                      ? AppColors.primary
+                      : AdaptiveColors.textSecondary(context),
                 ),
                 const SizedBox(width: 12),
                 Expanded(
@@ -169,9 +185,9 @@ class _QuestionPaperSelectorState extends ConsumerState<QuestionPaperSelector> {
                     children: [
                       Text(
                         config.displayName,
-                        style: Theme.of(
-                          context,
-                        ).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600),
+                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                          fontWeight: FontWeight.w600,
+                        ),
                       ),
                       const SizedBox(height: 4),
                       Text(
@@ -206,7 +222,11 @@ class _QuestionPaperSelectorState extends ConsumerState<QuestionPaperSelector> {
             ),
             child: Text(
               value,
-              style: TextStyle(color: AppColors.primary, fontWeight: FontWeight.w600, fontSize: 12),
+              style: TextStyle(
+                color: AppColors.primary,
+                fontWeight: FontWeight.w600,
+                fontSize: 12,
+              ),
             ),
           ),
         ],
@@ -230,7 +250,10 @@ class _QuestionPaperSelectorState extends ConsumerState<QuestionPaperSelector> {
               const SizedBox(height: 16),
               const Text('Creating your question paper...'),
               const SizedBox(height: 8),
-              Text('Selecting random questions...', style: Theme.of(context).textTheme.labelSmall),
+              Text(
+                'Selecting random questions...',
+                style: Theme.of(context).textTheme.labelSmall,
+              ),
             ],
           ),
         ),
@@ -255,9 +278,9 @@ class _QuestionPaperSelectorState extends ConsumerState<QuestionPaperSelector> {
     } catch (e) {
       if (!mounted) return;
       context.pop();
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text('Error: $e'), backgroundColor: AppColors.error));
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Error: $e'), backgroundColor: AppColors.error),
+      );
     } finally {
       if (mounted) {
         setState(() => _isGenerating = false);
@@ -277,10 +300,16 @@ class _QuestionPaperSelectorState extends ConsumerState<QuestionPaperSelector> {
             Text(paper.title, style: Theme.of(context).textTheme.titleSmall),
             const SizedBox(height: 12),
             _buildStatRow('Total Questions', '${paper.totalQuestions}'),
-            _buildStatRow('Time Limit', '${paper.timeLimit?.inMinutes ?? 0} mins'),
+            _buildStatRow(
+              'Time Limit',
+              '${paper.timeLimit?.inMinutes ?? 0} mins',
+            ),
             _buildStatRow('Subjects', paper.subjects.join(', ')),
             const SizedBox(height: 8),
-            Text('Subject Distribution:', style: Theme.of(context).textTheme.labelSmall),
+            Text(
+              'Subject Distribution:',
+              style: Theme.of(context).textTheme.labelSmall,
+            ),
             ...paper.subjectDistribution.entries.map(
               (e) => Padding(
                 padding: const EdgeInsets.only(top: 4),
@@ -291,7 +320,10 @@ class _QuestionPaperSelectorState extends ConsumerState<QuestionPaperSelector> {
               ),
             ),
             const SizedBox(height: 8),
-            Text('Difficulty Mix:', style: Theme.of(context).textTheme.labelSmall),
+            Text(
+              'Difficulty Mix:',
+              style: Theme.of(context).textTheme.labelSmall,
+            ),
             ...paper.difficultyDistribution.entries.map(
               (e) => Padding(
                 padding: const EdgeInsets.only(top: 4),
@@ -326,9 +358,10 @@ class _QuestionPaperSelectorState extends ConsumerState<QuestionPaperSelector> {
           Text(label, style: Theme.of(context).textTheme.labelSmall),
           Text(
             value,
-            style: Theme.of(
-              context,
-            ).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w600, color: AppColors.primary),
+            style: Theme.of(context).textTheme.labelSmall?.copyWith(
+              fontWeight: FontWeight.w600,
+              color: AppColors.primary,
+            ),
           ),
         ],
       ),

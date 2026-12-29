@@ -1,4 +1,4 @@
-﻿import 'dart:io';
+import 'dart:io';
 
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
@@ -16,7 +16,9 @@ import 'flashcard_generation_request.dart';
 ///
 /// Returns the collected [FlashcardGenerationRequest] when the student taps
 /// **Generate now**, or `null` when the sheet is dismissed / saved for later.
-Future<FlashcardGenerationRequest?> showCreateFlashcardSheet(BuildContext context) {
+Future<FlashcardGenerationRequest?> showCreateFlashcardSheet(
+  BuildContext context,
+) {
   return showModalBottomSheet<FlashcardGenerationRequest>(
     context: context,
     isScrollControlled: true,
@@ -36,7 +38,8 @@ class CreateFlashcardSheet extends ConsumerStatefulWidget {
   const CreateFlashcardSheet({super.key});
 
   @override
-  ConsumerState<CreateFlashcardSheet> createState() => _CreateFlashcardSheetState();
+  ConsumerState<CreateFlashcardSheet> createState() =>
+      _CreateFlashcardSheetState();
 }
 
 class _CreateFlashcardSheetState extends ConsumerState<CreateFlashcardSheet> {
@@ -76,7 +79,9 @@ class _CreateFlashcardSheetState extends ConsumerState<CreateFlashcardSheet> {
   Future<void> _restoreDraft() async {
     final notifier = ref.read(flashcardDraftProvider.notifier);
     var draft = ref.read(flashcardDraftProvider);
-    draft ??= await notifier.ensureLoaded().then((_) => ref.read(flashcardDraftProvider));
+    draft ??= await notifier.ensureLoaded().then(
+      (_) => ref.read(flashcardDraftProvider),
+    );
     if (!mounted || _dirty || draft == null) return;
     _applyDraft(draft);
   }
@@ -100,7 +105,9 @@ class _CreateFlashcardSheetState extends ConsumerState<CreateFlashcardSheet> {
             if (File(draft.filePaths[i]).existsSync())
               _PickedFile(
                 path: draft.filePaths[i],
-                name: i < draft.fileNames.length ? draft.fileNames[i] : draft.filePaths[i],
+                name: i < draft.fileNames.length
+                    ? draft.fileNames[i]
+                    : draft.filePaths[i],
               ),
         ]);
     });
@@ -123,12 +130,14 @@ class _CreateFlashcardSheetState extends ConsumerState<CreateFlashcardSheet> {
     for (final file in result) {
       final path = file.path;
       if (path == null) {
-        error = 'Could not open one of the files. Choose files stored on this device.';
+        error =
+            'Could not open one of the files. Choose files stored on this device.';
         continue;
       }
       total += await File(path).length();
       if (total > 50 * 1024 * 1024) {
-        error = 'That is over 50 MB in total. Remove a file or use a smaller copy.';
+        error =
+            'That is over 50 MB in total. Remove a file or use a smaller copy.';
         continue;
       }
       picked.add(_PickedFile(path: path, name: file.name));
@@ -232,10 +241,14 @@ class _CreateFlashcardSheetState extends ConsumerState<CreateFlashcardSheet> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * 0.94),
+      constraints: BoxConstraints(
+        maxHeight: MediaQuery.sizeOf(context).height * 0.94,
+      ),
       decoration: BoxDecoration(
         color: AdaptiveColors.surface(context),
-        borderRadius: const BorderRadius.vertical(top: Radius.circular(AppRadius.xl)),
+        borderRadius: const BorderRadius.vertical(
+          top: Radius.circular(AppRadius.xl),
+        ),
       ),
       child: Column(
         children: [
@@ -365,12 +378,17 @@ class _CreateFlashcardSheetState extends ConsumerState<CreateFlashcardSheet> {
                   gradient: LinearGradient(
                     begin: Alignment.topLeft,
                     end: Alignment.bottomRight,
-                    colors: [AdaptiveColors.primary(context), AppColors.primaryDark],
+                    colors: [
+                      AdaptiveColors.primary(context),
+                      AppColors.primaryDark,
+                    ],
                   ),
                   borderRadius: AppRadius.lgAll,
                   boxShadow: [
                     BoxShadow(
-                      color: AdaptiveColors.primary(context).withValues(alpha: 0.28),
+                      color: AdaptiveColors.primary(
+                        context,
+                      ).withValues(alpha: 0.28),
                       blurRadius: 18,
                       offset: const Offset(0, 8),
                     ),
@@ -386,7 +404,9 @@ class _CreateFlashcardSheetState extends ConsumerState<CreateFlashcardSheet> {
               Text(
                 'Create Flashcards',
                 textAlign: TextAlign.center,
-                style: theme.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w800),
+                style: theme.textTheme.headlineSmall?.copyWith(
+                  fontWeight: FontWeight.w800,
+                ),
               ),
               const SizedBox(height: 6),
               Text(
@@ -405,21 +425,29 @@ class _CreateFlashcardSheetState extends ConsumerState<CreateFlashcardSheet> {
           child: IconButton(
             tooltip: 'Close',
             onPressed: () => Navigator.of(context).pop(),
-            icon: Icon(Icons.close_rounded, color: AdaptiveColors.textPrimary(context)),
+            icon: Icon(
+              Icons.close_rounded,
+              color: AdaptiveColors.textPrimary(context),
+            ),
           ),
         ),
       ],
     );
   }
 
-  Widget _choiceSection({required String title, required List<Widget> children}) {
+  Widget _choiceSection({
+    required String title,
+    required List<Widget> children,
+  }) {
     final theme = Theme.of(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
           title,
-          style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800),
+          style: theme.textTheme.titleMedium?.copyWith(
+            fontWeight: FontWeight.w800,
+          ),
         ),
         const SizedBox(height: 10),
         Wrap(spacing: 8, runSpacing: 8, children: children),
@@ -436,7 +464,9 @@ class _CreateFlashcardSheetState extends ConsumerState<CreateFlashcardSheet> {
   }) {
     final theme = Theme.of(context);
     final primary = AdaptiveColors.primary(context);
-    final fg = selected ? AdaptiveColors.onPrimary(context) : AdaptiveColors.textPrimary(context);
+    final fg = selected
+        ? AdaptiveColors.onPrimary(context)
+        : AdaptiveColors.textPrimary(context);
     return Semantics(
       button: true,
       selected: selected,
@@ -451,7 +481,9 @@ class _CreateFlashcardSheetState extends ConsumerState<CreateFlashcardSheet> {
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
             decoration: BoxDecoration(
               borderRadius: AppRadius.fullAll,
-              border: Border.all(color: selected ? primary : AdaptiveColors.outline(context)),
+              border: Border.all(
+                color: selected ? primary : AdaptiveColors.outline(context),
+              ),
             ),
             child: Row(
               mainAxisSize: MainAxisSize.min,
@@ -477,7 +509,9 @@ class _CreateFlashcardSheetState extends ConsumerState<CreateFlashcardSheet> {
                     count,
                     style: theme.textTheme.labelSmall?.copyWith(
                       color: selected
-                          ? AdaptiveColors.onPrimary(context).withValues(alpha: 0.85)
+                          ? AdaptiveColors.onPrimary(
+                              context,
+                            ).withValues(alpha: 0.85)
                           : AdaptiveColors.textSecondary(context),
                     ),
                   ),
@@ -485,17 +519,24 @@ class _CreateFlashcardSheetState extends ConsumerState<CreateFlashcardSheet> {
                 if (badge != null) ...[
                   const SizedBox(width: 8),
                   Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 8,
+                      vertical: 3,
+                    ),
                     decoration: BoxDecoration(
                       color: selected
-                          ? AdaptiveColors.onPrimary(context).withValues(alpha: 0.2)
+                          ? AdaptiveColors.onPrimary(
+                              context,
+                            ).withValues(alpha: 0.2)
                           : primary,
                       borderRadius: AppRadius.fullAll,
                     ),
                     child: Text(
                       badge,
                       style: theme.textTheme.labelSmall?.copyWith(
-                        color: selected ? AdaptiveColors.onPrimary(context) : Colors.white,
+                        color: selected
+                            ? AdaptiveColors.onPrimary(context)
+                            : Colors.white,
                         fontWeight: FontWeight.w800,
                       ),
                     ),
@@ -554,9 +595,9 @@ class _CreateFlashcardSheetState extends ConsumerState<CreateFlashcardSheet> {
     final theme = Theme.of(context);
     final primary = AdaptiveColors.primary(context);
     return Material(
-      color: selected ? AdaptiveColors.primaryContainer(context) : AdaptiveColors.surfaceWarm(
-        context,
-      ),
+      color: selected
+          ? AdaptiveColors.primaryContainer(context)
+          : AdaptiveColors.surfaceWarm(context),
       borderRadius: AppRadius.fullAll,
       child: InkWell(
         borderRadius: AppRadius.fullAll,
@@ -565,7 +606,9 @@ class _CreateFlashcardSheetState extends ConsumerState<CreateFlashcardSheet> {
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
           decoration: BoxDecoration(
             borderRadius: AppRadius.fullAll,
-            border: Border.all(color: selected ? primary : AdaptiveColors.outline(context)),
+            border: Border.all(
+              color: selected ? primary : AdaptiveColors.outline(context),
+            ),
           ),
           child: Row(
             mainAxisSize: MainAxisSize.min,
@@ -573,13 +616,17 @@ class _CreateFlashcardSheetState extends ConsumerState<CreateFlashcardSheet> {
               Icon(
                 icon,
                 size: 16,
-                color: selected ? primary : AdaptiveColors.textSecondary(context),
+                color: selected
+                    ? primary
+                    : AdaptiveColors.textSecondary(context),
               ),
               const SizedBox(width: 6),
               Text(
                 label,
                 style: theme.textTheme.labelLarge?.copyWith(
-                  color: selected ? primary : AdaptiveColors.textPrimary(context),
+                  color: selected
+                      ? primary
+                      : AdaptiveColors.textPrimary(context),
                   fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
                 ),
               ),
@@ -615,11 +662,15 @@ class _CreateFlashcardSheetState extends ConsumerState<CreateFlashcardSheet> {
                       ? 'Add Files'
                       : '${_files.length} file${_files.length == 1 ? '' : 's'} selected',
                   textAlign: TextAlign.center,
-                  style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800),
+                  style: theme.textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.w800,
+                  ),
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  _files.isEmpty ? 'Upload PDF, Notes, or Images' : 'Tap to add more files',
+                  _files.isEmpty
+                      ? 'Upload PDF, Notes, or Images'
+                      : 'Tap to add more files',
                   textAlign: TextAlign.center,
                   style: theme.textTheme.bodySmall?.copyWith(
                     color: AdaptiveColors.textSecondary(context),
@@ -677,7 +728,9 @@ class _CreateFlashcardSheetState extends ConsumerState<CreateFlashcardSheet> {
         const SizedBox(height: 4),
         Text(
           'Add at least 80 characters so there is enough context to draft useful cards.',
-          style: theme.textTheme.bodySmall?.copyWith(color: AdaptiveColors.textSecondary(context)),
+          style: theme.textTheme.bodySmall?.copyWith(
+            color: AdaptiveColors.textSecondary(context),
+          ),
         ),
       ],
     );
@@ -726,7 +779,9 @@ class _CreateFlashcardSheetState extends ConsumerState<CreateFlashcardSheet> {
       children: [
         Text(
           'Sources',
-          style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800),
+          style: theme.textTheme.titleMedium?.copyWith(
+            fontWeight: FontWeight.w800,
+          ),
         ),
         const SizedBox(height: 10),
         Material(
@@ -744,11 +799,17 @@ class _CreateFlashcardSheetState extends ConsumerState<CreateFlashcardSheet> {
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Icon(Icons.folder_outlined, size: 18, color: AdaptiveColors.primary(context)),
+                  Icon(
+                    Icons.folder_outlined,
+                    size: 18,
+                    color: AdaptiveColors.primary(context),
+                  ),
                   const SizedBox(width: 8),
                   Text(
                     '$count',
-                    style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700),
+                    style: theme.textTheme.titleSmall?.copyWith(
+                      fontWeight: FontWeight.w700,
+                    ),
                   ),
                   const SizedBox(width: 6),
                   Icon(
@@ -775,10 +836,16 @@ class _CreateFlashcardSheetState extends ConsumerState<CreateFlashcardSheet> {
       ),
       builder: (sheetContext) {
         final entries = _sourceMode == FlashcardDraftSource.paste
-            ? <_SourceEntry>[_SourceEntry('Pasted notes', Icons.notes_rounded, index: -1)]
+            ? <_SourceEntry>[
+                _SourceEntry('Pasted notes', Icons.notes_rounded, index: -1),
+              ]
             : [
                 for (var i = 0; i < _files.length; i++)
-                  _SourceEntry(_files[i].name, Icons.picture_as_pdf_outlined, index: i),
+                  _SourceEntry(
+                    _files[i].name,
+                    Icons.picture_as_pdf_outlined,
+                    index: i,
+                  ),
               ];
         return SafeArea(
           child: Padding(
@@ -800,7 +867,9 @@ class _CreateFlashcardSheetState extends ConsumerState<CreateFlashcardSheet> {
                 const SizedBox(height: 16),
                 Text(
                   'Sources',
-                  style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800),
+                  style: theme.textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.w800,
+                  ),
                 ),
                 const SizedBox(height: 8),
                 if (entries.isEmpty)
@@ -816,8 +885,15 @@ class _CreateFlashcardSheetState extends ConsumerState<CreateFlashcardSheet> {
                 for (final entry in entries)
                   ListTile(
                     contentPadding: EdgeInsets.zero,
-                    leading: Icon(entry.icon, color: AdaptiveColors.primary(context)),
-                    title: Text(entry.title, maxLines: 1, overflow: TextOverflow.ellipsis),
+                    leading: Icon(
+                      entry.icon,
+                      color: AdaptiveColors.primary(context),
+                    ),
+                    title: Text(
+                      entry.title,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
                     trailing: entry.index < 0
                         ? null
                         : IconButton(
@@ -869,7 +945,9 @@ class _CreateFlashcardSheetState extends ConsumerState<CreateFlashcardSheet> {
               children: [
                 Text(
                   'AI Usage',
-                  style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800),
+                  style: theme.textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.w800,
+                  ),
                 ),
                 const SizedBox(width: 6),
                 Tooltip(
@@ -891,7 +969,9 @@ class _CreateFlashcardSheetState extends ConsumerState<CreateFlashcardSheet> {
                       child: Stack(
                         children: [
                           Container(
-                            color: AdaptiveColors.primary(context).withValues(alpha: 0.15),
+                            color: AdaptiveColors.primary(
+                              context,
+                            ).withValues(alpha: 0.15),
                           ),
                           FractionallySizedBox(
                             widthFactor: totalFrac,
@@ -899,12 +979,20 @@ class _CreateFlashcardSheetState extends ConsumerState<CreateFlashcardSheet> {
                               children: [
                                 if (usedFrac > 0)
                                   Expanded(
-                                    flex: (usedFrac * 1000).round().clamp(1, 1000),
-                                    child: Container(color: AdaptiveColors.primary(context)),
+                                    flex: (usedFrac * 1000).round().clamp(
+                                      1,
+                                      1000,
+                                    ),
+                                    child: Container(
+                                      color: AdaptiveColors.primary(context),
+                                    ),
                                   ),
                                 if (expectedFrac > 0 && totalFrac > usedFrac)
                                   Expanded(
-                                    flex: (expectedFrac * 1000).round().clamp(1, 1000),
+                                    flex: (expectedFrac * 1000).round().clamp(
+                                      1,
+                                      1000,
+                                    ),
                                     child: Container(
                                       color: AdaptiveColors.primary(
                                         context,
@@ -940,13 +1028,19 @@ class _CreateFlashcardSheetState extends ConsumerState<CreateFlashcardSheet> {
               const SizedBox(height: 8),
               Row(
                 children: [
-                  Icon(Icons.warning_amber_rounded, size: 16, color: AppColors.warning),
+                  Icon(
+                    Icons.warning_amber_rounded,
+                    size: 16,
+                    color: AppColors.warning,
+                  ),
                   const SizedBox(width: 6),
                   Expanded(
                     child: Text(
                       'This deck may hit your hourly AI limit ($expected calls needed, '
                       '${usage.remaining} left). Generate fewer cards or try again shortly.',
-                      style: theme.textTheme.bodySmall?.copyWith(color: AppColors.warning),
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: AppColors.warning,
+                      ),
                     ),
                   ),
                 ],
@@ -983,7 +1077,9 @@ class _CreateFlashcardSheetState extends ConsumerState<CreateFlashcardSheet> {
       children: [
         Text(
           'Deck details',
-          style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800),
+          style: theme.textTheme.titleMedium?.copyWith(
+            fontWeight: FontWeight.w800,
+          ),
         ),
         const SizedBox(height: 10),
         TextField(
@@ -1008,7 +1104,10 @@ class _CreateFlashcardSheetState extends ConsumerState<CreateFlashcardSheet> {
             DropdownMenuItem(value: 'Chemistry', child: Text('Chemistry')),
             DropdownMenuItem(value: 'Botany', child: Text('Botany')),
             DropdownMenuItem(value: 'Zoology', child: Text('Zoology')),
-            DropdownMenuItem(value: 'General Biology', child: Text('General Biology')),
+            DropdownMenuItem(
+              value: 'General Biology',
+              child: Text('General Biology'),
+            ),
           ],
           onChanged: (value) => setState(() {
             _dirty = true;
@@ -1023,8 +1122,14 @@ class _CreateFlashcardSheetState extends ConsumerState<CreateFlashcardSheet> {
             prefixIcon: Icon(Icons.translate_rounded),
           ),
           items: const [
-            DropdownMenuItem(value: FlashcardLanguage.english, child: Text('English')),
-            DropdownMenuItem(value: FlashcardLanguage.hinglish, child: Text('Hinglish')),
+            DropdownMenuItem(
+              value: FlashcardLanguage.english,
+              child: Text('English'),
+            ),
+            DropdownMenuItem(
+              value: FlashcardLanguage.hinglish,
+              child: Text('Hinglish'),
+            ),
           ],
           onChanged: (value) => setState(() {
             _dirty = true;
@@ -1042,12 +1147,18 @@ class _CreateFlashcardSheetState extends ConsumerState<CreateFlashcardSheet> {
       decoration: BoxDecoration(
         color: AdaptiveColors.error(context).withValues(alpha: 0.08),
         borderRadius: AppRadius.mdAll,
-        border: Border.all(color: AdaptiveColors.error(context).withValues(alpha: 0.4)),
+        border: Border.all(
+          color: AdaptiveColors.error(context).withValues(alpha: 0.4),
+        ),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(Icons.error_outline_rounded, size: 18, color: AdaptiveColors.error(context)),
+          Icon(
+            Icons.error_outline_rounded,
+            size: 18,
+            color: AdaptiveColors.error(context),
+          ),
           const SizedBox(width: 8),
           Expanded(child: Text(message, style: theme.textTheme.bodySmall)),
         ],
@@ -1062,7 +1173,9 @@ class _CreateFlashcardSheetState extends ConsumerState<CreateFlashcardSheet> {
         padding: const EdgeInsets.fromLTRB(20, 12, 20, 16),
         decoration: BoxDecoration(
           color: AdaptiveColors.surface(context),
-          border: Border(top: BorderSide(color: AdaptiveColors.divider(context))),
+          border: Border(
+            top: BorderSide(color: AdaptiveColors.divider(context)),
+          ),
         ),
         child: Row(
           children: [
@@ -1074,7 +1187,9 @@ class _CreateFlashcardSheetState extends ConsumerState<CreateFlashcardSheet> {
                   style: OutlinedButton.styleFrom(
                     foregroundColor: AdaptiveColors.primary(context),
                     side: BorderSide(color: AdaptiveColors.primary(context)),
-                    shape: RoundedRectangleBorder(borderRadius: AppRadius.mdAll),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: AppRadius.mdAll,
+                    ),
                   ),
                   child: const Text('Generate later', maxLines: 1),
                 ),
@@ -1087,7 +1202,9 @@ class _CreateFlashcardSheetState extends ConsumerState<CreateFlashcardSheet> {
                 child: FilledButton(
                   onPressed: _generateNow,
                   style: FilledButton.styleFrom(
-                    shape: RoundedRectangleBorder(borderRadius: AppRadius.mdAll),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: AppRadius.mdAll,
+                    ),
                   ),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
@@ -1095,7 +1212,11 @@ class _CreateFlashcardSheetState extends ConsumerState<CreateFlashcardSheet> {
                       const Icon(Icons.auto_awesome_rounded, size: 18),
                       const SizedBox(width: 8),
                       Flexible(
-                        child: Text('Generate now', maxLines: 1, overflow: TextOverflow.ellipsis),
+                        child: Text(
+                          'Generate now',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
                       ),
                     ],
                   ),
@@ -1139,7 +1260,9 @@ class _DashedBorderPainter extends CustomPainter {
       size.height - strokeWidth,
     );
     final path = Path()
-      ..addRRect(RRect.fromRectAndRadius(rect, const Radius.circular(AppRadius.lg)));
+      ..addRRect(
+        RRect.fromRectAndRadius(rect, const Radius.circular(AppRadius.lg)),
+      );
     final paint = Paint()
       ..color = color.withValues(alpha: 0.72)
       ..style = PaintingStyle.stroke
@@ -1155,5 +1278,6 @@ class _DashedBorderPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant _DashedBorderPainter oldDelegate) => oldDelegate.color != color;
+  bool shouldRepaint(covariant _DashedBorderPainter oldDelegate) =>
+      oldDelegate.color != color;
 }

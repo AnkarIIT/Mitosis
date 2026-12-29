@@ -14,7 +14,11 @@ import 'nta_palette.dart';
 /// and gating here also prevents an accidental tap from starting a 200-minute
 /// timer the candidate did not mean to begin.
 class CbtInstructionsScreen extends StatefulWidget {
-  const CbtInstructionsScreen({super.key, required this.config, required this.questionPool});
+  const CbtInstructionsScreen({
+    super.key,
+    required this.config,
+    required this.questionPool,
+  });
 
   final ExamConfig config;
   final List<Question> questionPool;
@@ -50,7 +54,13 @@ class _CbtInstructionsScreenState extends State<CbtInstructionsScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              _buildHeader(context, totalQuestions, totalMinutes, hasSections, sectionCount),
+              _buildHeader(
+                context,
+                totalQuestions,
+                totalMinutes,
+                hasSections,
+                sectionCount,
+              ),
               const SizedBox(height: 16),
               // Primary facts + start action first: time, questions, marking.
               _buildQuickStartCard(context),
@@ -73,13 +83,21 @@ class _CbtInstructionsScreenState extends State<CbtInstructionsScreen> {
                 _markingInstructions(),
                 initiallyExpanded: true,
               ),
-              _buildCollapsibleSection(context, 'Navigation & Controls', _navigationInstructions()),
+              _buildCollapsibleSection(
+                context,
+                'Navigation & Controls',
+                _navigationInstructions(),
+              ),
               _buildCollapsibleSection(
                 context,
                 'Proctoring & Integrity',
                 _proctoringInstructions(),
               ),
-              _buildCollapsibleSection(context, 'Emergency & Technical', _emergencyInstructions()),
+              _buildCollapsibleSection(
+                context,
+                'Emergency & Technical',
+                _emergencyInstructions(),
+              ),
               const SizedBox(height: 12),
               _buildPaletteLegend(context),
               const SizedBox(height: 12),
@@ -103,7 +121,10 @@ class _CbtInstructionsScreenState extends State<CbtInstructionsScreen> {
                 child: Text(
                   'Accept the declaration above to start the test.',
                   textAlign: TextAlign.center,
-                  style: TextStyle(fontSize: 12, color: AdaptiveColors.textSecondary(context)),
+                  style: TextStyle(
+                    fontSize: 12,
+                    color: AdaptiveColors.textSecondary(context),
+                  ),
                 ),
               ),
             SizedBox(
@@ -119,7 +140,9 @@ class _CbtInstructionsScreenState extends State<CbtInstructionsScreen> {
                 style: ElevatedButton.styleFrom(
                   backgroundColor: AdaptiveColors.primary(context),
                   foregroundColor: AdaptiveColors.onPrimary(context),
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12),
+                  ),
                   elevation: 2,
                 ),
               ),
@@ -134,7 +157,10 @@ class _CbtInstructionsScreenState extends State<CbtInstructionsScreen> {
     final items = [
       (Icons.help_outline, '${config.totalPresented} questions'),
       (Icons.timer_outlined, '${config.totalDurationSeconds ~/ 60} min total'),
-      (Icons.add_circle_outline, '+${config.marksPerCorrect} / ${config.marksPerWrong} marking'),
+      (
+        Icons.add_circle_outline,
+        '+${config.marksPerCorrect} / ${config.marksPerWrong} marking',
+      ),
     ];
     return Container(
       width: double.infinity,
@@ -149,7 +175,9 @@ class _CbtInstructionsScreenState extends State<CbtInstructionsScreen> {
         children: [
           Text(
             'Before you start',
-            style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
+            style: Theme.of(
+              context,
+            ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
           ),
           const SizedBox(height: 10),
           for (final item in items)
@@ -157,14 +185,21 @@ class _CbtInstructionsScreenState extends State<CbtInstructionsScreen> {
               padding: const EdgeInsets.only(bottom: 6),
               child: Row(
                 children: [
-                  Icon(item.$1, size: 18, color: AdaptiveColors.primary(context)),
+                  Icon(
+                    item.$1,
+                    size: 18,
+                    color: AdaptiveColors.primary(context),
+                  ),
                   const SizedBox(width: 8),
                   Expanded(
                     child: Text(
                       item.$2,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
+                      style: const TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w600,
+                      ),
                     ),
                   ),
                 ],
@@ -196,7 +231,10 @@ class _CbtInstructionsScreenState extends State<CbtInstructionsScreen> {
         NtaPaletteState.marked,
         'Flagged for review. Counts as unanswered unless you also answer it.',
       ),
-      (NtaPaletteState.answeredMarked, 'Flagged and answered. Considered for evaluation.'),
+      (
+        NtaPaletteState.answeredMarked,
+        'Flagged and answered. Considered for evaluation.',
+      ),
     ];
     return Container(
       width: double.infinity,
@@ -267,7 +305,9 @@ class _CbtInstructionsScreenState extends State<CbtInstructionsScreen> {
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(12),
         side: BorderSide(
-          color: _declared ? AdaptiveColors.primary(context) : AdaptiveColors.divider(context),
+          color: _declared
+              ? AdaptiveColors.primary(context)
+              : AdaptiveColors.divider(context),
           width: _declared ? 1.5 : 1,
         ),
       ),
@@ -280,7 +320,10 @@ class _CbtInstructionsScreenState extends State<CbtInstructionsScreen> {
           'not in possession of, or indulging in, any unfair means.',
           style: TextStyle(fontSize: 13, height: 1.4),
         ),
-        subtitle: const Text('Required before the timer starts', style: TextStyle(fontSize: 11)),
+        subtitle: const Text(
+          'Required before the timer starts',
+          style: TextStyle(fontSize: 11),
+        ),
       ),
     );
   }
@@ -304,14 +347,22 @@ class _CbtInstructionsScreenState extends State<CbtInstructionsScreen> {
               const SizedBox(width: 10),
               Text(
                 'Important',
-                style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: warning),
+                style: TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.bold,
+                  color: warning,
+                ),
               ),
             ],
           ),
           const SizedBox(height: 8),
           Text(
             'Once you start, the timer runs continuously. Ensure you have a stable internet connection, sufficient battery, and a quiet environment for the full duration.',
-            style: TextStyle(fontSize: 14, color: AdaptiveColors.textPrimary(context), height: 1.4),
+            style: TextStyle(
+              fontSize: 14,
+              color: AdaptiveColors.textPrimary(context),
+              height: 1.4,
+            ),
           ),
         ],
       ),
@@ -338,7 +389,11 @@ class _CbtInstructionsScreenState extends State<CbtInstructionsScreen> {
         children: [
           Row(
             children: [
-              Icon(Icons.assignment_outlined, color: AdaptiveColors.primary(context), size: 28),
+              Icon(
+                Icons.assignment_outlined,
+                color: AdaptiveColors.primary(context),
+                size: 28,
+              ),
               const SizedBox(width: 12),
               Expanded(
                 child: Text(
@@ -356,10 +411,19 @@ class _CbtInstructionsScreenState extends State<CbtInstructionsScreen> {
             spacing: 12,
             runSpacing: 8,
             children: [
-              _InfoChip(label: '$totalQuestions Questions', icon: Icons.help_outline),
-              _InfoChip(label: '$totalMinutes Minutes', icon: Icons.timer_outlined),
+              _InfoChip(
+                label: '$totalQuestions Questions',
+                icon: Icons.help_outline,
+              ),
+              _InfoChip(
+                label: '$totalMinutes Minutes',
+                icon: Icons.timer_outlined,
+              ),
               if (hasSections)
-                _InfoChip(label: '$sectionCount Sections', icon: Icons.view_module_outlined),
+                _InfoChip(
+                  label: '$sectionCount Sections',
+                  icon: Icons.view_module_outlined,
+                ),
               _InfoChip(
                 label: config.isFullLengthMock ? 'Full Length' : 'Practice',
                 icon: Icons.flag_outlined,
@@ -461,7 +525,10 @@ class _CbtInstructionsScreenState extends State<CbtInstructionsScreen> {
   }
 
   void _startTest(BuildContext context) {
-    context.push('/cbt', extra: {'config': config, 'questionPool': questionPool});
+    context.push(
+      '/cbt',
+      extra: {'config': config, 'questionPool': questionPool},
+    );
   }
 }
 
@@ -488,7 +555,11 @@ class _InfoChip extends StatelessWidget {
           const SizedBox(width: 6),
           Text(
             label,
-            style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: accent),
+            style: TextStyle(
+              fontSize: 12,
+              fontWeight: FontWeight.w600,
+              color: accent,
+            ),
           ),
         ],
       ),
@@ -525,7 +596,9 @@ class _BulletPoint extends StatelessWidget {
               text,
               style: TextStyle(
                 fontSize: 14,
-                color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.85),
+                color: Theme.of(
+                  context,
+                ).colorScheme.onSurface.withValues(alpha: 0.85),
                 height: 1.5,
               ),
             ),

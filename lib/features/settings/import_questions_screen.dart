@@ -19,7 +19,8 @@ class ImportQuestionsScreen extends ConsumerStatefulWidget {
   const ImportQuestionsScreen({super.key});
 
   @override
-  ConsumerState<ImportQuestionsScreen> createState() => _ImportQuestionsScreenState();
+  ConsumerState<ImportQuestionsScreen> createState() =>
+      _ImportQuestionsScreenState();
 }
 
 class _ImportQuestionsScreenState extends ConsumerState<ImportQuestionsScreen> {
@@ -86,11 +87,15 @@ class _ImportQuestionsScreenState extends ConsumerState<ImportQuestionsScreen> {
 
     final importer = QuestionImporter();
     try {
-      final rows = _isCsv ? importer.parseCsv(trimmed) : importer.parseJson(trimmed);
+      final rows = _isCsv
+          ? importer.parseCsv(trimmed)
+          : importer.parseJson(trimmed);
 
       final repo = ref.read(questionRepositoryProvider);
       final existing = await repo.getExistingQuestionTexts();
-      final (built, result) = QuestionImporter(existingTexts: existing).buildQuestions(rows);
+      final (built, result) = QuestionImporter(
+        existingTexts: existing,
+      ).buildQuestions(rows);
 
       setState(() {
         _built = built;
@@ -118,14 +123,16 @@ class _ImportQuestionsScreenState extends ConsumerState<ImportQuestionsScreen> {
       ref.invalidate(allQuestionsProvider);
 
       if (!mounted) return;
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text('Imported $count questions successfully!')));
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Imported $count questions successfully!')),
+      );
       context.pop();
     } catch (e) {
       if (!mounted) return;
       setState(() => _isImporting = false);
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Import failed: $e')));
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text('Import failed: $e')));
     }
   }
 
@@ -140,7 +147,10 @@ class _ImportQuestionsScreenState extends ConsumerState<ImportQuestionsScreen> {
             'Bulk-import questions from a JSON or CSV file (or pasted text). '
             'Useful for loading large NCERT / PYQ banks. Existing question '
             'texts are skipped automatically.',
-            style: TextStyle(fontSize: 13, color: AdaptiveColors.textSecondary(context)),
+            style: TextStyle(
+              fontSize: 13,
+              color: AdaptiveColors.textSecondary(context),
+            ),
           ),
           const SizedBox(height: 16),
           Card(
@@ -156,11 +166,18 @@ class _ImportQuestionsScreenState extends ConsumerState<ImportQuestionsScreen> {
                 children: [
                   const Row(
                     children: [
-                      Icon(Icons.auto_awesome, size: 20, color: AppColors.primary),
+                      Icon(
+                        Icons.auto_awesome,
+                        size: 20,
+                        color: AppColors.primary,
+                      ),
                       SizedBox(width: 8),
                       Text(
                         'One-Tap Import',
-                        style: TextStyle(fontWeight: FontWeight.w600, fontSize: 15),
+                        style: TextStyle(
+                          fontWeight: FontWeight.w600,
+                          fontSize: 15,
+                        ),
                       ),
                     ],
                   ),
@@ -168,7 +185,10 @@ class _ImportQuestionsScreenState extends ConsumerState<ImportQuestionsScreen> {
                   Text(
                     'Import pre-bundled NEET question banks (no file picker needed). '
                     'Questions are deduplicated automatically.',
-                    style: TextStyle(fontSize: 13, color: AdaptiveColors.textSecondary(context)),
+                    style: TextStyle(
+                      fontSize: 13,
+                      color: AdaptiveColors.textSecondary(context),
+                    ),
                   ),
                   const SizedBox(height: 12),
                   Wrap(
@@ -213,7 +233,9 @@ class _ImportQuestionsScreenState extends ConsumerState<ImportQuestionsScreen> {
             OutlinedButton.icon(
               onPressed: _pickFile,
               icon: const Icon(Icons.folder_open),
-              label: Text(_fileName.isEmpty ? 'Choose JSON / CSV file' : _fileName),
+              label: Text(
+                _fileName.isEmpty ? 'Choose JSON / CSV file' : _fileName,
+              ),
             ),
           ] else ...[
             TextField(
@@ -221,7 +243,8 @@ class _ImportQuestionsScreenState extends ConsumerState<ImportQuestionsScreen> {
               maxLines: 10,
               onChanged: (_) => _clearPreview(),
               decoration: const InputDecoration(
-                hintText: 'Paste a JSON array or CSV text (with header row) here...',
+                hintText:
+                    'Paste a JSON array or CSV text (with header row) here...',
                 border: OutlineInputBorder(),
                 alignLabelWithHint: true,
               ),
@@ -270,7 +293,10 @@ class _ImportQuestionsScreenState extends ConsumerState<ImportQuestionsScreen> {
               color: AppColors.error.withValues(alpha: 0.08),
               child: Padding(
                 padding: const EdgeInsets.all(12),
-                child: Text(_formatError!, style: const TextStyle(color: AppColors.error)),
+                child: Text(
+                  _formatError!,
+                  style: const TextStyle(color: AppColors.error),
+                ),
               ),
             ),
           ],
@@ -291,7 +317,9 @@ class _ImportQuestionsScreenState extends ConsumerState<ImportQuestionsScreen> {
                         )
                       : const Icon(Icons.save_alt),
                   label: Text(
-                    _isImporting ? 'Importing...' : 'IMPORT ${_result!.imported} QUESTIONS',
+                    _isImporting
+                        ? 'Importing...'
+                        : 'IMPORT ${_result!.imported} QUESTIONS',
                   ),
                 ),
               ),
@@ -328,7 +356,9 @@ class _ImportQuestionsScreenState extends ConsumerState<ImportQuestionsScreen> {
       elevation: 0,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(12),
-        side: BorderSide(color: AdaptiveColors.outline(context).withValues(alpha: 0.5)),
+        side: BorderSide(
+          color: AdaptiveColors.outline(context).withValues(alpha: 0.5),
+        ),
       ),
       child: Padding(
         padding: const EdgeInsets.all(16),
@@ -338,7 +368,11 @@ class _ImportQuestionsScreenState extends ConsumerState<ImportQuestionsScreen> {
             Row(
               children: [
                 Expanded(
-                  child: _summaryItem('Parsed', '${result.parsed}', Icons.receipt_long_outlined),
+                  child: _summaryItem(
+                    'Parsed',
+                    '${result.parsed}',
+                    Icons.receipt_long_outlined,
+                  ),
                 ),
                 Expanded(
                   child: _summaryItem(
@@ -377,7 +411,12 @@ class _ImportQuestionsScreenState extends ConsumerState<ImportQuestionsScreen> {
     );
   }
 
-  Widget _summaryItem(String label, String value, IconData icon, {Color? color}) {
+  Widget _summaryItem(
+    String label,
+    String value,
+    IconData icon, {
+    Color? color,
+  }) {
     return Column(
       children: [
         Icon(icon, color: color ?? AppColors.primary, size: 20),
@@ -405,9 +444,11 @@ class _ImportQuestionsScreenState extends ConsumerState<ImportQuestionsScreen> {
     }).toList();
     if (missing.isEmpty) {
       if (mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(const SnackBar(content: Text('All questions already have explanations.')));
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('All questions already have explanations.'),
+          ),
+        );
       }
       return;
     }
@@ -422,7 +463,9 @@ class _ImportQuestionsScreenState extends ConsumerState<ImportQuestionsScreen> {
     final seeder = ExplanationSeeder(
       getQuestions: () async => missing,
       updateExplanation: (id, text) async {
-        await ref.read(questionRepositoryProvider).updateQuestionExplanation(id, text);
+        await ref
+            .read(questionRepositoryProvider)
+            .updateQuestionExplanation(id, text);
       },
       proxy: ref.read(geminiProxyServiceProvider),
       onProgress: (completed, total) {
@@ -466,7 +509,9 @@ class _ImportQuestionsScreenState extends ConsumerState<ImportQuestionsScreen> {
       elevation: 0,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(12),
-        side: BorderSide(color: AdaptiveColors.outline(context).withValues(alpha: 0.5)),
+        side: BorderSide(
+          color: AdaptiveColors.outline(context).withValues(alpha: 0.5),
+        ),
       ),
       child: Padding(
         padding: const EdgeInsets.all(16),
@@ -488,7 +533,10 @@ class _ImportQuestionsScreenState extends ConsumerState<ImportQuestionsScreen> {
               'Generate NCERT-grounded explanations for every question that '
               'is missing one. Uses the AI proxy so cache hits are free and '
               'the rate limit is enforced automatically.',
-              style: TextStyle(fontSize: 12, color: AdaptiveColors.textSecondary(context)),
+              style: TextStyle(
+                fontSize: 12,
+                color: AdaptiveColors.textSecondary(context),
+              ),
             ),
             const SizedBox(height: 12),
             Row(
@@ -496,7 +544,9 @@ class _ImportQuestionsScreenState extends ConsumerState<ImportQuestionsScreen> {
                 Icon(
                   missingCount == 0 ? Icons.check_circle : Icons.info_outline,
                   size: 16,
-                  color: missingCount == 0 ? AppColors.success : AppColors.warning,
+                  color: missingCount == 0
+                      ? AppColors.success
+                      : AppColors.warning,
                 ),
                 const SizedBox(width: 6),
                 Text(
@@ -509,11 +559,16 @@ class _ImportQuestionsScreenState extends ConsumerState<ImportQuestionsScreen> {
             ),
             if (_isSeeding) ...[
               const SizedBox(height: 12),
-              LinearProgressIndicator(value: _seedTotal > 0 ? _seedCompleted / _seedTotal : 0),
+              LinearProgressIndicator(
+                value: _seedTotal > 0 ? _seedCompleted / _seedTotal : 0,
+              ),
               const SizedBox(height: 6),
               Text(
                 'Generating explanation $_seedCompleted / $_seedTotal...',
-                style: TextStyle(fontSize: 12, color: AdaptiveColors.textSecondary(context)),
+                style: TextStyle(
+                  fontSize: 12,
+                  color: AdaptiveColors.textSecondary(context),
+                ),
               ),
             ],
             if (_seedResult != null && !_isSeeding) ...[
@@ -536,7 +591,9 @@ class _ImportQuestionsScreenState extends ConsumerState<ImportQuestionsScreen> {
             SizedBox(
               width: double.infinity,
               child: OutlinedButton.icon(
-                onPressed: (_isSeeding || missingCount == 0) ? null : _startSeeding,
+                onPressed: (_isSeeding || missingCount == 0)
+                    ? null
+                    : _startSeeding,
                 icon: _isSeeding
                     ? const SizedBox(
                         width: 16,
@@ -544,7 +601,9 @@ class _ImportQuestionsScreenState extends ConsumerState<ImportQuestionsScreen> {
                         child: CircularProgressIndicator(strokeWidth: 2),
                       )
                     : const Icon(Icons.auto_awesome),
-                label: Text(_isSeeding ? 'Generating...' : 'GENERATE EXPLANATIONS'),
+                label: Text(
+                  _isSeeding ? 'Generating...' : 'GENERATE EXPLANATIONS',
+                ),
               ),
             ),
           ],
@@ -558,14 +617,19 @@ class _ImportQuestionsScreenState extends ConsumerState<ImportQuestionsScreen> {
       elevation: 0,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(12),
-        side: BorderSide(color: AdaptiveColors.outline(context).withValues(alpha: 0.5)),
+        side: BorderSide(
+          color: AdaptiveColors.outline(context).withValues(alpha: 0.5),
+        ),
       ),
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text('Expected format', style: TextStyle(fontWeight: FontWeight.w600)),
+            const Text(
+              'Expected format',
+              style: TextStyle(fontWeight: FontWeight.w600),
+            ),
             const SizedBox(height: 8),
             Text(
               'JSON: a list of question objects, or {"questions": [...]}.\n'
@@ -578,7 +642,10 @@ class _ImportQuestionsScreenState extends ConsumerState<ImportQuestionsScreen> {
               'option1, option2, ... columns.\n\n'
               'Subjects are auto-mapped: bio→Biology, chem→Chemistry, '
               'phys→Physics.',
-              style: TextStyle(fontSize: 12, color: AdaptiveColors.textSecondary(context)),
+              style: TextStyle(
+                fontSize: 12,
+                color: AdaptiveColors.textSecondary(context),
+              ),
             ),
           ],
         ),
@@ -588,7 +655,11 @@ class _ImportQuestionsScreenState extends ConsumerState<ImportQuestionsScreen> {
 }
 
 class _BundledImportChip extends ConsumerWidget {
-  const _BundledImportChip({required this.label, required this.asset, required this.color});
+  const _BundledImportChip({
+    required this.label,
+    required this.asset,
+    required this.color,
+  });
 
   final String label;
   final String asset;
@@ -604,9 +675,9 @@ class _BundledImportChip extends ConsumerWidget {
         final repo = ref.read(questionRepositoryProvider);
         final count = await repo.importBundledQuestions(asset);
         if (context.mounted) {
-          ScaffoldMessenger.of(
-            context,
-          ).showSnackBar(SnackBar(content: Text('Imported $count questions from $label')));
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text('Imported $count questions from $label')),
+          );
           ref.invalidate(allQuestionsProvider);
         }
       },

@@ -10,7 +10,8 @@ class NotificationService {
   factory NotificationService() => _instance;
   NotificationService._internal();
 
-  final FlutterLocalNotificationsPlugin _notificationsPlugin = FlutterLocalNotificationsPlugin();
+  final FlutterLocalNotificationsPlugin _notificationsPlugin =
+      FlutterLocalNotificationsPlugin();
 
   static const String _remindersEnabledKey = 'study_reminders_enabled';
   static const String _reminderTimeKey = 'study_reminder_time';
@@ -22,16 +23,18 @@ class NotificationService {
     const AndroidInitializationSettings initializationSettingsAndroid =
         AndroidInitializationSettings('@mipmap/ic_launcher');
 
-    const DarwinInitializationSettings initializationSettingsIOS = DarwinInitializationSettings(
-      requestAlertPermission: true,
-      requestBadgePermission: true,
-      requestSoundPermission: true,
-    );
+    const DarwinInitializationSettings initializationSettingsIOS =
+        DarwinInitializationSettings(
+          requestAlertPermission: true,
+          requestBadgePermission: true,
+          requestSoundPermission: true,
+        );
 
-    const InitializationSettings initializationSettings = InitializationSettings(
-      android: initializationSettingsAndroid,
-      iOS: initializationSettingsIOS,
-    );
+    const InitializationSettings initializationSettings =
+        InitializationSettings(
+          android: initializationSettingsAndroid,
+          iOS: initializationSettingsIOS,
+        );
 
     await _notificationsPlugin.initialize(
       initializationSettings,
@@ -81,7 +84,9 @@ class NotificationService {
   Future<bool> _canScheduleExactAlarms() async {
     if (defaultTargetPlatform != TargetPlatform.android) return false;
     return await _notificationsPlugin
-            .resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>()
+            .resolvePlatformSpecificImplementation<
+              AndroidFlutterLocalNotificationsPlugin
+            >()
             ?.canScheduleExactNotifications() ??
         false;
   }
@@ -90,13 +95,18 @@ class NotificationService {
     if (kIsWeb) return false;
 
     final bool? result = await _notificationsPlugin
-        .resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>()
+        .resolvePlatformSpecificImplementation<
+          AndroidFlutterLocalNotificationsPlugin
+        >()
         ?.requestNotificationsPermission();
 
     return result ?? false;
   }
 
-  Future<void> scheduleDailyReminder({required int hour, required int minute}) async {
+  Future<void> scheduleDailyReminder({
+    required int hour,
+    required int minute,
+  }) async {
     if (kIsWeb) return; // Scheduled local notifications are Android/iOS only.
 
     await _notificationsPlugin.cancel(0); // Cancel existing reminder
@@ -120,7 +130,8 @@ class NotificationService {
       androidScheduleMode: canExact
           ? AndroidScheduleMode.exactAllowWhileIdle
           : AndroidScheduleMode.inexactAllowWhileIdle,
-      uiLocalNotificationDateInterpretation: UILocalNotificationDateInterpretation.absoluteTime,
+      uiLocalNotificationDateInterpretation:
+          UILocalNotificationDateInterpretation.absoluteTime,
       matchDateTimeComponents: DateTimeComponents.time,
     );
 
@@ -129,7 +140,9 @@ class NotificationService {
     await prefs.setBool(_remindersEnabledKey, true);
     await prefs.setString(_reminderTimeKey, '$hour:$minute');
 
-    debugPrint('⏰ Daily reminder scheduled for $hour:$minute (exact=$canExact)');
+    debugPrint(
+      '⏰ Daily reminder scheduled for $hour:$minute (exact=$canExact)',
+    );
   }
 
   /// Re-asserts the stored reminder after app launches. This heals schedules

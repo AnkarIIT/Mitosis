@@ -44,7 +44,8 @@ class CbtTestScreen extends ConsumerStatefulWidget {
   ConsumerState<CbtTestScreen> createState() => _CbtTestScreenState();
 }
 
-class _CbtTestScreenState extends ConsumerState<CbtTestScreen> with WidgetsBindingObserver {
+class _CbtTestScreenState extends ConsumerState<CbtTestScreen>
+    with WidgetsBindingObserver {
   Set<String>? _excludedIds;
 
   // Palette state colours (NTA-style).
@@ -184,7 +185,9 @@ class _CbtTestScreenState extends ConsumerState<CbtTestScreen> with WidgetsBindi
       _sectionDeadline = resume.sectionDeadlineEpochMs != null
           ? DateTime.fromMillisecondsSinceEpoch(resume.sectionDeadlineEpochMs!)
           : null;
-      _phase = resume.phase == 'break_' ? _SessionPhase.break_ : _SessionPhase.taking;
+      _phase = resume.phase == 'break_'
+          ? _SessionPhase.break_
+          : _SessionPhase.taking;
       for (final entry in resume.answersByIndex.entries) {
         final v = entry.value;
         if (v != null && v.isNotEmpty) _answers[entry.key] = v;
@@ -203,7 +206,9 @@ class _CbtTestScreenState extends ConsumerState<CbtTestScreen> with WidgetsBindi
 
       // Check question inventory for NEET 2024 mocks before allocating.
       if (ExamEngineService.isNeet2024(widget.config)) {
-        final inventory = await ref.read(questionInventoryServiceProvider).checkNeet2024Readiness();
+        final inventory = await ref
+            .read(questionInventoryServiceProvider)
+            .checkNeet2024Readiness();
         if (!inventory.isReady && mounted) {
           final shortages = ref
               .read(questionInventoryServiceProvider)
@@ -236,7 +241,10 @@ class _CbtTestScreenState extends ConsumerState<CbtTestScreen> with WidgetsBindi
                 ],
               ),
               actions: [
-                TextButton(onPressed: () => context.pop(false), child: const Text('Cancel')),
+                TextButton(
+                  onPressed: () => context.pop(false),
+                  child: const Text('Cancel'),
+                ),
                 ElevatedButton(
                   onPressed: () => context.pop(true),
                   child: const Text('Start Anyway'),
@@ -254,7 +262,9 @@ class _CbtTestScreenState extends ConsumerState<CbtTestScreen> with WidgetsBindi
 
       // Resolved BEFORE allocation so the exclusion actually applies.
       try {
-        final seen = await ref.read(recentlySeenQuestionIdsProvider(null).future);
+        final seen = await ref.read(
+          recentlySeenQuestionIdsProvider(null).future,
+        );
         if (!mounted) return;
         _excludedIds = seen;
       } catch (_) {
@@ -268,7 +278,9 @@ class _CbtTestScreenState extends ConsumerState<CbtTestScreen> with WidgetsBindi
         seed: _seed,
         excludedIds: _excludedIds,
       );
-      _deadline = DateTime.now().add(Duration(seconds: widget.config.totalDurationSeconds));
+      _deadline = DateTime.now().add(
+        Duration(seconds: widget.config.totalDurationSeconds),
+      );
     }
 
     _questions = ExamEngineService.flattenAllocated(_sectionQuestions);
@@ -294,7 +306,9 @@ class _CbtTestScreenState extends ConsumerState<CbtTestScreen> with WidgetsBindi
       _currentSection = _sectionQuestions.isEmpty
           ? 0
           : resume.currentSection.clamp(0, _sectionQuestions.length - 1);
-      _currentIndex = _questions.isEmpty ? 0 : resume.currentIndex.clamp(0, _questions.length - 1);
+      _currentIndex = _questions.isEmpty
+          ? 0
+          : resume.currentIndex.clamp(0, _questions.length - 1);
     } else {
       _skipEmptySections();
       _currentIndex = _questions.isEmpty ? 0 : _sectionStart[_currentSection];
@@ -318,7 +332,9 @@ class _CbtTestScreenState extends ConsumerState<CbtTestScreen> with WidgetsBindi
       _startTicker();
       _startAutosave();
       if (_phase == _SessionPhase.taking && _remainingSeconds <= 0) {
-        WidgetsBinding.instance.addPostFrameCallback((_) => _submitTest(auto: true));
+        WidgetsBinding.instance.addPostFrameCallback(
+          (_) => _submitTest(auto: true),
+        );
       }
     }
 
@@ -371,7 +387,8 @@ class _CbtTestScreenState extends ConsumerState<CbtTestScreen> with WidgetsBindi
       // switch, against an instructions screen that warns that more than 3 may
       // terminate the test.
       final isFullBackground =
-          state == AppLifecycleState.paused || state == AppLifecycleState.detached;
+          state == AppLifecycleState.paused ||
+          state == AppLifecycleState.detached;
       if (isFullBackground &&
           _phase == _SessionPhase.taking &&
           !_submitting &&
@@ -442,7 +459,10 @@ class _CbtTestScreenState extends ConsumerState<CbtTestScreen> with WidgetsBindi
   void _startAutosave() {
     if (!_checkpointable) return;
     _autosaveTimer?.cancel();
-    _autosaveTimer = Timer.periodic(const Duration(seconds: 15), (_) => _saveCheckpoint());
+    _autosaveTimer = Timer.periodic(
+      const Duration(seconds: 15),
+      (_) => _saveCheckpoint(),
+    );
     // Initial save so a resume card exists immediately. Fire-and-forget is fine
     // here because the first user action will also trigger a save.
     _saveCheckpoint();
@@ -472,12 +492,16 @@ class _CbtTestScreenState extends ConsumerState<CbtTestScreen> with WidgetsBindi
   int get _currentBlock => ExamEngineService.getNeet2024Block(_currentSection);
   bool get _inABlock => _currentBlock == 0;
   bool get _inBBlock => _currentBlock == 1;
-  bool get _isABlockLastQuestion => _inABlock && _isLastQuestionInSection && _currentSection == 3;
-  bool get _isBBlockLastQuestion => _inBBlock && _isLastQuestionInSection && _currentSection == 7;
+  bool get _isABlockLastQuestion =>
+      _inABlock && _isLastQuestionInSection && _currentSection == 3;
+  bool get _isBBlockLastQuestion =>
+      _inBBlock && _isLastQuestionInSection && _currentSection == 7;
 
   bool get _isLastQuestionInSection =>
       _currentIndex >=
-      _sectionStart[_currentSection] + _sectionQuestions[_currentSection].length - 1;
+      _sectionStart[_currentSection] +
+          _sectionQuestions[_currentSection].length -
+          1;
 
   bool get _isLastSection => _currentSection == _sectionQuestions.length - 1;
 
@@ -493,7 +517,9 @@ class _CbtTestScreenState extends ConsumerState<CbtTestScreen> with WidgetsBindi
   /// Lower bound for navigation (Previous button).
   int get _navigationLowerBound {
     if (_isNeet2024) {
-      if (_inBBlock && _currentSection == 4 && _currentIndex == _sectionStart[4]) {
+      if (_inBBlock &&
+          _currentSection == 4 &&
+          _currentIndex == _sectionStart[4]) {
         return _currentIndex; // Cannot go back to A-block from start of B-block
       }
       return _sectionStart[_currentSection];
@@ -770,7 +796,9 @@ class _CbtTestScreenState extends ConsumerState<CbtTestScreen> with WidgetsBindi
   void _previous() {
     // NEET 2024: respect block boundaries
     if (_isNeet2024) {
-      if (_inBBlock && _currentSection == 4 && _currentIndex == _sectionStart[4]) {
+      if (_inBBlock &&
+          _currentSection == 4 &&
+          _currentIndex == _sectionStart[4]) {
         // At start of B-block, don't go back to A-block via Previous
         return;
       }
@@ -783,7 +811,9 @@ class _CbtTestScreenState extends ConsumerState<CbtTestScreen> with WidgetsBindi
     }
 
     // Legacy logic
-    final lowerBound = widget.config.sectionLock ? _sectionStart[_currentSection] : 0;
+    final lowerBound = widget.config.sectionLock
+        ? _sectionStart[_currentSection]
+        : 0;
     if (_currentIndex > lowerBound) {
       _goTo(_currentIndex - 1);
     }
@@ -807,12 +837,15 @@ class _CbtTestScreenState extends ConsumerState<CbtTestScreen> with WidgetsBindi
 
   Future<void> _goToNextSection() async {
     // NEET 2024 doesn't use scheduled breaks
-    if (widget.config.breaksEnabled && _currentSection == widget.config.breakAfterSectionIndex) {
+    if (widget.config.breaksEnabled &&
+        _currentSection == widget.config.breakAfterSectionIndex) {
       _accrueTimeOnLeave();
       _questionEnteredAt = null;
       setState(() {
         _phase = _SessionPhase.break_;
-        _breakDeadline = DateTime.now().add(Duration(seconds: widget.config.breakDurationSeconds));
+        _breakDeadline = DateTime.now().add(
+          Duration(seconds: widget.config.breakDurationSeconds),
+        );
       });
       await _saveCheckpoint();
       return;
@@ -845,7 +878,8 @@ class _CbtTestScreenState extends ConsumerState<CbtTestScreen> with WidgetsBindi
     // Never skip ACROSS the A→B boundary while in block A. Skipping an empty
     // section 3 would land directly in section 4, bypassing the block
     // transition that only `_goToBBlock` is allowed to perform.
-    final hardLimit = (_isNeet2024 && _inABlock && 4 <= _sectionQuestions.length)
+    final hardLimit =
+        (_isNeet2024 && _inABlock && 4 <= _sectionQuestions.length)
         ? 4
         : _sectionQuestions.length;
     while (target < hardLimit && _sectionQuestions[target].isEmpty) {
@@ -941,7 +975,9 @@ class _CbtTestScreenState extends ConsumerState<CbtTestScreen> with WidgetsBindi
         for (final sec in _sectionQuestions) [for (final q in sec) q.id],
       ],
       sectionQuestions: _sectionQuestions,
-      answersByIndex: {for (int i = 0; i < _questions.length; i++) i: _answers[i]},
+      answersByIndex: {
+        for (int i = 0; i < _questions.length; i++) i: _answers[i],
+      },
       flagged: _flagged.toList(),
       visited: _visited.toList(),
       currentIndex: _currentIndex,
@@ -979,7 +1015,9 @@ class _CbtTestScreenState extends ConsumerState<CbtTestScreen> with WidgetsBindi
   Future<void> _confirmSubmit() async {
     if (_submitting || _submitGate.submitted || _warningOpen) return;
     _confirmDialogOpen = true;
-    final summary = _summaryFor(List<int>.generate(_questions.length, (i) => i));
+    final summary = _summaryFor(
+      List<int>.generate(_questions.length, (i) => i),
+    );
     final confirmed = await showDialog<bool>(
       context: context,
       barrierDismissible: false,
@@ -1030,7 +1068,12 @@ class _CbtTestScreenState extends ConsumerState<CbtTestScreen> with WidgetsBindi
                         ),
                         const SizedBox(height: 12),
                       ],
-                      _summaryRow(dialogContext, 'No. of Questions', summary.total, bold: true),
+                      _summaryRow(
+                        dialogContext,
+                        'No. of Questions',
+                        summary.total,
+                        bold: true,
+                      ),
                       Padding(
                         padding: const EdgeInsets.symmetric(vertical: 3),
                         child: NtaCountRow(
@@ -1080,7 +1123,9 @@ class _CbtTestScreenState extends ConsumerState<CbtTestScreen> with WidgetsBindi
                           children: [
                             Checkbox(
                               value: declared,
-                              onChanged: (value) => setDialogState(() => declared = value ?? false),
+                              onChanged: (value) => setDialogState(
+                                () => declared = value ?? false,
+                              ),
                             ),
                             const Expanded(
                               child: Padding(
@@ -1106,7 +1151,9 @@ class _CbtTestScreenState extends ConsumerState<CbtTestScreen> with WidgetsBindi
                     child: const Text('No, Go Back'),
                   ),
                   FilledButton(
-                    onPressed: declared ? () => Navigator.of(dialogContext).pop(true) : null,
+                    onPressed: declared
+                        ? () => Navigator.of(dialogContext).pop(true)
+                        : null,
                     child: const Text('Yes, Submit'),
                   ),
                 ],
@@ -1201,7 +1248,8 @@ class _CbtTestScreenState extends ConsumerState<CbtTestScreen> with WidgetsBindi
     // per-section correct counts keyed by section name (analytics.subjects
     // is now section-keyed, so Botany and Zoology stay distinct).
     final subjectScores = <String, int>{
-      for (final entry in analytics.subjects.entries) entry.key: entry.value.correct,
+      for (final entry in analytics.subjects.entries)
+        entry.key: entry.value.correct,
     };
 
     final attempt = QuizAttempt(
@@ -1215,7 +1263,10 @@ class _CbtTestScreenState extends ConsumerState<CbtTestScreen> with WidgetsBindi
       totalQuestions: score.results.length,
       timeSpentSeconds: timeSpent,
       attemptedAt: DateTime.now(),
-      selectedAnswers: List.generate(_questions.length, (i) => _answers[i] ?? ''),
+      selectedAnswers: List.generate(
+        _questions.length,
+        (i) => _answers[i] ?? '',
+      ),
       rawScore: score.rawScore,
       maxMarks: score.maxScore,
       seed: _seed,
@@ -1359,8 +1410,10 @@ class _CbtTestScreenState extends ConsumerState<CbtTestScreen> with WidgetsBindi
                   child: _phase == _SessionPhase.break_
                       ? _buildBreakView()
                       : LayoutBuilder(
-                          builder: (context, constraints) =>
-                              _buildQuestionArea(context, isWide: constraints.maxWidth >= 760),
+                          builder: (context, constraints) => _buildQuestionArea(
+                            context,
+                            isWide: constraints.maxWidth >= 760,
+                          ),
                         ),
                 ),
                 // 5. Copyright strip.
@@ -1444,7 +1497,10 @@ class _CbtTestScreenState extends ConsumerState<CbtTestScreen> with WidgetsBindi
               child: SizedBox(
                 width: 14,
                 height: 14,
-                child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
+                child: CircularProgressIndicator(
+                  strokeWidth: 2,
+                  color: Colors.white,
+                ),
               ),
             ),
           const Spacer(),
@@ -1500,7 +1556,11 @@ class _CbtTestScreenState extends ConsumerState<CbtTestScreen> with WidgetsBindi
           'Excellence In Assessment',
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
-          style: TextStyle(fontSize: 8.5, height: 1.25, color: NtaExamColors.green),
+          style: TextStyle(
+            fontSize: 8.5,
+            height: 1.25,
+            color: NtaExamColors.green,
+          ),
         ),
       ],
     );
@@ -1523,7 +1583,11 @@ class _CbtTestScreenState extends ConsumerState<CbtTestScreen> with WidgetsBindi
           'Government of India',
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
-          style: TextStyle(fontSize: 8.5, height: 1.25, color: NtaExamColors.textMuted),
+          style: TextStyle(
+            fontSize: 8.5,
+            height: 1.25,
+            color: NtaExamColors.textMuted,
+          ),
         ),
       ],
     );
@@ -1580,7 +1644,9 @@ class _CbtTestScreenState extends ConsumerState<CbtTestScreen> with WidgetsBindi
     final name = (user?.fullName?.trim().isNotEmpty ?? false)
         ? user!.fullName!.trim()
         : (user?.username ?? (auth.isGuest ? 'Guest Candidate' : 'Candidate'));
-    final examName = widget.config.mode == ExamMode.neet ? 'NEET (UG) Mock Test' : 'CBT Practice';
+    final examName = widget.config.mode == ExamMode.neet
+        ? 'NEET (UG) Mock Test'
+        : 'CBT Practice';
     final subject = widget.config.subjectLabel.trim().isEmpty
         ? widget.config.testType
         : widget.config.subjectLabel.trim();
@@ -1610,9 +1676,17 @@ class _CbtTestScreenState extends ConsumerState<CbtTestScreen> with WidgetsBindi
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                _candidateRow('Candidate Name', name, NtaExamColors.valueOrange),
+                _candidateRow(
+                  'Candidate Name',
+                  name,
+                  NtaExamColors.valueOrange,
+                ),
                 _candidateRow('Exam Name', examName, NtaExamColors.valueBlue),
-                _candidateRow('Subject Name', subject, NtaExamColors.valueOrange),
+                _candidateRow(
+                  'Subject Name',
+                  subject,
+                  NtaExamColors.valueOrange,
+                ),
                 Padding(
                   padding: const EdgeInsets.only(top: 1),
                   // Wrap, not Row: at 360px with 1.3x text the label plus the
@@ -1624,11 +1698,22 @@ class _CbtTestScreenState extends ConsumerState<CbtTestScreen> with WidgetsBindi
                     runSpacing: 2,
                     children: [
                       _candidateLabel('Remaining Time'),
-                      const Text(' : ', style: TextStyle(fontSize: 11, color: NtaExamColors.text)),
+                      const Text(
+                        ' : ',
+                        style: TextStyle(
+                          fontSize: 11,
+                          color: NtaExamColors.text,
+                        ),
+                      ),
                       Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 8,
+                          vertical: 2,
+                        ),
                         decoration: BoxDecoration(
-                          color: urgent ? NtaExamColors.danger : NtaExamColors.accent,
+                          color: urgent
+                              ? NtaExamColors.danger
+                              : NtaExamColors.accent,
                           borderRadius: BorderRadius.circular(3),
                         ),
                         child: Text(
@@ -1665,7 +1750,10 @@ class _CbtTestScreenState extends ConsumerState<CbtTestScreen> with WidgetsBindi
                       tooltip: 'Calculator',
                       visualDensity: VisualDensity.compact,
                       padding: const EdgeInsets.symmetric(horizontal: 4),
-                      constraints: const BoxConstraints(minWidth: 40, minHeight: 34),
+                      constraints: const BoxConstraints(
+                        minWidth: 40,
+                        minHeight: 34,
+                      ),
                       icon: const Icon(
                         Icons.calculate_outlined,
                         size: 20,
@@ -1677,7 +1765,10 @@ class _CbtTestScreenState extends ConsumerState<CbtTestScreen> with WidgetsBindi
                       tooltip: 'Question palette',
                       visualDensity: VisualDensity.compact,
                       padding: const EdgeInsets.symmetric(horizontal: 4),
-                      constraints: const BoxConstraints(minWidth: 40, minHeight: 34),
+                      constraints: const BoxConstraints(
+                        minWidth: 40,
+                        minHeight: 34,
+                      ),
                       icon: Badge.count(
                         count: _answers.length,
                         isLabelVisible: _answers.isNotEmpty,
@@ -1711,12 +1802,19 @@ class _CbtTestScreenState extends ConsumerState<CbtTestScreen> with WidgetsBindi
         runSpacing: 0,
         children: [
           _candidateLabel(label),
-          const Text(' : ', style: TextStyle(fontSize: 11, color: NtaExamColors.text)),
+          const Text(
+            ' : ',
+            style: TextStyle(fontSize: 11, color: NtaExamColors.text),
+          ),
           Text(
             value,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w600, color: valueColor),
+            style: TextStyle(
+              fontSize: 11.5,
+              fontWeight: FontWeight.w600,
+              color: valueColor,
+            ),
           ),
         ],
       ),
@@ -1763,7 +1861,11 @@ class _CbtTestScreenState extends ConsumerState<CbtTestScreen> with WidgetsBindi
                   ),
                 ),
               ),
-              const Icon(Icons.arrow_drop_down, size: 16, color: NtaExamColors.text),
+              const Icon(
+                Icons.arrow_drop_down,
+                size: 16,
+                color: NtaExamColors.text,
+              ),
             ],
           ),
         ),
@@ -1796,7 +1898,10 @@ class _CbtTestScreenState extends ConsumerState<CbtTestScreen> with WidgetsBindi
                 ),
                 const SizedBox(height: 10),
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 12,
+                  ),
                   decoration: BoxDecoration(
                     color: const Color(0xFFE8F0FB),
                     border: Border.all(color: NtaExamColors.accent),
@@ -1804,7 +1909,11 @@ class _CbtTestScreenState extends ConsumerState<CbtTestScreen> with WidgetsBindi
                   ),
                   child: const Row(
                     children: [
-                      Icon(Icons.check_circle, size: 16, color: NtaExamColors.accent),
+                      Icon(
+                        Icons.check_circle,
+                        size: 16,
+                        color: NtaExamColors.accent,
+                      ),
                       SizedBox(width: 8),
                       Text(
                         'English',
@@ -1820,7 +1929,11 @@ class _CbtTestScreenState extends ConsumerState<CbtTestScreen> with WidgetsBindi
                 const SizedBox(height: 10),
                 const Text(
                   'This paper is available in English only.',
-                  style: TextStyle(fontSize: 11.5, height: 1.4, color: NtaExamColors.textMuted),
+                  style: TextStyle(
+                    fontSize: 11.5,
+                    height: 1.4,
+                    color: NtaExamColors.textMuted,
+                  ),
                 ),
                 const SizedBox(height: 14),
                 SizedBox(
@@ -1848,7 +1961,11 @@ class _CbtTestScreenState extends ConsumerState<CbtTestScreen> with WidgetsBindi
       child: const Text(
         '© All Rights Reserved - NEET Mitos',
         textAlign: TextAlign.center,
-        style: TextStyle(fontSize: 9.5, letterSpacing: 0.2, color: Colors.white70),
+        style: TextStyle(
+          fontSize: 9.5,
+          letterSpacing: 0.2,
+          color: Colors.white70,
+        ),
       ),
     );
   }
@@ -1873,13 +1990,17 @@ class _CbtTestScreenState extends ConsumerState<CbtTestScreen> with WidgetsBindi
             Container(
               width: double.infinity,
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-              color: sectionRemaining < 120 ? const Color(0xFFFDECEC) : const Color(0xFFF4F7FB),
+              color: sectionRemaining < 120
+                  ? const Color(0xFFFDECEC)
+                  : const Color(0xFFF4F7FB),
               child: Text(
                 'Section time left : ${_formatTime(sectionRemaining)}',
                 style: TextStyle(
                   fontSize: 10,
                   fontWeight: FontWeight.w600,
-                  color: sectionRemaining < 120 ? NtaExamColors.danger : NtaExamColors.textMuted,
+                  color: sectionRemaining < 120
+                      ? NtaExamColors.danger
+                      : NtaExamColors.textMuted,
                 ),
               ),
             ),
@@ -1940,7 +2061,9 @@ class _CbtTestScreenState extends ConsumerState<CbtTestScreen> with WidgetsBindi
                     style: TextStyle(
                       fontSize: 9.5,
                       fontWeight: FontWeight.w600,
-                      color: isActive ? Colors.white70 : NtaExamColors.textMuted,
+                      color: isActive
+                          ? Colors.white70
+                          : NtaExamColors.textMuted,
                     ),
                   ),
                 ],
@@ -1959,7 +2082,11 @@ class _CbtTestScreenState extends ConsumerState<CbtTestScreen> with WidgetsBindi
       color: AdaptiveColors.warning(context).withValues(alpha: 0.12),
       child: Row(
         children: [
-          Icon(Icons.gpp_maybe, size: 14, color: AdaptiveColors.warning(context)),
+          Icon(
+            Icons.gpp_maybe,
+            size: 14,
+            color: AdaptiveColors.warning(context),
+          ),
           const SizedBox(width: 6),
           Expanded(
             child: Text(
@@ -2149,7 +2276,9 @@ class _CbtTestScreenState extends ConsumerState<CbtTestScreen> with WidgetsBindi
           data: _ntaTheme,
           child: SafeArea(
             child: ConstrainedBox(
-              constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(sheetContext).height * 0.85),
+              constraints: BoxConstraints(
+                maxHeight: MediaQuery.sizeOf(sheetContext).height * 0.85,
+              ),
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(18, 0, 18, 18),
                 child: Column(
@@ -2221,8 +2350,13 @@ class _CbtTestScreenState extends ConsumerState<CbtTestScreen> with WidgetsBindi
                         onPressed: () => Navigator.of(sheetContext).pop(),
                         style: FilledButton.styleFrom(
                           backgroundColor: NtaExamColors.accent,
-                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4)),
-                          textStyle: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(4),
+                          ),
+                          textStyle: const TextStyle(
+                            fontSize: 12.5,
+                            fontWeight: FontWeight.w700,
+                          ),
                         ),
                         child: const Text('Close'),
                       ),
@@ -2272,7 +2406,10 @@ class _CbtTestScreenState extends ConsumerState<CbtTestScreen> with WidgetsBindi
                               ),
                               Text(
                                 'View only · tap a question to jump to it',
-                                style: TextStyle(fontSize: 10.5, color: NtaExamColors.textMuted),
+                                style: TextStyle(
+                                  fontSize: 10.5,
+                                  color: NtaExamColors.textMuted,
+                                ),
                               ),
                             ],
                           ),
@@ -2332,7 +2469,8 @@ class _CbtTestScreenState extends ConsumerState<CbtTestScreen> with WidgetsBindi
                                       color: NtaPaletteColors.fill(state),
                                       borderRadius: BorderRadius.circular(3),
                                       border: Border.all(
-                                        color: state == NtaPaletteState.notVisited
+                                        color:
+                                            state == NtaPaletteState.notVisited
                                             ? NtaExamColors.border
                                             : Colors.transparent,
                                       ),
@@ -2342,14 +2480,17 @@ class _CbtTestScreenState extends ConsumerState<CbtTestScreen> with WidgetsBindi
                                       style: TextStyle(
                                         fontSize: 10.5,
                                         fontWeight: FontWeight.w700,
-                                        color: NtaPaletteColors.foreground(state),
+                                        color: NtaPaletteColors.foreground(
+                                          state,
+                                        ),
                                       ),
                                     ),
                                   ),
                                   const SizedBox(width: 10),
                                   Expanded(
                                     child: Column(
-                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
                                       children: [
                                         Text(
                                           question.questionText,
@@ -2391,7 +2532,12 @@ class _CbtTestScreenState extends ConsumerState<CbtTestScreen> with WidgetsBindi
   }
 
   List<int> _indicesForSection(int s) => [
-    for (var i = _sectionStart[s]; i < _sectionStart[s] + _sectionQuestions[s].length; i++) i,
+    for (
+      var i = _sectionStart[s];
+      i < _sectionStart[s] + _sectionQuestions[s].length;
+      i++
+    )
+      i,
   ];
 
   List<NtaPaletteSection> _paletteSections() {
@@ -2490,17 +2636,25 @@ class _CbtTestScreenState extends ConsumerState<CbtTestScreen> with WidgetsBindi
               const SizedBox(width: 2),
               // The reference page's blue circular arrow, which moves on.
               Tooltip(
-                message: _isLastQuestionOverall ? 'Submit test' : 'Go to next question',
+                message: _isLastQuestionOverall
+                    ? 'Submit test'
+                    : 'Go to next question',
                 child: Material(
                   color: NtaExamColors.accent,
                   shape: const CircleBorder(),
                   child: InkWell(
                     customBorder: const CircleBorder(),
-                    onTap: _locked ? null : (_isLastQuestionOverall ? _confirmSubmit : _advance),
+                    onTap: _locked
+                        ? null
+                        : (_isLastQuestionOverall ? _confirmSubmit : _advance),
                     child: const SizedBox(
                       width: 34,
                       height: 34,
-                      child: Icon(Icons.arrow_downward, size: 17, color: Colors.white),
+                      child: Icon(
+                        Icons.arrow_downward,
+                        size: 17,
+                        color: Colors.white,
+                      ),
                     ),
                   ),
                 ),
@@ -2539,7 +2693,10 @@ class _CbtTestScreenState extends ConsumerState<CbtTestScreen> with WidgetsBindi
                       : question.chapter,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(color: NtaExamColors.textMuted, fontSize: 10.5),
+                  style: const TextStyle(
+                    color: NtaExamColors.textMuted,
+                    fontSize: 10.5,
+                  ),
                 ),
               ),
             ],
@@ -2605,7 +2762,9 @@ class _CbtTestScreenState extends ConsumerState<CbtTestScreen> with WidgetsBindi
                   shape: BoxShape.circle,
                   color: NtaExamColors.surface,
                   border: Border.all(
-                    color: isSelected ? NtaExamColors.accent : NtaExamColors.textMuted,
+                    color: isSelected
+                        ? NtaExamColors.accent
+                        : NtaExamColors.textMuted,
                     width: 1.5,
                   ),
                 ),
@@ -2628,14 +2787,20 @@ class _CbtTestScreenState extends ConsumerState<CbtTestScreen> with WidgetsBindi
                 style: TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.w700,
-                  color: isSelected ? NtaExamColors.accent : NtaExamColors.textMuted,
+                  color: isSelected
+                      ? NtaExamColors.accent
+                      : NtaExamColors.textMuted,
                 ),
               ),
               const SizedBox(width: 6),
               Expanded(
                 child: Text(
                   option,
-                  style: const TextStyle(color: NtaExamColors.text, fontSize: 13.5, height: 1.4),
+                  style: const TextStyle(
+                    color: NtaExamColors.text,
+                    fontSize: 13.5,
+                    height: 1.4,
+                  ),
                 ),
               ),
             ],
@@ -2654,11 +2819,19 @@ class _CbtTestScreenState extends ConsumerState<CbtTestScreen> with WidgetsBindi
   /// Wide panes fit the four in one row; phones get two rows of two, because
   /// MARK FOR REVIEW & NEXT cannot share a 360px row with three siblings.
   Widget _buildActionBar(BuildContext context) {
-    final hasAnswer = _answers.containsKey(_currentIndex) || _drafts.containsKey(_currentIndex);
+    final hasAnswer =
+        _answers.containsKey(_currentIndex) ||
+        _drafts.containsKey(_currentIndex);
     final canGoPrevious = _currentIndex > _navigationLowerBound;
 
-    const buttonText = TextStyle(fontSize: 11, fontWeight: FontWeight.w700, letterSpacing: 0.2);
-    final shape = RoundedRectangleBorder(borderRadius: BorderRadius.circular(4));
+    const buttonText = TextStyle(
+      fontSize: 11,
+      fontWeight: FontWeight.w700,
+      letterSpacing: 0.2,
+    );
+    final shape = RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(4),
+    );
 
     FilledButton filled(String label, Color background, VoidCallback? onTap) {
       return FilledButton(
@@ -2697,8 +2870,15 @@ class _CbtTestScreenState extends ConsumerState<CbtTestScreen> with WidgetsBindi
     }
 
     // Row 1 — the four answering controls.
-    final saveNext = filled('SAVE & NEXT', NtaExamColors.saveGreen, _saveAndNext);
-    final clear = outlined('CLEAR', hasAnswer && !_locked ? _clearResponse : null);
+    final saveNext = filled(
+      'SAVE & NEXT',
+      NtaExamColors.saveGreen,
+      _saveAndNext,
+    );
+    final clear = outlined(
+      'CLEAR',
+      hasAnswer && !_locked ? _clearResponse : null,
+    );
     final saveMark = filled(
       'SAVE & MARK FOR REVIEW',
       NtaExamColors.saveOrange,
@@ -2761,7 +2941,10 @@ class _CbtTestScreenState extends ConsumerState<CbtTestScreen> with WidgetsBindi
                 ],
                 const SizedBox(height: 8),
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 8,
+                    vertical: 6,
+                  ),
                   decoration: BoxDecoration(
                     color: NtaExamColors.chrome,
                     borderRadius: BorderRadius.circular(4),
@@ -2806,9 +2989,9 @@ class _CbtTestScreenState extends ConsumerState<CbtTestScreen> with WidgetsBindi
               'You have completed ${_activeSection.name}. '
               'Stretch, hydrate, and get ready for the next section.',
               textAlign: TextAlign.center,
-              style: Theme.of(
-                context,
-              ).textTheme.bodyMedium?.copyWith(color: AdaptiveColors.textSecondary(context)),
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                color: AdaptiveColors.textSecondary(context),
+              ),
             ),
             const SizedBox(height: 28),
             Text(
@@ -2822,9 +3005,9 @@ class _CbtTestScreenState extends ConsumerState<CbtTestScreen> with WidgetsBindi
             const SizedBox(height: 8),
             Text(
               'Next section starts automatically',
-              style: Theme.of(
-                context,
-              ).textTheme.bodySmall?.copyWith(color: AdaptiveColors.textSecondary(context)),
+              style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                color: AdaptiveColors.textSecondary(context),
+              ),
             ),
             const SizedBox(height: 28),
             OutlinedButton.icon(

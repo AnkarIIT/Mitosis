@@ -62,10 +62,12 @@ class QuizSessions extends Table {
   TextColumn get questionData => text().nullable()();
 
   /// Created timestamp
-  DateTimeColumn get createdAt => dateTime().clientDefault(() => DateTime.now())();
+  DateTimeColumn get createdAt =>
+      dateTime().clientDefault(() => DateTime.now())();
 
   /// Last updated timestamp
-  DateTimeColumn get updatedAt => dateTime().nullable().clientDefault(() => DateTime.now())();
+  DateTimeColumn get updatedAt =>
+      dateTime().nullable().clientDefault(() => DateTime.now())();
 
   @override
   Set<Column> get primaryKey => {userId, sessionId};

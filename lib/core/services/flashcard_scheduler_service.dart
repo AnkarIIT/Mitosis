@@ -77,10 +77,14 @@ class FlashcardScheduler {
       FlashcardRating.good => fsrs.Rating.good,
       FlashcardRating.easy => fsrs.Rating.easy,
     };
-    
-    final result = FlashcardSchedulerService._scheduler.reviewCard(card, fsrsRating, reviewDateTime: time);
+
+    final result = FlashcardSchedulerService._scheduler.reviewCard(
+      card,
+      fsrsRating,
+      reviewDateTime: time,
+    );
     final reviewed = result.card;
-    
+
     final interval = reviewed.due.difference(time).inSeconds <= 0
         ? 0
         : reviewed.due.difference(time).inDays.clamp(0, MAX_INTERVAL_DAYS);
@@ -121,15 +125,16 @@ class FlashcardScheduler {
       0x811c9dc5,
       (hash, unit) => ((hash ^ unit) * 0x01000193) & 0x7fffffff,
     );
-    final fsrsDifficulty =
-        (10 - ((legacyEaseFactor - 1.3) / (3.0 - 1.3) * 9))
-            .clamp(1.0, 10.0)
-            .toDouble();
+    final fsrsDifficulty = (10 - ((legacyEaseFactor - 1.3) / (3.0 - 1.3) * 9))
+        .clamp(1.0, 10.0)
+        .toDouble();
 
     return fsrs.Card(
       cardId: id,
       state: isReview ? fsrs.State.review : fsrs.State.learning,
-      stability: isReview ? legacyIntervalDays.toDouble().clamp(0.1, 36500) : null,
+      stability: isReview
+          ? legacyIntervalDays.toDouble().clamp(0.1, 36500)
+          : null,
       difficulty: isReview ? fsrsDifficulty : null,
       due: now,
       lastReview: lastReviewedAt?.toUtc(),

@@ -58,7 +58,11 @@ class _LocalDevConfig {
     }
   }
 
-  static Future<void> save({required String supabaseUrl, required String supabaseAnonKey, String? googleServerClientId}) async {
+  static Future<void> save({
+    required String supabaseUrl,
+    required String supabaseAnonKey,
+    String? googleServerClientId,
+  }) async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString(
       _prefsKey,
@@ -127,13 +131,17 @@ class AppConfig {
   // ── Supabase ──────────────────────────────────────────────────────────────
 
   /// Public project URL. Safe to ship.
-  static const String _buildTimeSupabaseUrl = String.fromEnvironment('SUPABASE_URL');
+  static const String _buildTimeSupabaseUrl = String.fromEnvironment(
+    'SUPABASE_URL',
+  );
 
   /// Publishable/anon key. Safe to ship — RLS is the access control.
   ///
   /// ⚠️ Do NOT pass the service_role key here. It bypasses RLS entirely, and
   /// anything embedded in a shipped client is public.
-  static const String _buildTimeSupabaseAnonKey = String.fromEnvironment('SUPABASE_ANON_KEY');
+  static const String _buildTimeSupabaseAnonKey = String.fromEnvironment(
+    'SUPABASE_ANON_KEY',
+  );
 
   /// Returns the effective Supabase URL, preferring build-time config, falling back to local dev config.
   static String get supabaseUrl {
@@ -236,5 +244,8 @@ class AppConfig {
   ///
   /// The proxy spends a shared Gemini key on behalf of callers, so it needs the
   /// rate-limit and origin-allowlist configuration verified in staging first.
-  static const bool enableAiProxy = bool.fromEnvironment('ENABLE_AI_PROXY', defaultValue: false);
+  static const bool enableAiProxy = bool.fromEnvironment(
+    'ENABLE_AI_PROXY',
+    defaultValue: false,
+  );
 }

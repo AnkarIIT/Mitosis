@@ -43,7 +43,13 @@ abstract final class NtaExamColors {
 /// NTA's own legend (and every candidate who has sat a real paper) expects
 /// exactly these five, and they are not interchangeable: "not answered" means
 /// *visited but skipped*, which is different from "not visited".
-enum NtaPaletteState { notVisited, notAnswered, answered, marked, answeredMarked }
+enum NtaPaletteState {
+  notVisited,
+  notAnswered,
+  answered,
+  marked,
+  answeredMarked,
+}
 
 NtaPaletteState ntaPaletteStateFor({
   required bool answered,
@@ -84,7 +90,9 @@ abstract final class NtaPaletteColors {
   }
 
   static Color foreground(NtaPaletteState state) {
-    return state == NtaPaletteState.notVisited ? const Color(0xFF333333) : Colors.white;
+    return state == NtaPaletteState.notVisited
+        ? const Color(0xFF333333)
+        : Colors.white;
   }
 
   static String label(NtaPaletteState state) {
@@ -189,7 +197,11 @@ class NtaPaletteSection {
   /// Section B before Section A is submitted).
   final bool locked;
 
-  const NtaPaletteSection({required this.name, required this.indices, this.locked = false});
+  const NtaPaletteSection({
+    required this.name,
+    required this.indices,
+    this.locked = false,
+  });
 }
 
 /// One line of the NTA legend: the shape-coded count chip, its label, and an
@@ -284,7 +296,9 @@ class NtaQuestionPalette extends StatelessWidget {
   final bool showHeader;
   final String? lockedMessage;
 
-  List<int> get _allIndices => [for (final section in sections) ...section.indices];
+  List<int> get _allIndices => [
+    for (final section in sections) ...section.indices,
+  ];
 
   NtaCountSummary get _summary => NtaCountSummary.from(
     indices: _allIndices,
@@ -308,7 +322,11 @@ class NtaQuestionPalette extends StatelessWidget {
               padding: const EdgeInsets.fromLTRB(12, 8, 12, 8),
               child: Row(
                 children: [
-                  const Icon(Icons.grid_view_rounded, size: 16, color: Colors.white),
+                  const Icon(
+                    Icons.grid_view_rounded,
+                    size: 16,
+                    color: Colors.white,
+                  ),
                   const SizedBox(width: 6),
                   const Expanded(
                     child: Text(
@@ -390,8 +408,13 @@ class NtaQuestionPalette extends StatelessWidget {
                     style: FilledButton.styleFrom(
                       backgroundColor: NtaExamColors.saveGreen,
                       foregroundColor: Colors.white,
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4)),
-                      textStyle: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(4),
+                      ),
+                      textStyle: const TextStyle(
+                        fontSize: 13,
+                        fontWeight: FontWeight.w700,
+                      ),
                     ),
                     child: const Text('Submit Test'),
                   ),
@@ -402,7 +425,10 @@ class NtaQuestionPalette extends StatelessWidget {
                     children: [
                       if (onShowPaper != null)
                         Expanded(
-                          child: _FooterAction(label: 'Question Paper', onPressed: onShowPaper!),
+                          child: _FooterAction(
+                            label: 'Question Paper',
+                            onPressed: onShowPaper!,
+                          ),
                         ),
                       if (onShowPaper != null && onShowInstructions != null)
                         const SizedBox(width: 6),
@@ -437,7 +463,11 @@ class NtaQuestionPalette extends StatelessWidget {
             Widget cell(NtaPaletteState state, {String? note}) {
               return SizedBox(
                 width: itemWidth,
-                child: NtaCountRow(state: state, count: summary.countOf(state), note: note),
+                child: NtaCountRow(
+                  state: state,
+                  count: summary.countOf(state),
+                  note: note,
+                ),
               );
             }
 
@@ -469,11 +499,11 @@ class NtaQuestionPalette extends StatelessWidget {
       builder: (context, constraints) {
         const spacing = 5.0;
         const minChip = 40.0;
-        final columns = ((constraints.maxWidth + spacing) / (minChip + spacing)).floor().clamp(
-          4,
-          8,
-        );
-        final chipWidth = (constraints.maxWidth - spacing * (columns - 1)) / columns;
+        final columns = ((constraints.maxWidth + spacing) / (minChip + spacing))
+            .floor()
+            .clamp(4, 8);
+        final chipWidth =
+            (constraints.maxWidth - spacing * (columns - 1)) / columns;
         return Wrap(
           spacing: spacing,
           runSpacing: spacing,
@@ -496,7 +526,9 @@ class NtaQuestionPalette extends StatelessWidget {
                       if (lockedMessage != null) {
                         ScaffoldMessenger.of(context)
                           ..hideCurrentSnackBar()
-                          ..showSnackBar(SnackBar(content: Text(lockedMessage!)));
+                          ..showSnackBar(
+                            SnackBar(content: Text(lockedMessage!)),
+                          );
                       }
                       return;
                     }
@@ -535,7 +567,8 @@ class _CountChip extends StatelessWidget {
       ),
     );
 
-    if (state == NtaPaletteState.marked || state == NtaPaletteState.answeredMarked) {
+    if (state == NtaPaletteState.marked ||
+        state == NtaPaletteState.answeredMarked) {
       return Container(
         width: 26,
         height: 26,
@@ -545,7 +578,8 @@ class _CountChip extends StatelessWidget {
       );
     }
 
-    if (state == NtaPaletteState.notAnswered || state == NtaPaletteState.answered) {
+    if (state == NtaPaletteState.notAnswered ||
+        state == NtaPaletteState.answered) {
       return Container(
         width: 32,
         height: 26,
@@ -580,7 +614,8 @@ class _PointyShape extends ShapeBorder {
   EdgeInsetsGeometry get dimensions => EdgeInsets.zero;
 
   @override
-  Path getInnerPath(Rect rect, {TextDirection? textDirection}) => getOuterPath(rect);
+  Path getInnerPath(Rect rect, {TextDirection? textDirection}) =>
+      getOuterPath(rect);
 
   @override
   Path getOuterPath(Rect rect, {TextDirection? textDirection}) {
@@ -628,7 +663,10 @@ class _DashedBorderPainter extends CustomPainter {
     for (final metric in rect.computeMetrics()) {
       var distance = 0.0;
       while (distance < metric.length) {
-        dashed.addPath(metric.extractPath(distance, distance + _dash), Offset.zero);
+        dashed.addPath(
+          metric.extractPath(distance, distance + _dash),
+          Offset.zero,
+        );
         distance += _dash + _gap;
       }
     }
@@ -636,7 +674,8 @@ class _DashedBorderPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_DashedBorderPainter oldDelegate) => oldDelegate.color != color;
+  bool shouldRepaint(_DashedBorderPainter oldDelegate) =>
+      oldDelegate.color != color;
 }
 
 class _FooterAction extends StatelessWidget {
@@ -656,7 +695,10 @@ class _FooterAction extends StatelessWidget {
           foregroundColor: NtaExamColors.accent,
           side: const BorderSide(color: NtaExamColors.chromeBorder),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4)),
-          textStyle: const TextStyle(fontSize: 10.5, fontWeight: FontWeight.w700),
+          textStyle: const TextStyle(
+            fontSize: 10.5,
+            fontWeight: FontWeight.w700,
+          ),
         ),
         child: Text(label, maxLines: 1, overflow: TextOverflow.ellipsis),
       ),
@@ -698,7 +740,9 @@ class _PaletteChip extends StatelessWidget {
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(4),
                   border: Border.all(
-                    color: isCurrent ? NtaExamColors.navy : Colors.white.withValues(alpha: 0.9),
+                    color: isCurrent
+                        ? NtaExamColors.navy
+                        : Colors.white.withValues(alpha: 0.9),
                     width: isCurrent ? 2 : 1,
                   ),
                 ),
@@ -718,8 +762,15 @@ class _PaletteChip extends StatelessWidget {
                   bottom: 2,
                   child: Container(
                     padding: const EdgeInsets.all(1),
-                    decoration: const BoxDecoration(color: Colors.white, shape: BoxShape.circle),
-                    child: const Icon(Icons.check, size: 8, color: NtaPaletteColors.answered),
+                    decoration: const BoxDecoration(
+                      color: Colors.white,
+                      shape: BoxShape.circle,
+                    ),
+                    child: const Icon(
+                      Icons.check,
+                      size: 8,
+                      color: NtaPaletteColors.answered,
+                    ),
                   ),
                 ),
             ],

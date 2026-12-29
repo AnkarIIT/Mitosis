@@ -69,7 +69,9 @@ class QuestionImporter {
       text.trim().toLowerCase().replaceAll(RegExp(r'\s+'), ' ');
 
   /// Runs normalization in a background isolate using [compute] for large batches.
-  static Future<Set<String>> normalizeTextsInBackground(List<String> texts) async {
+  static Future<Set<String>> normalizeTextsInBackground(
+    List<String> texts,
+  ) async {
     return await compute(_normalizeBatch, texts);
   }
 
@@ -162,7 +164,9 @@ class QuestionImporter {
 
   /// Builds validated [Question]s from parsed rows, skipping duplicates and
   /// invalid entries (which are reported in [QuestionImportResult.errors]).
-  (List<Question>, QuestionImportResult) buildQuestions(List<Map<String, dynamic>> rows) {
+  (List<Question>, QuestionImportResult) buildQuestions(
+    List<Map<String, dynamic>> rows,
+  ) {
     final questions = <Question>[];
     final errors = <String>[];
     final seen = <String>{..._existingTexts};
@@ -178,7 +182,8 @@ class QuestionImporter {
         continue;
       }
 
-      final correctAnswer = normalized['correctAnswer']?.toString().trim() ?? '';
+      final correctAnswer =
+          normalized['correctAnswer']?.toString().trim() ?? '';
       if (correctAnswer.isEmpty) {
         errors.add('Row $rowNumber: missing correctAnswer.');
         continue;
@@ -200,7 +205,9 @@ class QuestionImporter {
       questions.add(
         Question(
           id: '$_baseId${questions.length}',
-          subject: _canonicalSubject(normalized['subject']?.toString().trim() ?? 'General'),
+          subject: _canonicalSubject(
+            normalized['subject']?.toString().trim() ?? 'General',
+          ),
           chapter: normalized['chapter']?.toString().trim() ?? 'General',
           topic: normalized['topic']?.toString().trim() ?? 'General',
           topicId: _parseTopicId(normalized),
@@ -244,7 +251,13 @@ class QuestionImporter {
     }
 
     pick(['questionText', 'question', 'text', 'q'], 'questionText');
-    pick(['correctAnswer', 'correct_answer', 'answer', 'correct', 'answerKey'], 'correctAnswer');
+    pick([
+      'correctAnswer',
+      'correct_answer',
+      'answer',
+      'correct',
+      'answerKey',
+    ], 'correctAnswer');
     pick(['options'], 'options');
     pick(['subject'], 'subject');
     pick(['chapter'], 'chapter');
@@ -259,12 +272,13 @@ class QuestionImporter {
     pick(['imageUrl', 'image_url'], 'imageUrl');
 
     // Multi-column options (option1..optionN).
-    final optionCols = row.keys.where((k) => RegExp(r'^option\d+$').hasMatch(k)).toList()
-      ..sort((a, b) {
-        final na = int.parse(a.replaceAll(RegExp(r'\D'), ''));
-        final nb = int.parse(b.replaceAll(RegExp(r'\D'), ''));
-        return na.compareTo(nb);
-      });
+    final optionCols =
+        row.keys.where((k) => RegExp(r'^option\d+$').hasMatch(k)).toList()
+          ..sort((a, b) {
+            final na = int.parse(a.replaceAll(RegExp(r'\D'), ''));
+            final nb = int.parse(b.replaceAll(RegExp(r'\D'), ''));
+            return na.compareTo(nb);
+          });
     if (optionCols.isNotEmpty) {
       out['optionColumns'] = optionCols
           .map((k) => row[k]?.toString().trim() ?? '')
@@ -283,13 +297,21 @@ class QuestionImporter {
 
     final raw = row['options'];
     if (raw is List) {
-      return raw.whereType<String>().map((s) => s.trim()).where((s) => s.isNotEmpty).toList();
+      return raw
+          .whereType<String>()
+          .map((s) => s.trim())
+          .where((s) => s.isNotEmpty)
+          .toList();
     }
     if (raw != null) {
       final text = raw.toString().trim();
       for (final sep in ['|||', ';', '|', '\n', ',']) {
         if (text.contains(sep)) {
-          return text.split(sep).map((s) => s.trim()).where((s) => s.isNotEmpty).toList();
+          return text
+              .split(sep)
+              .map((s) => s.trim())
+              .where((s) => s.isNotEmpty)
+              .toList();
         }
       }
     }
@@ -309,7 +331,9 @@ class QuestionImporter {
   int? _parseYear(dynamic value) {
     if (value == null) return null;
     final text = value.toString().trim();
-    final parsed = int.tryParse(RegExp(r'\d{4}').firstMatch(text)?.group(0) ?? '');
+    final parsed = int.tryParse(
+      RegExp(r'\d{4}').firstMatch(text)?.group(0) ?? '',
+    );
     return parsed;
   }
 
@@ -332,7 +356,11 @@ class QuestionImporter {
 
   List<String> _parseTags(dynamic value) {
     if (value is List) {
-      return value.whereType<String>().map((s) => s.trim()).where((s) => s.isNotEmpty).toList();
+      return value
+          .whereType<String>()
+          .map((s) => s.trim())
+          .where((s) => s.isNotEmpty)
+          .toList();
     }
     if (value != null) {
       return value
@@ -345,7 +373,8 @@ class QuestionImporter {
     return const [];
   }
 
-  String _canonicalSubject(String subject) => _subjectAliases[subject.toLowerCase()] ?? subject;
+  String _canonicalSubject(String subject) =>
+      _subjectAliases[subject.toLowerCase()] ?? subject;
 
   // ============= CSV table parser =============
 

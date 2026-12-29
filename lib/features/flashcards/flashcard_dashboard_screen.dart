@@ -35,14 +35,18 @@ class FlashcardDashboardScreen extends ConsumerWidget {
           IconButton(
             tooltip: 'Export Anki TSV',
             icon: const Icon(Icons.ios_share_rounded),
-            onPressed: allFlashcards.isEmpty ? null : () => _exportAnki(context, allFlashcards),
+            onPressed: allFlashcards.isEmpty
+                ? null
+                : () => _exportAnki(context, allFlashcards),
           ),
         ],
       ),
       body: dueFlashcardsAsync.when(
-        loading: () => const Center(child: MitosLoading(label: 'Loading your cards')),
+        loading: () =>
+            const Center(child: MitosLoading(label: 'Loading your cards')),
         error: (e, _) => Center(child: Text('Error loading flashcards: $e')),
-        data: (dueCards) => _buildContent(context, dueCards, allFlashcards, draft),
+        data: (dueCards) =>
+            _buildContent(context, dueCards, allFlashcards, draft),
       ),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () => _openCreateSheet(context),
@@ -95,7 +99,11 @@ class FlashcardDashboardScreen extends ConsumerWidget {
                         icon: Icons.schedule,
                       ),
                     ),
-                    Container(height: 40, width: 1, color: AdaptiveColors.divider(context)),
+                    Container(
+                      height: 40,
+                      width: 1,
+                      color: AdaptiveColors.divider(context),
+                    ),
                     Expanded(
                       child: _StatItem(
                         label: 'Total Cards',
@@ -104,7 +112,11 @@ class FlashcardDashboardScreen extends ConsumerWidget {
                         icon: Icons.style,
                       ),
                     ),
-                    Container(height: 40, width: 1, color: AdaptiveColors.divider(context)),
+                    Container(
+                      height: 40,
+                      width: 1,
+                      color: AdaptiveColors.divider(context),
+                    ),
                     Expanded(
                       child: _StatItem(
                         label: 'Not due',
@@ -152,7 +164,9 @@ class FlashcardDashboardScreen extends ConsumerWidget {
           // Quick Actions
           Text(
             'Quick Actions',
-            style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
+            style: Theme.of(
+              context,
+            ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
           ),
           const SizedBox(height: 12),
           Row(
@@ -163,9 +177,16 @@ class FlashcardDashboardScreen extends ConsumerWidget {
                   padding: const EdgeInsets.all(16),
                   child: Column(
                     children: [
-                      Icon(Icons.auto_awesome, size: 32, color: AppColors.primary),
+                      Icon(
+                        Icons.auto_awesome,
+                        size: 32,
+                        color: AppColors.primary,
+                      ),
                       const SizedBox(height: 8),
-                      Text('Generate with AI', style: Theme.of(context).textTheme.labelLarge),
+                      Text(
+                        'Generate with AI',
+                        style: Theme.of(context).textTheme.labelLarge,
+                      ),
                       const SizedBox(height: 4),
                       Text(
                         'Create from topics',
@@ -184,9 +205,16 @@ class FlashcardDashboardScreen extends ConsumerWidget {
                   padding: const EdgeInsets.all(16),
                   child: Column(
                     children: [
-                      Icon(Icons.quiz_outlined, size: 32, color: AppColors.success),
+                      Icon(
+                        Icons.quiz_outlined,
+                        size: 32,
+                        color: AppColors.success,
+                      ),
                       const SizedBox(height: 8),
-                      Text('Study Session', style: Theme.of(context).textTheme.labelLarge),
+                      Text(
+                        'Study Session',
+                        style: Theme.of(context).textTheme.labelLarge,
+                      ),
                       const SizedBox(height: 4),
                       Text(
                         'Spaced repetition',
@@ -207,14 +235,18 @@ class FlashcardDashboardScreen extends ConsumerWidget {
           if (allCards.isNotEmpty) ...[
             Text(
               'Your decks',
-              style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
+              style: Theme.of(
+                context,
+              ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
             ),
             const SizedBox(height: 12),
             _buildDeckList(context, allCards, dueCards),
             const SizedBox(height: 24),
             Text(
               'By Subject',
-              style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
+              style: Theme.of(
+                context,
+              ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
             ),
             const SizedBox(height: 12),
             _buildSubjectBreakdown(context, allCards),
@@ -255,7 +287,9 @@ class FlashcardDashboardScreen extends ConsumerWidget {
               children: [
                 Text(
                   'Draft waiting · Resume setup',
-                  style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700),
+                  style: theme.textTheme.titleSmall?.copyWith(
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
                 const SizedBox(height: 2),
                 Text(
@@ -271,13 +305,20 @@ class FlashcardDashboardScreen extends ConsumerWidget {
               ],
             ),
           ),
-          Icon(Icons.chevron_right_rounded, color: AdaptiveColors.textSecondary(context)),
+          Icon(
+            Icons.chevron_right_rounded,
+            color: AdaptiveColors.textSecondary(context),
+          ),
         ],
       ),
     );
   }
 
-  Widget _buildDeckList(BuildContext context, List<Flashcard> cards, List<Flashcard> dueCards) {
+  Widget _buildDeckList(
+    BuildContext context,
+    List<Flashcard> cards,
+    List<Flashcard> dueCards,
+  ) {
     final decks = <String, List<Flashcard>>{};
     for (final card in cards) {
       final key = card.deckId.isEmpty ? 'legacy:${card.subject}' : card.deckId;
@@ -299,7 +340,9 @@ class FlashcardDashboardScreen extends ConsumerWidget {
           child: ListTile(
             leading: const Icon(Icons.collections_bookmark_outlined),
             title: Text(
-              first.deckName.isEmpty ? '${first.subject} cards' : first.deckName,
+              first.deckName.isEmpty
+                  ? '${first.subject} cards'
+                  : first.deckName,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
             ),
@@ -355,9 +398,9 @@ class FlashcardDashboardScreen extends ConsumerWidget {
       }
     } catch (error) {
       if (context.mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text('Could not export cards: $error')));
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Could not export cards: $error')),
+        );
       }
     }
   }
@@ -368,7 +411,8 @@ class FlashcardDashboardScreen extends ConsumerWidget {
       subjectCounts[card.subject] = (subjectCounts[card.subject] ?? 0) + 1;
     }
 
-    final subjects = subjectCounts.entries.toList()..sort((a, b) => b.value.compareTo(a.value));
+    final subjects = subjectCounts.entries.toList()
+      ..sort((a, b) => b.value.compareTo(a.value));
 
     return Wrap(
       spacing: 8,
@@ -376,7 +420,10 @@ class FlashcardDashboardScreen extends ConsumerWidget {
       children: subjects.map((entry) {
         return Chip(
           label: Text('${entry.key} (${entry.value})'),
-          avatar: CircleAvatar(radius: 10, backgroundColor: _getSubjectColor(entry.key)),
+          avatar: CircleAvatar(
+            radius: 10,
+            backgroundColor: _getSubjectColor(entry.key),
+          ),
         );
       }).toList(),
     );
@@ -419,15 +466,16 @@ class _StatItem extends StatelessWidget {
         const SizedBox(height: 4),
         Text(
           value,
-          style: Theme.of(
-            context,
-          ).textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.bold, color: color),
+          style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+            fontWeight: FontWeight.bold,
+            color: color,
+          ),
         ),
         Text(
           label,
-          style: Theme.of(
-            context,
-          ).textTheme.bodySmall?.copyWith(color: AdaptiveColors.textSecondary(context)),
+          style: Theme.of(context).textTheme.bodySmall?.copyWith(
+            color: AdaptiveColors.textSecondary(context),
+          ),
         ),
       ],
     );

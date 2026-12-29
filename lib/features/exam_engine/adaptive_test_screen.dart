@@ -52,7 +52,10 @@ class _AdaptiveTestScreenState extends ConsumerState<AdaptiveTestScreen> {
     final bandStr = _currentBand.name.toLowerCase();
 
     final exactMatches = _pool
-        .where((q) => q.difficulty.toLowerCase() == bandStr && !_usedIds.contains(q.id))
+        .where(
+          (q) =>
+              q.difficulty.toLowerCase() == bandStr && !_usedIds.contains(q.id),
+        )
         .toList();
 
     if (exactMatches.isNotEmpty) {
@@ -88,7 +91,8 @@ class _AdaptiveTestScreenState extends ConsumerState<AdaptiveTestScreen> {
     });
 
     // Check if finished
-    if (_currentIndex + 1 >= widget.targetCount || _sessionQuestions.length >= widget.targetCount) {
+    if (_currentIndex + 1 >= widget.targetCount ||
+        _sessionQuestions.length >= widget.targetCount) {
       setState(() {
         _submitted = true;
       });
@@ -112,18 +116,24 @@ class _AdaptiveTestScreenState extends ConsumerState<AdaptiveTestScreen> {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                const Icon(Icons.emoji_events, size: 80, color: AppColors.primary),
+                const Icon(
+                  Icons.emoji_events,
+                  size: 80,
+                  color: AppColors.primary,
+                ),
                 const SizedBox(height: 16),
                 Text(
                   'Session Completed!',
-                  style: Theme.of(
-                    context,
-                  ).textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.bold),
+                  style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
                 const SizedBox(height: 8),
                 Text('Final Score: $_score / ${_sessionQuestions.length * 4}'),
                 const SizedBox(height: 16),
-                Text('Ending Difficulty Band: ${_currentBand.name.toUpperCase()}'),
+                Text(
+                  'Ending Difficulty Band: ${_currentBand.name.toUpperCase()}',
+                ),
                 const SizedBox(height: 24),
                 ElevatedButton(
                   onPressed: () => context.pop(),
@@ -140,14 +150,19 @@ class _AdaptiveTestScreenState extends ConsumerState<AdaptiveTestScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text('Adaptive ${widget.subject} • Band: ${_currentBand.name.toUpperCase()}'),
+        title: Text(
+          'Adaptive ${widget.subject} • Band: ${_currentBand.name.toUpperCase()}',
+        ),
         actions: [
           Center(
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16),
               child: Text(
                 'Q ${_currentIndex + 1} / ${widget.targetCount}',
-                style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+                style: const TextStyle(
+                  fontWeight: FontWeight.bold,
+                  fontSize: 16,
+                ),
               ),
             ),
           ),
@@ -158,11 +173,15 @@ class _AdaptiveTestScreenState extends ConsumerState<AdaptiveTestScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            LinearProgressIndicator(value: (_currentIndex + 1) / widget.targetCount),
+            LinearProgressIndicator(
+              value: (_currentIndex + 1) / widget.targetCount,
+            ),
             const SizedBox(height: 20),
             Text(
               question.questionText,
-              style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w600),
+              style: Theme.of(
+                context,
+              ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w600),
             ),
             const SizedBox(height: 20),
             Expanded(
@@ -187,7 +206,9 @@ class _AdaptiveTestScreenState extends ConsumerState<AdaptiveTestScreen> {
               child: ElevatedButton(
                 onPressed: _selectedOption == null ? null : _submitAnswer,
                 child: Text(
-                  _currentIndex + 1 >= widget.targetCount ? 'Finish Session' : 'Next Question',
+                  _currentIndex + 1 >= widget.targetCount
+                      ? 'Finish Session'
+                      : 'Next Question',
                 ),
               ),
             ),

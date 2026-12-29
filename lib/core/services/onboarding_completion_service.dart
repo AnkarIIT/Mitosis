@@ -9,14 +9,20 @@ class OnboardingCompletionService {
 
   static String _userKey(int userId) => 'onboarding_complete_user_$userId';
 
-  static Future<bool> isComplete({required int? userId, required bool isGuest}) async {
+  static Future<bool> isComplete({
+    required int? userId,
+    required bool isGuest,
+  }) async {
     final prefs = await SharedPreferences.getInstance();
     if (userId != null) return prefs.getBool(_userKey(userId)) ?? false;
     if (isGuest) return prefs.getBool(_guestKey) ?? false;
     return false;
   }
 
-  static Future<void> markComplete({required int? userId, required bool isGuest}) async {
+  static Future<void> markComplete({
+    required int? userId,
+    required bool isGuest,
+  }) async {
     final key = userId != null
         ? _userKey(userId)
         : isGuest

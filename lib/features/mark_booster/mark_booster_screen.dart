@@ -33,7 +33,9 @@ class _MarkBoosterScreenState extends ConsumerState<MarkBoosterScreen> {
     if (drill.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-          content: Text('No questions available yet. Answer more questions to build your drill.'),
+          content: Text(
+            'No questions available yet. Answer more questions to build your drill.',
+          ),
         ),
       );
       return;
@@ -76,7 +78,9 @@ class _MarkBoosterScreenState extends ConsumerState<MarkBoosterScreen> {
       ref.watch(userProgressProvider).quizAttempts,
     );
 
-    if (!diagnosis.hasWeaknesses && sessions.isEmpty && diagnosis.masteredTopics.isEmpty) {
+    if (!diagnosis.hasWeaknesses &&
+        sessions.isEmpty &&
+        diagnosis.masteredTopics.isEmpty) {
       return const _EmptyState();
     }
 
@@ -102,7 +106,9 @@ class _MarkBoosterScreenState extends ConsumerState<MarkBoosterScreen> {
             icon: Icons.emoji_events_outlined,
           ),
           const SizedBox(height: 8),
-          ...diagnosis.masteredTopics.map((m) => _MasteredTopicRow(mastered: m)),
+          ...diagnosis.masteredTopics.map(
+            (m) => _MasteredTopicRow(mastered: m),
+          ),
         ],
         const SizedBox(height: 16),
         _SectionHeader(
@@ -114,7 +120,8 @@ class _MarkBoosterScreenState extends ConsumerState<MarkBoosterScreen> {
         if (diagnosis.weakTopics.isEmpty)
           _InfoCard(
             icon: Icons.check_circle_outline,
-            text: 'No weak topics yet. Keep practising and they will appear here.',
+            text:
+                'No weak topics yet. Keep practising and they will appear here.',
           )
         else
           ...diagnosis.weakTopics.map((w) => _WeakTopicCard(weakness: w)),
@@ -127,7 +134,11 @@ class _MarkBoosterScreenState extends ConsumerState<MarkBoosterScreen> {
           ),
           const SizedBox(height: 8),
           ...diagnosis.typeWeaknesses.map(
-            (t) => _DistributionRow(label: t.type, value: t.errorCount, share: t.shareOfErrors),
+            (t) => _DistributionRow(
+              label: t.type,
+              value: t.errorCount,
+              share: t.shareOfErrors,
+            ),
           ),
         ],
         if (diagnosis.difficultyWeaknesses.isNotEmpty) ...[
@@ -139,8 +150,11 @@ class _MarkBoosterScreenState extends ConsumerState<MarkBoosterScreen> {
           ),
           const SizedBox(height: 8),
           ...diagnosis.difficultyWeaknesses.map(
-            (d) =>
-                _DistributionRow(label: d.difficulty, value: d.errorCount, share: d.shareOfErrors),
+            (d) => _DistributionRow(
+              label: d.difficulty,
+              value: d.errorCount,
+              share: d.shareOfErrors,
+            ),
           ),
         ],
         const SizedBox(height: 20),
@@ -188,7 +202,10 @@ class _HeroCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(color: AppColors.primary, borderRadius: BorderRadius.circular(16)),
+      decoration: BoxDecoration(
+        color: AppColors.primary,
+        borderRadius: BorderRadius.circular(16),
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -198,14 +215,21 @@ class _HeroCard extends StatelessWidget {
               const SizedBox(width: 8),
               Text(
                 'Your personalised improvement plan',
-                style: TextStyle(color: Colors.white.withValues(alpha: 0.9), fontSize: 13),
+                style: TextStyle(
+                  color: Colors.white.withValues(alpha: 0.9),
+                  fontSize: 13,
+                ),
               ),
             ],
           ),
           const SizedBox(height: 12),
           Text(
             '${diagnosis.weakTopics.length} weak topic${diagnosis.weakTopics.length == 1 ? '' : 's'} · ${diagnosis.errorBookCount} unresolved error${diagnosis.errorBookCount == 1 ? '' : 's'} · ${diagnosis.masteredTopicCount} mastered',
-            style: const TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.bold),
+            style: const TextStyle(
+              color: Colors.white,
+              fontSize: 20,
+              fontWeight: FontWeight.bold,
+            ),
           ),
           const SizedBox(height: 4),
           const Text(
@@ -215,7 +239,10 @@ class _HeroCard extends StatelessWidget {
           const SizedBox(height: 16),
           Text(
             'Drill size',
-            style: TextStyle(color: Colors.white.withValues(alpha: 0.8), fontSize: 12),
+            style: TextStyle(
+              color: Colors.white.withValues(alpha: 0.8),
+              fontSize: 12,
+            ),
           ),
           const SizedBox(height: 8),
           Row(
@@ -260,7 +287,11 @@ class _SizeChip extends StatelessWidget {
   final bool selected;
   final VoidCallback onTap;
 
-  const _SizeChip({required this.size, required this.selected, required this.onTap});
+  const _SizeChip({
+    required this.size,
+    required this.selected,
+    required this.onTap,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -325,14 +356,21 @@ class _WeakTopicCard extends StatelessWidget {
               ),
               Text(
                 '${accuracy.toStringAsFixed(0)}%',
-                style: TextStyle(color: color, fontWeight: FontWeight.bold, fontSize: 16),
+                style: TextStyle(
+                  color: color,
+                  fontWeight: FontWeight.bold,
+                  fontSize: 16,
+                ),
               ),
             ],
           ),
           const SizedBox(height: 2),
           Text(
             '${weakness.chapterName} · ${weakness.subjectName}',
-            style: TextStyle(fontSize: 12, color: AdaptiveColors.textSecondary(context)),
+            style: TextStyle(
+              fontSize: 12,
+              color: AdaptiveColors.textSecondary(context),
+            ),
           ),
           const SizedBox(height: 8),
           ClipRRect(
@@ -347,16 +385,26 @@ class _WeakTopicCard extends StatelessWidget {
           const SizedBox(height: 4),
           Text(
             '${(weakness.masteryProgress * 100).toStringAsFixed(0)}% of the way to 60% mastery',
-            style: TextStyle(fontSize: 11, color: AdaptiveColors.textSecondary(context)),
+            style: TextStyle(
+              fontSize: 11,
+              color: AdaptiveColors.textSecondary(context),
+            ),
           ),
           const SizedBox(height: 8),
           Row(
             children: [
-              Icon(Icons.history, size: 14, color: AdaptiveColors.textSecondary(context)),
+              Icon(
+                Icons.history,
+                size: 14,
+                color: AdaptiveColors.textSecondary(context),
+              ),
               const SizedBox(width: 4),
               Text(
                 '${weakness.questionsAttempted} attempted',
-                style: TextStyle(fontSize: 12, color: AdaptiveColors.textSecondary(context)),
+                style: TextStyle(
+                  fontSize: 12,
+                  color: AdaptiveColors.textSecondary(context),
+                ),
               ),
               const SizedBox(width: 16),
               Icon(
@@ -367,7 +415,10 @@ class _WeakTopicCard extends StatelessWidget {
               const SizedBox(width: 4),
               Text(
                 '${weakness.questionsAvailable} in bank',
-                style: TextStyle(fontSize: 12, color: AdaptiveColors.textSecondary(context)),
+                style: TextStyle(
+                  fontSize: 12,
+                  color: AdaptiveColors.textSecondary(context),
+                ),
               ),
             ],
           ),
@@ -402,11 +453,17 @@ class _MasteredTopicRow extends StatelessWidget {
               children: [
                 Text(
                   mastered.name,
-                  style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14),
+                  style: const TextStyle(
+                    fontWeight: FontWeight.bold,
+                    fontSize: 14,
+                  ),
                 ),
                 Text(
                   '${mastered.chapterName} · ${mastered.subjectName}',
-                  style: TextStyle(fontSize: 12, color: AdaptiveColors.textSecondary(context)),
+                  style: TextStyle(
+                    fontSize: 12,
+                    color: AdaptiveColors.textSecondary(context),
+                  ),
                 ),
               ],
             ),
@@ -446,8 +503,11 @@ class _SessionCard extends StatelessWidget {
       'Dec',
     ];
     final now = DateTime.now();
-    final isToday = date.year == now.year && date.month == now.month && date.day == now.day;
-    final hour = date.hour == 0 ? 12 : (date.hour > 12 ? date.hour - 12 : date.hour);
+    final isToday =
+        date.year == now.year && date.month == now.month && date.day == now.day;
+    final hour = date.hour == 0
+        ? 12
+        : (date.hour > 12 ? date.hour - 12 : date.hour);
     final minute = date.minute.toString().padLeft(2, '0');
     final period = date.hour >= 12 ? 'PM' : 'AM';
     final time = '$hour:$minute $period';
@@ -489,7 +549,10 @@ class _SessionCard extends StatelessWidget {
                 const SizedBox(height: 2),
                 Text(
                   '${attempt.score}/${attempt.totalQuestions} correct · ${attempt.incorrectCount} wrong',
-                  style: TextStyle(fontSize: 12, color: AdaptiveColors.textSecondary(context)),
+                  style: TextStyle(
+                    fontSize: 12,
+                    color: AdaptiveColors.textSecondary(context),
+                  ),
                 ),
               ],
             ),
@@ -499,11 +562,18 @@ class _SessionCard extends StatelessWidget {
             children: [
               Text(
                 '${accuracy.toStringAsFixed(0)}%',
-                style: TextStyle(color: color, fontWeight: FontWeight.bold, fontSize: 16),
+                style: TextStyle(
+                  color: color,
+                  fontWeight: FontWeight.bold,
+                  fontSize: 16,
+                ),
               ),
               Text(
                 '${attempt.neetScore} NEET',
-                style: TextStyle(fontSize: 11, color: AdaptiveColors.textSecondary(context)),
+                style: TextStyle(
+                  fontSize: 11,
+                  color: AdaptiveColors.textSecondary(context),
+                ),
               ),
             ],
           ),
@@ -518,7 +588,11 @@ class _DistributionRow extends StatelessWidget {
   final int value;
   final double share;
 
-  const _DistributionRow({required this.label, required this.value, required this.share});
+  const _DistributionRow({
+    required this.label,
+    required this.value,
+    required this.share,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -529,12 +603,18 @@ class _DistributionRow extends StatelessWidget {
           Expanded(
             child: Text(
               label,
-              style: TextStyle(fontSize: 13, color: AdaptiveColors.textPrimary(context)),
+              style: TextStyle(
+                fontSize: 13,
+                color: AdaptiveColors.textPrimary(context),
+              ),
             ),
           ),
           Text(
             '$value · ${share.toStringAsFixed(0)}% of errors',
-            style: TextStyle(fontSize: 12, color: AdaptiveColors.textSecondary(context)),
+            style: TextStyle(
+              fontSize: 12,
+              color: AdaptiveColors.textSecondary(context),
+            ),
           ),
         ],
       ),
@@ -547,7 +627,11 @@ class _SectionHeader extends StatelessWidget {
   final String subtitle;
   final IconData icon;
 
-  const _SectionHeader({required this.title, required this.subtitle, required this.icon});
+  const _SectionHeader({
+    required this.title,
+    required this.subtitle,
+    required this.icon,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -570,7 +654,10 @@ class _SectionHeader extends StatelessWidget {
               ),
               Text(
                 subtitle,
-                style: TextStyle(fontSize: 12, color: AdaptiveColors.textSecondary(context)),
+                style: TextStyle(
+                  fontSize: 12,
+                  color: AdaptiveColors.textSecondary(context),
+                ),
               ),
             ],
           ),
@@ -602,7 +689,10 @@ class _InfoCard extends StatelessWidget {
           Expanded(
             child: Text(
               text,
-              style: TextStyle(fontSize: 13, color: AdaptiveColors.textPrimary(context)),
+              style: TextStyle(
+                fontSize: 13,
+                color: AdaptiveColors.textPrimary(context),
+              ),
             ),
           ),
         ],
@@ -622,7 +712,11 @@ class _EmptyState extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(Icons.psychology_outlined, size: 72, color: AdaptiveColors.textSecondary(context)),
+            Icon(
+              Icons.psychology_outlined,
+              size: 72,
+              color: AdaptiveColors.textSecondary(context),
+            ),
             const SizedBox(height: 16),
             Text(
               'No weaknesses detected yet',
@@ -637,7 +731,10 @@ class _EmptyState extends StatelessWidget {
             Text(
               'Answer more questions across chapters and attempt the Error Book '
               're-tests. Your weak spots will surface here as personalised drills.',
-              style: TextStyle(fontSize: 13, color: AdaptiveColors.textSecondary(context)),
+              style: TextStyle(
+                fontSize: 13,
+                color: AdaptiveColors.textSecondary(context),
+              ),
               textAlign: TextAlign.center,
             ),
           ],

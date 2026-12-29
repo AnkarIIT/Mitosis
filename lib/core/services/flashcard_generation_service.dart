@@ -100,13 +100,15 @@ class FlashcardGenerationService {
 
   /// Direct-Gemini fallback using the user's own API key (used when the shared
   /// proxy is disabled/unreachable). Resolves to the response text.
-  final Future<String> Function(String prompt, String systemPrompt)? _directGenerate;
+  final Future<String> Function(String prompt, String systemPrompt)?
+  _directGenerate;
 
   final int batchSize;
   final int delayBetweenBatchesMs;
 
   /// Whether a generation backend (proxy or direct key) is available.
-  bool get _hasBackend => (_proxy?.isConfigured ?? false) || _directGenerate != null;
+  bool get _hasBackend =>
+      (_proxy?.isConfigured ?? false) || _directGenerate != null;
 
   /// Generates a new deck from user-provided, already extracted source text.
   /// Content stays on device except for the selected snippets sent to the
@@ -125,13 +127,16 @@ class FlashcardGenerationService {
   }) async* {
     if (!_hasBackend) {
       yield const FlashcardGenerationProgress(
-        status: 'Flashcard generation is in beta. Add your Gemini API key in Settings to continue.',
+        status:
+            'Flashcard generation is in beta. Add your Gemini API key in Settings to continue.',
         currentStep: 'ai',
         lastError: 'ai_unavailable',
       );
       return;
     }
-    final source = paragraphs.where((p) => p.text.trim().length >= 25).toList(growable: false);
+    final source = paragraphs
+        .where((p) => p.text.trim().length >= 25)
+        .toList(growable: false);
     if (source.isEmpty) {
       yield const FlashcardGenerationProgress(
         status:
@@ -146,7 +151,8 @@ class FlashcardGenerationService {
     final sections = _sourceSections(source, targetCount);
     if (sections.isEmpty) {
       yield const FlashcardGenerationProgress(
-        status: 'There is not enough readable source text to make useful cards.',
+        status:
+            'There is not enough readable source text to make useful cards.',
         currentStep: 'segment',
         lastError: 'source_too_short',
       );
@@ -161,7 +167,9 @@ class FlashcardGenerationService {
     );
 
     final candidates = <GeneratedFlashcard>[];
-    final sectionsToUse = sections.take(min(sections.length, targetCount)).toList();
+    final sectionsToUse = sections
+        .take(min(sections.length, targetCount))
+        .toList();
     final perSection = max(1, (targetCount / sectionsToUse.length).ceil());
     for (var i = 0; i < sectionsToUse.length; i++) {
       final section = sectionsToUse[i];
@@ -191,7 +199,9 @@ class FlashcardGenerationService {
         total: sectionsToUse.length,
       );
       if (i + 1 < sectionsToUse.length && delayBetweenBatchesMs > 0) {
-        await Future<void>.delayed(Duration(milliseconds: delayBetweenBatchesMs));
+        await Future<void>.delayed(
+          Duration(milliseconds: delayBetweenBatchesMs),
+        );
       }
     }
 
@@ -208,7 +218,8 @@ class FlashcardGenerationService {
 
     final kept = await _aiQualityFilter(unique);
     yield FlashcardGenerationProgress(
-      status: 'Created ${kept.length} cards from $sourceName. Review them before saving.',
+      status:
+          'Created ${kept.length} cards from $sourceName. Review them before saving.',
       currentStep: 'done',
       processed: sectionsToUse.length,
       total: sectionsToUse.length,
@@ -250,7 +261,10 @@ Current answer: $back''',
     return result;
   }
 
-  List<List<PdfParagraph>> _sourceSections(List<PdfParagraph> paragraphs, int targetCount) {
+  List<List<PdfParagraph>> _sourceSections(
+    List<PdfParagraph> paragraphs,
+    int targetCount,
+  ) {
     final byPage = <int, List<PdfParagraph>>{};
     for (final paragraph in paragraphs) {
       byPage.putIfAbsent(paragraph.page, () => []).add(paragraph);
@@ -346,7 +360,9 @@ $text
     return unique.values.toList(growable: false);
   }
 
-  Future<List<GeneratedFlashcard>> _aiQualityFilter(List<GeneratedFlashcard> cards) async {
+  Future<List<GeneratedFlashcard>> _aiQualityFilter(
+    List<GeneratedFlashcard> cards,
+  ) async {
     if (cards.length < 2) return cards;
     final data = [
       for (var i = 0; i < cards.length; i++)
@@ -379,7 +395,8 @@ ${jsonEncode(data)}''',
   String _extractJsonObject(String input) {
     final start = input.indexOf('{');
     final end = input.lastIndexOf('}');
-    if (start < 0 || end <= start) throw const FormatException('No JSON object');
+    if (start < 0 || end <= start)
+      throw const FormatException('No JSON object');
     return input.substring(start, end + 1);
   }
 
@@ -388,7 +405,10 @@ ${jsonEncode(data)}''',
   Future<String> _generateText(String prompt, String systemPrompt) async {
     final proxy = _proxy;
     if (proxy != null && proxy.isConfigured) {
-      final result = await proxy.generate(prompt: prompt, systemPrompt: systemPrompt);
+      final result = await proxy.generate(
+        prompt: prompt,
+        systemPrompt: systemPrompt,
+      );
       if (result.text.trim().isNotEmpty) return result.text;
       return '';
     }
@@ -422,7 +442,8 @@ ${jsonEncode(data)}''',
 
     if (!_hasBackend) {
       yield FlashcardGenerationProgress(
-        status: 'AI flashcard generation requires cloud sync. Please enable it in Settings.',
+        status:
+            'AI flashcard generation requires cloud sync. Please enable it in Settings.',
         currentStep: 'ai',
         lastError: 'ai_unavailable',
       );
@@ -430,7 +451,9 @@ ${jsonEncode(data)}''',
     }
 
     // 1. Resolve asset path.
-    final assetPath = assetPathOverride ?? _resolveAssetPath(subject, chapterNumber, classLevel);
+    final assetPath =
+        assetPathOverride ??
+        _resolveAssetPath(subject, chapterNumber, classLevel);
     if (assetPath == null) {
       yield FlashcardGenerationProgress(
         status: 'No bundled NCERT PDF found for this chapter.',
@@ -519,7 +542,9 @@ ${jsonEncode(data)}''',
       }
 
       if (i + batchSize < total && delayBetweenBatchesMs > 0) {
-        await Future<void>.delayed(Duration(milliseconds: delayBetweenBatchesMs));
+        await Future<void>.delayed(
+          Duration(milliseconds: delayBetweenBatchesMs),
+        );
       }
     }
 
@@ -565,7 +590,9 @@ ${jsonEncode(data)}''',
 
     final cards = <GeneratedFlashcard>[];
 
-    final assetPath = assetPathOverride ?? _resolveAssetPath(subject, chapterNumber, classLevel);
+    final assetPath =
+        assetPathOverride ??
+        _resolveAssetPath(subject, chapterNumber, classLevel);
     if (assetPath == null) return cards;
 
     final fullText = await PdfService.extractTextFromAsset(assetPath);
@@ -594,7 +621,9 @@ ${jsonEncode(data)}''',
       }
 
       if (i + batchSize < chunks.length && delayBetweenBatchesMs > 0) {
-        await Future<void>.delayed(Duration(milliseconds: delayBetweenBatchesMs));
+        await Future<void>.delayed(
+          Duration(milliseconds: delayBetweenBatchesMs),
+        );
       }
     }
 
@@ -612,7 +641,11 @@ ${jsonEncode(data)}''',
   // Helpers
   // ─────────────────────────────────────────────────────────────
 
-  String? _resolveAssetPath(String subject, int chapterNumber, String classLevel) {
+  String? _resolveAssetPath(
+    String subject,
+    int chapterNumber,
+    String classLevel,
+  ) {
     final prefix = classLevel.toLowerCase().contains('12') ? 'le' : 'ke';
     final subjectPrefix = subject.toLowerCase().startsWith('bio')
         ? 'bo'
@@ -630,7 +663,9 @@ ${jsonEncode(data)}''',
     // Fallback: generic structure.
     final folder = subject.toLowerCase();
     final book = subject.toLowerCase().startsWith('bio')
-        ? (classLevel.toLowerCase().contains('12') ? 'Biology_Class_12' : 'Biology_Class_11')
+        ? (classLevel.toLowerCase().contains('12')
+              ? 'Biology_Class_12'
+              : 'Biology_Class_11')
         : (classLevel.toLowerCase().contains('12')
               ? '${subject}_Class_12_Part_1'
               : '${subject}_Class_11_Part_1');
@@ -638,7 +673,10 @@ ${jsonEncode(data)}''',
     return 'assets/ncert_books/$folder/$book/$fileName';
   }
 
-  List<String> _chunkParagraphs(List<PdfParagraph> paragraphs, int targetCount) {
+  List<String> _chunkParagraphs(
+    List<PdfParagraph> paragraphs,
+    int targetCount,
+  ) {
     if (paragraphs.isEmpty) return const [];
 
     final shuffled = List<PdfParagraph>.from(paragraphs)..shuffle(Random());
@@ -722,10 +760,12 @@ OUTPUT FORMAT (strict JSON array, no markdown):
 
       final pageFromSource = _extractPageNumber(source);
       final page =
-          (item['page'] as num?)?.toInt() ?? (pageFromSource > 0 ? pageFromSource : fallbackPage);
+          (item['page'] as num?)?.toInt() ??
+          (pageFromSource > 0 ? pageFromSource : fallbackPage);
 
       final difficulty = item['difficulty']?.toString().trim();
-      final validDifficulty = const {'Easy', 'Medium', 'Hard'}.contains(difficulty)
+      final validDifficulty =
+          const {'Easy', 'Medium', 'Hard'}.contains(difficulty)
           ? difficulty!
           : fallbackDifficulty;
       final imageHint = item['imageHint']?.toString().trim();
@@ -741,7 +781,9 @@ OUTPUT FORMAT (strict JSON array, no markdown):
           difficulty: validDifficulty,
           type: _normalizeType(item['type']?.toString()),
           importance: ((item['importance'] as num?)?.toInt() ?? 3).clamp(1, 5),
-          imageHint: (imageHint == null || imageHint.isEmpty) ? null : imageHint,
+          imageHint: (imageHint == null || imageHint.isEmpty)
+              ? null
+              : imageHint,
         ),
       );
     }
@@ -756,14 +798,24 @@ OUTPUT FORMAT (strict JSON array, no markdown):
   }
 
   String _normalizeType(String? value) {
-    const valid = {'definition', 'why', 'how', 'compare', 'calculation', 'cloze'};
+    const valid = {
+      'definition',
+      'why',
+      'how',
+      'compare',
+      'calculation',
+      'cloze',
+    };
     final normalized = value?.toLowerCase().trim() ?? '';
     return valid.contains(normalized) ? normalized : 'definition';
   }
 
   Object _decodeJsonLoose(String input) {
     // Remove control characters that can break jsonDecode.
-    final cleaned = input.replaceAll(RegExp(r'[\x00-\x08\x0b\x0c\x0e-\x1f]'), '');
+    final cleaned = input.replaceAll(
+      RegExp(r'[\x00-\x08\x0b\x0c\x0e-\x1f]'),
+      '',
+    );
     return jsonDecode(cleaned);
   }
 

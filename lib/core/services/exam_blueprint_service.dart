@@ -106,22 +106,50 @@ class ExamBlueprintService {
 
     // Physics sections
     if (physicsCount > 0) {
-      sections.add(await _selectForSubject(poolService, 'Physics', physicsCount, excludedIds));
+      sections.add(
+        await _selectForSubject(
+          poolService,
+          'Physics',
+          physicsCount,
+          excludedIds,
+        ),
+      );
     }
 
     // Chemistry sections
     if (chemistryCount > 0) {
-      sections.add(await _selectForSubject(poolService, 'Chemistry', chemistryCount, excludedIds));
+      sections.add(
+        await _selectForSubject(
+          poolService,
+          'Chemistry',
+          chemistryCount,
+          excludedIds,
+        ),
+      );
     }
 
     // Botany sections
     if (botanyCount > 0) {
-      sections.add(await _selectForSubject(poolService, 'Botany', botanyCount, excludedIds));
+      sections.add(
+        await _selectForSubject(
+          poolService,
+          'Botany',
+          botanyCount,
+          excludedIds,
+        ),
+      );
     }
 
     // Zoology sections
     if (zoologyCount > 0) {
-      sections.add(await _selectForSubject(poolService, 'Zoology', zoologyCount, excludedIds));
+      sections.add(
+        await _selectForSubject(
+          poolService,
+          'Zoology',
+          zoologyCount,
+          excludedIds,
+        ),
+      );
     }
 
     return sections;

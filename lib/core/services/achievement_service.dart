@@ -50,7 +50,9 @@ class AchievementService {
   }
 
   /// Compute newly earned achievements compared to previously saved state.
-  static Future<List<Achievement>> computeNewEarnings(UserProgressState progress) async {
+  static Future<List<Achievement>> computeNewEarnings(
+    UserProgressState progress,
+  ) async {
     final earned = evaluateEarned(progress);
     final previous = await loadEarnedIds();
     final newOnes = earned.where((a) => !previous.contains(a.id)).toList();
@@ -64,7 +66,9 @@ class AchievementService {
   }
 
   /// Return all achievements with their earned/locked state.
-  static List<Map<String, dynamic>> achievementBoard(UserProgressState progress) {
+  static List<Map<String, dynamic>> achievementBoard(
+    UserProgressState progress,
+  ) {
     final earned = evaluateEarned(progress).map((a) => a.id).toSet();
     return Achievement.all.map((a) {
       return {'achievement': a, 'earned': earned.contains(a.id)};

@@ -19,10 +19,14 @@ class HomeShellScreen extends ConsumerWidget {
 
     return CallbackShortcuts(
       bindings: {
-        const SingleActivator(LogicalKeyboardKey.digit1, alt: true): () => _selectBranch(0),
-        const SingleActivator(LogicalKeyboardKey.digit2, alt: true): () => _selectBranch(1),
-        const SingleActivator(LogicalKeyboardKey.digit3, alt: true): () => _selectBranch(2),
-        const SingleActivator(LogicalKeyboardKey.digit4, alt: true): () => _selectBranch(3),
+        const SingleActivator(LogicalKeyboardKey.digit1, alt: true): () =>
+            _selectBranch(0),
+        const SingleActivator(LogicalKeyboardKey.digit2, alt: true): () =>
+            _selectBranch(1),
+        const SingleActivator(LogicalKeyboardKey.digit3, alt: true): () =>
+            _selectBranch(2),
+        const SingleActivator(LogicalKeyboardKey.digit4, alt: true): () =>
+            _selectBranch(3),
       },
       child: Focus(
         autofocus: true,
@@ -64,7 +68,10 @@ class HomeShellScreen extends ConsumerWidget {
   }
 
   void _selectBranch(int index) {
-    navigationShell.goBranch(index, initialLocation: index == navigationShell.currentIndex);
+    navigationShell.goBranch(
+      index,
+      initialLocation: index == navigationShell.currentIndex,
+    );
   }
 }
 
@@ -86,7 +93,11 @@ class _AppNavigationRail extends StatelessWidget {
         padding: const EdgeInsets.only(bottom: 28, top: 12),
         child: ClipRRect(
           borderRadius: BorderRadius.circular(10),
-          child: Image.asset('assets/images/mitos-app-icon-1024.png', width: 44, height: 44),
+          child: Image.asset(
+            'assets/images/mitos-app-icon-1024.png',
+            width: 44,
+            height: 44,
+          ),
         ),
       ),
       destinations: const [
@@ -140,7 +151,10 @@ class _ModernBottomNavigation extends StatelessWidget {
   final int currentIndex;
   final ValueChanged<int> onTap;
 
-  const _ModernBottomNavigation({required this.currentIndex, required this.onTap});
+  const _ModernBottomNavigation({
+    required this.currentIndex,
+    required this.onTap,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -215,7 +229,11 @@ class _BottomNavItem extends StatelessWidget {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Icon(selected ? selectedIcon : icon, size: 22, color: foreground),
+                Icon(
+                  selected ? selectedIcon : icon,
+                  size: 22,
+                  color: foreground,
+                ),
                 const SizedBox(height: 2),
                 Text(
                   label,

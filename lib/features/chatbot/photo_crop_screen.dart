@@ -52,7 +52,10 @@ class _PhotoCropScreenState extends State<PhotoCropScreen> {
       final frame = await codec.getNextFrame();
       if (!mounted) return;
       setState(
-        () => _imageSize = Size(frame.image.width.toDouble(), frame.image.height.toDouble()),
+        () => _imageSize = Size(
+          frame.image.width.toDouble(),
+          frame.image.height.toDouble(),
+        ),
       );
     } catch (e) {
       debugPrint('❌ Crop: failed to decode image: $e');
@@ -66,7 +69,9 @@ class _PhotoCropScreenState extends State<PhotoCropScreen> {
 
   /// Where the image lands on screen with BoxFit.contain inside [box].
   Rect _displayRect(Size box, Size image) {
-    final scale = (box.width / image.width).clamp(0.0, box.height / image.height).toDouble();
+    final scale = (box.width / image.width)
+        .clamp(0.0, box.height / image.height)
+        .toDouble();
     final w = image.width * scale;
     final h = image.height * scale;
     return Offset((box.width - w) / 2, (box.height - h) / 2) & Size(w, h);
@@ -85,10 +90,12 @@ class _PhotoCropScreenState extends State<PhotoCropScreen> {
 
   /// Corner point of the crop rect for the given alignment — the centre of
   /// the corresponding drag handle.
-  Offset _handleCenter(Rect r, Alignment a) => a.withinRect(Offset.zero & r.size) + r.topLeft;
+  Offset _handleCenter(Rect r, Alignment a) =>
+      a.withinRect(Offset.zero & r.size) + r.topLeft;
 
   _DragMode _hitTest(Offset point, Rect r) {
-    bool near(Alignment a) => (point - _handleCenter(r, a)).distance <= _handleRadius;
+    bool near(Alignment a) =>
+        (point - _handleCenter(r, a)).distance <= _handleRadius;
     if (near(Alignment.topLeft)) return _DragMode.topLeft;
     if (near(Alignment.topRight)) return _DragMode.topRight;
     if (near(Alignment.bottomLeft)) return _DragMode.bottomLeft;
@@ -124,13 +131,33 @@ class _PhotoCropScreenState extends State<PhotoCropScreen> {
   Rect _resize(Rect r, _DragMode mode, Offset delta) {
     switch (mode) {
       case _DragMode.topLeft:
-        return Rect.fromLTRB(r.left + delta.dx, r.top + delta.dy, r.right, r.bottom);
+        return Rect.fromLTRB(
+          r.left + delta.dx,
+          r.top + delta.dy,
+          r.right,
+          r.bottom,
+        );
       case _DragMode.topRight:
-        return Rect.fromLTRB(r.left, r.top + delta.dy, r.right + delta.dx, r.bottom);
+        return Rect.fromLTRB(
+          r.left,
+          r.top + delta.dy,
+          r.right + delta.dx,
+          r.bottom,
+        );
       case _DragMode.bottomLeft:
-        return Rect.fromLTRB(r.left + delta.dx, r.top, r.right, r.bottom + delta.dy);
+        return Rect.fromLTRB(
+          r.left + delta.dx,
+          r.top,
+          r.right,
+          r.bottom + delta.dy,
+        );
       case _DragMode.bottomRight:
-        return Rect.fromLTRB(r.left, r.top, r.right + delta.dx, r.bottom + delta.dy);
+        return Rect.fromLTRB(
+          r.left,
+          r.top,
+          r.right + delta.dx,
+          r.bottom + delta.dy,
+        );
       default:
         return r;
     }
@@ -147,12 +174,20 @@ class _PhotoCropScreenState extends State<PhotoCropScreen> {
 
       final sx = image.width / display.width;
       final sy = image.height / display.height;
-      final src = Rect.fromLTWH(
-        (_cropRect.left - display.left) * sx,
-        (_cropRect.top - display.top) * sy,
-        _cropRect.width * sx,
-        _cropRect.height * sy,
-      ).clampWithin(Rect.fromLTWH(0, 0, image.width.toDouble(), image.height.toDouble()));
+      final src =
+          Rect.fromLTWH(
+            (_cropRect.left - display.left) * sx,
+            (_cropRect.top - display.top) * sy,
+            _cropRect.width * sx,
+            _cropRect.height * sy,
+          ).clampWithin(
+            Rect.fromLTWH(
+              0,
+              0,
+              image.width.toDouble(),
+              image.height.toDouble(),
+            ),
+          );
       final outWidth = src.width.round().clamp(1, image.width);
       final outHeight = src.height.round().clamp(1, image.height);
 
@@ -163,12 +198,17 @@ class _PhotoCropScreenState extends State<PhotoCropScreen> {
         Rect.fromLTWH(0, 0, outWidth.toDouble(), outHeight.toDouble()),
         Paint(),
       );
-      final cropped = await recorder.endRecording().toImage(outWidth, outHeight);
+      final cropped = await recorder.endRecording().toImage(
+        outWidth,
+        outHeight,
+      );
       final data = await cropped.toByteData(format: ui.ImageByteFormat.png);
       if (data == null) return null;
 
       final tempDir = await path_provider.getTemporaryDirectory();
-      final file = File('${tempDir.path}/doubt_crop_${DateTime.now().millisecondsSinceEpoch}.png');
+      final file = File(
+        '${tempDir.path}/doubt_crop_${DateTime.now().millisecondsSinceEpoch}.png',
+      );
       await file.writeAsBytes(data.buffer.asUint8List());
       return file.path;
     } catch (e) {
@@ -179,18 +219,20 @@ class _PhotoCropScreenState extends State<PhotoCropScreen> {
 
   Future<void> _confirm(Rect display) async {
     if (_cropRect.width < 20 || _cropRect.height < 20) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(const SnackBar(content: Text('Select a bigger area first.')));
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Select a bigger area first.')),
+      );
       return;
     }
     setState(() => _cropping = true);
     final path = await _cropAndSave(display);
     if (!mounted) return;
     if (path == null) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(const SnackBar(content: Text('Crop failed — send the full photo instead.')));
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Crop failed — send the full photo instead.'),
+        ),
+      );
       Navigator.of(context).pop(null);
       return;
     }
@@ -236,7 +278,9 @@ class _PhotoCropScreenState extends State<PhotoCropScreen> {
                       rect: display,
                       child: CustomPaint(
                         size: display.size,
-                        painter: _CropOverlayPainter(crop: _cropRect.shift(-display.topLeft)),
+                        painter: _CropOverlayPainter(
+                          crop: _cropRect.shift(-display.topLeft),
+                        ),
                       ),
                     ),
                     for (final alignment in const [
@@ -277,7 +321,9 @@ class _PhotoCropScreenState extends State<PhotoCropScreen> {
                   )
                 : const Icon(Icons.check),
             label: Text(_cropping ? 'Cropping…' : 'Use this crop'),
-            onPressed: _cropping || _imageSize == null ? null : () => _confirm(_display),
+            onPressed: _cropping || _imageSize == null
+                ? null
+                : () => _confirm(_display),
           ),
         ),
       ),
@@ -344,7 +390,8 @@ class _CropOverlayPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_CropOverlayPainter oldDelegate) => oldDelegate.crop != crop;
+  bool shouldRepaint(_CropOverlayPainter oldDelegate) =>
+      oldDelegate.crop != crop;
 }
 
 extension _RectClamp on Rect {

@@ -27,7 +27,9 @@ class _TestSeriesScreenState extends ConsumerState<TestSeriesScreen> {
 
     if (allQuestionsAsync.isLoading) {
       return const Scaffold(
-        body: Center(child: MitosLoading(label: 'Preparing your study content')),
+        body: Center(
+          child: MitosLoading(label: 'Preparing your study content'),
+        ),
       );
     }
 
@@ -195,21 +197,25 @@ class _TestSeriesScreenState extends ConsumerState<TestSeriesScreen> {
                   children: [
                     Text(
                       title,
-                      style: Theme.of(
-                        context,
-                      ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
+                      style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                        fontWeight: FontWeight.bold,
+                      ),
                     ),
                     const SizedBox(height: 4),
                     Text(
                       subtitle,
-                      style: Theme.of(
-                        context,
-                      ).textTheme.bodySmall?.copyWith(color: AdaptiveColors.textSecondary(context)),
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                        color: AdaptiveColors.textSecondary(context),
+                      ),
                     ),
                   ],
                 ),
               ),
-              Icon(Icons.arrow_forward_ios, size: 16, color: AdaptiveColors.textSecondary(context)),
+              Icon(
+                Icons.arrow_forward_ios,
+                size: 16,
+                color: AdaptiveColors.textSecondary(context),
+              ),
             ],
           ),
         ),
@@ -217,7 +223,10 @@ class _TestSeriesScreenState extends ConsumerState<TestSeriesScreen> {
     );
   }
 
-  void _showCustomTestDialog(BuildContext context, List<Question> allQuestions) {
+  void _showCustomTestDialog(
+    BuildContext context,
+    List<Question> allQuestions,
+  ) {
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
@@ -237,9 +246,9 @@ class _TestSeriesScreenState extends ConsumerState<TestSeriesScreen> {
     String? subjectName,
   }) {
     if (questions.isEmpty) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(const SnackBar(content: Text('No questions available for this test.')));
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('No questions available for this test.')),
+      );
       return;
     }
 
@@ -260,7 +269,9 @@ class _TestSeriesScreenState extends ConsumerState<TestSeriesScreen> {
         extra: {
           'questions': questions,
           'topicName': title,
-          'topicId': type == 'mock' ? 'mock_test' : (subjectName ?? 'custom_test'),
+          'topicId': type == 'mock'
+              ? 'mock_test'
+              : (subjectName ?? 'custom_test'),
           'subject': subjectName ?? 'Mixed',
         },
       );
@@ -282,12 +293,24 @@ class _TestSeriesScreenState extends ConsumerState<TestSeriesScreen> {
       return;
     }
 
-    context.push('/cbt/instructions', extra: {'config': config, 'questionPool': pool});
+    context.push(
+      '/cbt/instructions',
+      extra: {'config': config, 'questionPool': pool},
+    );
   }
 
-  Widget _buildResumeCard(BuildContext context, ExamCheckpoint cp, List<Question> allQuestions) {
-    final answered = cp.answersByIndex.values.where((v) => v != null && v.isNotEmpty).length;
-    final total = cp.sectionQuestionIds.fold<int>(0, (s, ids) => s + ids.length);
+  Widget _buildResumeCard(
+    BuildContext context,
+    ExamCheckpoint cp,
+    List<Question> allQuestions,
+  ) {
+    final answered = cp.answersByIndex.values
+        .where((v) => v != null && v.isNotEmpty)
+        .length;
+    final total = cp.sectionQuestionIds.fold<int>(
+      0,
+      (s, ids) => s + ids.length,
+    );
     final remaining = cp.remainingSecondsAt(DateTime.now());
 
     return Container(
@@ -318,9 +341,9 @@ class _TestSeriesScreenState extends ConsumerState<TestSeriesScreen> {
                     const SizedBox(height: 2),
                     Text(
                       '$answered/$total answered • ${_fmtRemaining(remaining)} left',
-                      style: Theme.of(
-                        context,
-                      ).textTheme.bodySmall?.copyWith(color: AdaptiveColors.textSecondary(context)),
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                        color: AdaptiveColors.textSecondary(context),
+                      ),
                     ),
                   ],
                 ),
@@ -338,7 +361,10 @@ class _TestSeriesScreenState extends ConsumerState<TestSeriesScreen> {
                 ),
               ),
               const SizedBox(width: 12),
-              OutlinedButton(onPressed: _discardCheckpoint, child: const Text('Discard')),
+              OutlinedButton(
+                onPressed: _discardCheckpoint,
+                child: const Text('Discard'),
+              ),
             ],
           ),
         ],
@@ -346,11 +372,19 @@ class _TestSeriesScreenState extends ConsumerState<TestSeriesScreen> {
     );
   }
 
-  void _resumeMock(BuildContext context, ExamCheckpoint cp, List<Question> allQuestions) {
+  void _resumeMock(
+    BuildContext context,
+    ExamCheckpoint cp,
+    List<Question> allQuestions,
+  ) {
     // Pass the FULL pool so the saved question IDs resolve on restore.
     context.push(
       '/cbt',
-      extra: {'config': cp.config, 'questionPool': allQuestions, 'resumeCheckpoint': cp},
+      extra: {
+        'config': cp.config,
+        'questionPool': allQuestions,
+        'resumeCheckpoint': cp,
+      },
     );
   }
 
@@ -368,7 +402,10 @@ class _TestSeriesScreenState extends ConsumerState<TestSeriesScreen> {
     return m > 0 ? '${m}m' : '${s}s';
   }
 
-  void _showCbtPracticeDialog(BuildContext context, List<Question> allQuestions) {
+  void _showCbtPracticeDialog(
+    BuildContext context,
+    List<Question> allQuestions,
+  ) {
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
@@ -398,10 +435,12 @@ class _CustomTestBuilderSheet extends ConsumerStatefulWidget {
   const _CustomTestBuilderSheet({required this.allQuestions});
 
   @override
-  ConsumerState<_CustomTestBuilderSheet> createState() => _CustomTestBuilderSheetState();
+  ConsumerState<_CustomTestBuilderSheet> createState() =>
+      _CustomTestBuilderSheetState();
 }
 
-class _CustomTestBuilderSheetState extends ConsumerState<_CustomTestBuilderSheet> {
+class _CustomTestBuilderSheetState
+    extends ConsumerState<_CustomTestBuilderSheet> {
   final Set<String> _selectedSubjects = {'Biology', 'Chemistry', 'Physics'};
   final Set<String> _selectedDifficulties = {'Easy', 'Medium', 'Hard'};
   final Set<String> _selectedTypes = {'MCQ', 'AR', 'Statement'};
@@ -417,7 +456,9 @@ class _CustomTestBuilderSheetState extends ConsumerState<_CustomTestBuilderSheet
         children: [
           Text(
             'Customize Your Test',
-            style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold),
+            style: Theme.of(
+              context,
+            ).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 24),
           Expanded(
@@ -437,7 +478,11 @@ class _CustomTestBuilderSheetState extends ConsumerState<_CustomTestBuilderSheet
                     'Hard',
                   ], _selectedDifficulties),
                   const SizedBox(height: 20),
-                  _buildFilterSection('Question Types', ['MCQ', 'AR', 'Statement'], _selectedTypes),
+                  _buildFilterSection('Question Types', [
+                    'MCQ',
+                    'AR',
+                    'Statement',
+                  ], _selectedTypes),
                   const SizedBox(height: 20),
                   Text(
                     'Number of Questions: $_questionCount',
@@ -449,7 +494,8 @@ class _CustomTestBuilderSheetState extends ConsumerState<_CustomTestBuilderSheet
                     max: 180,
                     divisions: 17,
                     label: _questionCount.toString(),
-                    onChanged: (val) => setState(() => _questionCount = val.toInt()),
+                    onChanged: (val) =>
+                        setState(() => _questionCount = val.toInt()),
                   ),
                 ],
               ),
@@ -459,14 +505,21 @@ class _CustomTestBuilderSheetState extends ConsumerState<_CustomTestBuilderSheet
           SizedBox(
             width: double.infinity,
             height: 56,
-            child: ElevatedButton(onPressed: _generateAndStart, child: const Text('GENERATE TEST')),
+            child: ElevatedButton(
+              onPressed: _generateAndStart,
+              child: const Text('GENERATE TEST'),
+            ),
           ),
         ],
       ),
     );
   }
 
-  Widget _buildFilterSection(String title, List<String> options, Set<String> selection) {
+  Widget _buildFilterSection(
+    String title,
+    List<String> options,
+    Set<String> selection,
+  ) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -503,9 +556,11 @@ class _CustomTestBuilderSheetState extends ConsumerState<_CustomTestBuilderSheet
     }).toList();
 
     if (filtered.isEmpty) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(const SnackBar(content: Text('No questions found matching your criteria.')));
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('No questions found matching your criteria.'),
+        ),
+      );
       return;
     }
 
@@ -547,15 +602,17 @@ class _CbtPracticeSheetState extends ConsumerState<_CbtPracticeSheet> {
         children: [
           Text(
             'CBT Practice Mode',
-            style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold),
+            style: Theme.of(
+              context,
+            ).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 8),
           Text(
             'A timed computer-based test with free navigation, +4/-1 '
             'marking, and instant analytics.',
-            style: Theme.of(
-              context,
-            ).textTheme.bodySmall?.copyWith(color: AdaptiveColors.textSecondary(context)),
+            style: Theme.of(context).textTheme.bodySmall?.copyWith(
+              color: AdaptiveColors.textSecondary(context),
+            ),
           ),
           const SizedBox(height: 20),
           Text(
@@ -587,7 +644,10 @@ class _CbtPracticeSheetState extends ConsumerState<_CbtPracticeSheet> {
           SizedBox(
             width: double.infinity,
             height: 56,
-            child: ElevatedButton(onPressed: _start, child: const Text('START CBT PRACTICE')),
+            child: ElevatedButton(
+              onPressed: _start,
+              child: const Text('START CBT PRACTICE'),
+            ),
           ),
         ],
       ),
@@ -598,7 +658,9 @@ class _CbtPracticeSheetState extends ConsumerState<_CbtPracticeSheet> {
     final pool = ExamEngineService.validatePool(widget.allQuestions);
     if (pool.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Not enough valid questions for a practice test.')),
+        const SnackBar(
+          content: Text('Not enough valid questions for a practice test.'),
+        ),
       );
       return;
     }
@@ -607,6 +669,9 @@ class _CbtPracticeSheetState extends ConsumerState<_CbtPracticeSheet> {
       durationMinutes: _durationMinutes,
     );
     context.pop();
-    context.push('/cbt/instructions', extra: {'config': config, 'questionPool': pool});
+    context.push(
+      '/cbt/instructions',
+      extra: {'config': config, 'questionPool': pool},
+    );
   }
 }

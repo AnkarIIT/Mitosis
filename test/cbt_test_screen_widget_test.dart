@@ -432,10 +432,7 @@ void main() {
     );
     // The sheet lists all four questions; the pane behind shows whichever one
     // the shuffled allocation put first, so the count is 4 + 1, not 4.
-    expect(
-      find.textContaining(RegExp(r'^Question \d$')),
-      findsNWidgets(5),
-    );
+    expect(find.textContaining(RegExp(r'^Question \d$')), findsNWidgets(5));
 
     await tester.tap(find.byTooltip('Close'));
     await tester.pumpAndSettle();

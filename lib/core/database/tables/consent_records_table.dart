@@ -13,7 +13,8 @@ import 'users_table.dart';
 /// This is a local record. It is not sent to the server, because the app does
 /// not use consent for anything server-side.
 class ConsentRecords extends Table {
-  IntColumn get userId => integer().references(Users, #id, onDelete: KeyAction.cascade)();
+  IntColumn get userId =>
+      integer().references(Users, #id, onDelete: KeyAction.cascade)();
 
   /// Which document: `terms`, `privacy`, or `ai_processing`.
   TextColumn get document => text()();

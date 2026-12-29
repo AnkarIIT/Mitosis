@@ -80,7 +80,9 @@ class QuizFooter extends ConsumerWidget {
                         : AdaptiveColors.divider(context),
                   ),
                 ),
-                icon: Icon(isFlagged ? Icons.flag_rounded : Icons.flag_outlined),
+                icon: Icon(
+                  isFlagged ? Icons.flag_rounded : Icons.flag_outlined,
+                ),
               ),
               const SizedBox(width: 8),
               IconButton(
@@ -106,7 +108,9 @@ class QuizFooter extends ConsumerWidget {
                         }
                       : null,
                   icon: Icon(
-                    isLastQuestion ? Icons.check_rounded : Icons.arrow_forward_rounded,
+                    isLastQuestion
+                        ? Icons.check_rounded
+                        : Icons.arrow_forward_rounded,
                     size: 18,
                   ),
                   label: Text(isLastQuestion ? 'Submit' : 'Next question'),

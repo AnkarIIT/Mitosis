@@ -12,7 +12,8 @@ class MitosisDotMatrixBackground extends StatefulWidget {
   final double height;
 
   @override
-  State<MitosisDotMatrixBackground> createState() => _MitosisDotMatrixBackgroundState();
+  State<MitosisDotMatrixBackground> createState() =>
+      _MitosisDotMatrixBackgroundState();
 }
 
 class _MitosisDotMatrixBackgroundState extends State<MitosisDotMatrixBackground>
@@ -22,7 +23,10 @@ class _MitosisDotMatrixBackgroundState extends State<MitosisDotMatrixBackground>
   @override
   void initState() {
     super.initState();
-    _controller = AnimationController(vsync: this, duration: const Duration(seconds: 12));
+    _controller = AnimationController(
+      vsync: this,
+      duration: const Duration(seconds: 12),
+    );
   }
 
   @override
@@ -52,7 +56,11 @@ class _MitosisDotMatrixBackgroundState extends State<MitosisDotMatrixBackground>
           gradient: LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
-            colors: [AppColors.backgroundDark, AppColors.brandNavy, Color(0xFF071C37)],
+            colors: [
+              AppColors.backgroundDark,
+              AppColors.brandNavy,
+              Color(0xFF071C37),
+            ],
           ),
         ),
         child: RepaintBoundary(
@@ -84,18 +92,28 @@ class _DotMatrixPainter extends CustomPainter {
       for (var x = step / 2; x < size.width; x += step) {
         final point = Offset(x, y);
         final normalized = Offset(x / size.width, y / size.height);
-        final wave = 0.5 + 0.5 * math.sin(phase + normalized.dx * 8.2 + normalized.dy * 5.4);
-        final horizontalFade = (1 - (normalized.dx - 0.5).abs() * 1.35).clamp(0.18, 1.0);
+        final wave =
+            0.5 +
+            0.5 * math.sin(phase + normalized.dx * 8.2 + normalized.dy * 5.4);
+        final horizontalFade = (1 - (normalized.dx - 0.5).abs() * 1.35).clamp(
+          0.18,
+          1.0,
+        );
         final verticalFade = (1 - normalized.dy * 0.46).clamp(0.42, 1.0);
         final baseAlpha = (0.07 + wave * 0.15) * horizontalFade * verticalFade;
 
         final alpha = baseAlpha.clamp(0.035, 0.24).toDouble();
         final radius = step * (0.075 + wave * 0.025);
-        canvas.drawCircle(point, radius, Paint()..color = _teal.withValues(alpha: alpha));
+        canvas.drawCircle(
+          point,
+          radius,
+          Paint()..color = _teal.withValues(alpha: alpha),
+        );
       }
     }
   }
 
   @override
-  bool shouldRepaint(covariant _DotMatrixPainter oldDelegate) => oldDelegate.animation != animation;
+  bool shouldRepaint(covariant _DotMatrixPainter oldDelegate) =>
+      oldDelegate.animation != animation;
 }

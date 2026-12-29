@@ -22,7 +22,8 @@ class BatchOnboardingPage extends ConsumerStatefulWidget {
   final VoidCallback onDone;
 
   @override
-  ConsumerState<BatchOnboardingPage> createState() => _BatchOnboardingPageState();
+  ConsumerState<BatchOnboardingPage> createState() =>
+      _BatchOnboardingPageState();
 }
 
 class _BatchOnboardingPageState extends ConsumerState<BatchOnboardingPage> {
@@ -52,7 +53,11 @@ class _BatchOnboardingPageState extends ConsumerState<BatchOnboardingPage> {
     setState(() => _saving = true);
     await ref
         .read(userPreferencesProvider.notifier)
-        .save(batch: _batch, targetYear: _targetYear, dailyCommitmentMinutes: _commitment);
+        .save(
+          batch: _batch,
+          targetYear: _targetYear,
+          dailyCommitmentMinutes: _commitment,
+        );
     if (!mounted) return;
     setState(() => _saving = false);
     widget.onDone();
@@ -150,7 +155,10 @@ class _BatchOnboardingPageState extends ConsumerState<BatchOnboardingPage> {
           Text(
             'This personalizes your syllabus — Class 11 & 12 students see only '
             'their NCERT chapters, while droppers get the full syllabus.',
-            style: TextStyle(color: AdaptiveColors.textSecondary(context), height: 1.4),
+            style: TextStyle(
+              color: AdaptiveColors.textSecondary(context),
+              height: 1.4,
+            ),
           ),
           const SizedBox(height: 24),
           _personaCard(
@@ -190,7 +198,9 @@ class _BatchOnboardingPageState extends ConsumerState<BatchOnboardingPage> {
   }) {
     final selected = _batch == title;
     return Material(
-      color: selected ? color.withValues(alpha: 0.1) : AdaptiveColors.surface(context),
+      color: selected
+          ? color.withValues(alpha: 0.1)
+          : AdaptiveColors.surface(context),
       borderRadius: BorderRadius.circular(16),
       child: InkWell(
         onTap: () => setState(() => _batch = title),
@@ -229,7 +239,10 @@ class _BatchOnboardingPageState extends ConsumerState<BatchOnboardingPage> {
                     ),
                     Text(
                       subtitle,
-                      style: TextStyle(fontSize: 12, color: AdaptiveColors.textSecondary(context)),
+                      style: TextStyle(
+                        fontSize: 12,
+                        color: AdaptiveColors.textSecondary(context),
+                      ),
                     ),
                   ],
                 ),
@@ -237,7 +250,10 @@ class _BatchOnboardingPageState extends ConsumerState<BatchOnboardingPage> {
               if (selected)
                 Icon(Icons.check_circle, color: color)
               else
-                Icon(Icons.circle_outlined, color: AdaptiveColors.outline(context)),
+                Icon(
+                  Icons.circle_outlined,
+                  color: AdaptiveColors.outline(context),
+                ),
             ],
           ),
         ),
@@ -262,7 +278,10 @@ class _BatchOnboardingPageState extends ConsumerState<BatchOnboardingPage> {
           const SizedBox(height: 8),
           Text(
             'We\'ll use this to pace your plan toward the exam.',
-            style: TextStyle(color: AdaptiveColors.textSecondary(context), height: 1.4),
+            style: TextStyle(
+              color: AdaptiveColors.textSecondary(context),
+              height: 1.4,
+            ),
           ),
           const SizedBox(height: 24),
           Wrap(
@@ -285,7 +304,8 @@ class _BatchOnboardingPageState extends ConsumerState<BatchOnboardingPage> {
               ),
               ChoiceChip(
                 label: const Text('Not sure yet'),
-                selected: _targetYear != null && !_yearOptions.contains(_targetYear),
+                selected:
+                    _targetYear != null && !_yearOptions.contains(_targetYear),
                 onSelected: (_) => setState(() => _targetYear = 0),
                 selectedColor: AppColors.primary.withValues(alpha: 0.15),
                 labelStyle: const TextStyle(fontWeight: FontWeight.w600),
@@ -314,7 +334,10 @@ class _BatchOnboardingPageState extends ConsumerState<BatchOnboardingPage> {
           const SizedBox(height: 8),
           Text(
             'This sets your daily question target so the plan stays realistic.',
-            style: TextStyle(color: AdaptiveColors.textSecondary(context), height: 1.4),
+            style: TextStyle(
+              color: AdaptiveColors.textSecondary(context),
+              height: 1.4,
+            ),
           ),
           const SizedBox(height: 24),
           ..._commitmentOptions.map((minutes) {
@@ -334,7 +357,9 @@ class _BatchOnboardingPageState extends ConsumerState<BatchOnboardingPage> {
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(16),
                       border: Border.all(
-                        color: selected ? AppColors.primary : AdaptiveColors.divider(context),
+                        color: selected
+                            ? AppColors.primary
+                            : AdaptiveColors.divider(context),
                         width: selected ? 2 : 1,
                       ),
                     ),
@@ -358,9 +383,15 @@ class _BatchOnboardingPageState extends ConsumerState<BatchOnboardingPage> {
                           ),
                         ),
                         if (selected)
-                          const Icon(Icons.check_circle, color: AppColors.primary)
+                          const Icon(
+                            Icons.check_circle,
+                            color: AppColors.primary,
+                          )
                         else
-                          Icon(Icons.circle_outlined, color: AdaptiveColors.outline(context)),
+                          Icon(
+                            Icons.circle_outlined,
+                            color: AdaptiveColors.outline(context),
+                          ),
                       ],
                     ),
                   ),
@@ -385,7 +416,9 @@ class _BatchOnboardingPageState extends ConsumerState<BatchOnboardingPage> {
   }
 
   String _targetLabel(int minutes) {
-    return UserPreferences(dailyCommitmentMinutes: minutes).recommendedDailyTarget.toString();
+    return UserPreferences(
+      dailyCommitmentMinutes: minutes,
+    ).recommendedDailyTarget.toString();
   }
 
   Widget _buildFooter(BuildContext context) {
@@ -393,7 +426,10 @@ class _BatchOnboardingPageState extends ConsumerState<BatchOnboardingPage> {
       children: [
         TextButton(
           onPressed: _saving ? null : widget.onDone,
-          child: Text('SKIP', style: TextStyle(color: AdaptiveColors.textSecondary(context))),
+          child: Text(
+            'SKIP',
+            style: TextStyle(color: AdaptiveColors.textSecondary(context)),
+          ),
         ),
         const Spacer(),
         FilledButton(
@@ -402,7 +438,10 @@ class _BatchOnboardingPageState extends ConsumerState<BatchOnboardingPage> {
               ? const SizedBox(
                   width: 18,
                   height: 18,
-                  child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
+                  child: CircularProgressIndicator(
+                    strokeWidth: 2,
+                    color: Colors.white,
+                  ),
                 )
               : Text(_step == 2 ? 'CONTINUE' : 'NEXT'),
         ),

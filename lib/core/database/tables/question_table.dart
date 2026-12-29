@@ -1,6 +1,10 @@
 import 'package:drift/drift.dart';
 
-@TableIndex(name: 'questions_remote_id_unique', columns: {#remoteId}, unique: true)
+@TableIndex(
+  name: 'questions_remote_id_unique',
+  columns: {#remoteId},
+  unique: true,
+)
 class Questions extends Table {
   TextColumn get id => text()();
   TextColumn get subject => text()();

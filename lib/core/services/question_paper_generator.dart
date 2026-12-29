@@ -28,7 +28,9 @@ class QuestionPaperGenerator {
 
       // Validate / cap question count (tolerant for small sample datasets)
       final targetCount = config.questionCount;
-      final actualCount = allPYQs.length < targetCount ? allPYQs.length : targetCount;
+      final actualCount = allPYQs.length < targetCount
+          ? allPYQs.length
+          : targetCount;
 
       // Select random questions without repetition (balanced difficulty)
       final selectedQuestions = _selectRandomQuestions(
@@ -48,8 +50,16 @@ class QuestionPaperGenerator {
       // Create question paper (with actual count)
       final paper = QuestionPaper(
         id: _generatePaperId(),
-        title: _generateTitle(selectedSubjects, standard, actualCount != targetCount),
-        description: _generateDescription(selectedSubjects, standard, actualCount),
+        title: _generateTitle(
+          selectedSubjects,
+          standard,
+          actualCount != targetCount,
+        ),
+        description: _generateDescription(
+          selectedSubjects,
+          standard,
+          actualCount,
+        ),
         subjects: selectedSubjects,
         questions: processedQuestions,
         standard: standard,
@@ -66,12 +76,17 @@ class QuestionPaperGenerator {
   }
 
   /// Get all questions for selected subjects (optionally from a provided pool)
-  List<Question> _getPYQsForSubjects(List<String> subjects, [List<Question>? pool]) {
+  List<Question> _getPYQsForSubjects(
+    List<String> subjects, [
+    List<Question>? pool,
+  ]) {
     final source = pool ?? getAllQuestions();
     final allQuestions = <Question>[];
 
     for (var subject in subjects) {
-      final subjectQuestions = source.where((q) => q.subject == subject).toList();
+      final subjectQuestions = source
+          .where((q) => q.subject == subject)
+          .toList();
       allQuestions.addAll(subjectQuestions);
     }
 
@@ -91,9 +106,15 @@ class QuestionPaperGenerator {
     final chapterCounts = <String, int>{};
 
     // Bucket by difficulty
-    final easy = availableQuestions.where((q) => q.difficulty == 'Easy').toList();
-    final medium = availableQuestions.where((q) => q.difficulty == 'Medium').toList();
-    final hard = availableQuestions.where((q) => q.difficulty == 'Hard').toList();
+    final easy = availableQuestions
+        .where((q) => q.difficulty == 'Easy')
+        .toList();
+    final medium = availableQuestions
+        .where((q) => q.difficulty == 'Medium')
+        .toList();
+    final hard = availableQuestions
+        .where((q) => q.difficulty == 'Hard')
+        .toList();
 
     // Target distribution: Easy 40%, Medium 40%, Hard 20%
     // Floor easy/medium so the buckets can never overshoot `count`, then give
@@ -131,7 +152,9 @@ class QuestionPaperGenerator {
 
     // Fallback: fill any remaining from unused (handles low counts per bucket)
     while (selected.length < count) {
-      final remaining = availableQuestions.where((q) => !usedIds.contains(q.id)).toList();
+      final remaining = availableQuestions
+          .where((q) => !usedIds.contains(q.id))
+          .toList();
 
       if (remaining.isEmpty) break;
 
@@ -146,10 +169,12 @@ class QuestionPaperGenerator {
 
       if (filteredRemaining.isEmpty) break;
 
-      final question = filteredRemaining[_random.nextInt(filteredRemaining.length)];
+      final question =
+          filteredRemaining[_random.nextInt(filteredRemaining.length)];
       selected.add(question);
       usedIds.add(question.id);
-      chapterCounts[question.chapter] = (chapterCounts[question.chapter] ?? 0) + 1;
+      chapterCounts[question.chapter] =
+          (chapterCounts[question.chapter] ?? 0) + 1;
     }
 
     // Guard: never return more than the requested count.
@@ -186,7 +211,8 @@ class QuestionPaperGenerator {
       selected.add(question);
       usedIds.add(question.id);
       if (chapterCounts != null) {
-        chapterCounts[question.chapter] = (chapterCounts[question.chapter] ?? 0) + 1;
+        chapterCounts[question.chapter] =
+            (chapterCounts[question.chapter] ?? 0) + 1;
       }
       available.remove(question);
     }
@@ -226,7 +252,11 @@ class QuestionPaperGenerator {
   }
 
   /// Generate title (notes if capped due to data limits)
-  String _generateTitle(List<String> subjects, PaperStandard standard, [bool capped = false]) {
+  String _generateTitle(
+    List<String> subjects,
+    PaperStandard standard, [
+    bool capped = false,
+  ]) {
     final config = PaperConfig.getConfig(standard);
     final subjectsStr = subjects.join(' + ');
     final base = '$subjectsStr - ${config.displayName}';
@@ -234,7 +264,11 @@ class QuestionPaperGenerator {
   }
 
   /// Generate description
-  String _generateDescription(List<String> subjects, PaperStandard standard, int actualCount) {
+  String _generateDescription(
+    List<String> subjects,
+    PaperStandard standard,
+    int actualCount,
+  ) {
     final config = PaperConfig.getConfig(standard);
     final distribution = _getDistributionText(subjects.length);
     final base = '${config.description} | $distribution';

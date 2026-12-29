@@ -613,12 +613,7 @@ class DppEngine {
 
     // If subject weights are specified, sample per subject
     if (config.subjectWeights != null && config.subjectWeights!.isNotEmpty) {
-      return _sampleBySubject(
-        pool,
-        count,
-        config,
-        weakTopicIds: weakTopicIds,
-      );
+      return _sampleBySubject(pool, count, config, weakTopicIds: weakTopicIds);
     }
 
     // Otherwise, use difficulty-based sampling
@@ -713,11 +708,9 @@ class DppEngine {
   List<Question> _sampleBySubject(
     List<Question> pool,
     int totalCount,
-    DppConfig config,
-    {
+    DppConfig config, {
     Set<String> weakTopicIds = const <String>{},
-    }
-  ) {
+  }) {
     final weights = config.subjectWeights!;
     final picked = <Question>[];
     final pickedIds = <String>{};

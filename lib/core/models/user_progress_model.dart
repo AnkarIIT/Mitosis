@@ -15,8 +15,9 @@ class TopicProgress {
     this.isCompleted = false,
   });
 
-  double get accuracy =>
-      questionsAttempted == 0 ? 0 : (questionsCorrect / questionsAttempted) * 100;
+  double get accuracy => questionsAttempted == 0
+      ? 0
+      : (questionsCorrect / questionsAttempted) * 100;
 
   factory TopicProgress.fromMap(Map<String, dynamic> map) {
     return TopicProgress(
@@ -58,7 +59,8 @@ class UserProgress {
     return UserProgress(
       topicProgress: topicProgress ?? this.topicProgress,
       quizAttempts: quizAttempts ?? this.quizAttempts,
-      totalQuestionsAttempted: totalQuestionsAttempted ?? this.totalQuestionsAttempted,
+      totalQuestionsAttempted:
+          totalQuestionsAttempted ?? this.totalQuestionsAttempted,
       questionsCorrect: questionsCorrect ?? this.questionsCorrect,
       currentStreak: currentStreak ?? this.currentStreak,
       lastActivityDate: lastActivityDate ?? this.lastActivityDate,
@@ -71,7 +73,8 @@ class QuizAttempt {
   final String topicId;
   final String subject;
   final String testType; // 'topic', 'chapter', 'subject', 'mock'
-  final Map<String, int>? subjectScores; // For mock tests: { 'Biology': 45, ... }
+  final Map<String, int>?
+  subjectScores; // For mock tests: { 'Biology': 45, ... }
   final int score; // Number of correct answers
   final int incorrectCount; // Number of incorrect answers
   final int totalQuestions;
@@ -111,5 +114,6 @@ class QuizAttempt {
   /// Maximum possible score for this attempt (persisted when available).
   int get maxScore => maxMarks ?? (totalQuestions * 4);
 
-  double get accuracy => totalQuestions == 0 ? 0 : (score / totalQuestions) * 100;
+  double get accuracy =>
+      totalQuestions == 0 ? 0 : (score / totalQuestions) * 100;
 }

@@ -14,8 +14,9 @@ void main() {
     });
 
     test('years are unique', () {
-      final years =
-          PyqPdfDownloaderService.neetPdfSources.map((s) => s.year).toList();
+      final years = PyqPdfDownloaderService.neetPdfSources
+          .map((s) => s.year)
+          .toList();
       expect(years.toSet().length, years.length);
     });
 
@@ -25,7 +26,8 @@ void main() {
           expect(
             source.url,
             contains('gov.in'),
-            reason: '${source.year} is marked official but is a third-party host',
+            reason:
+                '${source.year} is marked official but is a third-party host',
           );
         }
       }

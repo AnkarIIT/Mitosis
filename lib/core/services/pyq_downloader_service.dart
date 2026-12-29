@@ -14,7 +14,8 @@ class PyqDownloaderService {
   final QuestionRepository _repository;
   final http.Client _client;
 
-  PyqDownloaderService(this._repository, {http.Client? client}) : _client = client ?? http.Client();
+  PyqDownloaderService(this._repository, {http.Client? client})
+    : _client = client ?? http.Client();
 
   /// Download progress events
   /// Stream of download progress events
@@ -26,7 +27,8 @@ class PyqDownloaderService {
   /// Public download sources - industry standard NEET PYQ URLs
   static const List<PyqSource> defaultSources = [
     PyqSource(
-      url: 'https://raw.githubusercontent.com/cursed-engineer/NEET-PYQs/main/questions.json',
+      url:
+          'https://raw.githubusercontent.com/cursed-engineer/NEET-PYQs/main/questions.json',
       label: 'NEET PYQs 2015-2024',
       format: 'json',
       reliability: 0.9,
@@ -40,7 +42,10 @@ class PyqDownloaderService {
   ];
 
   /// Download all questions from all sources
-  Future<int> downloadAll({int batchSize = 100, bool showProgress = true}) async {
+  Future<int> downloadAll({
+    int batchSize = 100,
+    bool showProgress = true,
+  }) async {
     final progressController = StreamController<DownloadProgress>.broadcast();
     downloadProgress = progressController.stream;
 
@@ -75,7 +80,11 @@ class PyqDownloaderService {
             totalFailed++;
             if (showProgress) {
               progressController.add(
-                DownloadProgress(stage: 'error', error: result.error, currentSource: source.label),
+                DownloadProgress(
+                  stage: 'error',
+                  error: result.error,
+                  currentSource: source.label,
+                ),
               );
             }
           }
@@ -108,7 +117,10 @@ class PyqDownloaderService {
   }
 
   /// Download from a single source
-  Future<_DownloadSourceResult> _downloadSource(PyqSource source, {int batchSize = 100}) async {
+  Future<_DownloadSourceResult> _downloadSource(
+    PyqSource source, {
+    int batchSize = 100,
+  }) async {
     try {
       final response = await _client
           .get(
@@ -121,7 +133,10 @@ class PyqDownloaderService {
           .timeout(const Duration(seconds: 30));
 
       if (response.statusCode != 200) {
-        return _DownloadSourceResult(success: false, error: 'HTTP ${response.statusCode}');
+        return _DownloadSourceResult(
+          success: false,
+          error: 'HTTP ${response.statusCode}',
+        );
       }
 
       // Parse JSON
@@ -134,12 +149,18 @@ class PyqDownloaderService {
           final single = json.decode(response.body);
           rawData = [single];
         } catch (e2) {
-          return _DownloadSourceResult(success: false, error: 'Invalid JSON format: $e');
+          return _DownloadSourceResult(
+            success: false,
+            error: 'Invalid JSON format: $e',
+          );
         }
       }
 
       if (rawData.isEmpty) {
-        return _DownloadSourceResult(success: false, error: 'No questions found in source');
+        return _DownloadSourceResult(
+          success: false,
+          error: 'No questions found in source',
+        );
       }
 
       // Parse and validate questions
@@ -167,7 +188,11 @@ class PyqDownloaderService {
       // Deduplicate against existing questions
       final existingTexts = await _repository.getExistingQuestionTexts();
       final toInsert = questions
-          .where((q) => !existingTexts.contains(QuestionImporter.normalizeText(q.questionText)))
+          .where(
+            (q) => !existingTexts.contains(
+              QuestionImporter.normalizeText(q.questionText),
+            ),
+          )
           .toList();
 
       if (toInsert.isEmpty) {
@@ -181,11 +206,16 @@ class PyqDownloaderService {
 
       // Batch insert for performance
       for (var i = 0; i < toInsert.length; i += batchSize) {
-        final batch = toInsert.sublist(i, (i + batchSize).clamp(0, toInsert.length));
+        final batch = toInsert.sublist(
+          i,
+          (i + batchSize).clamp(0, toInsert.length),
+        );
         await _repository.bulkInsertQuestions(batch);
       }
 
-      debugPrint('✅ Downloaded ${(toInsert.length)} new questions from ${source.label}');
+      debugPrint(
+        '✅ Downloaded ${(toInsert.length)} new questions from ${source.label}',
+      );
 
       return _DownloadSourceResult(
         success: true,
@@ -203,7 +233,11 @@ class PyqDownloaderService {
   Question? _parseQuestion(Map<String, dynamic> json, String sourceLabel) {
     // Extract question text
     final text =
-        (json['questionText'] ?? json['question'] ?? json['question_text'] ?? json['q'] ?? '')
+        (json['questionText'] ??
+                json['question'] ??
+                json['question_text'] ??
+                json['q'] ??
+                '')
             .toString()
             .trim();
 
@@ -215,7 +249,11 @@ class PyqDownloaderService {
 
     // Extract correct answer
     final correctAnswer =
-        (json['correctAnswer'] ?? json['answer'] ?? json['correct_answer'] ?? json['ans'] ?? '')
+        (json['correctAnswer'] ??
+                json['answer'] ??
+                json['correct_answer'] ??
+                json['ans'] ??
+                '')
             .toString()
             .trim();
 
@@ -223,15 +261,18 @@ class PyqDownloaderService {
 
     // Extract metadata
     final subject = _extractSubject(json, text);
-    final chapter = json['chapter']?.toString().trim() ?? _inferChapter(text, subject);
+    final chapter =
+        json['chapter']?.toString().trim() ?? _inferChapter(text, subject);
     final topic = json['topic']?.toString().trim() ?? chapter;
     final topicId =
-        json['topicId']?.toString().trim() ?? 'topic_${subject}_${topic.replaceAll(' ', '_')}';
+        json['topicId']?.toString().trim() ??
+        'topic_${subject}_${topic.replaceAll(' ', '_')}';
     final year = _extractYear(json);
     final difficulty = json['difficulty']?.toString().trim() ?? 'Medium';
     final explanation = json['explanation']?.toString().trim();
     final ncertRef =
-        json['ncertReference']?.toString().trim() ?? json['ncert_reference']?.toString().trim();
+        json['ncertReference']?.toString().trim() ??
+        json['ncert_reference']?.toString().trim();
     final type = json['type']?.toString().trim() ?? 'MCQ';
     final tags = _parseTags(json);
 
@@ -324,7 +365,9 @@ class PyqDownloaderService {
     if (lower.contains('cell division') || lower.contains('mitosis')) {
       return 'Cell Biology';
     }
-    if (lower.contains('genetics') || lower.contains('dna') || lower.contains('rna')) {
+    if (lower.contains('genetics') ||
+        lower.contains('dna') ||
+        lower.contains('rna')) {
       return 'Genetics';
     }
     if (lower.contains('chemical bonding')) {
@@ -338,7 +381,10 @@ class PyqDownloaderService {
 
   int? _extractYear(Map<String, dynamic> json) {
     final yearStr =
-        (json['year'] ?? json['exam_year'] ?? json['examYear'] ?? json['date']?.toString())
+        (json['year'] ??
+                json['exam_year'] ??
+                json['examYear'] ??
+                json['date']?.toString())
             .toString();
 
     // Try to extract 4-digit year

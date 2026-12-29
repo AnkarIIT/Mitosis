@@ -16,7 +16,9 @@ class ChapterNotesScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     // Nullable: chapterByIdProvider returns null for an unknown id, and the
     // very next line handles that case.
-    final subject_model.Chapter? chapter = ref.watch(chapterByIdProvider(chapterId));
+    final subject_model.Chapter? chapter = ref.watch(
+      chapterByIdProvider(chapterId),
+    );
     if (chapter == null) {
       return const Scaffold(body: Center(child: Text('Chapter not found')));
     }
@@ -52,7 +54,10 @@ class ChapterNotesScreen extends ConsumerWidget {
             (topic) => Card(
               margin: const EdgeInsets.only(bottom: 12),
               child: ExpansionTile(
-                title: Text(topic.name, style: const TextStyle(fontWeight: FontWeight.w600)),
+                title: Text(
+                  topic.name,
+                  style: const TextStyle(fontWeight: FontWeight.w600),
+                ),
                 subtitle: Text('${topic.difficulty} • Quick revision'),
                 childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
                 children: [
@@ -81,7 +86,12 @@ class ChapterNotesScreen extends ConsumerWidget {
                     ),
                   ],
                   const SizedBox(height: 8),
-                  _practiceActions(context, chapter.subjectId, topic.id, topic.name),
+                  _practiceActions(
+                    context,
+                    chapter.subjectId,
+                    topic.id,
+                    topic.name,
+                  ),
                 ],
               ),
             ),
@@ -116,8 +126,10 @@ class ChapterNotesScreen extends ConsumerWidget {
               const Text('Topic-wise revision points are being prepared.')
             else
               ...points.map(
-                (point) =>
-                    Padding(padding: const EdgeInsets.only(bottom: 5), child: Text('• $point')),
+                (point) => Padding(
+                  padding: const EdgeInsets.only(bottom: 5),
+                  child: Text('• $point'),
+                ),
               ),
             const SizedBox(height: 8),
             Text(
@@ -132,12 +144,27 @@ class ChapterNotesScreen extends ConsumerWidget {
     );
   }
 
-  Widget _buildAuthoredSection(BuildContext context, StudyResourceContent content) {
+  Widget _buildAuthoredSection(
+    BuildContext context,
+    StudyResourceContent content,
+  ) {
     final sections = <({String title, IconData icon, List<String> items})>[
-      (title: 'High-yield concept map', icon: Icons.account_tree, items: content.diagrams),
-      (title: 'Formula and fact sheet', icon: Icons.functions, items: content.formulas),
+      (
+        title: 'High-yield concept map',
+        icon: Icons.account_tree,
+        items: content.diagrams,
+      ),
+      (
+        title: 'Formula and fact sheet',
+        icon: Icons.functions,
+        items: content.formulas,
+      ),
       (title: 'PYQ traps', icon: Icons.warning_amber, items: content.pyqTraps),
-      (title: 'Revision rules', icon: Icons.fact_check, items: content.revisionRules),
+      (
+        title: 'Revision rules',
+        icon: Icons.fact_check,
+        items: content.revisionRules,
+      ),
     ].where((section) => section.items.isNotEmpty).toList();
 
     return Card(
@@ -148,7 +175,9 @@ class ChapterNotesScreen extends ConsumerWidget {
           children: [
             Text(
               'Mitosis authored guide',
-              style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
+              style: Theme.of(
+                context,
+              ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 8),
             Text(content.overview, style: const TextStyle(height: 1.5)),
@@ -159,7 +188,10 @@ class ChapterNotesScreen extends ConsumerWidget {
                   Icon(section.icon, size: 19, color: AppColors.primary),
                   const SizedBox(width: 8),
                   Expanded(
-                    child: Text(section.title, style: const TextStyle(fontWeight: FontWeight.bold)),
+                    child: Text(
+                      section.title,
+                      style: const TextStyle(fontWeight: FontWeight.bold),
+                    ),
                   ),
                 ],
               ),

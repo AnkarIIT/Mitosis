@@ -22,11 +22,17 @@ class LearningRecommendationService {
 
     final recommendations = topics.map((entry) {
       final topicProgress = progress[entry.topic.id];
-      final topicAttempts = attempts.where((attempt) => attempt.topicId == entry.topic.id).toList()
-        ..sort((a, b) => b.attemptedAt.compareTo(a.attemptedAt));
+      final topicAttempts =
+          attempts
+              .where((attempt) => attempt.topicId == entry.topic.id)
+              .toList()
+            ..sort((a, b) => b.attemptedAt.compareTo(a.attemptedAt));
       final mastery = topicProgress == null
           ? 0.0
-          : retention.retentionAdjustedMastery(topicProgress, now: DateTime.now());
+          : retention.retentionAdjustedMastery(
+              topicProgress,
+              now: DateTime.now(),
+            );
       final diagnosis = _diagnosis(topicProgress, topicAttempts);
       final actions = _actions(topicProgress, topicAttempts);
 
@@ -61,13 +67,17 @@ class LearningRecommendationService {
     if (progress.averageTimeSeconds > 75) {
       return 'Accuracy is acceptable, but solving speed is low';
     }
-    if (attempts.length >= 2 && attempts.first.accuracy < attempts[1].accuracy - 10) {
+    if (attempts.length >= 2 &&
+        attempts.first.accuracy < attempts[1].accuracy - 10) {
       return 'Recent performance is falling';
     }
     return 'Ready for a focused retest';
   }
 
-  List<LearningActionType> _actions(TopicProgress? progress, List<QuizAttempt> attempts) {
+  List<LearningActionType> _actions(
+    TopicProgress? progress,
+    List<QuizAttempt> attempts,
+  ) {
     if (progress == null || progress.questionsAttempted == 0) {
       return const [LearningActionType.assess, LearningActionType.practice];
     }

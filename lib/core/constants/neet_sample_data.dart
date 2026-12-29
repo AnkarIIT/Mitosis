@@ -1451,7 +1451,8 @@ final List<sm.Subject> subjects = [
         id: 'chem_ch20',
         name: 'General Principles of Isolation',
         subjectId: 'chem',
-        description: 'Metallurgy: extraction, refining, thermodynamic principles',
+        description:
+            'Metallurgy: extraction, refining, thermodynamic principles',
         classLevel: 'Class 12',
         weight: 2,
         topics: [

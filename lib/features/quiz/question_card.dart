@@ -48,7 +48,11 @@ class QuestionCard extends ConsumerWidget {
               onTap: () {
                 ref
                     .read(quizProvider.notifier)
-                    .selectAnswer(ref.read(quizProvider).currentIndex, option, 0);
+                    .selectAnswer(
+                      ref.read(quizProvider).currentIndex,
+                      option,
+                      0,
+                    );
               },
             );
           }),

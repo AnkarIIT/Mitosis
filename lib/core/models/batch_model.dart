@@ -101,7 +101,9 @@ class UserBatch {
   factory UserBatch.fromJson(String json) {
     final map = jsonDecode(json);
     return UserBatch(
-      type: BatchType.values.firstWhere((b) => b.toString().split('.').last == map['type']),
+      type: BatchType.values.firstWhere(
+        (b) => b.toString().split('.').last == map['type'],
+      ),
       studyMode: StudyMode.values.firstWhere(
         (s) => s.toString().split('.').last == map['studyMode'],
       ),

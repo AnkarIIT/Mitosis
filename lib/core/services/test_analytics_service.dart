@@ -84,7 +84,10 @@ class TestAnalyticsService {
     MapEntry(0, 0.5),
   ];
 
-  static TestAnalytics compute({required ExamScore score, required List<int> secondsPerQuestion}) {
+  static TestAnalytics compute({
+    required ExamScore score,
+    required List<int> secondsPerQuestion,
+  }) {
     final normalized = secondsPerQuestion.length == score.results.length
         ? secondsPerQuestion
         : List<int>.filled(score.results.length, 0);
@@ -135,7 +138,9 @@ class TestAnalyticsService {
 
     // Rank estimate is only defensible for a full-length mock.
     final showRank = score.config.isFullLengthMock;
-    final percentile = showRank ? estimatePercentile(score.rawScore, score.maxScore) : 0.0;
+    final percentile = showRank
+        ? estimatePercentile(score.rawScore, score.maxScore)
+        : 0.0;
     final air = showRank ? estimateAir(percentile) : 0;
 
     return TestAnalytics(

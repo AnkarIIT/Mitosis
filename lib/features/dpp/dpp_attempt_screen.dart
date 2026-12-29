@@ -44,7 +44,10 @@ class _DppAttemptScreenState extends ConsumerState<DppAttemptScreen> {
     super.initState();
     _questions = widget.dppResult.questions;
     _durationSeconds = widget.durationMinutes * 60;
-    _attempt = DppAttemptState(result: widget.dppResult, durationSeconds: _durationSeconds);
+    _attempt = DppAttemptState(
+      result: widget.dppResult,
+      durationSeconds: _durationSeconds,
+    );
     _deadline = DateTime.now().add(Duration(seconds: _durationSeconds));
     _startTimer();
   }
@@ -178,7 +181,8 @@ class _DppAttemptScreenState extends ConsumerState<DppAttemptScreen> {
 
   /// Seconds of the paper actually spent, clamped to the paper's own duration.
   int _elapsedSeconds() {
-    final elapsed = _durationSeconds - _deadline!.difference(DateTime.now()).inSeconds;
+    final elapsed =
+        _durationSeconds - _deadline!.difference(DateTime.now()).inSeconds;
     return elapsed.clamp(0, _durationSeconds).toInt();
   }
 
@@ -202,7 +206,9 @@ class _DppAttemptScreenState extends ConsumerState<DppAttemptScreen> {
       // score and totalQuestions in history and analytics. `quiz_attempts.id`
       // is autoIncrement with no natural key to deduplicate on.
       await database.transaction(() async {
-        await (database.update(database.dppSets)..where((t) => t.id.equals(set.id))).write(
+        await (database.update(
+          database.dppSets,
+        )..where((t) => t.id.equals(set.id))).write(
           db.DppSetsCompanion(
             correctCount: Value(correctCount),
             incorrectCount: Value(incorrectCount),
@@ -225,7 +231,10 @@ class _DppAttemptScreenState extends ConsumerState<DppAttemptScreen> {
             timeSpentSeconds: safeTime,
             attemptedAt: DateTime.now(),
             selectedAnswers: jsonEncode(
-              List.generate(_questions.length, (i) => _attempt.answersByIndex[i] ?? ''),
+              List.generate(
+                _questions.length,
+                (i) => _attempt.answersByIndex[i] ?? '',
+              ),
             ),
             rawScore: Value(correctCount * 4 - incorrectCount),
             maxMarks: Value(_questions.length * 4),
@@ -267,7 +276,10 @@ class _DppAttemptScreenState extends ConsumerState<DppAttemptScreen> {
       if (!mounted) return;
       if (path == null) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Failed to export CSV.'), backgroundColor: AppColors.error),
+          const SnackBar(
+            content: Text('Failed to export CSV.'),
+            backgroundColor: AppColors.error,
+          ),
         );
         return;
       }
@@ -278,14 +290,18 @@ class _DppAttemptScreenState extends ConsumerState<DppAttemptScreen> {
           duration: const Duration(seconds: 4),
           action: SnackBarAction(
             label: 'OK',
-            onPressed: () => ScaffoldMessenger.of(context).hideCurrentSnackBar(),
+            onPressed: () =>
+                ScaffoldMessenger.of(context).hideCurrentSnackBar(),
           ),
         ),
       );
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Export failed: $e'), backgroundColor: AppColors.error),
+        SnackBar(
+          content: Text('Export failed: $e'),
+          backgroundColor: AppColors.error,
+        ),
       );
     }
   }
@@ -298,7 +314,11 @@ class _DppAttemptScreenState extends ConsumerState<DppAttemptScreen> {
     // Clamp: the ticker stops at expiry, but any later rebuild (tapping Next,
     // opening a sheet) would otherwise render a negative clock — and Dart's
     // `-1 % 60 == -1` produced "0:-1".
-    final remaining = _deadline!.difference(DateTime.now()).inSeconds.clamp(0, 1 << 31).toInt();
+    final remaining = _deadline!
+        .difference(DateTime.now())
+        .inSeconds
+        .clamp(0, 1 << 31)
+        .toInt();
     final progress = remaining <= 0 ? 1.0 : remaining / _durationSeconds;
     final timerColor = remaining < 60
         ? AppColors.error
@@ -384,7 +404,9 @@ class _DppAttemptScreenState extends ConsumerState<DppAttemptScreen> {
                     const SizedBox(height: 12),
                     Text(
                       question.questionText,
-                      style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w600),
+                      style: theme.textTheme.titleLarge?.copyWith(
+                        fontWeight: FontWeight.w600,
+                      ),
                     ),
                     const SizedBox(height: 20),
                     ...List.generate(question.options.length, (index) {
@@ -420,7 +442,9 @@ class _DppAttemptScreenState extends ConsumerState<DppAttemptScreen> {
                                     shape: BoxShape.circle,
                                     color: isSelected
                                         ? AppColors.primary
-                                        : AdaptiveColors.outlineVariant(context),
+                                        : AdaptiveColors.outlineVariant(
+                                            context,
+                                          ),
                                   ),
                                   child: Center(
                                     child: Text(
@@ -428,7 +452,9 @@ class _DppAttemptScreenState extends ConsumerState<DppAttemptScreen> {
                                       style: TextStyle(
                                         color: isSelected
                                             ? Colors.white
-                                            : AdaptiveColors.textPrimary(context),
+                                            : AdaptiveColors.textPrimary(
+                                                context,
+                                              ),
                                         fontWeight: FontWeight.bold,
                                         fontSize: 12,
                                       ),
@@ -484,10 +510,14 @@ class _DppAttemptScreenState extends ConsumerState<DppAttemptScreen> {
                         backgroundColor: AppColors.primary,
                         foregroundColor: Colors.white,
                         padding: const EdgeInsets.symmetric(vertical: 14),
-                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12),
+                        ),
                       ),
                       child: Text(
-                        _currentQuestionIndex < _questions.length - 1 ? 'Next' : 'Submit DPP',
+                        _currentQuestionIndex < _questions.length - 1
+                            ? 'Next'
+                            : 'Submit DPP',
                       ),
                     ),
                   ),
@@ -512,10 +542,18 @@ class _DppAttemptScreenState extends ConsumerState<DppAttemptScreen> {
       context: context,
       builder: (context) => AlertDialog(
         title: const Text('Exit DPP?'),
-        content: const Text('Your progress will be lost if timer hasn\'t expired.'),
+        content: const Text(
+          'Your progress will be lost if timer hasn\'t expired.',
+        ),
         actions: [
-          TextButton(onPressed: () => context.pop(), child: const Text('Cancel')),
-          TextButton(onPressed: () => context.go('/'), child: const Text('Exit')),
+          TextButton(
+            onPressed: () => context.pop(),
+            child: const Text('Cancel'),
+          ),
+          TextButton(
+            onPressed: () => context.go('/'),
+            child: const Text('Exit'),
+          ),
         ],
       ),
     );
@@ -549,7 +587,9 @@ class _DppReviewSheet extends StatelessWidget {
     final accuracy = total > 0 ? ((correct / total) * 100) : 0.0;
 
     return Container(
-      constraints: BoxConstraints(maxHeight: MediaQuery.of(context).size.height * 0.85),
+      constraints: BoxConstraints(
+        maxHeight: MediaQuery.of(context).size.height * 0.85,
+      ),
       decoration: BoxDecoration(
         color: AdaptiveColors.surface(context),
         borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
@@ -578,16 +618,25 @@ class _DppReviewSheet extends StatelessWidget {
                     decoration: BoxDecoration(
                       color: AppColors.warning.withValues(alpha: 0.1),
                       borderRadius: BorderRadius.circular(8),
-                      border: Border.all(color: AppColors.warning.withValues(alpha: 0.3)),
+                      border: Border.all(
+                        color: AppColors.warning.withValues(alpha: 0.3),
+                      ),
                     ),
                     child: Row(
                       children: [
-                        Icon(Icons.timer_off_rounded, color: AppColors.warning, size: 20),
+                        Icon(
+                          Icons.timer_off_rounded,
+                          color: AppColors.warning,
+                          size: 20,
+                        ),
                         const SizedBox(width: 8),
                         Expanded(
                           child: Text(
                             'Time\'s up! DPP auto-submitted.',
-                            style: TextStyle(color: AppColors.warning, fontWeight: FontWeight.w500),
+                            style: TextStyle(
+                              color: AppColors.warning,
+                              fontWeight: FontWeight.w500,
+                            ),
                           ),
                         ),
                       ],
@@ -595,16 +644,33 @@ class _DppReviewSheet extends StatelessWidget {
                   ),
                 Text(
                   'DPP Review',
-                  style: theme.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold),
+                  style: theme.textTheme.headlineSmall?.copyWith(
+                    fontWeight: FontWeight.bold,
+                  ),
                   textAlign: TextAlign.center,
                 ),
                 const SizedBox(height: 16),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceAround,
                   children: [
-                    _buildStat(context, 'Correct', '$correct', AppColors.success),
-                    _buildStat(context, 'Incorrect', '$incorrect', AppColors.error),
-                    _buildStat(context, 'Skipped', '$unattempted', AppColors.warning),
+                    _buildStat(
+                      context,
+                      'Correct',
+                      '$correct',
+                      AppColors.success,
+                    ),
+                    _buildStat(
+                      context,
+                      'Incorrect',
+                      '$incorrect',
+                      AppColors.error,
+                    ),
+                    _buildStat(
+                      context,
+                      'Skipped',
+                      '$unattempted',
+                      AppColors.warning,
+                    ),
                   ],
                 ),
                 const SizedBox(height: 8),
@@ -648,7 +714,9 @@ class _DppReviewSheet extends StatelessWidget {
                         child: Icon(
                           isCorrect
                               ? Icons.check_rounded
-                              : (isIncorrect ? Icons.close_rounded : Icons.remove_rounded),
+                              : (isIncorrect
+                                    ? Icons.close_rounded
+                                    : Icons.remove_rounded),
                           color: statusColor,
                           size: 18,
                         ),
@@ -668,11 +736,16 @@ class _DppReviewSheet extends StatelessWidget {
                               ...q.options.asMap().entries.map((entry) {
                                 final idx = entry.key;
                                 final option = entry.value;
-                                final optionLetter = String.fromCharCode(65 + idx);
+                                final optionLetter = String.fromCharCode(
+                                  65 + idx,
+                                );
                                 final isUserChoice = userAnswer == optionLetter;
-                                final isCorrectOption = AnswerNormalizer.isCorrect(optionLetter, q);
+                                final isCorrectOption =
+                                    AnswerNormalizer.isCorrect(optionLetter, q);
                                 return Padding(
-                                  padding: const EdgeInsets.symmetric(vertical: 3),
+                                  padding: const EdgeInsets.symmetric(
+                                    vertical: 3,
+                                  ),
                                   child: Row(
                                     children: [
                                       Container(
@@ -684,15 +757,21 @@ class _DppReviewSheet extends StatelessWidget {
                                               ? AppColors.success
                                               : (isUserChoice
                                                     ? AppColors.error
-                                                    : AdaptiveColors.outlineVariant(context)),
+                                                    : AdaptiveColors.outlineVariant(
+                                                        context,
+                                                      )),
                                         ),
                                         child: Center(
                                           child: Text(
                                             String.fromCharCode(65 + idx),
                                             style: TextStyle(
-                                              color: isCorrectOption || isUserChoice
+                                              color:
+                                                  isCorrectOption ||
+                                                      isUserChoice
                                                   ? Colors.white
-                                                  : AdaptiveColors.textPrimary(context),
+                                                  : AdaptiveColors.textPrimary(
+                                                      context,
+                                                    ),
                                               fontWeight: FontWeight.bold,
                                               fontSize: 11,
                                             ),
@@ -705,7 +784,8 @@ class _DppReviewSheet extends StatelessWidget {
                                   ),
                                 );
                               }),
-                              if (q.explanation != null && q.explanation!.isNotEmpty) ...[
+                              if (q.explanation != null &&
+                                  q.explanation!.isNotEmpty) ...[
                                 const SizedBox(height: 10),
                                 const Divider(),
                                 Text(
@@ -732,7 +812,9 @@ class _DppReviewSheet extends StatelessWidget {
                     backgroundColor: AppColors.primary,
                     foregroundColor: Colors.white,
                     padding: const EdgeInsets.symmetric(vertical: 14),
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
                   ),
                   child: const Text('Back to DPP'),
                 ),
@@ -744,12 +826,21 @@ class _DppReviewSheet extends StatelessWidget {
     );
   }
 
-  Widget _buildStat(BuildContext context, String label, String value, Color color) {
+  Widget _buildStat(
+    BuildContext context,
+    String label,
+    String value,
+    Color color,
+  ) {
     return Column(
       children: [
         Text(
           value,
-          style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: color),
+          style: TextStyle(
+            fontSize: 22,
+            fontWeight: FontWeight.bold,
+            color: color,
+          ),
         ),
         Text(label, style: Theme.of(context).textTheme.bodySmall),
       ],

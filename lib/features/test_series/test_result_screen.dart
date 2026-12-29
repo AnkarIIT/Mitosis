@@ -25,7 +25,9 @@ class TestResultScreen extends ConsumerWidget {
     final accuracy = attempt.accuracy;
     final color = accuracy >= 70
         ? AdaptiveColors.success(context)
-        : (accuracy >= 40 ? AdaptiveColors.warning(context) : AdaptiveColors.error(context));
+        : (accuracy >= 40
+              ? AdaptiveColors.warning(context)
+              : AdaptiveColors.error(context));
 
     return Scaffold(
       appBar: AppBar(
@@ -49,7 +51,8 @@ class TestResultScreen extends ConsumerWidget {
           children: [
             _buildScoreHeader(context, color),
             const SizedBox(height: 20),
-            if (attempt.subjectScores != null && attempt.subjectScores!.isNotEmpty)
+            if (attempt.subjectScores != null &&
+                attempt.subjectScores!.isNotEmpty)
               _buildSubjectBreakdown(context),
             const SizedBox(height: 20),
             _buildTimeAnalysis(context),
@@ -63,7 +66,9 @@ class TestResultScreen extends ConsumerWidget {
                 if (questions.isEmpty) {
                   ScaffoldMessenger.of(context).showSnackBar(
                     const SnackBar(
-                      content: Text('Question review is unavailable for this saved attempt.'),
+                      content: Text(
+                        'Question review is unavailable for this saved attempt.',
+                      ),
                     ),
                   );
                   return;
@@ -77,7 +82,9 @@ class TestResultScreen extends ConsumerWidget {
                   },
                 );
               },
-              child: Text(questions.isEmpty ? 'Review unavailable' : 'Review answers'),
+              child: Text(
+                questions.isEmpty ? 'Review unavailable' : 'Review answers',
+              ),
             ),
             const SizedBox(height: 12),
             OutlinedButton(
@@ -107,9 +114,10 @@ class TestResultScreen extends ConsumerWidget {
         children: [
           Text(
             'Overall Score',
-            style: Theme.of(
-              context,
-            ).textTheme.titleMedium?.copyWith(color: color, fontWeight: FontWeight.bold),
+            style: Theme.of(context).textTheme.titleMedium?.copyWith(
+              color: color,
+              fontWeight: FontWeight.bold,
+            ),
           ),
           const SizedBox(height: 16),
           Stack(
@@ -137,7 +145,9 @@ class TestResultScreen extends ConsumerWidget {
                   ),
                   Text(
                     '${accuracy.toStringAsFixed(1)}%',
-                    style: Theme.of(context).textTheme.titleSmall?.copyWith(color: color),
+                    style: Theme.of(
+                      context,
+                    ).textTheme.titleSmall?.copyWith(color: color),
                   ),
                 ],
               ),
@@ -154,7 +164,9 @@ class TestResultScreen extends ConsumerWidget {
       children: [
         Text(
           'Subject Analysis',
-          style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
+          style: Theme.of(
+            context,
+          ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
         ),
         const SizedBox(height: 16),
         ...attempt.subjectScores!.entries.map((entry) {
@@ -176,7 +188,10 @@ class TestResultScreen extends ConsumerWidget {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(subject),
-                    Text('$score Correct', style: const TextStyle(fontWeight: FontWeight.bold)),
+                    Text(
+                      '$score Correct',
+                      style: const TextStyle(fontWeight: FontWeight.bold),
+                    ),
                   ],
                 ),
                 const SizedBox(height: 8),
@@ -203,7 +218,9 @@ class TestResultScreen extends ConsumerWidget {
       children: [
         Text(
           'Time Analysis',
-          style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
+          style: Theme.of(
+            context,
+          ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
         ),
         const SizedBox(height: 16),
         Row(
@@ -215,14 +232,24 @@ class TestResultScreen extends ConsumerWidget {
               _formatTime(attempt.timeSpentSeconds),
               Icons.timer,
             ),
-            _buildStatBox(context, 'Avg / Question', '${avgTime.toStringAsFixed(1)}s', Icons.speed),
+            _buildStatBox(
+              context,
+              'Avg / Question',
+              '${avgTime.toStringAsFixed(1)}s',
+              Icons.speed,
+            ),
           ],
         ),
       ],
     );
   }
 
-  Widget _buildStatBox(BuildContext context, String label, String value, IconData icon) {
+  Widget _buildStatBox(
+    BuildContext context,
+    String label,
+    String value,
+    IconData icon,
+  ) {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
@@ -286,13 +313,20 @@ class TestResultScreen extends ConsumerWidget {
       children: [
         Text(
           'Difficulty Breakdown',
-          style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
+          style: Theme.of(
+            context,
+          ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
         ),
         const SizedBox(height: 16),
         Row(
           children: [
             Expanded(
-              child: _buildDifficultyBox(context, 'Easy', easy, AdaptiveColors.success(context)),
+              child: _buildDifficultyBox(
+                context,
+                'Easy',
+                easy,
+                AdaptiveColors.success(context),
+              ),
             ),
             const SizedBox(width: 12),
             Expanded(
@@ -305,7 +339,12 @@ class TestResultScreen extends ConsumerWidget {
             ),
             const SizedBox(width: 12),
             Expanded(
-              child: _buildDifficultyBox(context, 'Hard', hard, AdaptiveColors.error(context)),
+              child: _buildDifficultyBox(
+                context,
+                'Hard',
+                hard,
+                AdaptiveColors.error(context),
+              ),
             ),
           ],
         ),
@@ -313,7 +352,12 @@ class TestResultScreen extends ConsumerWidget {
     );
   }
 
-  Widget _buildDifficultyBox(BuildContext context, String label, int count, Color color) {
+  Widget _buildDifficultyBox(
+    BuildContext context,
+    String label,
+    int count,
+    Color color,
+  ) {
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
@@ -323,13 +367,19 @@ class TestResultScreen extends ConsumerWidget {
       ),
       child: Column(
         children: [
-          Text(label, style: Theme.of(context).textTheme.labelSmall?.copyWith(color: color)),
+          Text(
+            label,
+            style: Theme.of(
+              context,
+            ).textTheme.labelSmall?.copyWith(color: color),
+          ),
           const SizedBox(height: 8),
           Text(
             '$count',
-            style: Theme.of(
-              context,
-            ).textTheme.headlineMedium?.copyWith(color: color, fontWeight: FontWeight.bold),
+            style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+              color: color,
+              fontWeight: FontWeight.bold,
+            ),
           ),
         ],
       ),
@@ -374,7 +424,9 @@ class TestResultScreen extends ConsumerWidget {
           Expanded(
             child: Text(
               message,
-              style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: color),
+              style: Theme.of(
+                context,
+              ).textTheme.bodyMedium?.copyWith(color: color),
             ),
           ),
         ],

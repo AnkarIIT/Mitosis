@@ -16,12 +16,16 @@ class EmailSendResult {
 
   const EmailSendResult({required this.success, required this.message});
 
-  static const EmailSendResult ok = EmailSendResult(success: true, message: 'Sent.');
+  static const EmailSendResult ok = EmailSendResult(
+    success: true,
+    message: 'Sent.',
+  );
 
   static EmailSendResult sent([String message = 'Sent.']) =>
       EmailSendResult(success: true, message: message);
 
-  static EmailSendResult fail(String message) => EmailSendResult(success: false, message: message);
+  static EmailSendResult fail(String message) =>
+      EmailSendResult(success: false, message: message);
 }
 
 /// Why an email was sent, used for the reason-for-contact line and for
@@ -145,7 +149,9 @@ class EmailService {
   }) async {
     final endpoint = _endpoint;
     if (endpoint == null) {
-      return EmailSendResult.fail('This build has no email backend configured.');
+      return EmailSendResult.fail(
+        'This build has no email backend configured.',
+      );
     }
 
     final recipient = to.trim();
@@ -163,7 +169,8 @@ class EmailService {
               // The function scopes the sender, template and rate limit by the
               // caller's JWT, so it must authenticate. Without this the endpoint
               // is an unauthenticated open relay.
-              if (AppConfig.supabaseAnonKey.isNotEmpty) 'apikey': AppConfig.supabaseAnonKey,
+              if (AppConfig.supabaseAnonKey.isNotEmpty)
+                'apikey': AppConfig.supabaseAnonKey,
               if (attachAuth && token != null) 'Authorization': 'Bearer $token',
             },
             body: jsonEncode({
@@ -196,11 +203,15 @@ class EmailService {
         'Email could not be sent (${response.statusCode}). Please try again.',
       );
     } on TimeoutException {
-      return EmailSendResult.fail('Email service did not respond. Please try again.');
+      return EmailSendResult.fail(
+        'Email service did not respond. Please try again.',
+      );
     } catch (_) {
       // Never surface the exception: it can contain the endpoint URL and
       // provider internals.
-      return EmailSendResult.fail('Could not reach the email service. Please try again.');
+      return EmailSendResult.fail(
+        'Could not reach the email service. Please try again.',
+      );
     }
   }
 
@@ -250,7 +261,11 @@ enum EmailTemplate {
   /// Not sent to anyone — the server owns delivery HTML — but it keeps template
   /// wording reviewable in one place and gives the tests something concrete to
   /// assert about escaping.
-  String render({required EmailPurpose purpose, String? username, String? code}) {
+  String render({
+    required EmailPurpose purpose,
+    String? username,
+    String? code,
+  }) {
     final greeting = (username != null && username.trim().isNotEmpty)
         ? 'Hi ${escapeHtml(username)},'
         : 'Hi there,';

@@ -851,9 +851,11 @@ const studyResourceContent = <String, StudyResourceContent>{
       'Keep 2 in-situ and 2 ex-situ techniques at instant recall.',
       'Track the Indian hotspots until you can list them without hesitation.',
     ],
-  ),  'bio_ch5': StudyResourceContent(
+  ),
+  'bio_ch5': StudyResourceContent(
     chapterId: 'bio_ch5',
-    overview: 'Morphology of Flowering Plants describes roots, stems, leaves, inflorescences, flowers, fruits and seeds and their functions.',
+    overview:
+        'Morphology of Flowering Plants describes roots, stems, leaves, inflorescences, flowers, fruits and seeds and their functions.',
     keyFacts: [
       'Tap roots (mustard, carrot) arise from the radicle; fibrous roots (wheat) replace the primary root; adventitious roots (banyan prop, maize stilt) arise from organs other than the radicle.',
       'Placentation types: marginal (pea), axile (tomato, lemon), parietal (mustard, Argemone), free-central (Dianthus, Primrose) and basal (sunflower, marigold).',
@@ -876,7 +878,8 @@ const studyResourceContent = <String, StudyResourceContent>{
   ),
   'bio_ch6': StudyResourceContent(
     chapterId: 'bio_ch6',
-    overview: 'Anatomy of Flowering Plants studies tissues, tissue systems, primary and secondary growth and vascular organisation.',
+    overview:
+        'Anatomy of Flowering Plants studies tissues, tissue systems, primary and secondary growth and vascular organisation.',
     keyFacts: [
       'Dicot stems and roots possess cambium and undergo secondary growth; monocots lack secondary growth entirely.',
       'Xylem is endarch in stems and exarch in roots; phloem parenchyma is absent in monocots.',
@@ -898,7 +901,8 @@ const studyResourceContent = <String, StudyResourceContent>{
   ),
   'bio_ch7': StudyResourceContent(
     chapterId: 'bio_ch7',
-    overview: 'Structural Organisation in Animals covers organ level organisation in invertebrates and chordates with emphasis on systems.',
+    overview:
+        'Structural Organisation in Animals covers organ level organisation in invertebrates and chordates with emphasis on systems.',
     keyFacts: [
       'Earthworm (Pheretima): closed circulatory system, metamerism, septal nephridia from 15th segment onward, urea as the excretory product and a typhlosole for absorption.',
       'Cockroach: open circulatory system with haemocoel, 10 pairs of spiracles (3 thoracic + 7 abdominal), Malpighian tubule excretion and compound eyes.',
@@ -920,7 +924,8 @@ const studyResourceContent = <String, StudyResourceContent>{
   ),
   'bio_ch15': StudyResourceContent(
     chapterId: 'bio_ch15',
-    overview: 'Body Fluids and Circulation examines blood composition, lymph, heart structure, double circulation and blood pressure regulation.',
+    overview:
+        'Body Fluids and Circulation examines blood composition, lymph, heart structure, double circulation and blood pressure regulation.',
     keyFacts: [
       'Blood is ~55% plasma and 45% formed elements; plasma proteins are fibrinogen, globulins and albumins; Ca2+ acts as Factor IV in clotting.',
       'The conduction path is SA node > AV node > bundle of His > bundle branches > Purkinje fibres; cardiac output = stroke volume x heart rate (~5 L/min at rest).',
@@ -942,7 +947,8 @@ const studyResourceContent = <String, StudyResourceContent>{
   ),
   'bio_ch17': StudyResourceContent(
     chapterId: 'bio_ch17',
-    overview: 'Locomotion and Movement explains musculoskeletal system, skeletal elements and mechanism of muscle contraction and relaxation.',
+    overview:
+        'Locomotion and Movement explains musculoskeletal system, skeletal elements and mechanism of muscle contraction and relaxation.',
     keyFacts: [
       'Sliding-filament theory: cross-bridges powered by ATP; calcium binds troponin to expose myosin-binding sites on actin.',
       'The axial skeleton has 80 bones (22 skull bones, 6 ear ossicles, hyoid, vertebral column, ribs/sternum); the appendicular skeleton has 126 bones.',
@@ -964,7 +970,8 @@ const studyResourceContent = <String, StudyResourceContent>{
   ),
   'bio_ch18': StudyResourceContent(
     chapterId: 'bio_ch18',
-    overview: 'Neural Control and Coordination studies neurons, nerve impulse conduction, central and peripheral nervous system and reflexes.',
+    overview:
+        'Neural Control and Coordination studies neurons, nerve impulse conduction, central and peripheral nervous system and reflexes.',
     keyFacts: [
       'Neuron types: multipolar (typical CNS), bipolar (retina) and unipolar (embryo); myelinated axons show saltatory conduction.',
       'Resting potential ~-70 mV, threshold ~-55 mV, depolarisation is Na+ influx and repolarisation is K+ efflux.',
@@ -986,7 +993,8 @@ const studyResourceContent = <String, StudyResourceContent>{
   ),
   'bio_ch19': StudyResourceContent(
     chapterId: 'bio_ch19',
-    overview: 'Chemical Coordination and Integration covers endocrine glands, hormone action mechanisms, feedback regulation and plant hormones.',
+    overview:
+        'Chemical Coordination and Integration covers endocrine glands, hormone action mechanisms, feedback regulation and plant hormones.',
     keyFacts: [
       'Pituitary hormones: anterior (GH, TSH, ACTH, FSH, LH, prolactin) versus posterior (ADH and oxytocin, both synthesized in the hypothalamus).',
       'Thyroid: T3/T4 from follicular cells and calcitonin from parafollicular C-cells; iodine is essential for thyroxine synthesis.',
@@ -1008,7 +1016,8 @@ const studyResourceContent = <String, StudyResourceContent>{
   ),
   'bio_ch1_12': StudyResourceContent(
     chapterId: 'bio_ch1_12',
-    overview: 'Reproduction in Organisms covers asexual and sexual reproduction, life cycles and reproductive strategies across major groups.',
+    overview:
+        'Reproduction in Organisms covers asexual and sexual reproduction, life cycles and reproductive strategies across major groups.',
     keyFacts: [
       'Asexual propagules: runners (strawberry), offsets (water hyacinth, Pistia), suckers (banana, pineapple), tubers (potato), rhizome (ginger), bulbils (Agave) and gemmae in liverworts.',
       'Water hyacinth (Eichhornia crassipes) is an invasive aquatic weed that spreads by offsets.',
@@ -1030,7 +1039,8 @@ const studyResourceContent = <String, StudyResourceContent>{
   ),
   'bio_ch2_12': StudyResourceContent(
     chapterId: 'bio_ch2_12',
-    overview: 'Sexual Reproduction in Flowering Plants deals with flower structure, pollination, fertilisation, apomixis and seed development.',
+    overview:
+        'Sexual Reproduction in Flowering Plants deals with flower structure, pollination, fertilisation, apomixis and seed development.',
     keyFacts: [
       'Outbreeding devices prevent self-pollination: dichogamy, herkogamy, unisexuality and self-sterility.',
       'Pollination modes: anemophily (wind, wasteful), hydrophily (Vallisneria, Zostera) and entomophily with sticky-rough pollen.',
@@ -1052,7 +1062,8 @@ const studyResourceContent = <String, StudyResourceContent>{
   ),
   'bio_ch4_12': StudyResourceContent(
     chapterId: 'bio_ch4_12',
-    overview: 'Reproductive Health discusses population control, STIs, infertility, assisted reproductive technologies and safe sex practices.',
+    overview:
+        'Reproductive Health discusses population control, STIs, infertility, assisted reproductive technologies and safe sex practices.',
     keyFacts: [
       'Reproductive health covers STI prevention, fertility regulation and safe motherhood beyond contraception alone.',
       'Natural methods: periodic abstinence, coitus interruptus and lactational amenorrhoea (effective only up to six months post-partum).',
@@ -1074,7 +1085,8 @@ const studyResourceContent = <String, StudyResourceContent>{
   ),
   'bio_ch9_12': StudyResourceContent(
     chapterId: 'bio_ch9_12',
-    overview: 'Strategies for Enhancement in Food Production covers plant and animal improvement, tissue culture, hybridisation and single-cell protein.',
+    overview:
+        'Strategies for Enhancement in Food Production covers plant and animal improvement, tissue culture, hybridisation and single-cell protein.',
     keyFacts: [
       'Green-revolution releases: semi-dwarf wheat varieties Sonalika and Kalyan Sona; IR-8 semi-dwarf rice; Mexican semi-dwarf wheat by Norman Borlaug\'s group.',
       'Plant breeding steps: collection of germplasm > hybridisation > selection and testing > release and commercialisation.',
@@ -1096,7 +1108,8 @@ const studyResourceContent = <String, StudyResourceContent>{
   ),
   'bio_ch10_12': StudyResourceContent(
     chapterId: 'bio_ch10_12',
-    overview: 'Microbes in Human Welfare explores fermentation, antibiotics, biogas, bio-fertilisers and microbial role in industry and agriculture.',
+    overview:
+        'Microbes in Human Welfare explores fermentation, antibiotics, biogas, bio-fertilisers and microbial role in industry and agriculture.',
     keyFacts: [
       'Lactic-acid bacteria (Lactobacillus) curdle milk into curd; Saccharomyces produces ethanol while Acetobacter converts it to vinegar.',
       'Industrial products: citric acid (Aspergillus niger), lactic acid (Lactobacillus), acetic acid (Acetobacter), ethanol (Saccharomyces).',
@@ -1118,7 +1131,8 @@ const studyResourceContent = <String, StudyResourceContent>{
   ),
   'bio_ch12_12': StudyResourceContent(
     chapterId: 'bio_ch12_12',
-    overview: 'Biotechnology and its Applications covers genetically modified organisms, bioprocess technology, patents, biosafety and ethical concerns.',
+    overview:
+        'Biotechnology and its Applications covers genetically modified organisms, bioprocess technology, patents, biosafety and ethical concerns.',
     keyFacts: [
       'Restriction endonucleases cut phosphodiester bonds at palindromic sites; EcoRI (G^AATTC) leaves 5\' AATT sticky overhangs.',
       'Cloning vectors need an ori, selectable markers (antibiotic resistance such as ampR/tetR in pBR322) and a multiple cloning site.',
@@ -2187,10 +2201,7 @@ const studyResourceContent = <String, StudyResourceContent>{
       'Colloids: 1 nm - 1000 nm. Classification: lyophilic (stable, reversible) vs lyophobic (unstable, irreversible). Types: sol, gel, aerosol, foam, emulsion. Tyndall effect, Brownian motion, electrophoresis.',
       'Emulsions: O/W (milk) and W/O (cold cream). Emulsifiers: soaps, detergents, proteins. Demulsification: heating, freezing, centrifugation. Applications: soaps (micelles, CMC), catalysis (heterogeneous), medicine (drug delivery).',
     ],
-    formulas: [
-      'x/m = kP^(1/n) (Freundlich)',
-      'x/m = k\'P/(1+bP) (Langmuir)',
-    ],
+    formulas: ['x/m = kP^(1/n) (Freundlich)', 'x/m = k\'P/(1+bP) (Langmuir)'],
     diagrams: [
       'Physisorption vs chemisorption comparison table.',
       'Colloidal classification by dispersed phase and dispersion medium.',
@@ -2622,10 +2633,7 @@ const studyResourceContent = <String, StudyResourceContent>{
       'Electrochemical series: standard reduction potentials. Stronger oxidising agent has higher E° (more positive). Displacement reactions feasible if E°_cathode > E°_anode.',
       'Applications: batteries (primary: dry cell, Hg cell; secondary: lead-acid, Ni-Cd, Li-ion), fuel cells (H2-O2), corrosion (electrochemical rusting).',
     ],
-    formulas: [
-      'E°_cell = E°_cathode - E°_anode',
-      'Delta G° = -nFE°_cell',
-    ],
+    formulas: ['E°_cell = E°_cathode - E°_anode', 'Delta G° = -nFE°_cell'],
     diagrams: [
       'Electrochemical series table with E° values and spontaneity direction.',
       'Daniel cell: Zn|Zn2+||Cu2+|Cu, anode oxidation, cathode reduction.',

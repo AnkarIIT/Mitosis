@@ -56,12 +56,18 @@ class _DppNeetScreenState extends ConsumerState<DppNeetScreen> {
         hardPercent: mix.hard,
         includeWeakTopics: _includeWeakTopics,
       );
-      final result = await ref.read(dppEngineProvider).generate(config, forceRefresh: true);
+      final result = await ref
+          .read(dppEngineProvider)
+          .generate(config, forceRefresh: true);
       if (!mounted) return;
       if (result.questions.isNotEmpty) {
         await GoRouter.of(context).push(
           '/dpp/attempt',
-          extra: {'dppResult': result, 'durationMinutes': config.durationMinutes, 'config': config},
+          extra: {
+            'dppResult': result,
+            'durationMinutes': config.durationMinutes,
+            'config': config,
+          },
         );
       } else {
         setState(
@@ -81,7 +87,9 @@ class _DppNeetScreenState extends ConsumerState<DppNeetScreen> {
   Widget build(BuildContext context) {
     final names = ref.watch(subjectsProvider).map((s) => s.name).toList();
     final count = _counts[_countIndex];
-    final scopeLabel = _scopeIndex == 0 ? 'Mixed (${names.join(' + ')})' : names[_scopeIndex - 1];
+    final scopeLabel = _scopeIndex == 0
+        ? 'Mixed (${names.join(' + ')})'
+        : names[_scopeIndex - 1];
 
     return Scaffold(
       backgroundColor: AdaptiveColors.background(context),
@@ -101,13 +109,17 @@ class _DppNeetScreenState extends ConsumerState<DppNeetScreen> {
                 ChoiceChip(
                   label: const Text('Mixed NEET'),
                   selected: _scopeIndex == 0,
-                  onSelected: _isGenerating ? null : (_) => setState(() => _scopeIndex = 0),
+                  onSelected: _isGenerating
+                      ? null
+                      : (_) => setState(() => _scopeIndex = 0),
                 ),
                 for (var i = 0; i < names.length; i++)
                   ChoiceChip(
                     label: Text(names[i]),
                     selected: _scopeIndex == i + 1,
-                    onSelected: _isGenerating ? null : (_) => setState(() => _scopeIndex = i + 1),
+                    onSelected: _isGenerating
+                        ? null
+                        : (_) => setState(() => _scopeIndex = i + 1),
                   ),
               ],
             ),
@@ -122,7 +134,9 @@ class _DppNeetScreenState extends ConsumerState<DppNeetScreen> {
                   ChoiceChip(
                     label: Text('${_counts[i]}'),
                     selected: _countIndex == i,
-                    onSelected: _isGenerating ? null : (_) => setState(() => _countIndex = i),
+                    onSelected: _isGenerating
+                        ? null
+                        : (_) => setState(() => _countIndex = i),
                   ),
               ],
             ),
@@ -137,7 +151,9 @@ class _DppNeetScreenState extends ConsumerState<DppNeetScreen> {
                   ChoiceChip(
                     label: Text('${_mixes[i].label} • ${_mixes[i].hint}'),
                     selected: _mixIndex == i,
-                    onSelected: _isGenerating ? null : (_) => setState(() => _mixIndex = i),
+                    onSelected: _isGenerating
+                        ? null
+                        : (_) => setState(() => _mixIndex = i),
                   ),
               ],
             ),
@@ -147,12 +163,20 @@ class _DppNeetScreenState extends ConsumerState<DppNeetScreen> {
               title: const Text('Prioritise weak topics'),
               subtitle: Text(
                 'Bias the paper toward topics below 50% accuracy',
-                style: TextStyle(color: AdaptiveColors.textSecondary(context), fontSize: 12),
+                style: TextStyle(
+                  color: AdaptiveColors.textSecondary(context),
+                  fontSize: 12,
+                ),
               ),
               value: _includeWeakTopics,
-              onChanged: _isGenerating ? null : (v) => setState(() => _includeWeakTopics = v),
+              onChanged: _isGenerating
+                  ? null
+                  : (v) => setState(() => _includeWeakTopics = v),
             ),
-            if (_error != null) ...[const SizedBox(height: 8), _buildErrorCard(context)],
+            if (_error != null) ...[
+              const SizedBox(height: 8),
+              _buildErrorCard(context),
+            ],
             const SizedBox(height: 96),
           ],
         ),
@@ -184,7 +208,9 @@ class _DppNeetScreenState extends ConsumerState<DppNeetScreen> {
   Widget _sectionTitle(BuildContext context, String title) {
     return Text(
       title,
-      style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
+      style: Theme.of(
+        context,
+      ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
     );
   }
 
@@ -205,7 +231,11 @@ class _DppNeetScreenState extends ConsumerState<DppNeetScreen> {
               color: AppColors.primary.withValues(alpha: 0.1),
               shape: BoxShape.circle,
             ),
-            child: const Icon(Icons.edit_note_rounded, color: AppColors.primary, size: 22),
+            child: const Icon(
+              Icons.edit_note_rounded,
+              color: AppColors.primary,
+              size: 22,
+            ),
           ),
           const SizedBox(width: 14),
           Expanded(
@@ -214,12 +244,18 @@ class _DppNeetScreenState extends ConsumerState<DppNeetScreen> {
               children: [
                 Text(
                   "$count questions • $count min • ${_mixes[_mixIndex].label}",
-                  style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15),
+                  style: const TextStyle(
+                    fontWeight: FontWeight.w700,
+                    fontSize: 15,
+                  ),
                 ),
                 const SizedBox(height: 3),
                 Text(
                   scopeLabel,
-                  style: TextStyle(color: AdaptiveColors.textSecondary(context), fontSize: 12),
+                  style: TextStyle(
+                    color: AdaptiveColors.textSecondary(context),
+                    fontSize: 12,
+                  ),
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                 ),
@@ -238,7 +274,9 @@ class _DppNeetScreenState extends ConsumerState<DppNeetScreen> {
       decoration: BoxDecoration(
         color: Theme.of(context).colorScheme.error.withValues(alpha: 0.07),
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: Theme.of(context).colorScheme.error.withValues(alpha: 0.3)),
+        border: Border.all(
+          color: Theme.of(context).colorScheme.error.withValues(alpha: 0.3),
+        ),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -251,7 +289,12 @@ class _DppNeetScreenState extends ConsumerState<DppNeetScreen> {
                 color: Theme.of(context).colorScheme.error,
               ),
               const SizedBox(width: 8),
-              Expanded(child: Text(_error!, style: const TextStyle(fontSize: 13, height: 1.4))),
+              Expanded(
+                child: Text(
+                  _error!,
+                  style: const TextStyle(fontSize: 13, height: 1.4),
+                ),
+              ),
             ],
           ),
           const SizedBox(height: 10),

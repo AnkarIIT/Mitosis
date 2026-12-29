@@ -61,7 +61,9 @@ class StudyPlanScreen extends ConsumerWidget {
       decoration: BoxDecoration(
         color: AdaptiveColors.warning(context).withValues(alpha: 0.08),
         borderRadius: BorderRadius.circular(AppRadius.lg),
-        border: Border.all(color: AdaptiveColors.warning(context).withValues(alpha: 0.2)),
+        border: Border.all(
+          color: AdaptiveColors.warning(context).withValues(alpha: 0.2),
+        ),
       ),
       child: Row(
         children: [
@@ -75,7 +77,10 @@ class StudyPlanScreen extends ConsumerWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('$streak-day study streak', style: Theme.of(context).textTheme.titleSmall),
+                Text(
+                  '$streak-day study streak',
+                  style: Theme.of(context).textTheme.titleSmall,
+                ),
                 Text(
                   'A steady routine is built one session at a time.',
                   style: Theme.of(context).textTheme.bodySmall,
@@ -88,7 +93,10 @@ class StudyPlanScreen extends ConsumerWidget {
     );
   }
 
-  Widget _buildDailyGoalStatus(BuildContext context, Map<String, dynamic> goal) {
+  Widget _buildDailyGoalStatus(
+    BuildContext context,
+    Map<String, dynamic> goal,
+  ) {
     final percent = goal['percent'] as double;
     final completed = goal['completed'] as int;
     final target = goal['target'] as int;
@@ -118,7 +126,9 @@ class StudyPlanScreen extends ConsumerWidget {
                 Text(
                   '${(percent * 100).toInt()}% Done',
                   style: TextStyle(
-                    color: percent >= 1.0 ? AdaptiveColors.success(context) : AppColors.primary,
+                    color: percent >= 1.0
+                        ? AdaptiveColors.success(context)
+                        : AppColors.primary,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
@@ -132,7 +142,9 @@ class StudyPlanScreen extends ConsumerWidget {
                 minHeight: 12,
                 backgroundColor: AppColors.primary.withValues(alpha: 0.1),
                 valueColor: AlwaysStoppedAnimation(
-                  percent >= 1.0 ? AdaptiveColors.success(context) : AppColors.primary,
+                  percent >= 1.0
+                      ? AdaptiveColors.success(context)
+                      : AppColors.primary,
                 ),
               ),
             ),
@@ -147,7 +159,11 @@ class StudyPlanScreen extends ConsumerWidget {
     );
   }
 
-  Widget _buildSmartStudyPlan(BuildContext context, List<Topic> weakTopics, UserPreferences prefs) {
+  Widget _buildSmartStudyPlan(
+    BuildContext context,
+    List<Topic> weakTopics,
+    UserPreferences prefs,
+  ) {
     final batchSubtitle = prefs.batch != null
         ? 'Your ${prefs.batch} syllabus • '
               '${prefs.dailyCommitmentMinutes ?? 60} min/day • focus on these topics:'
@@ -167,11 +183,17 @@ class StudyPlanScreen extends ConsumerWidget {
         const SizedBox(height: 8),
         Text(
           batchSubtitle,
-          style: TextStyle(color: AdaptiveColors.textSecondary(context), fontSize: 14),
+          style: TextStyle(
+            color: AdaptiveColors.textSecondary(context),
+            fontSize: 14,
+          ),
         ),
         const SizedBox(height: 16),
         if (weakTopics.isEmpty)
-          _buildEmptyState(context, 'You\'re doing great! Keep practicing to identify focus areas.')
+          _buildEmptyState(
+            context,
+            'You\'re doing great! Keep practicing to identify focus areas.',
+          )
         else
           ListView.builder(
             shrinkWrap: true,
@@ -203,11 +225,18 @@ class StudyPlanScreen extends ConsumerWidget {
             color: AdaptiveColors.error(context).withValues(alpha: 0.1),
             shape: BoxShape.circle,
           ),
-          child: Icon(Icons.priority_high, color: AdaptiveColors.error(context), size: 20),
+          child: Icon(
+            Icons.priority_high,
+            color: AdaptiveColors.error(context),
+            size: 20,
+          ),
         ),
         title: Text(
           topic.name,
-          style: TextStyle(fontWeight: FontWeight.bold, color: AdaptiveColors.textPrimary(context)),
+          style: TextStyle(
+            fontWeight: FontWeight.bold,
+            color: AdaptiveColors.textPrimary(context),
+          ),
         ),
         subtitle: Text(
           'Accuracy < 50% • Recommended: 10 Questions',

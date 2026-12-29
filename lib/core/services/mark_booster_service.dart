@@ -15,7 +15,8 @@ class MarkBoosterService {
   static const double masteryThreshold = 60;
 
   /// Progress (0.0–1.0) of a weak topic toward the mastery threshold.
-  static double masteryProgress(double accuracy) => (accuracy / masteryThreshold).clamp(0.0, 1.0);
+  static double masteryProgress(double accuracy) =>
+      (accuracy / masteryThreshold).clamp(0.0, 1.0);
 
   /// Whether the topic has crossed the mastery threshold with enough
   /// attempts to be meaningful.
@@ -44,7 +45,9 @@ class MarkBoosterService {
     }
 
     for (final weak in diagnosis.weakTopics) {
-      final pool = allQuestions.where((q) => q.topicId == weak.topic.id).toList()..shuffle(rng);
+      final pool =
+          allQuestions.where((q) => q.topicId == weak.topic.id).toList()
+            ..shuffle(rng);
       for (final q in pool.take(3)) {
         addQuestion(q);
       }
@@ -61,7 +64,9 @@ class MarkBoosterService {
     }
 
     if (selected.length < size) {
-      final extras = allQuestions.where((q) => !selectedIds.contains(q.id)).toList()..shuffle(rng);
+      final extras =
+          allQuestions.where((q) => !selectedIds.contains(q.id)).toList()
+            ..shuffle(rng);
       for (final q in extras) {
         if (selected.length >= size) break;
         selected.add(q);
@@ -73,7 +78,10 @@ class MarkBoosterService {
 
   /// Re-maps a stored error book entry back to its [Question], or null if
   /// the question is no longer in the bank.
-  static Question? resolveErrorBookEntry(String questionId, List<Question> allQuestions) {
+  static Question? resolveErrorBookEntry(
+    String questionId,
+    List<Question> allQuestions,
+  ) {
     for (final q in allQuestions) {
       if (q.id == questionId) return q;
     }
@@ -101,7 +109,10 @@ class MarkBoosterService {
   }
 
   /// Recent Mark Booster drill sessions, newest first.
-  static List<QuizAttempt> extractBoosterSessions(List<QuizAttempt> attempts, {int limit = 8}) {
+  static List<QuizAttempt> extractBoosterSessions(
+    List<QuizAttempt> attempts, {
+    int limit = 8,
+  }) {
     final sessions = attempts.where((a) => a.testType == 'booster').toList()
       ..sort((a, b) => b.attemptedAt.compareTo(a.attemptedAt));
     return sessions.take(limit).toList();

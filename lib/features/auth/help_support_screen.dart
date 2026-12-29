@@ -140,9 +140,9 @@ class HelpSupportScreen extends ConsumerWidget {
             padding: const EdgeInsets.symmetric(horizontal: 16),
             child: Text(
               'NEET Mitos · Version 1.0.0',
-              style: Theme.of(
-                context,
-              ).textTheme.bodySmall?.copyWith(color: AdaptiveColors.textSecondary(context)),
+              style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                color: AdaptiveColors.textSecondary(context),
+              ),
             ),
           ),
           const SizedBox(height: 32),
@@ -197,9 +197,9 @@ class _ContactCard extends ConsumerWidget {
                   label: const Text('Copy address'),
                   onPressed: () {
                     Clipboard.setData(ClipboardData(text: _supportEmail));
-                    ScaffoldMessenger.of(
-                      context,
-                    ).showSnackBar(const SnackBar(content: Text('Support address copied')));
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(content: Text('Support address copied')),
+                    );
                   },
                 ),
               ],
@@ -256,7 +256,12 @@ class _QA extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(q, style: theme.textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600)),
+          Text(
+            q,
+            style: theme.textTheme.bodyMedium?.copyWith(
+              fontWeight: FontWeight.w600,
+            ),
+          ),
           const SizedBox(height: 4),
           Text(a, style: theme.textTheme.bodySmall?.copyWith(height: 1.5)),
         ],

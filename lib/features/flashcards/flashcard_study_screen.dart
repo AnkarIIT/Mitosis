@@ -22,7 +22,8 @@ class FlashcardStudyScreen extends ConsumerStatefulWidget {
   const FlashcardStudyScreen({super.key, this.deckId});
 
   @override
-  ConsumerState<FlashcardStudyScreen> createState() => _FlashcardStudyScreenState();
+  ConsumerState<FlashcardStudyScreen> createState() =>
+      _FlashcardStudyScreenState();
 }
 
 class _FlashcardStudyScreenState extends ConsumerState<FlashcardStudyScreen>
@@ -42,11 +43,13 @@ class _FlashcardStudyScreenState extends ConsumerState<FlashcardStudyScreen>
   @override
   void initState() {
     super.initState();
-    _flipController = AnimationController(vsync: this, duration: const Duration(milliseconds: 250));
-    _flipAnimation = Tween<double>(
-      begin: 0,
-      end: 1,
-    ).animate(CurvedAnimation(parent: _flipController, curve: Curves.easeInOut));
+    _flipController = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 250),
+    );
+    _flipAnimation = Tween<double>(begin: 0, end: 1).animate(
+      CurvedAnimation(parent: _flipController, curve: Curves.easeInOut),
+    );
   }
 
   @override
@@ -128,7 +131,11 @@ class _FlashcardStudyScreenState extends ConsumerState<FlashcardStudyScreen>
     final service = ref.read(geminiServiceProvider);
     if (!service.isConfigured) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Rewrite is in beta. AI is not configured — see Settings → Cloud Configuration.')),
+        const SnackBar(
+          content: Text(
+            'Rewrite is in beta. AI is not configured — see Settings → Cloud Configuration.',
+          ),
+        ),
       );
       return;
     }
@@ -148,7 +155,9 @@ class _FlashcardStudyScreenState extends ConsumerState<FlashcardStudyScreen>
     if (rewritten == null) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-          content: Text('Could not safely rewrite this card. Keep the original and try later.'),
+          content: Text(
+            'Could not safely rewrite this card. Keep the original and try later.',
+          ),
         ),
       );
       return;
@@ -164,10 +173,17 @@ class _FlashcardStudyScreenState extends ConsumerState<FlashcardStudyScreen>
         );
     if (!mounted) return;
     setState(() {
-      _queue[_currentIndex] = card.copyWith(front: rewritten.front, back: rewritten.back);
+      _queue[_currentIndex] = card.copyWith(
+        front: rewritten.front,
+        back: rewritten.back,
+      );
     });
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Card wording updated. Its review schedule is unchanged.')),
+      const SnackBar(
+        content: Text(
+          'Card wording updated. Its review schedule is unchanged.',
+        ),
+      ),
     );
   }
 
@@ -213,15 +229,22 @@ class _FlashcardStudyScreenState extends ConsumerState<FlashcardStudyScreen>
                   child: LinearProgressIndicator(
                     value: (_currentIndex + 1) / _queue.length,
                     minHeight: 6,
-                    backgroundColor: AdaptiveColors.surfaceContainerHighest(context),
-                    valueColor: AlwaysStoppedAnimation(AdaptiveColors.primary(context)),
+                    backgroundColor: AdaptiveColors.surfaceContainerHighest(
+                      context,
+                    ),
+                    valueColor: AlwaysStoppedAnimation(
+                      AdaptiveColors.primary(context),
+                    ),
                   ),
                 ),
               ),
               const SizedBox(width: 12),
               Text(
                 '${_currentIndex + 1}/${_queue.length}',
-                style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14),
+                style: const TextStyle(
+                  fontWeight: FontWeight.bold,
+                  fontSize: 14,
+                ),
               ),
             ],
           ),
@@ -229,7 +252,10 @@ class _FlashcardStudyScreenState extends ConsumerState<FlashcardStudyScreen>
         const SizedBox(height: 8),
         Text(
           'Reviewed: $_reviewed',
-          style: TextStyle(color: AdaptiveColors.textSecondary(context), fontSize: 12),
+          style: TextStyle(
+            color: AdaptiveColors.textSecondary(context),
+            fontSize: 12,
+          ),
         ),
 
         // Card area
@@ -303,7 +329,10 @@ class _FlashcardStudyScreenState extends ConsumerState<FlashcardStudyScreen>
             padding: const EdgeInsets.only(bottom: 32),
             child: Text(
               'Tap to flip',
-              style: TextStyle(color: AdaptiveColors.textSecondary(context), fontSize: 13),
+              style: TextStyle(
+                color: AdaptiveColors.textSecondary(context),
+                fontSize: 13,
+              ),
             ),
           ),
       ],
@@ -344,7 +373,10 @@ class _FlashcardStudyScreenState extends ConsumerState<FlashcardStudyScreen>
             const Spacer(),
             if (card.difficulty.isNotEmpty)
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 10,
+                  vertical: 4,
+                ),
                 decoration: BoxDecoration(
                   color: Colors.white.withValues(alpha: 0.2),
                   borderRadius: BorderRadius.circular(10),
@@ -420,15 +452,24 @@ class _FlashcardStudyScreenState extends ConsumerState<FlashcardStudyScreen>
               GestureDetector(
                 onTap: () => _openNcertReference(card),
                 child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 10,
+                    vertical: 6,
+                  ),
                   decoration: BoxDecoration(
-                    color: AdaptiveColors.primary(context).withValues(alpha: 0.08),
+                    color: AdaptiveColors.primary(
+                      context,
+                    ).withValues(alpha: 0.08),
                     borderRadius: BorderRadius.circular(8),
                   ),
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Icon(Icons.book_outlined, size: 14, color: AdaptiveColors.primary(context)),
+                      Icon(
+                        Icons.book_outlined,
+                        size: 14,
+                        color: AdaptiveColors.primary(context),
+                      ),
                       const SizedBox(width: 6),
                       Flexible(
                         child: Text(
@@ -475,7 +516,11 @@ class _FlashcardStudyScreenState extends ConsumerState<FlashcardStudyScreen>
               const SizedBox(height: 4),
               Text(
                 label,
-                style: TextStyle(color: color, fontWeight: FontWeight.bold, fontSize: 12),
+                style: TextStyle(
+                  color: color,
+                  fontWeight: FontWeight.bold,
+                  fontSize: 12,
+                ),
               ),
             ],
           ),
@@ -489,18 +534,31 @@ class _FlashcardStudyScreenState extends ConsumerState<FlashcardStudyScreen>
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(Icons.check_circle_outline_rounded, size: 72, color: AppColors.success),
+          Icon(
+            Icons.check_circle_outline_rounded,
+            size: 72,
+            color: AppColors.success,
+          ),
           const SizedBox(height: 20),
-          const Text('All caught up!', style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold)),
+          const Text(
+            'All caught up!',
+            style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+          ),
           const SizedBox(height: 8),
           Text(
             'No flashcards due for review right now.',
-            style: TextStyle(color: AdaptiveColors.textSecondary(context), fontSize: 14),
+            style: TextStyle(
+              color: AdaptiveColors.textSecondary(context),
+              fontSize: 14,
+            ),
           ),
           const SizedBox(height: 8),
           Text(
             'Generated cards will appear here when due.',
-            style: TextStyle(color: AdaptiveColors.textSecondary(context), fontSize: 12),
+            style: TextStyle(
+              color: AdaptiveColors.textSecondary(context),
+              fontSize: 12,
+            ),
           ),
           const SizedBox(height: 28),
           FilledButton.icon(
@@ -524,11 +582,17 @@ class _FlashcardStudyScreenState extends ConsumerState<FlashcardStudyScreen>
             color: AdaptiveColors.primary(context),
           ),
           const SizedBox(height: 20),
-          Text('Session complete', style: Theme.of(context).textTheme.titleLarge),
+          Text(
+            'Session complete',
+            style: Theme.of(context).textTheme.titleLarge,
+          ),
           const SizedBox(height: 8),
           Text(
             'You reviewed $_reviewed card${_reviewed == 1 ? '' : 's'}',
-            style: TextStyle(color: AdaptiveColors.textSecondary(context), fontSize: 14),
+            style: TextStyle(
+              color: AdaptiveColors.textSecondary(context),
+              fontSize: 14,
+            ),
           ),
           const SizedBox(height: 28),
           FilledButton.icon(
@@ -542,15 +606,26 @@ class _FlashcardStudyScreenState extends ConsumerState<FlashcardStudyScreen>
   }
 
   void _openNcertReference(Flashcard card) {
-    final ref = card.ncertReference.isEmpty ? 'NCERT reference' : card.ncertReference;
+    final ref = card.ncertReference.isEmpty
+        ? 'NCERT reference'
+        : card.ncertReference;
     final pageHint = card.sourcePage > 0 ? '\nPage ${card.sourcePage}' : '';
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
-        icon: Icon(Icons.book_outlined, color: AdaptiveColors.primary(context), size: 32),
+        icon: Icon(
+          Icons.book_outlined,
+          color: AdaptiveColors.primary(context),
+          size: 32,
+        ),
         title: const Text('NCERT Reference'),
         content: Text('$ref$pageHint'),
-        actions: [TextButton(onPressed: () => Navigator.of(ctx).pop(), child: const Text('CLOSE'))],
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(),
+            child: const Text('CLOSE'),
+          ),
+        ],
       ),
     );
   }

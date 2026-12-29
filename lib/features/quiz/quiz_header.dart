@@ -33,7 +33,10 @@ class QuizHeader extends ConsumerWidget {
         ),
         Text(
           _formatTime(elapsedSeconds),
-          style: TextStyle(color: AdaptiveColors.textSecondary(context), fontSize: 12),
+          style: TextStyle(
+            color: AdaptiveColors.textSecondary(context),
+            fontSize: 12,
+          ),
         ),
       ],
     );
@@ -50,7 +53,11 @@ class QuizProgressBar extends ConsumerWidget {
   final int currentIndex;
   final int totalQuestions;
 
-  const QuizProgressBar({super.key, required this.currentIndex, required this.totalQuestions});
+  const QuizProgressBar({
+    super.key,
+    required this.currentIndex,
+    required this.totalQuestions,
+  });
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -70,7 +77,11 @@ class QuizQuestionCounter extends ConsumerWidget {
   final int currentIndex;
   final int totalQuestions;
 
-  const QuizQuestionCounter({super.key, required this.currentIndex, required this.totalQuestions});
+  const QuizQuestionCounter({
+    super.key,
+    required this.currentIndex,
+    required this.totalQuestions,
+  });
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -132,7 +143,9 @@ class QuizScoreIndicator extends ConsumerWidget {
         style: TextStyle(
           fontSize: 10,
           fontWeight: FontWeight.bold,
-          color: isCorrect ? AdaptiveColors.success(context) : AdaptiveColors.error(context),
+          color: isCorrect
+              ? AdaptiveColors.success(context)
+              : AdaptiveColors.error(context),
         ),
       ),
     );
@@ -188,7 +201,10 @@ class QuizAppBar extends ConsumerWidget implements PreferredSizeWidget {
           ),
           Text(
             _formatTime(elapsedSeconds),
-            style: TextStyle(color: AdaptiveColors.textSecondary(context), fontSize: 12),
+            style: TextStyle(
+              color: AdaptiveColors.textSecondary(context),
+              fontSize: 12,
+            ),
           ),
         ],
       ),
@@ -211,7 +227,10 @@ class QuizAppBar extends ConsumerWidget implements PreferredSizeWidget {
   Widget _buildHintButton(BuildContext context, Question question) {
     return IconButton(
       onPressed: onHintPressed,
-      icon: Icon(Icons.lightbulb_outline, color: AdaptiveColors.primary(context)),
+      icon: Icon(
+        Icons.lightbulb_outline,
+        color: AdaptiveColors.primary(context),
+      ),
       tooltip: 'Get a hint',
     );
   }

@@ -39,12 +39,15 @@ class BiometricService {
           _FlutterSecureStorageAdapter(
             const FlutterSecureStorage(
               aOptions: AndroidOptions(),
-              iOptions: IOSOptions(accessibility: KeychainAccessibility.first_unlock_this_device),
+              iOptions: IOSOptions(
+                accessibility: KeychainAccessibility.first_unlock_this_device,
+              ),
             ),
           );
 
   /// Test-only constructor that bypasses platform channels.
-  BiometricService.forTesting(BiometricStorage storage) : _secureStorage = storage;
+  BiometricService.forTesting(BiometricStorage storage)
+    : _secureStorage = storage;
 
   /// Whether the current platform has no biometric implementation.
   bool get _isWeb => kIsWeb;
@@ -74,7 +77,8 @@ class BiometricService {
     if (_isWeb) return false;
     try {
       final bool canAuthenticateWithBiometrics = await _auth.canCheckBiometrics;
-      final bool canAuthenticate = canAuthenticateWithBiometrics || await _auth.isDeviceSupported();
+      final bool canAuthenticate =
+          canAuthenticateWithBiometrics || await _auth.isDeviceSupported();
       return canAuthenticate;
     } on PlatformException catch (e) {
       debugPrint('Biometric availability check failed: $e');
@@ -156,7 +160,10 @@ class BiometricService {
   }
 
   Future<void> setBiometricEnabled(bool enabled) async {
-    await _secureStorage.write(key: _biometricEnabledKey, value: enabled.toString());
+    await _secureStorage.write(
+      key: _biometricEnabledKey,
+      value: enabled.toString(),
+    );
   }
 
   Future<bool> isBiometricEnabled() async {

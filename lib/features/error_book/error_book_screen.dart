@@ -25,7 +25,8 @@ class ErrorBookScreen extends ConsumerWidget {
         data: (questions) => questions.isEmpty
             ? _buildEmptyState(context)
             : _buildQuestionList(context, questions, ref),
-        loading: () => const Center(child: MitosLoading(label: 'Opening your error book')),
+        loading: () =>
+            const Center(child: MitosLoading(label: 'Opening your error book')),
         error: (err, stack) => Center(child: Text('Error: $err')),
       ),
     );
@@ -75,7 +76,11 @@ class ErrorBookScreen extends ConsumerWidget {
     );
   }
 
-  Widget _buildQuestionList(BuildContext context, List<Question> questions, WidgetRef ref) {
+  Widget _buildQuestionList(
+    BuildContext context,
+    List<Question> questions,
+    WidgetRef ref,
+  ) {
     return Column(
       children: [
         Container(
@@ -84,7 +89,9 @@ class ErrorBookScreen extends ConsumerWidget {
           decoration: BoxDecoration(
             color: AdaptiveColors.primary(context).withValues(alpha: 0.06),
             borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: AdaptiveColors.primary(context).withValues(alpha: 0.2)),
+            border: Border.all(
+              color: AdaptiveColors.primary(context).withValues(alpha: 0.2),
+            ),
           ),
           child: Row(
             children: [
@@ -93,9 +100,9 @@ class ErrorBookScreen extends ConsumerWidget {
               Expanded(
                 child: Text(
                   'Review and re-test your mistakes. Once you answer correctly in a re-test, they can be removed.',
-                  style: Theme.of(
-                    context,
-                  ).textTheme.bodySmall?.copyWith(color: AdaptiveColors.primary(context)),
+                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                    color: AdaptiveColors.primary(context),
+                  ),
                 ),
               ),
             ],
@@ -121,7 +128,9 @@ class ErrorBookScreen extends ConsumerWidget {
               icon: const Icon(Icons.play_arrow),
               label: const Text('RE-TEST ALL ERRORS'),
               style: ElevatedButton.styleFrom(
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
               ),
             ),
           ),
@@ -130,13 +139,19 @@ class ErrorBookScreen extends ConsumerWidget {
     );
   }
 
-  Widget _buildQuestionCard(BuildContext context, Question question, WidgetRef ref) {
+  Widget _buildQuestionCard(
+    BuildContext context,
+    Question question,
+    WidgetRef ref,
+  ) {
     return Card(
       elevation: 0,
       margin: const EdgeInsets.only(bottom: 12),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(12),
-        side: BorderSide(color: AdaptiveColors.divider(context).withValues(alpha: 0.5)),
+        side: BorderSide(
+          color: AdaptiveColors.divider(context).withValues(alpha: 0.5),
+        ),
       ),
       child: ExpansionTile(
         title: Text(
@@ -147,7 +162,10 @@ class ErrorBookScreen extends ConsumerWidget {
         ),
         subtitle: Text(
           '${question.subject} • ${question.chapter}',
-          style: TextStyle(fontSize: 12, color: AdaptiveColors.textSecondary(context)),
+          style: TextStyle(
+            fontSize: 12,
+            color: AdaptiveColors.textSecondary(context),
+          ),
         ),
         children: [
           Padding(
@@ -189,7 +207,9 @@ class ErrorBookScreen extends ConsumerWidget {
                       },
                       icon: const Icon(Icons.delete_outline, size: 18),
                       label: const Text('Remove from Error Book'),
-                      style: TextButton.styleFrom(foregroundColor: AdaptiveColors.error(context)),
+                      style: TextButton.styleFrom(
+                        foregroundColor: AdaptiveColors.error(context),
+                      ),
                     ),
                   ],
                 ),

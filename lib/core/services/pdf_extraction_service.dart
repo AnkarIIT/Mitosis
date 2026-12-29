@@ -161,7 +161,9 @@ Future<void> _runExtraction(_ExtractionArgs args) async {
     // Check page limit
     if (pageCount > UserPdfIndexService.maxPages) {
       args.sendPort.send(
-        ExtractionFailed('PDF has $pageCount pages (max ${UserPdfIndexService.maxPages}).'),
+        ExtractionFailed(
+          'PDF has $pageCount pages (max ${UserPdfIndexService.maxPages}).',
+        ),
       );
       document.dispose();
       return;

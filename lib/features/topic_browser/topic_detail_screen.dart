@@ -46,7 +46,9 @@ class TopicDetailScreen extends ConsumerWidget {
         .expand((s) => s.chapters)
         .where((c) => c.id == resolvedTopic.chapterId)
         .firstOrNull;
-    final ncertEntry = chapter == null ? null : NcertBookCatalog.entryFor(chapter);
+    final ncertEntry = chapter == null
+        ? null
+        : NcertBookCatalog.entryFor(chapter);
 
     if (questionsAsync.isLoading) {
       return const Scaffold(body: Center(child: CircularProgressIndicator()));
@@ -60,7 +62,9 @@ class TopicDetailScreen extends ConsumerWidget {
     final hasQuestions = questions.isNotEmpty;
     final summary = resolvedTopic.summary?.trim();
     final keyPoints = resolvedTopic.keyPoints ?? const <String>[];
-    final displayTitle = resolvedTopic.name == 'Overview' ? chapterName : resolvedTopic.name;
+    final displayTitle = resolvedTopic.name == 'Overview'
+        ? chapterName
+        : resolvedTopic.name;
 
     return Scaffold(
       backgroundColor: AdaptiveColors.background(context),
@@ -104,7 +108,10 @@ class TopicDetailScreen extends ConsumerWidget {
                       Row(
                         children: [
                           Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 8,
+                              vertical: 4,
+                            ),
                             decoration: BoxDecoration(
                               color: Colors.white.withValues(alpha: 0.18),
                               borderRadius: BorderRadius.circular(8),
@@ -132,10 +139,11 @@ class TopicDetailScreen extends ConsumerWidget {
                       const SizedBox(height: 16),
                       Text(
                         displayTitle,
-                        style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                          color: Colors.white,
-                          fontWeight: FontWeight.bold,
-                        ),
+                        style: Theme.of(context).textTheme.headlineSmall
+                            ?.copyWith(
+                              color: Colors.white,
+                              fontWeight: FontWeight.bold,
+                            ),
                       ),
                       const SizedBox(height: 24),
                       Row(
@@ -157,7 +165,9 @@ class TopicDetailScreen extends ConsumerWidget {
                           const SizedBox(width: 12),
                           _InfoPill(
                             label: 'Accuracy',
-                            value: hasProgress ? '${accuracy.toStringAsFixed(0)}%' : 'Not yet',
+                            value: hasProgress
+                                ? '${accuracy.toStringAsFixed(0)}%'
+                                : 'Not yet',
                             color: Colors.white.withValues(alpha: 0.16),
                             inverse: true,
                           ),
@@ -176,7 +186,11 @@ class TopicDetailScreen extends ConsumerWidget {
                       topic: resolvedTopic,
                       hasQuestions: hasQuestions,
                     ),
-                    icon: Icon(hasQuestions ? Icons.play_arrow_rounded : Icons.search_rounded),
+                    icon: Icon(
+                      hasQuestions
+                          ? Icons.play_arrow_rounded
+                          : Icons.search_rounded,
+                    ),
                     label: Text(
                       hasQuestions
                           ? 'Start ${questions.length}-question practice'
@@ -185,7 +199,9 @@ class TopicDetailScreen extends ConsumerWidget {
                     style: ElevatedButton.styleFrom(
                       backgroundColor: AppColors.primary,
                       foregroundColor: Colors.white,
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
                       elevation: 0,
                     ),
                   ),
@@ -205,10 +221,14 @@ class TopicDetailScreen extends ConsumerWidget {
                   Container(
                     padding: const EdgeInsets.all(20),
                     decoration: BoxDecoration(
-                      color: AdaptiveColors.warning(context).withValues(alpha: 0.08),
+                      color: AdaptiveColors.warning(
+                        context,
+                      ).withValues(alpha: 0.08),
                       borderRadius: BorderRadius.circular(16),
                       border: Border.all(
-                        color: AdaptiveColors.warning(context).withValues(alpha: 0.22),
+                        color: AdaptiveColors.warning(
+                          context,
+                        ).withValues(alpha: 0.22),
                       ),
                     ),
                     child: Column(
@@ -224,7 +244,8 @@ class TopicDetailScreen extends ConsumerWidget {
                         ),
                         const SizedBox(height: 16),
                         TextButton.icon(
-                          onPressed: () => _showFullSummary(context, resolvedTopic),
+                          onPressed: () =>
+                              _showFullSummary(context, resolvedTopic),
                           icon: const Icon(Icons.menu_book, size: 18),
                           label: const Text('Read Full Revision Notes'),
                           style: TextButton.styleFrom(
@@ -236,7 +257,8 @@ class TopicDetailScreen extends ConsumerWidget {
                   ),
                 ],
                 const SizedBox(height: 16),
-                if (ncertEntry != null) _buildNcertReaderCard(context, ncertEntry, chapter!),
+                if (ncertEntry != null)
+                  _buildNcertReaderCard(context, ncertEntry, chapter!),
                 const SizedBox(height: 32),
 
                 // --- KEY REVISION POINTS ---
@@ -263,7 +285,11 @@ class TopicDetailScreen extends ConsumerWidget {
                               color: AppColors.primary,
                               shape: BoxShape.circle,
                             ),
-                            child: const Icon(Icons.check, size: 10, color: Colors.white),
+                            child: const Icon(
+                              Icons.check,
+                              size: 10,
+                              color: Colors.white,
+                            ),
                           ),
                           const SizedBox(width: 12),
                           Expanded(
@@ -326,7 +352,10 @@ class TopicDetailScreen extends ConsumerWidget {
                       : hasProgress
                       ? 'Aim for 70%+ accuracy to master this topic.'
                       : 'Your progress will appear after your first practice session.',
-                  style: TextStyle(color: AdaptiveColors.textSecondary(context), fontSize: 13),
+                  style: TextStyle(
+                    color: AdaptiveColors.textSecondary(context),
+                    fontSize: 13,
+                  ),
                 ),
                 const SizedBox(height: 16),
                 SizedBox(
@@ -339,7 +368,9 @@ class TopicDetailScreen extends ConsumerWidget {
                     style: OutlinedButton.styleFrom(
                       foregroundColor: AppColors.primary,
                       side: const BorderSide(color: AppColors.primary),
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(16),
+                      ),
                     ),
                   ),
                 ),
@@ -375,7 +406,11 @@ class TopicDetailScreen extends ConsumerWidget {
     context.push('/chat?initialMessage=${Uri.encodeComponent(prompt)}');
   }
 
-  Widget _buildNcertReaderCard(BuildContext context, NcertBookEntry entry, Chapter chapter) {
+  Widget _buildNcertReaderCard(
+    BuildContext context,
+    NcertBookEntry entry,
+    Chapter chapter,
+  ) {
     return Material(
       color: AppColors.primary.withValues(alpha: 0.06),
       borderRadius: BorderRadius.circular(16),
@@ -386,7 +421,9 @@ class TopicDetailScreen extends ConsumerWidget {
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: AppColors.primary.withValues(alpha: 0.25)),
+            border: Border.all(
+              color: AppColors.primary.withValues(alpha: 0.25),
+            ),
           ),
           child: Row(
             children: [
@@ -396,7 +433,11 @@ class TopicDetailScreen extends ConsumerWidget {
                   color: AppColors.primary.withValues(alpha: 0.12),
                   borderRadius: BorderRadius.circular(12),
                 ),
-                child: const Icon(Icons.menu_book_outlined, color: AppColors.primary, size: 26),
+                child: const Icon(
+                  Icons.menu_book_outlined,
+                  color: AppColors.primary,
+                  size: 26,
+                ),
               ),
               const SizedBox(width: 14),
               Expanded(
@@ -415,7 +456,10 @@ class TopicDetailScreen extends ConsumerWidget {
                     Text(
                       '${entry.subject} • ${entry.classLevel} • '
                       'Chapter ${entry.chapterNumber}',
-                      style: TextStyle(fontSize: 12, color: AdaptiveColors.textSecondary(context)),
+                      style: TextStyle(
+                        fontSize: 12,
+                        color: AdaptiveColors.textSecondary(context),
+                      ),
                     ),
                     const SizedBox(height: 3),
                     Text(
@@ -428,7 +472,11 @@ class TopicDetailScreen extends ConsumerWidget {
                   ],
                 ),
               ),
-              const Icon(Icons.arrow_forward_ios, size: 16, color: AppColors.primary),
+              const Icon(
+                Icons.arrow_forward_ios,
+                size: 16,
+                color: AppColors.primary,
+              ),
             ],
           ),
         ),
@@ -436,7 +484,11 @@ class TopicDetailScreen extends ConsumerWidget {
     );
   }
 
-  void _openNcertPdf(BuildContext context, NcertBookEntry entry, Chapter chapter) {
+  void _openNcertPdf(
+    BuildContext context,
+    NcertBookEntry entry,
+    Chapter chapter,
+  ) {
     context.push('/pdf?entryId=${Uri.encodeComponent(entry.assetPath)}');
   }
 
@@ -483,7 +535,10 @@ class TopicDetailScreen extends ConsumerWidget {
               ],
             ),
             const SizedBox(height: 8),
-            Text(topic.name, style: TextStyle(color: AdaptiveColors.textSecondary(context))),
+            Text(
+              topic.name,
+              style: TextStyle(color: AdaptiveColors.textSecondary(context)),
+            ),
             const Divider(height: 40),
             Expanded(
               child: SingleChildScrollView(
@@ -551,16 +606,24 @@ class TopicDetailScreen extends ConsumerWidget {
                       decoration: BoxDecoration(
                         color: AppColors.primary.withValues(alpha: 0.05),
                         borderRadius: BorderRadius.circular(16),
-                        border: Border.all(color: AppColors.primary.withValues(alpha: 0.1)),
+                        border: Border.all(
+                          color: AppColors.primary.withValues(alpha: 0.1),
+                        ),
                       ),
                       child: const Column(
                         children: [
-                          Icon(Icons.lightbulb_outline, color: AppColors.primary),
+                          Icon(
+                            Icons.lightbulb_outline,
+                            color: AppColors.primary,
+                          ),
                           SizedBox(height: 12),
                           Text(
                             'NCERT Tip: Many questions from this topic in previous years have focused on the definitions and examples provided in the textbook.',
                             textAlign: TextAlign.center,
-                            style: TextStyle(fontSize: 13, fontStyle: FontStyle.italic),
+                            style: TextStyle(
+                              fontSize: 13,
+                              fontStyle: FontStyle.italic,
+                            ),
                           ),
                         ],
                       ),
@@ -575,7 +638,10 @@ class TopicDetailScreen extends ConsumerWidget {
     );
   }
 
-  Widget _buildDifficultyBreakdown(BuildContext context, List<Question> questions) {
+  Widget _buildDifficultyBreakdown(
+    BuildContext context,
+    List<Question> questions,
+  ) {
     if (questions.isEmpty) {
       return const Center(
         child: Padding(
@@ -616,7 +682,8 @@ class TopicDetailScreen extends ConsumerWidget {
                     PieChartSectionData(
                       color: AdaptiveColors.warning(context),
                       value: mediumCount.toDouble(),
-                      title: '${(mediumCount / questions.length * 100).toInt()}%',
+                      title:
+                          '${(mediumCount / questions.length * 100).toInt()}%',
                       radius: 40,
                       titleStyle: const TextStyle(
                         fontSize: 10,
@@ -677,7 +744,11 @@ class _DifficultyLegend extends StatelessWidget {
   final int count;
   final Color color;
 
-  const _DifficultyLegend({required this.label, required this.count, required this.color});
+  const _DifficultyLegend({
+    required this.label,
+    required this.count,
+    required this.color,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -691,7 +762,10 @@ class _DifficultyLegend extends StatelessWidget {
         const SizedBox(width: 8),
         Text(
           '$label ($count)',
-          style: TextStyle(color: AdaptiveColors.textPrimary(context), fontSize: 12),
+          style: TextStyle(
+            color: AdaptiveColors.textPrimary(context),
+            fontSize: 12,
+          ),
         ),
       ],
     );
@@ -716,7 +790,10 @@ class _InfoPill extends StatelessWidget {
     return Expanded(
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-        decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(12)),
+        decoration: BoxDecoration(
+          color: color,
+          borderRadius: BorderRadius.circular(12),
+        ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -725,7 +802,9 @@ class _InfoPill extends StatelessWidget {
               style: TextStyle(
                 color: inverse
                     ? Colors.white.withValues(alpha: 0.78)
-                    : AdaptiveColors.textPrimary(context).withValues(alpha: 0.7),
+                    : AdaptiveColors.textPrimary(
+                        context,
+                      ).withValues(alpha: 0.7),
                 fontSize: 10,
               ),
             ),
@@ -733,7 +812,9 @@ class _InfoPill extends StatelessWidget {
             Text(
               value,
               style: TextStyle(
-                color: inverse ? Colors.white : AdaptiveColors.textPrimary(context),
+                color: inverse
+                    ? Colors.white
+                    : AdaptiveColors.textPrimary(context),
                 fontWeight: FontWeight.bold,
                 fontSize: 14,
               ),

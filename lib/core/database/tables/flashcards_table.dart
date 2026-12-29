@@ -38,7 +38,8 @@ class Flashcards extends Table {
   DateTimeColumn get dueAt => dateTime()();
   DateTimeColumn get lastReviewedAt => dateTime().nullable()();
   DateTimeColumn get introducedAt => dateTime().nullable()();
-  DateTimeColumn get createdAt => dateTime().nullable().clientDefault(() => DateTime.now())();
+  DateTimeColumn get createdAt =>
+      dateTime().nullable().clientDefault(() => DateTime.now())();
 
   @override
   Set<Column> get primaryKey => {userId, id};

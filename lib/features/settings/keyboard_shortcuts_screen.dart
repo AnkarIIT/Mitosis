@@ -16,13 +16,16 @@ class KeyboardShortcutsScreen extends StatelessWidget {
         child: ListView(
           padding: const EdgeInsets.all(20),
           children: [
-            Text('Move around Mitos faster', style: Theme.of(context).textTheme.headlineSmall),
+            Text(
+              'Move around Mitos faster',
+              style: Theme.of(context).textTheme.headlineSmall,
+            ),
             const SizedBox(height: 8),
             Text(
               'Use these shortcuts on a physical keyboard. They work while the main app is open and do not replace normal keyboard navigation.',
-              style: Theme.of(
-                context,
-              ).textTheme.bodyMedium?.copyWith(color: AdaptiveColors.textSecondary(context)),
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                color: AdaptiveColors.textSecondary(context),
+              ),
             ),
             const SizedBox(height: 24),
             const _ShortcutRow(keys: 'Alt + 1', action: 'Open Today'),

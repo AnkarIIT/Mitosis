@@ -35,7 +35,9 @@ class StudentStatsCard extends StatelessWidget {
           children: [
             Text(
               'Your Progress',
-              style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
+              style: Theme.of(
+                context,
+              ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
             ),
             const SizedBox(height: AppSpacing.lg),
             Row(
@@ -46,15 +48,14 @@ class StudentStatsCard extends StatelessWidget {
                   children: [
                     Text(
                       '$currentScore / $targetScore',
-                      style: Theme.of(
-                        context,
-                      ).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w700),
+                      style: Theme.of(context).textTheme.headlineSmall
+                          ?.copyWith(fontWeight: FontWeight.w700),
                     ),
                     Text(
                       'NEET Score',
-                      style: Theme.of(
-                        context,
-                      ).textTheme.bodySmall?.copyWith(color: AdaptiveColors.textSecondary(context)),
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                        color: AdaptiveColors.textSecondary(context),
+                      ),
                     ),
                   ],
                 ),
@@ -67,8 +68,12 @@ class StudentStatsCard extends StatelessWidget {
                       CircularProgressIndicator(
                         value: (currentScore / safeTarget).clamp(0.0, 1.0),
                         strokeWidth: 8,
-                        backgroundColor: AdaptiveColors.primary(context).withValues(alpha: 0.12),
-                        valueColor: AlwaysStoppedAnimation<Color>(progressColor),
+                        backgroundColor: AdaptiveColors.primary(
+                          context,
+                        ).withValues(alpha: 0.12),
+                        valueColor: AlwaysStoppedAnimation<Color>(
+                          progressColor,
+                        ),
                       ),
                       Column(
                         mainAxisAlignment: MainAxisAlignment.center,
@@ -83,10 +88,11 @@ class StudentStatsCard extends StatelessWidget {
                           ),
                           Text(
                             'ready',
-                            style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                              color: AdaptiveColors.textSecondary(context),
-                              fontSize: 10,
-                            ),
+                            style: Theme.of(context).textTheme.bodySmall
+                                ?.copyWith(
+                                  color: AdaptiveColors.textSecondary(context),
+                                  fontSize: 10,
+                                ),
                           ),
                         ],
                       ),
@@ -131,7 +137,9 @@ class StudentStatsCard extends StatelessWidget {
         const SizedBox(height: AppSpacing.sm),
         Text(
           value,
-          style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
+          style: Theme.of(
+            context,
+          ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
         ),
         Text(
           label,

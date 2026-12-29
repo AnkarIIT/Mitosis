@@ -4,7 +4,14 @@ import '../services/auth_service.dart';
 import 'core_providers.dart';
 import 'service_providers.dart';
 
-enum AuthStatus { initial, loading, authenticated, unauthenticated, awaiting2FA, error }
+enum AuthStatus {
+  initial,
+  loading,
+  authenticated,
+  unauthenticated,
+  awaiting2FA,
+  error,
+}
 
 class AuthState {
   final db.User? user;
@@ -12,7 +19,12 @@ class AuthState {
   final String? error;
   final bool isGuest;
 
-  AuthState({this.user, this.status = AuthStatus.initial, this.error, this.isGuest = false});
+  AuthState({
+    this.user,
+    this.status = AuthStatus.initial,
+    this.error,
+    this.isGuest = false,
+  });
 
   bool get isLoggedIn => user != null || isGuest;
 
@@ -43,11 +55,19 @@ class AuthNotifier extends StateNotifier<AuthState> {
     state = state.copyWith(status: AuthStatus.loading, error: null);
     final user = await _authService.tryAutoLogin();
     if (user != null) {
-      state = state.copyWith(status: AuthStatus.authenticated, user: user, isGuest: false);
+      state = state.copyWith(
+        status: AuthStatus.authenticated,
+        user: user,
+        isGuest: false,
+      );
       return;
     }
 
-    state = state.copyWith(status: AuthStatus.unauthenticated, isGuest: false, clearUser: true);
+    state = state.copyWith(
+      status: AuthStatus.unauthenticated,
+      isGuest: false,
+      clearUser: true,
+    );
   }
 
   Future<void> continueAsGuest() async {
@@ -153,7 +173,10 @@ class AuthNotifier extends StateNotifier<AuthState> {
       return true;
     }
 
-    state = state.copyWith(status: AuthStatus.awaiting2FA, error: result.message);
+    state = state.copyWith(
+      status: AuthStatus.awaiting2FA,
+      error: result.message,
+    );
     return false;
   }
 
@@ -173,7 +196,10 @@ class AuthNotifier extends StateNotifier<AuthState> {
   Future<bool> enable2FA(String email) async {
     state = state.copyWith(status: AuthStatus.loading, error: null);
     final result = await _authService.enable2FA(email);
-    state = state.copyWith(status: AuthStatus.authenticated, error: result.message);
+    state = state.copyWith(
+      status: AuthStatus.authenticated,
+      error: result.message,
+    );
     return result.success;
   }
 
@@ -192,7 +218,10 @@ class AuthNotifier extends StateNotifier<AuthState> {
       return true;
     }
 
-    state = state.copyWith(status: AuthStatus.unauthenticated, error: result.message);
+    state = state.copyWith(
+      status: AuthStatus.unauthenticated,
+      error: result.message,
+    );
     return false;
   }
 
@@ -249,7 +278,10 @@ class AuthNotifier extends StateNotifier<AuthState> {
       return true;
     }
 
-    state = state.copyWith(status: AuthStatus.unauthenticated, error: result.message);
+    state = state.copyWith(
+      status: AuthStatus.unauthenticated,
+      error: result.message,
+    );
     return false;
   }
 
@@ -283,7 +315,9 @@ class AuthNotifier extends StateNotifier<AuthState> {
     String? cloudWarning;
     final supabaseId = user.supabaseId;
     if (supabaseId != null && supabaseId.isNotEmpty) {
-      final result = await _authService.deleteCloudAccountBySupabaseId(supabaseId);
+      final result = await _authService.deleteCloudAccountBySupabaseId(
+        supabaseId,
+      );
       if (!result.success) cloudWarning = result.message;
     }
 

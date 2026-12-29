@@ -88,7 +88,8 @@ class QuestionPaper {
   Map<String, int> get subjectDistribution {
     final distribution = <String, int>{};
     for (var question in questions) {
-      distribution[question.subject] = (distribution[question.subject] ?? 0) + 1;
+      distribution[question.subject] =
+          (distribution[question.subject] ?? 0) + 1;
     }
     return distribution;
   }
@@ -96,7 +97,8 @@ class QuestionPaper {
   Map<String, int> get difficultyDistribution {
     final distribution = <String, int>{};
     for (var question in questions) {
-      distribution[question.difficulty] = (distribution[question.difficulty] ?? 0) + 1;
+      distribution[question.difficulty] =
+          (distribution[question.difficulty] ?? 0) + 1;
     }
     return distribution;
   }

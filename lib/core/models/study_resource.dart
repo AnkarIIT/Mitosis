@@ -1,4 +1,11 @@
-enum StudyResourceType { ncertPdf, mitosisNotes, revisionSheet, formulaSheet, diagramSheet, pyqSet }
+enum StudyResourceType {
+  ncertPdf,
+  mitosisNotes,
+  revisionSheet,
+  formulaSheet,
+  diagramSheet,
+  pyqSet,
+}
 
 class StudyResource {
   final String id;

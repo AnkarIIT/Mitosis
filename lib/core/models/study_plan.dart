@@ -21,5 +21,9 @@ class DailyStudyPlan {
   final int totalMinutes;
   final List<StudyPlanItem> items;
 
-  const DailyStudyPlan({required this.date, required this.totalMinutes, required this.items});
+  const DailyStudyPlan({
+    required this.date,
+    required this.totalMinutes,
+    required this.items,
+  });
 }
