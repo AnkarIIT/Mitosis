@@ -62,20 +62,34 @@ plan; this document governs the next release.
 
 ---
 
-## 3. Phase 0 — Toolchain + land the WIP  *(today; agent)*
+## 3. Phase 0 — Toolchain + land the WIP  ✅ DONE 2026-12-29
 
 **Goal:** close the Week 4B exit gate ("engine scores and analytics remain
 correct after reload and interruption") with a green, committed tree.
 
-1. Finish Flutter 3.50.3 install → `~/flutter/bin/flutter`.
-2. `flutter pub get` (pub cache should make this fast).
-3. `dart analyze lib test` → must be clean.
-4. `flutter test` → all tests green (baseline: 477 + new WIP tests).
-5. Review the WIP diff line by line; confirm the quiz-resume and DPP-dedup
-   fixes match their tests' intent.
-6. `dart format --set-exit-if-changed .`
-7. Commit: engine fixes + tests in one focused commit (or two: fix / test).
-8. Push to `main` (owner's remote).
+1. ✅ Flutter 3.50.3 installed. **Environment note:** the sandboxed shell
+   cannot write outside the workspace, so the toolchain now lives entirely
+   inside the repo: `.flutter-sdk/` (SDK copy), `.pub-cache-work/` (pub
+   cache copy), `.home/` (HOME redirect for telemetry/dart-tool writes +
+   `lib/libsqlite3.so` symlink → `/lib64/libsqlite3.so.0`). **Always run
+   `source .dev-env.sh` before any flutter/dart command.** All three dirs
+   plus `.dev-env.sh` are git-excluded via `.git/info/exclude`.
+2. ✅ `flutter pub get` clean.
+3. ✅ `dart analyze lib test`: **0 errors, 0 warnings**, 112 info-level
+   deprecation notices (Flutter 3.50.3 deprecates `package:flutter/material.dart`
+   in favor of `material_ui`; cosmetic, not defects).
+4. ✅ `flutter test`: **480/480 pass**. (First run showed 115 failures —
+   root cause was the missing unversioned `libsqlite3.so` on this machine,
+   not code; fixed via the workspace symlink.)
+5. ✅ WIP diff reviewed: three genuine bug fixes, each pinned by tests
+   (quiz resume option-order, DPP picked-ID dedup, flashcard FSRS/deck
+   metadata mapping). Three files were unformatted; formatted before commit.
+6. ⚠️ Pre-existing format drift found: ~149 tracked files would change under
+   `dart format` — unrelated to the WIP, predates it (the Oct audit flagged
+   "format drift still to check"). Needs a dedicated `chore(format)` commit
+   decision in Phase 2 (huge diff; CI format gate is presumably red today).
+7. ✅ Committed: `0affd9b` fix(engine) — 6 files, +267/−62; `6adffc6` docs.
+8. ⏳ Push to origin/main — pending owner go-ahead.
 
 **Exit gate:** clean analyze, green suite, WIP committed.
 
@@ -109,6 +123,20 @@ correct after reload and interruption") with a green, committed tree.
 
 **Goal:** walk the `RELEASE_ROADMAP.md` must-pass matrix against existing
 tests; close gaps. Local-only scope means this is pure code + test work.
+
+**Gap analysis done 2026-12-29** (test-name inventory across the 7 engine
+test files). Covered today: snapshot/resume/kill, checkpoint retry + failure,
+wall-clock timer, grading determinism, per-user isolation, NTA scoring,
+Section-B caps, DPP determinism/quota/dedup, quiz option-order persistence.
+
+| # | Gap | Where to add |
+|---|---|---|
+| G1 | DPP weak-topic bias has no engine-level test (only mark_booster covers weak topics) | `dpp_engine_test.dart` |
+| G2 | DPP repeat exclusion (`QuestionHistoryService` window) untested | `dpp_engine_test.dart` |
+| G3 | Answer replacement → only final answer graded (quiz + exam) untested | `quiz_scoring_test.dart` / exam tests |
+| G4 | Duplicate submit event → single attempt/result (idempotency beyond "same result") | `exam_engine_lifecycle_test.dart` |
+| G5 | Section transition → saved position + allocation on transition | exam lifecycle / CBT widget tests |
+| G6 | Insufficient pool → invalid paper cannot start + visible warning (engine handles shortfall; UI gate untested) | CBT widget tests |
 
 | Matrix scenario | Test coverage today | Action |
 |---|---|---|
