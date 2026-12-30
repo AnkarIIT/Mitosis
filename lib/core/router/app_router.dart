@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import '../constants/feature_flags.dart';
 import '../providers/providers.dart';
 import '../../features/auth/auth_screen.dart';
+import '../../features/auth/consent_update_screen.dart';
 
 import '../../features/auth/terms_screen.dart';
 import '../../features/auth/privacy_policy_screen.dart';
@@ -118,6 +119,14 @@ final routerProvider = Provider<GoRouter>((ref) {
       }
       if (path == '/onboarding') return onboardingComplete ? '/' : null;
       if (!onboardingComplete) return '/onboarding';
+      // A consent-version bump gates study until the updated documents are
+      // accepted — what the privacy policy promises and what makes the
+      // versioned consent rows meaningful. Public routes above already
+      // returned, and /onboarding is handled before this, so this only traps
+      // authenticated, onboarded users on the re-consent screen.
+      if (authState.needsReconsent && path != '/consent-update') {
+        return '/consent-update';
+      }
       return null;
     },
     routes: [
@@ -155,6 +164,10 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
 
       GoRoute(path: '/auth', builder: (_, _) => const AuthScreen()),
+      GoRoute(
+        path: '/consent-update',
+        builder: (_, _) => const ConsentUpdateScreen(),
+      ),
       GoRoute(path: '/terms', builder: (_, _) => const TermsScreen()),
       GoRoute(path: '/privacy', builder: (_, _) => const PrivacyPolicyScreen()),
       // Public, like /terms and /privacy: a signed-out user may need to read

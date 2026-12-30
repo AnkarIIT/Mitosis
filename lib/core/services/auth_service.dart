@@ -118,6 +118,9 @@ class AuthService {
     for (final entry in const [
       (ConsentDocument.terms, ConsentDocument.termsVersion),
       (ConsentDocument.privacy, ConsentDocument.privacyVersion),
+      // Recorded at signup so an AI-processing acceptance always exists before
+      // any AI feature could ever be enabled for the account.
+      (ConsentDocument.aiProcessing, ConsentDocument.aiProcessingVersion),
     ]) {
       try {
         await _db.recordConsent(userId, document: entry.$1, version: entry.$2);

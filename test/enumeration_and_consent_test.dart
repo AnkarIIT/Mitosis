@@ -1,8 +1,10 @@
 import 'package:drift/drift.dart' hide isNull, isNotNull;
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:neet_mitos/core/database/drift_database.dart';
 import 'package:neet_mitos/core/database/tables/consent_records_table.dart';
+import 'package:neet_mitos/core/providers/auth_providers.dart';
 import 'package:neet_mitos/core/services/auth_service.dart';
 import 'package:neet_mitos/core/services/email_service.dart';
 
@@ -263,6 +265,63 @@ void main() {
       expect(
         terms.acceptedAt.difference(DateTime.now()).inMinutes.abs(),
         lessThan(5),
+      );
+    });
+
+    test('signup also records the ai_processing document', () async {
+      final auth = await serviceWith(_CapturingEmailService());
+      final user = await register(auth, 'aiproc@example.com');
+
+      expect(
+        await db.hasAcceptedConsent(
+          user.id,
+          document: ConsentDocument.aiProcessing,
+          version: ConsentDocument.aiProcessingVersion,
+        ),
+        isTrue,
+      );
+    });
+
+    test('a user without current-version consent is gated for re-consent',
+        () async {
+      TestWidgetsFlutterBinding.ensureInitialized();
+      SharedPreferences.setMockInitialValues({});
+      final auth = await serviceWith(_CapturingEmailService());
+      final user = await register(auth, 'regate@example.com');
+
+      // checkAuth restores the session, so persist it the way the notifier
+      // does after a successful login.
+      await auth.saveSession(user.id);
+      final notifier = AuthNotifier(auth, db);
+      addTearDown(notifier.dispose);
+
+      // Simulate the boot path for an account whose consent rows are gone —
+      // the state a returning user hits after a policy-version bump.
+      await db.clearConsentRecords(user.id);
+      await notifier.checkAuth();
+
+      expect(notifier.state.status, AuthStatus.authenticated);
+      expect(notifier.state.user?.id, user.id);
+      expect(notifier.state.needsReconsent, isTrue);
+
+      // Accepting records the current versions and clears the gate.
+      await notifier.acceptUpdatedConsent();
+      expect(notifier.state.needsReconsent, isFalse);
+      expect(
+        await db.hasAcceptedConsent(
+          user.id,
+          document: ConsentDocument.terms,
+          version: ConsentDocument.termsVersion,
+        ),
+        isTrue,
+      );
+      expect(
+        await db.hasAcceptedConsent(
+          user.id,
+          document: ConsentDocument.privacy,
+          version: ConsentDocument.privacyVersion,
+        ),
+        isTrue,
       );
     });
 

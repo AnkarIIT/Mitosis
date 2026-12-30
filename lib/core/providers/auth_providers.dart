@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../database/drift_database.dart' as db;
+import '../database/tables/consent_records_table.dart';
 import '../services/auth_service.dart';
 import 'core_providers.dart';
 import 'service_providers.dart';
@@ -19,11 +20,17 @@ class AuthState {
   final String? error;
   final bool isGuest;
 
+  /// True when the signed-in user has not yet accepted the current version of
+  /// the terms/privacy documents. The router gates navigation on the
+  /// re-consent screen until [AuthNotifier.acceptUpdatedConsent] runs.
+  final bool needsReconsent;
+
   AuthState({
     this.user,
     this.status = AuthStatus.initial,
     this.error,
     this.isGuest = false,
+    this.needsReconsent = false,
   });
 
   bool get isLoggedIn => user != null || isGuest;
@@ -34,12 +41,14 @@ class AuthState {
     AuthStatus? status,
     String? error,
     bool? isGuest,
+    bool? needsReconsent,
   }) {
     return AuthState(
       user: clearUser ? null : (user ?? this.user),
       status: status ?? this.status,
       error: error,
       isGuest: isGuest ?? this.isGuest,
+      needsReconsent: needsReconsent ?? this.needsReconsent,
     );
   }
 }
@@ -55,10 +64,12 @@ class AuthNotifier extends StateNotifier<AuthState> {
     state = state.copyWith(status: AuthStatus.loading, error: null);
     final user = await _authService.tryAutoLogin();
     if (user != null) {
+      final consented = await _hasCurrentConsent(user);
       state = state.copyWith(
         status: AuthStatus.authenticated,
         user: user,
         isGuest: false,
+        needsReconsent: !consented,
       );
       return;
     }
@@ -95,11 +106,13 @@ class AuthNotifier extends StateNotifier<AuthState> {
 
     if (result.success) {
       await _authService.saveSession(result.user!.id);
+      final consented = await _hasCurrentConsent(result.user!);
       state = state.copyWith(
         status: AuthStatus.authenticated,
         user: result.user,
         isGuest: false,
         error: null,
+        needsReconsent: !consented,
       );
       return true;
     }
@@ -138,11 +151,13 @@ class AuthNotifier extends StateNotifier<AuthState> {
       }
 
       await _authService.saveSession(result.user!.id);
+      final consented = await _hasCurrentConsent(result.user!);
       state = state.copyWith(
         status: AuthStatus.authenticated,
         user: result.user,
         isGuest: false,
         error: null,
+        needsReconsent: !consented,
       );
       return true;
     }
@@ -164,11 +179,13 @@ class AuthNotifier extends StateNotifier<AuthState> {
 
     if (result.success) {
       await _authService.saveSession(result.user!.id);
+      final consented = await _hasCurrentConsent(result.user!);
       state = state.copyWith(
         status: AuthStatus.authenticated,
         user: result.user,
         isGuest: false,
         error: null,
+        needsReconsent: !consented,
       );
       return true;
     }
@@ -288,6 +305,46 @@ class AuthNotifier extends StateNotifier<AuthState> {
   Future<void> logout() async {
     await _authService.logout();
     state = AuthState(status: AuthStatus.unauthenticated);
+  }
+
+  /// True when [user] has accepted the *current* version of both gated
+  /// documents. A version bump flips this false and the router gates
+  /// navigation on the re-consent screen until [acceptUpdatedConsent] runs.
+  Future<bool> _hasCurrentConsent(db.User user) async {
+    try {
+      final terms = await _db.hasAcceptedConsent(
+        user.id,
+        document: ConsentDocument.terms,
+        version: ConsentDocument.termsVersion,
+      );
+      final privacy = await _db.hasAcceptedConsent(
+        user.id,
+        document: ConsentDocument.privacy,
+        version: ConsentDocument.privacyVersion,
+      );
+      return terms && privacy;
+    } catch (_) {
+      // An audit-read failure must never lock a user out of their own data.
+      return true;
+    }
+  }
+
+  /// Records acceptance of the current terms + privacy versions and clears the
+  /// re-consent gate. Writes are best-effort, matching signup consent.
+  Future<void> acceptUpdatedConsent() async {
+    final user = state.user;
+    if (user == null) return;
+    for (final entry in const [
+      (ConsentDocument.terms, ConsentDocument.termsVersion),
+      (ConsentDocument.privacy, ConsentDocument.privacyVersion),
+    ]) {
+      try {
+        await _db.recordConsent(user.id, document: entry.$1, version: entry.$2);
+      } catch (_) {
+        // Never block the user on an audit write.
+      }
+    }
+    state = state.copyWith(needsReconsent: false);
   }
 
   /// Deletes the account only after re-authenticating with [password] when the
