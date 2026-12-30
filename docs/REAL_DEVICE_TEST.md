@@ -4,6 +4,10 @@ Run on a physical Android device with a release build before every public
 release. This is the one flow unit/widget tests cannot cover: process death
 mid-exam.
 
+> This is the detailed kill/resume procedure. For the full Phase 5 must-pass
+> checklist (install/upgrade, offline startup, auth, DPP, quiz, timer,
+> deletion, navigation) see [`DEVICE_RUNSHEET.md`](DEVICE_RUNSHEET.md).
+
 ## Setup
 1. Install the release APK (`flutter build apk --release --split-per-abi`).
 2. Sign in as guest, complete onboarding.
