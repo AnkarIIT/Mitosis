@@ -228,6 +228,11 @@ class _DppAttemptScreenState extends ConsumerState<DppAttemptScreen> {
             score: correctCount,
             incorrectCount: Value(incorrectCount),
             totalQuestions: _questions.length,
+            // Record which questions this DPP served so the engine's
+            // seen-exclusion + cooldown (dpp_engine.dart) can keep the next DPP
+            // fresh. Without this the anti-repeat machinery never sees DPP
+            // questions, so the same paper recurs across days and refreshes.
+            questionIds: Value(jsonEncode(_questions.map((q) => q.id).toList())),
             timeSpentSeconds: safeTime,
             attemptedAt: DateTime.now(),
             selectedAnswers: jsonEncode(
