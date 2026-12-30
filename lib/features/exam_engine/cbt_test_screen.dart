@@ -15,6 +15,7 @@ import '../../core/theme/app_theme.dart';
 import '../../core/utils/exam_submit_gate.dart';
 
 import 'package:go_router/go_router.dart';
+import 'nta_math_text.dart';
 import 'nta_palette.dart';
 import 'on_screen_calculator.dart';
 
@@ -2703,7 +2704,7 @@ class _CbtTestScreenState extends ConsumerState<CbtTestScreen>
           ),
           const SizedBox(height: 12),
           Text(
-            question.questionText,
+            ntaMathSuperscripts(question.questionText),
             style: const TextStyle(
               fontSize: 14.5,
               height: 1.5,
@@ -2795,7 +2796,7 @@ class _CbtTestScreenState extends ConsumerState<CbtTestScreen>
               const SizedBox(width: 6),
               Expanded(
                 child: Text(
-                  option,
+                  ntaMathSuperscripts(option),
                   style: const TextStyle(
                     color: NtaExamColors.text,
                     fontSize: 13.5,
