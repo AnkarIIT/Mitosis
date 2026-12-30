@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/providers/providers.dart';
 import '../../core/config/app_config.dart';
+import '../../core/constants/feature_flags.dart';
 
 import '../../core/services/biometric_service.dart';
 
@@ -1005,18 +1006,24 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                 context.push('/settings/import');
               },
             ),
-            const Divider(height: 1),
-            ListTile(
-              leading: Icon(
-                Icons.download_outlined,
-                color: AdaptiveColors.primary(context),
+            // Gated behind the same flag that hides the /pyq route and the
+            // study-hub entry: this fetches third-party questions into the
+            // student bank, so it must not be reachable when pyqDownloads is
+            // off (the default) until those sources are re-verified.
+            if (FeatureFlags.pyqDownloads) ...[
+              const Divider(height: 1),
+              ListTile(
+                leading: Icon(
+                  Icons.download_outlined,
+                  color: AdaptiveColors.primary(context),
+                ),
+                title: const Text('Download NEET PYQs'),
+                subtitle: const Text(
+                  'Fetch previous year questions from configured sources',
+                ),
+                onTap: _downloadPyqs,
               ),
-              title: const Text('Download NEET PYQs'),
-              subtitle: const Text(
-                'Fetch previous year questions from configured sources',
-              ),
-              onTap: _downloadPyqs,
-            ),
+            ],
             const Divider(height: 1),
             ListTile(
               leading: Icon(
