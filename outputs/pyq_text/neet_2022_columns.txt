@@ -1,0 +1,1002 @@
+NEET OFFICIAL-2022 PAPER CODE R6
+R6
+Section- A (Physics) 6. Match List- Iwith List-I:
+List-I List-II
+1. Two resistors of resistance, 100 and 200 are (Electromagnetic waves) (Wavelength)
+connected in parallel in an electrical circuit. The (a) AM radio waves 10-1 m
+ratio of the thermal energy developed in 100 to (b) Microwaves (i) 102 m
+that in 200 N in a given time is: c) Infrared radiations (ii) 10- m
+(1) 4:1 (d) X-rays (iv) 10 m
+(2) 1:2 Choose the correct answer from the options given
+3) 2:1 (1) below: (a)-(i), (b) - (ii), (c)-(iv), (d)-(i)
+(4) 1:4 (2) (a)-(iv), (b)- (ii), (c) -(i), (d) - ()
+Two hollow conducting spheres of radii R and R2 (3) (a)-(ii), (b) -(i), (¢)-(i), (4)-(iv)
+(R>R)have equal charges. The potential would (4) (a)-(ii), (b)-(iv), (¢)-(i), (d)-()
+be: 7. The ratio of the radius of gyration of a thin uniform
+(1) dependent on the material property of the disc about an axis passing through its centre and
+sphere normal to its plane to the radius of gyration of the
+(2) more on bigger sphere disc about its diameter is
+(3 more on smaller sphere (1) 1:2
+4) equal on both the spheres (2) 2:1
+3. When two monochromatic lights of frequency, v and (4) ) 4:1 :1
+a 2 re incident on a photoelectric metal, their 8. A biconvex lens has radii of curvature, 20 cm each.
+If the refractive index of the material of the lens is
+V 1.5, the power of the lens is :
+stopping potential becomesand V, respectively.
+(1) infinity
+The threshold frequency for this metal is: (2) +2D
+3) +20 D
+(1) 2 (4) +5D
+(2) 2v 9. The graph which shows the variation of the de
+3) 3v Broglie wavelength (A) ofa particle and its associated
+momentum (p)is:
+4)
+4. As the temperature increases, the electrical (1)
+resistance
+(1) decreases for conductors but increases for
+semiconductors
+(2) increases for both conductors and
+semiconductors (2)
+(3) decreases for both conductors and
+semiconductors P
+(4) increases for conductors but decreases for
+semiconductors
+)
+If the initial tension on a stretched string is doubled,
+then the ratio of the initial and final speeds of a
+transverse wave along the string is: P
+(1) 1:2
+(2) 1:1
+(4)
+2:1
+(4) 1: 2 P
+
+===== PAGE BREAK =====
+
+3
+R6
+10. Hthe When of light relative in light velocity vacuum) permittivity propagates of light, through e, v is and given relative a by:(c-velocity material permeability medium| of 14. Two 10m connected of mass objects with of negligible the to of the system mass two 10 mass. from ends kg and The the of 20 a distance 10 rigid kg kg respectively mass rod of the of is: length center are
+C (1) 5 m
+1)
+10
+(2) 3
+(2)
+20
+3) 3) m
+4) 10 m
+4
+15. The energy that will be ideally radiated by a 100 kW
+transmitter in 1 hour is:
+11. In the given nuclear reaction, the element X is:
+1) 1x105 J
+22
+1NaX+ e"+ v (2) 36x107J
+(1) Mg (3) 36 x 104 J
+(4) 36x 103 J
+(2) Na
+) Ne 16. An (lift electric + passengers) lift with is a moving maximum up with load of a constant 2000 kg
+speed of 1.5 ms. The frictional force opposing
+(4) 10Ne the motion is 3000 N. The minimum power delivered
+by the motor to the lift in watts is :(g=10 ms)
+12. Anideal gas undergoes four different processes from (1) 23500
+the same initial state as shown in the figure below.
+Those processes are adiabatic, isothermal, isobar (2) 23000
+and isochoric. The curve which represents the 3) 20000
+adiabatic process among 1, 2,3 and 4 is: 4) 34500
+17. A copper wire of length 10 m and radius
+3 (10-2/VT) m has electrical resistance of 102. The
+-2 current density in the wire for an electric field
+strength of 10 (V/m) is:
+(1) 105 A/m2
+1) (2) 10 A/m2
+(2 100 A/m2
+3) 2 (4) 10-5 A/m2
+(4)
+13. The ratio of the distances travelled by a freely falling 18. If a soap bubble expands, the pressure inside the
+body in the 1st, 2nd, 3rd and 4th second bubble:
+(1) 1:1:1:1 (1) is equal to the atmospheric pressure
+(2) 1:2:3:4 (2) decreases
+3) 1:4:9:16 3) increases
+(4) 1:3:5:7 4 remains the same
+
+===== PAGE BREAK =====
+
+R6
+4
+19. Given below are two statements: 23. The peak voltage of the ac source is equal to :
+Statement I: (1) 1 / 2 times the rms value of the ac source
+Biot-Savart's magnetic field law strength gives of us an the infinitesimal 'expression current for the (2) the value of voltage supplied to the circuit
+element Statement (Idl) II: of a current carryinig conductor only. (3) the rms value of the ac source
+Biot-Savare's law is analogous to Coulomb's inverse (4) 2times the rms value of the ac source
+square law of charge q, with the former being related
+to the field produced by a scalar source, Idl while 24. The dimensions [MLT-2A-2] belong to the:
+In the below: appropriate light latter being of above answer produced statements from by a vector the choose options source, the q given most (3) (1) (2) electric magnetic self inductance permittivity flux
+(1) Statement I is incorrect arnd Statement II is (4) magnetic permeability
+correct
+(2) Both Statement I and Statement II are correct 25. The displacement-time graphs of two moving
+Both Statement I and Statement II are particles make angles of 30° and 45° with the
+incorrect x-axis as shown in the figure. The ratio of their
+(4) Statement I is correct and Statement II is respective velocity is
+incorrect
+20. A shell of mass m is at rest initially. It explodes into
+three fragments having mass in the ratio 2:2:1. If
+the fragments having equal mass fly off along
+mutually perpendicular directions with speed v, the
+speed of the third (lighter) fragment is : 30 45
+(1) 3/2v time
+() 1: 3
+(3) 2
+(4) 2/2 (2) 3:1
+(3) 1:1
+21. A spherical ball is dropped in a long column of a (4) 1:2
+highly viscous liquid. The çurve in the graph
+shown, which represents the speed of the ball (v) as
+a function of time (t) is: 26. PN PINh
+(a)
+D PN NP
+(b)
+(1) D
+(2) 3) B A N P TNP
+4) C
+22. The uniform Tpm angular to angular 3120 speed rpm acceleration in of 16 a fly seconds. wheel changes moving The from angular with 1200 In drop in: the across given () circuits the two (a), p-n (b) junctions and (c), the are potential equal
+acceleration (1) 104T in rad/s is: (1) Both circuits (a) and ()
+(2) 2T (2) Circuit (a) only
+3) 4T () Circuit (b) only
+4) 12T (4) Circuit (c) only
+
+===== PAGE BREAK =====
+
+R6
+27. h e angle between the electric lines of force and the 5 34 Let and T, second andT2 be excited the energy states to of the an of Bohr's electron hydrogen model in the atom, of first a n
+According
+equipotential surface is: respectively.
+(1) 180° atom, the ratio T: T2is:
+(2) (3) 45 0 (1) 9:4
+(4) 0° (2) 1:4
+3) 4:1
+28. Plane (1) angle Both units and solid and dimensions angle have (4) 4:9
+(2 Units but no dimensions
+(4 Dimensions No units and but no no dimensions units 35. A mm. long If solenoid 1 A current of radius flows 1 mm in the has solenoid, 100 turns per the
+29. In observes a Young's 8 fringes double in a slit certain experimènt, segment a of student screen magnetic is field strength at the centre of the solenoid
+when a monochromatic light of 600 nm wavelength (1) 6.28 x 104T
+is used. If the wavelength of light is changed to
+400 in the nm, same then region the number of the of screen fringes is he would observe (2) 6.28 12.56x x 10-2 10-2 T T
+(1) 12 (4) 12.56x 10-4 T
+(2) 6
+3) 8
+(4) 9 Section B (Physics)
+30. Alight ray falls on a glass surface of refractive index 36. Two pendulums of length 121 cm and 100 cm start
+v3,at an angle 60°. The angle between the refracted vibrating in phase. At some instant, the two are at
+and reflected rays would be their mean position in the same phase. The
+(1) 120 minimum number of vibrations of the shorter
+(2) 30° pendulum the mean position after which is the two are again in phase at
+(3) 60
+4) 90 (1) 8
+11
+31. In half wave rectification, if the input frequency is
+60 Hz, then the output frequency would be: ) 9
+(1) 120 Hz 4) 10
+(2) zero
+32. A (4) (3) body 60 30 of Hz Hz mass 60 g experiences a gravitational force 37. The 4.5 vanish kg volume water away occupied is at STP, by if the the molecules intermolecular contained forces in
+of 3.0 N, when placed at a particular point. The (1) 5.6 m
+magnitude of the gravitational field intensity at that (2) 5.6x 10 m3
+point (1) is: 180 N/kg (3) 5.6x 103 m3
+(2 0.05 N/kg 4) 5.6x 10-3 m
+(3) 50 N/kg
+(4) 20 N/kg 38. Two
+33. loop A placed square is in perpendicular a loop magnetic of side field to 1 the m of and direction 0.5 T. resistance f the of magnetic plane 1 Q of is plane are is he 1.5x critical transparent boundary. 10 angle m/s for media The and a ray speed 2.0x A of and light 108 of B light for m/s, are these in separated respectively those two media media bya
+field, the magnetic flux through the loop is
+(1) zero weber (1) tan-1 (0.750)
+(2) (3) 0.5 2 1 weber weber weber (2) 3) sin-1(0.500) sin-1(0.750)
+(4) 4) tan-1(0.500)
+
+===== PAGE BREAK =====
+
+R6
+39. Match List-I List - I with List -1I: 6 43. Given below are two statements: One is labelled as
+(a) Gravitational constant (G) LT LPT-2 List-II Assertion (R). (A) and the other is labelled as Reason
+(b) Gravitational i) [M-113T*21 Assertion (A):
+potential Gravitational potential energy i) [LT The modulus stretching of the of material a spring of is the determined spring. by the shear
+(d) Gravitational intensity (iv) [MLPT-1 Reason (R):
+Choose below: the correct answer from the options gven A than coil a steel spring spring of copper of same has dimensions. more tensile strength
+40. (1) (2) (3) 4) A series (a)- (a)-(ii), (a)-(iü), (a)-(i), (iv), LCR (b)-(i), (b)- (b) (b)- circuit - (iv), (iv), (i), (c)-(iv), (c) (c) (c)- with - -(), (i), (ii), (d)-(ii) (d)- (d)- inductance (d)-() (ii) (ii) 10 H, In appropriate (1) 2 the light (A) Both explanation is of (A) false answer the and above but of (R) from (R) (A) are statements, is the true true options and choose (R) given is the the below: correct most
+capacitance frequency an resonant ac source frequency of 10 of the voltage, F, ac resistance source of the V = LCR is 200 v, 50 then: sin(100 circuit 0 is connected is t) volt. v, and If the the to (3) 4) Both correct (A) is (A) true explanation and but (R) (R) are is of false true (A) and (R) is not the
+(1) v 100 Hz; v . 1 0 0 Hz
+(2) Vo =50 Hz
+50 44 A
+3)V.-v= Hz
+(4 V -Hz,v=50 Hz
+B-
+41. angle A ball of is 60° projected with the with vertical a velocity, direction. 10 ms, Its speed at an at The truth table for the given logic circuit is
+the highest point of its trajectory will be A
+(1) 10 ms-1 0
+(2) Zero 0 1 1
+(3) 53 ms-1 (1) 0 0
+(4) 5 ms-1 1
+42. outside the of From circular variation Ampere's region cross-section of of circuital magnetic the wire law carrying is: field for a in long a steady the straight inside current, wire and (2) A 0 1 BC 1 01 1
+(1) a linearly decreasing function of distanceupto
+the boundary of the wire and then a linearly
+increasing one for the outside region.
+(2) uniform and remains constant for both the 1
+regions. 3) 1 0 0
+(3) a linearly increasing function of distance upto 1 1
+the boundary of the wire and then linearly
+decreasing for the outside region.
+(4) a linearly increasing function of distance r A B 1 C
+upto the boundary of the wire and then 0 1 0
+decreasing one with 1/r dependence for the 4) 1 1
+outside region.
+
+===== PAGE BREAK =====
+
+7
+45. of having A nucleus two daughter mass of number mass nuclei number 125 respectively and 189 64. splits The is: into ratio two of radius nuclei 49. Two distance int of L, charges as shown -q in and the figure. +q are placed at R6 a
+(1) 25:16 +q
+L
+(2) 1:11
+3) 4:5 R The (R>>L) magnitude varies of as: electric field intensity at a distance
+4) 5:4 1
+(1) R
+46. of Awheatstone unknown resistance bridge is used X by to adjusting determine the the variable value (2) R 1
+resistance Y as shown in the figure. For the most 3) R3
+precise measurement of X, the resistances P and Q:
+4) R
+50. fully it A is capacitor disconnected by 100 V of battery capacitance from Bas the shown battery C=900 in and figure pF connected is (a). charged Then to
+another C=900 pF uncharged as shown in capacitor figure (b). The of capacitance electrostatic
+H E energy stored by the system (b) is;
+(1) do not play any significant role
+(2) should be approximately equal to 2X (a) (b)
+) should be approximately equal and are small 100 V
+(4) should be very large and unequal B
+(1) 1.5x 106J
+47. for 55.3 The correct m area and of significant breadth a rectangular 25 m digits after field is: rounding (in m2) off of the length valuue (2) (3) 4) 4.5x 2.25x 3.25x 106J 106J 10-6 J
+(1) 14x 102 Section-A (Chemistry)
+(2) 138 x 101 51. Which statement regarding polymers is not correct?
+(3) 1382 (1) Thermosetting polymers are reusable.
+(4) 1382.5 (2) Elastomers by weak intermolecular have polymer forces. chains held together
+(3 Fibers possess high tensile strength.
+48. A big circular coil of 1000 turns and average radius (4 Thermoplastic repeatedly softening polymers and are hardening capable on of
+10 m is rotating about its horizontal diameter at
+2 rad s1. If the vertical component of earth's heating and cooling respectively.
+electrical magnetic resistance field at that of the place coil is is 12.56 2x10-5 0, then T and the 52. At298 K, the standard electrode potentials of Cu-"7
+Cu, Zn2+/Zn, Fe2+/Fe and Agt/Ag are 0.34 V,
+maximum induced current in the coil will be:
+-0.76 V, -0.44 V and 0.80 V, respectively.
+(1) 2 A On the basis of standard electrode potential, predict
+which of the following reaction can not occur?
+(2) 0.25 A (1) 2CuSO4(aq) +2Ag(s)->2Cu(s)+Ag,SOg(aq)
+3 1.5 A (2) CuSO4laq) +Zn(s)ZnSO4(aq) + Cu(s)
+(4) 1A 3) CuSO(aq) +Fe(s) > FeSO4(aq) +Cu(s)
+4) FeSO (aq)+Zn(s)->ZnSOg(aq) + Fe(s)
+
+===== PAGE BREAK =====
+
+R6
+53 119 The (1) 1UPACname is ununoctium of an element with atomic number 58. (1) Which o amongst ion is the diamagnetic. following is incorrect statement?
+54. Given 4) 3) (2) below unununnium ununennium unnilennium are two statements: (4) (2) (3) The are C2 degenerate H molecule 2.5,2, ion bond has 1.5 orders t one and molecular has electron. 1, of four respectively. O,02,02 electrons orbitals. in and its O two
+Statement power In the coagulation A13+ of the I: > three Ba2+> of given a negative Na+ ions is sol, in the the order- flocculating 59. Amongst (1) maximum (2) XeF2 CIF3 'lone the following pair - lone pair which electron one repulsions? will have
+Statement power In the coagulation of the II: three of given a positive salts is sol, in the the order flocculatin8 - (3) (4) 1F5 SF4
+appropriate (1) In the light correct. Statement NaCl> of answer the Na,SO4 above I is from incorrect > statements, Na,PO4 the options but choose Statement given the below: most II is 60. Choose (1) (2) network. Diamond Both lubricants. the correct diamond and statement: graphite and graphite have two are dimensional used as dry
+3) (2) incorrect. Both Both Statement Statement I and I and Statement Statement II are correct. II are 3) 4) Diamond Diamond sphybridized. is is covalent sps hybridised and graphite and graphite is ionic. is
+55. 4) 3) (2) (1) Which diborane? (4) The two The two There Both incorrect. Statement of the Boron electron four four the are following Boron terminal terminal two3-centre-2-electron atoms I bonds. is atoms statement correct lie B-H Hydrogen in are one bonds but sp2hybridised. is plane. not Statement atoms are correct bonds. two and centre about II the is 61. Reason Given Assertion In In In electrically missing site, dislocation R). Assertion the an a maintaining particular light below ionic (R): from (A): (A) of of neutral, solid, are the cation its and unit two above overall point the Frenkel from even statements: cells. other statements, defect, electrical its if lattice few is defect labelled an of one neutrality. site choose ionic its arises is to cations labelledlas as interstitial the solid Reason due most are to is
+56. (2) (1) What RMgX is RCOO-MgtX RCOO)MMg + Y CO2 in the above ether dry reaction? Y-H0+ RCOOH appropriate (1) (2) (3) Both Both correct correct (A) is (A) (A) not answer explanation explanation and correct and (R) from (R) are but are the of of correct (R) correct (A) (A) options is correct but and given (R) (R) is below not is the the
+(3) RCO Mg*X (4) (A) is correct but (R) is not correct
+(4) RCOO X+
+62. Match List- I with List - II.
+57. the What neutralise following mass 50 of mL reaction? 95% of0.5 pure M CaCO HCl solution will be according required to to (b) (a) List-I Li Na (i) electrochemical absorbent List-II for carbon cells dioxide
+CaCO3(+2HClag)CaCl2(aq) (1) [Calculate 9.50 upto g second place of decimal +CO2()t2H,O) point] below Choose () (d) Cs KOH the correct iv) (i) answer coolant photoelectric in from fast the cell breeder options reactors given
+(4) (2)1.25g 3) 3.65 1.32 g 8 (4) 3) (1) (2) a)-),(6)-(i), (a)-(i), (a)-(ii), (a)-(iv), (b) (b)- (b)- - (ii), (iv), (i), ()-(iv), (c)-(ii), (c) (¢)-(üi), - (i), (d)- (d)-(i) (d)- (d) - (iv) (i) (6)
+
+===== PAGE BREAK =====
+
+ent? 63. Given below are half cell reactions: 66. Match List - I with List - II. R6
+MnO+8H+5e Mn+4 H2O, List- I
+List-II
+EMn2/MnOg -1.510 V (Drug class) (Drug molecule)
+wo O2 2 +2H+ 2e> H,O, (a) Antacids Salvarsan
+Fo2/H,o=+ 1.223 V (b) Antihistamines (i) Morphine
+Will the permanganate ion, MnO liberate O, from (c) Analgesics ii) Cimetidine
+ve s? water in the presence of an acid? (d) Antimicrobials (iv) Seldane
+( No, because Ecell-2.733 V Choose below the correct answer from the options given
+Yes, because Ecell =+0.2877V
+(4) Yes, No, because because Ecell Ecell = =+2.733 -0.287V V () () ) (a)-ii),(b)- (a)-(i), (a)-(iv), (6)- (b)-(i), (iv), (i), (¢)-(iv), (¢)-),.d)-(i) (©)-(i), (d)-6) (d)-()
+64 Match List - I with List - II. (4) (a)-(, (6)-(iv),(¢)-(ti), (d)- (ii)
+List-I List-II
+(Hydrides) (Nature) 67. The incorrect statement regarding enzymes is
+Mg2 (b) GeH4 i) Electron Electron precise deficient (1) Enzymes reaction and are substrate. very specific for a particular
+() BH ii) Electron rich Enzymes are biocatalysts.
+below: Choose () HF the correct answer (iv) from Ionic the options given () (4) Like Enzymes activation chemical are energy polysaccharides. catalysts of bio enzymes processes. reduce the
+(1) a)-(i), (b)-(ii), (©)-(iv), (d) -()
+(4) (2) (3) (a)-(i), (a)-(iv), (a)-(i), (6)-6i), (b)-()-(i), (b)-(9.(©)-(i), (©-(iv), (d)- (d)-(qi) (d)-(iv) (ii) 68. Identify (1) The similar are the similar shapes incorrect to each to of each statement d other other. dz ; and and from d2-2 dzx the orbitals following. and are d2
+65. Given below are two statements: (2) All the five 5d orbitals are different in size
+Statement I: when compared to the respective 4d orbitals.
+The is higher acidic strength than phenol of monosubstituted because of nitrophenol electron 3) All the the respective five 4d orbitals 3d orbitals. have shapes similar to
+withdrawing nitro group. (4 Inan atom, all the five 3d orbitals are equal in
+Statement II: energy in free state.
+0-nitrophenol, m-nitrophenol and p-nitrophenol will
+group have same attached acidic to the strength phenolic as they ring. have one nitro 69. The incorrect statement regarding chirality is :
+In the light of the above statements, choose the most (1) A racemic mixture shows zero optical
+appropriate answer from the options given below: rotation.
+(1) Statement I is incorrect but Statement II is (2) SNl reaction yields 1: 1 mixture of both
+correct. enantiomers.
+(2) Both Statement I and Statement II are correct. 3) The product obtained by SN2 reaction of
+(3) Both Statement I and Statement II are haloalkane having chirality at the reactive site
+shows inversion of configuration.
+incorrect.
+(4) Statement I is correct but Statement II is (4) Enantiomers are superimposable mirror
+incorrect. images on each other.
+
+===== PAGE BREAK =====
+
+9
+63. Given below a r e half cell reactions 66. Match List- I with List- II. R6
+List-I
+MnO+8H+5e Mnt+ 4 H20, List-II
+EMn2/MOa =-1.510 V (a) (Drug Antacids class) (Drug molecule)
+O 2 +2H+2e" > H,O, Salvarsan
+2 b)Antihistamines i) Morphine
+Eo2/Ho =+1.223 V () Analgesics (ii) Cimetidine
+Will water the in permanganate the presernce of ion, an MnO acid? liberate O, from (d) Antimicrobials iv) Seldane
+(1) No, because Ecell -2.733 V Choose below: the correct answer from the options given
+(2) Yes, because Ecell +0.287 V (1) (a)-(iv), (b)-(ii), ()-).(d)-(i)
+3) No, because Ecell -0.287 V (2) (a)-(ii), (b)-(ü), ()-(iv),(d)-(6)
+(4) Yes, because Ecell +2.733 V (3) -(i), (b)- (iv), (©)-(), (d)-()
+(4) a)-(),6)-(v),()-(Gi), (d)-()
+64. Match List-I with List - II.
+List-I List-II
+(Hydrides) (Nature) 67. The incorrect statement regarding enzymes is:
+(a) Mgha ) Electron precise (1) Enzymes reaction and are substrate. very specific for a particular
+b) GeH4 (i) Electron deficient
+BH6 (ii) Electron rich (2) Enzymes are biocatalysts.
+Choose (d) HF the correct answer (iv) from Ionic the options given 3 Like activation chemical energy catalysts of bio enzymes processes. reduce the
+below 4) Enzymes are polysaccharides.
+(1) 1) (a)-(ii), (6)-(ii), (c)-(iv), (d)-)
+(2) (a)-(iv), (b)-(i), (¢)-(i), (d) -(ii) 68. Identify the incorrect statement from the following
+3) (a)-ii), (b)-(), (c)-(i), (d) -(iv) (1) The shapes of d d and dz orbitals are
+4 (a)-i), (b)-(i), (c)-(iv), (d)-(ii) similar to each other ; and d2-2 and d,2
+are similar to each other.
+65. Given StatementI: The acidic below strength are two of statements: monosubstituted nitrophenol (2) 3) All All when the the the respective compared five five 4d 5d orbitals 3d orbitals to orbitals. the haveshapes respective are different 4d similar orbitals. in size to
+is withdrawing higher than nitro phenol group. because of electron (4) In an atom, all the five 3d orbitals are equal in
+StatementII: energy in free state.
+0-nitrophenol, 1-nitrophenol and p-nitrophenol will
+have same acidic strength as they have one nitroo 59. The incorect s t a t e m e n t regarding chirality is
+group attached to the phenolic ring. shows zero optical
+In the lightof the above statements, choose the most (1) A racemic mixture
+rotation.
+appropriate answer from the options given below: reaction yields 1: 1 mixture of both
+1) Statement I is incorrect but Statement II is (2) SN1
+correct. enantiomers. reaction ot
+obtained by SN2 reactive site
+(2 Both Statement I and Statement Il are correct. 3 The product having chirality at the
+Both Statement I and Statement II are haloalkane i n v e r s i o n of configuration. mirror
+incorrect. shows s u p e r i m p o s a b l e
+are
+(4) Statement I is correct but Statement II is (4) Enantiomers o n each other.
+incorrect. Images
+
+===== PAGE BREAK =====
+
+0
+R6
+70. Which compound amongst the following is not an 73. Given below are two statements
+aromatic compound?
+StatementI:
+(1) unstable Primary aliphatic diazonium amines salts. react with HNO2 to give
+Statement II:
+(2) Primary diazonium aromatic salts which amines are react stable with even HNO, above to 300 form K.
+In the light of the above statements, choose the most
+) appropriate answer from the options given below;
+(1) Statement I is incorrect but Statement II is
+correct.
+4)
+( Both Statement I and Statement l are correct
+71. The given graph is a representation of kinetics of a 3) Both Statement I and Statement II are
+reaction. incorrect.
+Constant temperature T (4) Statement I is correct but Statement II is
+incorrect.
+74 Identify the incorrect statement from the following
+(1) Lithium is the strongest reducing agent among
+The y andx axes for zero and first order reactions, the alkali metals.
+respectively are (2) Alkali metals react with water to form their
+(1) zero order (y=rate and x= concentration), hydroxides.
+first order (y=rate and x = t)
+2) zero order (y=concentration andx= time), ) The oxidation number of K in KO, is +4.
+first order (y=t, andr=concentration) (4) Ionisationenthalpy of alkali metals decreases
+(3) zero order (y=concentration andx= time), from top to bottom in the groupP.
+first order (y=rate constant and
+=concentration)
+(4 zero order (y=rate and x=concentration), 75. The IUPAC name of the complex-
+first order (y=t, andx=concenration) AgH%lAg(CN),] is:
+72. Which one is not correctmathematical equationfor (1) diaquasilver() dicyanidoargentate()
+Dalton's Law of partial pressure? Here p=total (2) dicyanidosilver() diaquaargentate(1)
+pressure of gaseous mixture
+) diaquasilver(1) dicyanidoargentate()
+(1) PXP, where xmole gas in gaseous fraction mixture offth (4) dicyanidosilver() diaquaargentate()D
+Ppressure of ith gas
+in pure state 76. The pH of the solution containing 50 mL each of
+0.10 M sodium acetate and 0.01 M acetic acid is
+p P1tP2tP3
+P=n+n2+n * V Given pk, of CH,COOH =457]
+(4) P XP, where Pipartial pressure of 1) 2.57
+h gas (2 5.57
+X=mole fraction of ith (3) 3.57
+gas in gaseous
+mixture (4) 4.57
+
+===== PAGE BREAK =====
+
+11
+77. maximum Which of work the following done? p-V curve represents 79. Which suitable of to the synthesize follow chlorobenzene sequence of ? reactio ctions R6 is
+NH2
+Isothermal
+(1) , HCL, Heating
+P
+(1) (2) (3) Phenol, Benzene, NaNO, Cl2 anhydrous HCI, CuCI FeCl,
+() HCI
+Isothermal
+(2) P 80. The can which Kjeldah>'s be one used of to the method estimate following for the the compounds? amount estimation of nitrogen of nitrogen in
+V -N=N-
+(1)
+Isothermal
+P NO2
+(2)
+Isothermal
+3)
+(4 P =
+NH2
+V
+(4)
+78. Match List- I with List-II
+81. Given below are two statements
+List-I List-II Statement I:
+The boiling points of aldehydes and ketones are
+(Products formed) (Reaction of carbonyl higher than hydrocarbons of comparable molecular
+compound with) masses because of weak molecular association in
+(a) Cyanohydrin NHOH aldehydes and ketones due to dipole - dipole
+interactions.
+Acetal Schiffs base (i) (ii) RNH2 alcohol Statement The lower boiling than II: the points alcohols of aldehydes of similar molecular and ketones masses are
+(d) Choose below: Oxime the correct answer (iv) from HCN the options given due In aPpropriate 1) the to light the Statement absence of answer the above I of is from H-bonding. incorrect statements, the options but choose Statement given themost below: II is
+(1) (2) (a)-(iv),(b)-(ii), a)-(i), (b)-(v).¢)-(i), (o)-(i), (d)-() (d)-() (2) 3) correct. Both Both Statement Statement I and I and Statement Statement lare correct II are
+3) (a-(i), (b)- (äi), ()-(v), (d)-() (4) incorrect. Statement I is correct but Statement II is
+4) (a)-(), (b)- (ii), ()-i), (d)-(iv) incorrect.
+
+===== PAGE BREAK =====
+
+R6
+12
+82. Given below are two statements Section B (Chemistry)
+Statement The 16 elements boiling I: points increases of the in following the order hydrides of group 86. H,O Compound products. gives The formaldehyde Xon compound reaction and with X is 2-methyl O, followed propanal by Zn as
+StatementII: HO<HS<HSe< H,Te. (1) (2) 3-Methylbut-1-ene Pent-2-ene
+The increase boiling in molar points mass. of these hydrides increase with 3) 4) 2-Methylbut-2-ene 2-Methylbut-1-ene
+In appropriate (1) the light Statement correct of answer the above I is from incorrect statements, the options but choose Statement given the below: most II is 87. min For concentration after a 5 first minutes. is order of A Rate reaction is 0.1 constant M, which A > for Products, becomes the reaction 0.001 initial M in
+2) Both StatementI and Statement II are correct 1) 0.2303
+(2) 1.3818
+Both Statement I and Statement II are (3) 0.9212
+incorrect (4) 0.4606
+4) Statement I is correct but Statement II is
+83. In solute, one incorrect there molal is solution that contains 0.5 mole of a 88. In state (1) oxidises the of neutral +6 manganese iodide to+5 or into faintly iodate. in this alkaline reaction The change medium, is from in oxidation KMnO4
+(2) +7 to+4
+(1) 1000 g of solvent (3) +6 to+4
+(2) 500 mL of solvent (4) +7 to+3
+) 500 g of solvent
+4 100 mL of solvent 89. A 10.0 L flask contains 64 g of oxygen at 27°C.
+inside (Assume the O2gas flask in is baris behaving ideally). The pressure
+84. Given below are two statements: one is labelled as (Given R= 0.0831 L barK-lmol-)
+Assertion (A) and the other is labelled as Reason (1) 4.9
+(R) (2) 2.5
+Assertion (A):ICl is more reactive than I 4) 3) 49.8 498.6
+In Reason the light (R):1Clbond of the above is statements, weaker than choose -I bond. the most 90. Given below are two statements
+(2) (1) appropriate correct Both (A) is (A) not answer explanation correct and from (R) but are the of (R) correct (A). options is correct. and given (R) below: is the Statement In alcohols Reagent. reactivity Lucas are with test, I: distinguished conc. primary, HCl+ZnCl2, secondary on the known basis and as tertiary of Lucas their
+) Both (A) and (R) are correct but (R) is not the Statement II:
+4 correct (A) is correct explanation but (R) of is (A). not correct. Primary with produce Lucas alcohols turbidity Reagent. are at most room reactive temperature and immediately on reaction
+In the light of the above statements, choose the most
+85. Gadolinium enthalpy because has of a low value of third ionisation appropriate (1) Statement answer I is from incorrect the options but Statement given below: II is
+Correct.
+(1) high basic character
+(2) Both Statement I and Statement II are correct.
+(2) small size 3) Both Statement I and Statement II are
+3) high exchange enthalpy incorrect.
+(4) high electronegativity (4) incorrect. Statement I is correct but Statement II 15
+
+===== PAGE BREAK =====
+
+91. 3.0x 30p(g)= for the 10-, above 20,(8) If the reaction concentration at 298 K, of K, O, is at found equilibrium to be 13 96. The for (A) the order [Ni(HO)2(en)]2+ color of of energy complexes absorbed which is responsib R6
+is 0.040 1.2x M then 1021 concentration of Og in Mis (B) ) [Ni(H,O)4(en)]2+ Ni(en),12+* and
+(1) 4.38 x 10-32 is
+(2) 1.9x 10-63 (1) (B)>(A)>()
+(3) (4) 2.4x 1031 (2) 3) (A)>(B)> (C)> (B)> () (A)
+Match List-Iwith List - II. (4) (C)>(A)> (B)
+92.
+List-I List-II
+a) Haematite (Ores) Fe (Composition) O4 97. which dilute acetone NaOH one reacts of followed with the following 2-pentanone by heating? is not in the formed presence when of
+b) Magnetite (i) ZnCO CH3
+() Calamine (ii) Fe2Og
+Choose ) Kaolinite the correct answer (iv) from [AlOH)4 the options SiOsl given CHa CH3
+(1)
+below
+(1) (a)-(), (b)-(ii), (¢)-(iü), (d)- (iv) CH
+(2) (a)-(9,5)-(i), ()-(ii), (d)-(iv) CHa
+3) 4) (a)-(ii), (a)-(ii), (b)-(),()-(), (b)-),()-(iv), (d)- (d)-(ü) (iv) (2) HC CH
+CHa
+93. Copper crystallises in fcc unit cell with cell edge
+8.92 length g cm-s, of 3.608 Calculate x 108 cm. the The atomic density mass of of copper copper. is (3) CHs CHa
+(1) 65 u CH3
+(2) 63.1 u CHa
+3) 31.55 u
+4 60 u (4) CH CH3
+94. The is correct IUPACname of the following compound 98. If pm, radius what of is second the radius Bohr of orbit third of the Bohr Hetion orbit of is 105.8 Li2*
+CI QH ion?
+(1) 158.7 Å
+(2) 158.7 pm
+3) 15.87 pm
+(1) 6-bromo-4-methy1-2-chlorohexan-4ol (4) 1.587 pm
+(2) 1-bromo-5-chloro-4-methylhexan-3-ol
+) 6-bromo-2-chloro-4-methylhexan-4-ol 99. The pollution due to oxides of sulphur gets
+(4) 1-bromo-4-methyl-5-chlorohexan-3-ol enhanced due to the presence of:
+95. Find reaction the takes emf place of the at cell 298 in K which the following a) () particulate ozone matter
+hydrocarbons
+Nis)+2Ag* (0.001 M)> N* (0.001 M) +2Ag(s)
+(Given that Ecell 10.5 V, 2.303 RT = 0.059 at Choose hydrogen the most peroxide appropriate answer from tne
+298 K) F options given below :
+(1) 1.05 V (1) (a), (c), (d) only
+(2) 1.0385 V (2) (a), (a) only
+1.385 V (3) (a), (b), (d) only
+4) 0.9615 V (4) b), (), (d) only
+
+===== PAGE BREAK =====
+
+R6
+100 sequence The product is formea rom tne following reaction I 104. Hydrocolloid carrageen is obtained from
+CN ()LiAlIH, HO (2) (1) Chlorophyceae Phaeophyceae only and Phaeophyceae
+(i) NaNO,+HC1 Phaeophyceae and Rhodophyceae
+(3)
+(ii) H_O 4) Rhodophyceae only
+OH 105. ead the following sta tements about the vascular
+(1) bundles (a) ln bundle roots, are xylem arranged and in phloem an alternate in a vascular m a n n e r
+(2) NH2 (b) possess Conjoint along the cambium different closed vascular radii. bundles do not
+(c In open vascular bundles, cambium is present
+in between xylem and phloem
+NCI (d) The vascular bundles of dicotyledonous stem
+possess endarch protoxylem
+In monocotyledonous root, usually there are
+a more than six xylem bundles present
+(4) Choose the correct answer from the options given
+below:
+(1) (a)(c), (d) and (e) Only
+Section-A (Biology: Botany) (2) (a),(b)and (d) Only
+101. Which of the following is not observed during (4) ) (a),(b), (b),() (d) () and and (d) (e)Only Only
+apoplastic pathway?
+(1) Apoplast is continuous and does not provide
+any barrier to water movement. 106. DNA polymorphism forms the basis of:
+(2) Movement of water occurs through (1) Translation
+intercellular spaces and wall of the cells. (2) Genetic mapping
+3) The movement does not involve crossing of DNA finger printing
+(4) The cell membrane movement is aided by cytoplasmic (4) Both printing genetic mapping and DNA finger
+streaming
+102. The is present device in the which exhaust can from remove a thermal particulate power matter plant 107. (R) Given Assertion below (A) are and two the statements: other is labelled one is labelled as Reason as
+(1) (2) STP Catalytic Convertor Assertion amplification Polymerase (A): chain reaction is used in DNA
+Incinerator Reason(R)
+103. mitotic (4) (3) 2) (1) Which (4 poles Electrostatic Pairing Spindle Movement Coiling chromosomes cell one division? of of and the fibres homologous of condensation following Precipitator centrioles attach chromosomes never to towards of kinetochores the occurs chromatids opposite during of )Both (2) (1) In answer The marker the ampicillin lightof correct correct Both (A) (A) from to is check is (A) not correct (A) the the expBanation explanation resistant and correct and above transformation options but (R) (R) statements, are but (R) gene given are of of correct is (R) (A) (A) correct not is is below: used correct correct choose but and as (R) a the selectable (R) is not correct is the the
+
+===== PAGE BREAK =====
+
+s é e l
+of a t t a c k dil
+part their
+greater i n s e c t and
+15 In old trees the and resistant to metabolities v e s s e l s .
+108. The homologous appearance chromosomes of recombination during nodules meiosis on11 dark dark brown browr secretion of in s e the c o n l d u a m r compounds y e n of like s t e m t a . n n i n s
+characterizes: (a) deposition organic layers of aromatic
+of c e n t r a l
+d e p o s i t i o n the and
+(1) Terminalization (b) and resins in s u b e r i n stem.
+of layer of anda
+(2) Synaptonemal complex () substances deposition in the t a o n u n t e i r n s , gum, p e r i p h resin e r a l layers
+) Bivalent d e p o s i t i o n of in the
+substances
+(4) Sites at which crossing over occurs (d) a r o m a t i c f u n c t i o n a l l y
+cells,
+o f s t e m . oils.
+p a r e n c h y m a e s s e n t i a l
+of and
+p r e s e n c e e l e m e n t s given
+options
+109. The flowers are Zygomorphic in: (e) active xylem from the
+a n s w e r
+correct
+(a) Mustard Choose the
+(b Gulmohar below: and (d) Only
+(d) (e) Datura Chilly Cassia (2) (1) (3) (4) ()and (d) (b) (a) and and (4) (b) (e) Only Only Only matched?
+Choose the correct a n s w e r from the options given following is incorrectly
+below: 113. Which Volvox of the - S t a r c h
+(1) ((d), (e) Only (1) Ectocarpus-Fucoxanthin
+(2) (a), (b), ()Only (3) (2) UlothrixMannitol Starch
+Floridian
+-
+(3) (b)(c) Only 4) Porphyra
+(4) (d), ()Only Which o n e of the following plants does n o t show
+114.
+i n c r e a s e d manifold in plasticity?
+C u c u m b e r has
+110. Production r e c e n t years. of Application r e s u l t of e d which in this of i n the c r e a following s e d yield (2) (1) Maize Cotton
+phytohormones has female flowers
+a s the hormone is known to produce Coriander
+in the plants : (4) ButtercuP
+(1) Cytokinin s t a t e m e n t s and choose the set of
+115. Read the following
+ABA
+(2) correct statements:
+) Gibberellin (a) Euchromatin is loosely packed chromatin
+4) Ethylene b)Heterochromatin is transcriptionally active
+Histone octomer is wrapped by negatively
+statement is not true charged DNA in nucleosome
+111. regarding Which o n e gel of electrophoresis the following coloured technique bands of DNA ? c a n be (d) Histones A typical are nucleosome rich in lysine contains and arginine 400 bp of
+(1) Bright observed orange in the gelwhen exposed to UV light DNA helix
+(2) strands The process from of gel extraction is called elution. of separated DNNA Choose below: the correct answer from the options given
+The using separated ethidium DNA bromide. fragments are stainedby ( (1) (b),(d), (a), (), (e) ()Only Only
+(4) blue The presence coloured of DNA chromogenic bands on substrate the gel. gives ) (4) (a),(c) (b.(e)Only (d) Only
+
+===== PAGE BREAK =====
+
+R6
+116. nodules Which one on of the the roots following of Alnus? produces nitrogen fixing 16 121. Given below are two statements
+(1) Beijernickia Statement I
+(2) Rhizobium Cleistogamous flowers are invariably autogamous
+3) Frankia Statement II:
+Cleistogamy is disadvantageous as there is no
+(4) Rhodospirillum chance for cross pollination
+Inthe lightof the above statements, choose the correct
+117. Pollination: Identify the incorrect statement related to answer (1) Statement from the options I is incorrect given below: but Statement II is
+(3) () (2) Pollination Pollination plants abiotic Moths pollinating and pollination by butterflies by agents wind water among is is more are quite the insects common rare most in flowering dominant amongst (2) 4) (3) incorrect incorrect Statement correct Both Both Statement Statement I is correct I and I and Statement but Statement Statement II are correct II II are is
+(4) Flowers and beetles produce to get pollinated foul odours to attract flies 122. Given StatementI: below are two statements
+118. conservation? Which of the following is not a method of ex situ The mesophyll phosphoenolpyruvate primary cells. CO acceptor and is in found C4 plants in the is
+3) (1) (2) National Cryopreservation In vitro fertilization Parks Statement Inthe Mesophyll answer lightof from II: cells the the of above options C4 plants statements, given lack below: RuBisCo choose the enzyme. correct
+4) Micropropagation (1) correct Statement I is incorrect but Statement II is
+119. chemiosmosis? (1) Which release Reduction one of energy of the It following involves: of during NADP ATP is not to synthesis NADPH2 true regarding through on the the 4 (2) 3) Statement incorrect incorrect Both Both Statement Statement I is I correct and I and Statement but Statement Statement Il are correct II II are is
+stroma side of the membrane
+120. (2) Which connected (2) (1) 4 3) ecological It community It Movement to Breakdown Breakdown one helps is the to necessitated of stroma Predation? in the maintaining balance of following of of protons electron proton by nature gradient statements across gradient species to the diversity maintain membrane cannot in the be a 123. below: Choose (d) (a) Identify (b) Subaerially Stem strawberry The modified roots thorns Rhizophora tendrils Axillary the the leaflets correet correct that is in flattened in buds to Citrus help shows cucumber help perform are growing set answer form to of modified and in get vertically and statements: vegetative slender the oxygen Bougainvillea from and stems fleshy function pumpkin into and the upward for in in propagation options spirally pointed Opuntia grasses respiration of leaves growing coiled given hard and and
+(4) 3) impacted It Both might the lead interacting to extinction species of a are species negatively a (1) 4) (2) n (b) b).c), (a),(b), d and (d) (H)and (d) (c)Only and Only (e) (e) Only Only
+
+===== PAGE BREAK =====
+
+17
+124. The gaseous plant growth regulator is used in plants 130. Match List- I with List - II. R6
+to: List-I List-II
+(1) (2) kill speed dicotyledonous up the malting weeds process in the fields (a) Manganese ) catalase Activates the enzyme
+(3) promote root growth and roothair formation
+to increase the absorption surface (b) Magnesium (ii) Required for pollen
+(4) help overcome apical dominance germination
+()Boron (ii) Activates enzymes of
+125. Which one of the following plants shows vexillary. respiration
+aestivation (1) Solanum and nigrum diadelphous stamens? (d) Iron (iv) Functions water during in splitting of
+(2) Colchicum autumnale photosynthesis
+) (4) Pisum Allium sativum cepa Choose below: the correct answer from the options given
+126. XO type of sex determination can be found in : (1) (a)-(ii), (6)-(9,(©)-(i), (d)- (iv)
+(1) Monkeys (2) (a)-(i), (b)-(iv), (©)-(), (d)-Gi)
+(2) Drosophila (3) (a)-(iv), (6)- (ti), ¢)-(), (a)-(G
+(3) Birds (4 (a)-iv), (b)-(), (¢)-(), (a)- (i)
+(4) Grasshoppers
+127. What amount of energy is released from glucose 131. Habitat loss and fragmentation, over exploitation,
+during lactic acid fermentation? alien species invasion and co-extincion are causes
+(1) Less than 7% for
+(2) Approximately 15% (1) Natality
+3) 4) More About than 10% 18% (2) Population explosioni
+(3) Competition
+128. Given below are two statements: (4) Biodiversity loss
+Statement I:
+Decomposition is a process in which the detritus is 132. The process of translation of mRNA to proteins
+degraded into simpler substances by microbes. begins as soon as
+Statement II:
+Decomposition and chitin is faster if the detritus is rich in lignin (1) The of ribosome tRNA is encounters activated and mRNA the larger subunit
+In answer the light from of the the above options statements, given below: choose the correct (2 The mRNA small subunit of ribosome encounters
+(1) Statement correct I is incorrect but Statement II is 3) The larger subunit of ribosome encounters
+(2) 3) Both Both Statement Statement I and I and StatementII Statement are correct II are 4) mRNA Both mRNA the subunits join together to bind with
+incorrect
+(4 Statement I is correct but Statement II is performed by Plant
+incorrect 133. "Girdlin Experiment" was tissue througn
+129. What is the net gain of ATP when each molecule of hysiologists which to identify the plant
+glucose is converted to two molecules of pyruvic
+osmosis is observed
+acid? (1)
+(1) Eight (2) water is transported
+(2) Four food is transported transportation
+3) Six ) and food
+(4) Two (4 for both water
+
+===== PAGE BREAK =====
+
+R6
+134. (2) (1) Exoskeleton Cellulose Cutin Glucosamine of arthropods is composed of: o18 138. The springwood. features. anatomy Identify of springwood the correct set shows of statements some peculiar about
+(4) Chitin (a) It is also called as the earlywood
+135. Statement Given below I: are two statements: Itis (b) elements In spring lighter with season in colour narrow cambium vessels produces xylem
+Mendel Statement pea plants studied and II: proposed seven pairs the of Laws contrasting of Inheritance traits in (d) annual The shows springwood alternate rings concentric along with rings autumnwood forming
+Seven position experimernt colour, flower characters and on stem colour, pea height examined plants pod shape were by and seed Mendel colour, shape flower in and his below Choose (1) e d)and It the has correct lower (e)Only density answer from the options given
+(1) In answer the light correct Statement from of the the above options I is incorrect statements, given below: but choose Statement the correct II is ( (2) (),)(d) (),). (a), (b) and (d) (d) and and (d)Only (e) (e) Only Only
+3) (2 incorrect Both Both StatementI Statement and I and Statement Statement Il are correct II are 139. Which phosphorus one cycle of the ? following will accelerate
+4) incorrect Statement I is correct but Statement II is (2 (1) Burning Rain fall of and fosil storms fuels
+3) Volcanic activity
+Section B (Biology : Botany) (4) Weathering of rocks
+136. Which makes it D part C a false of the fruit fruit, ? labelled in the given figure 140. The CNG the following entire from fleetof diesel. statements buses In reference in is Delhi false? to were this, which converted one of to
+(1) It can not be adulterated like diesel
+(2) CNG burns more efficiently than diesel
+3) The making same the diesel cost engine of conversion is used low in CNG buses
+(1) DSeed (4) It is cheaper than diesel
+(2) A- Mesocarp
+(3) (4 B CThalamus Endocarp 141. What (1) around is To intensity the the protect vascular role of the large vascular bundles bundle in tissue shealth CA plants? from cells high found light
+137. Addition of more solutes in a given solution wil: (2 To provide the site for
+(1) not affect the water potential at all pathway photorespiratory
+3) (2) lower raise its its water water potential potential 3) To operation increase of the Calvin number cycle of chloroplast for the
+4) make its water potential zero (4) To temperature enable the plant to tolerate high
+
+===== PAGE BREAK =====
+
+19 R6
+Which of the following occurs due to the presence | 146. Match the plant With the kind of lifa
+142. exhibits eit
+of autosome linked dominant trait?
+(1) Thalessemia List-I List-II
+(2) (3) Sickle Myotonic cell dystrophy anaemia (a) Spirogyra () vascular Dominant reduced plant, diploid male with or sporophyte female highly
+(4) Haemophilia gametophyte
+(b) Fern (ii) Dominant haploid free-living
+143. Read the following statements on lipids and find gametophyte
+out correct set of statements: (c)Funaria (ii) Dominant diploid sporophyte
+Lecithin found in the plasma membrane is a alternating with reduced
+(a) gametophyte called prothallus
+glycolipid
+(6) Saturated fatty acids possess one or more (d) Cycas (iv) Dominant haploid leafy
+c=cbonds gametophyte alternating with
+Gingely oil has lower melting point, hence partially multicellular sporophyte dependent
+remains as oil in winter
+Lipids are generally insoluble in water but Choose the correct answer from the options given
+soluble in some organic solvents below:
+(e When fatty acid is esterified with glycerol, (1) (a)-i), (b)-(iv), (o)-(), (d)-(i)
+monoglycerides are formed
+(2) (a)-(iv), (b)-), ()-(i), (d) -(i)
+Choose the correct answer from the options given
+below 3) (3) ) - ) , 6)- (i), ()- (iv).(4)-()
+(1) ().(b) and (d) only (4) (a)-(ii), (b)-(iv), ()-0,(d)-()
+b)and and () only
+) (4) ()(d) (a),(cd) and and (e) (e) only only 147. While Population, explaining (+) sign interspecific is assigned interaction for beneficial of
+interaction, (-) sign is assigned for detrimental
+144. Ifa the geneticist whole genome uses the of blind an approach organism, for followed sequencing by one interaction the following species and and interactions (0) (-) for for neutral another can interaction. be species assigned involved Which (+) for of in
+assignment of function to different segments, the the interaction?
+methodology adopted by him is called as : (1) Competition
+(1) Bioinformatics (2 Predation
+(2) Sequence annotation
+(3) Amensalism
+Gene mapping
+(4) Expressed sequence tags 4) Commensalism
+145. In the following palindromic base sequences of 148, Transposons can be used during which one of tne
+DNA, which one can be cut easily by particular following?
+restriction enzyme ?
+(1) 5GTATTC3'; 3 CATAAG5' (1) Gene sequencing
+(2 GATACT3; 3CTATGA5 (2) Polymerase Chain Reaction
+) 5GAATTC3; 3CTTAAG5 (3) Gene silencing
+(4) 5 CTCAGT3; 3GAGTCA5 (4) Autoradiography
+
+===== PAGE BREAK =====
+
+20
+R6
+149. Match List-I with List-II. 152. Regarding Meiosis, which of the statements is
+List-I List-II incorrect?
+(a) Metacentric () Centromere situated close () Four haploid cells are formed at the end of
+chromosome to the end forming one Meiosis-II
+very extremely long arms short and one (2) There are two stages in Meiosis, Meiosis-I
+and II
+b)Acrocentric(i) chromosome Centromere end at the terminal 3) DNA replication occurs in S phase of
+Meiosis-II
+(C) Sub- (ii) Centromere in the middle
+metacentric forming two equal arms of (4) Pairing of homologous chromosomes and
+chromosomes recombination occurs in Meiosis-I
+(d) Telocentric (iv) Centromere slightly away
+chromosome from the middle forming 153. Given below are two statements:
+one shorter arm and one
+longer arm Statement I:
+Choose the correct answer from the options given The coagulum is formed of network of threads called
+below: thrombins.
+(1) (a)-9,(b)-(ü), ()-(i), (d)-(iv) Statement I1:
+2) (a)-(i),(6)-),()-(iv), (d)-(i) Spleen is the graveyard of erythrocytes.
+4) (3) (a-(i),6)-Gi), (a)-9b)-Gi), (©)-(),(d)-(iv) (c)-(iv), (d)-) appropriate In the light of answer the above from statements, the options choose given the below: most
+(1) Statement I is incorrect but Statement II is
+150. Given below are two statements: one is labelled as correct
+Assertion (A) and the other is labelled as Reason Both Statement I and Statement II are correct
+(2
+R).
+Both Statement I and Statement II are
+Assertion (A): 3) incorrect
+Mendel's law of Independent assortment does not
+hold good for the genes that are located closely on 4) Statement I is correct but Statement I is
+the same chromosome. incorrect
+Reason(R):
+Closely located genes assort independently. 154. Given below are two statements
+Inthe lightof the above statements, choose the correct Statement I:
+answer from the options given below
+1) (A) is not correct but (R) is correct sequence Restriction to endonucleases cut DNA known recognise as palindromic specific
+(2) Both (A) and (R) are correct and (R) is the nucleotide sequence.
+correct explanation of (A)
+Statement Il:
+Both (A) and (R) are correct but (R) is not the
+3) correct explanation of (A) Restrictionendonucleases cut the DNA strand a little
+away from the centre of the palindromic site.
+4 (A) is correct but (R) is not correct
+In the light of the above statements, choose the most
+Section-A (Biology: Zoology) appropriate answer from the options given below:
+(1) Statement I is incorrect but Statement II is
+151. Which of the following statements with respect to correct
+Endoplasmic (2 (1) RER SER are has Reticulum the ribosomes sites for is attached lipid incorrect? synthesis to ER 3 (2) incorrect Both Both StatementI Statement and I and Statement Statement Il are correct II are
+(4) (3) In SER prokaryotes is devoid of only ribosomes RERare present 4 incorrect Statement I is correct but Statement II is
+
+===== PAGE BREAK =====
+
+R6
+155. Identify the asexual reproductive structure 21 161. Which of the following IS not a connective tissue?
+associated with Penicillium: (1) Neuroglia
+(1) Buds (2) Blood
+(2) Zoospores (3) Adipose tissue
+(3) Conidia (4) Cartilage
+(4) Gemmules
+a r e two s t a t e m e n t s : one is labelled a s
+156. Nitrogenous waste is excreted in the form of pellet 162. Given Assertion below (A) and the other is labelled as Reason
+or paste by: R
+1) Pavo Assertion (A):
+(2) Ornithorhynchus Osteoporosis is characterised by decreased bone
+3) Salamandra mass and increased chances of fractures.
+(4) Hippocampus Reason(R):
+Common cause of osteoporosis is increased levels
+157. Which of the following is present between the of estrogen.
+adjacent bones of the vertebral column? In the light of the above stat ments, choose the most
+(1) Smooth muscle appropriate answer from the options given below:
+(2 Intercalated discs 1) (A) is not correct but (R) is correct
+3) (4) Cartilage Areolar tissue (2) Both correct (A) explanation and (R) are of correct (A) and (R) is the
+(3) Both (A) and (R) are correct but (R) is not the
+158. Given below are two statements : one is labelled as correct explanation of (A)
+Assertion (A) and the other is labelled as Reason
+(4) (A) is correct but (R) is not correct
+(R)
+Assertion All vertebrates (A): are chordates but all chordates are 163. Which of the following statements are true
+for spermatogenesis but do not hold true for
+not vertebrates.
+Oogenesis?
+Reason Notochord (R) is replaced by vertebral column in the (a) It results in the formation of haploid gametes
+adult vertebrates b) Differentiation of gamete occurs after the
+In the light of the above statements, choose the most completion of meiosis
+appropriate answer from the options given below: Meiosis occurs continuously in a mitotically
+(1) (A) is not correct but (R) is correct dividing stem cell population
+(2) Both (A) and (R) are correct and (R) is the (d) It is controlled by the Luteinising hormone
+correct explanation of (A) (LH) and Follicle Stimulating Hormone (FSHI)
+3) Both (A) and (R) are correct but (R) is not the secreted by the anterior pituitary
+correct explanation of (A)
+(eItisinitiated at puberty
+(4) (A) is correct but (R) is not correct Choose the most appropriate answer from the
+options given below:
+159. (2) 1) Lippe's Copper Cervical loop is releasing a barrier type of IUD contraceptive used as: 2) (1) b),(c)and ()and (e) only (e) only
+3) Vault barrier ) (b) and () only
+(4) Non-Medicated IUD 4)(b),(d) and (e) only
+160. (1) initiated? At which Adult stage of life the oogenesis process is 164. 6120%then enydration to produce maltose. what reaction is If the links the formula formula two glucose for for maltose? glucose molecules is
+(2) Puberty 1) Ci2H2011
+) Embryonic development stage
+(4) Birth Ci2H20010
+3) Ci2H24O12
+(4) C2H22011
+
+===== PAGE BREAK =====
+
+R6
+165. called minerals Breeding or crops higher with proteins higher levels and healthier of vitamins fats and is 22 171. Given The Statement release below I: of are sperms two s into t a t e m the e n seminiferous t s : tubules
+(1) Bio-accumulation is called spermiation.
+) (2) Bio-remediation Bio-magrnification Statement Spermiogenesis from spermatogonia. II: is the process of formation choose of the sperms most
+4) Bio-fortification In appropriate the light Statement of answer the above I is from incorrect statements, the options but Statement given below: I is
+166. cyclosporin Identify the production the microorganism A: of an immunosuppressive which is responsible molecule for (1) (2 (3) correct Both Both Statement S t a t e m e n I t and I and Statement S t a t e m II e a n r e t correct II. a r e
+(1) Streptococcus cerevisiae (4) incorrect Statement I is correct but Statement II is
+(2) Trichoderma polysporum incorrect
+(3) Clostridium butylicum 172. Which of the following functions is not performed
+(4) Aspergillus niger by secretions Digestion from of salivary disaccharides glands?
+167. Tegmina in cockroach, arises from (1) (3) (2) Control Lubrication Digestion bacterial of of complex oral population cavity carbohydrates in mouth
+(1) Prothorax and Mesothorax (4)
+(2) Prothorax 173. In-situ conservation Conserve only refers extinct to: species
+3) Mesothorax (1) (2) Conserve Protect and only c o n high s e r v e risk the species whole ecosystem
+(4) Metathorax (4 Conserve only endangered species
+168. particles. Detritivores (1) Decomposition This breakdown process is called detritus into smaller 174. genetically In deficiency, (1) gene Genetically immortal therapy engineered the patient cells. of engineered Adenosine requires lymphocytes lymphocytes periodic Deaminase because: infusionof (ADA) are not
+() Catabolism (2) Retroviral vector is introduced into these
+(3) Fragmentation lymphocytes.
+Gene isolated from marrow cells producing
+(4) Humification (3 ADA is introduced into cells at embryonic
+stages
+169. If died '8' during Drosophila a individuals week, in a the laboratory death per rate Drosophila population in the population per of week. '80 175. (4) Given below in Lymphocytes culture, are two outside from statements: the patiene's body. blood are grown
+is StatementI:
+(1) zero Mycoplasma can pass through less than 1 micron
+0.1 filter size.
+(2) Statement II:
+3) 10 Mycoplasma are bacteria with cell wall
+1.0 In the lightof the above statements, choose the most
+(4) digestive tract appropriate answer from the options given below:
+following animals, and gizzard ? (1) Statement I is incorrect but Statement II 15
+which of t h e c h a m b e r s like crop correct
+170. In has a d d Pavo, i t i o n Psittacula, a l Corvus 3) (2) Both Both Statement Statement I and I and Statement Statement II are correct II are
+Corvus, Columba, Chameleon incorrect
+(1) Brufo, Balaenoptera, Bangarus (4) Statement I is correct but Statement II 5
+(2) incorrect
+C a t l a , C o l u m b a , C r o c o d i l u s
+)
+(4)
+
+===== PAGE BREAK =====
+
+ules 176. conducting Which of the part following of respiratory is not system the ? function of 23 180 In can an not E.coi bind strain the i gene inducer gets mutated molecule and its TeOduct R6
+OW rms aost (2) (1) ) 4) temperature Temperature Inhaled It Provides clears air inhaled surface is of humidified inhaled air for from diffusion air foreign is brought of O2 particles and to body CO2 outcome? medium (1) (2) RNA region Only is provided z polymerase gene will with get wil lactose, transcribed bind what the will promoter be the
+Tect Il is 177. In animals arrangement the taxonomic ? in ascending categories order which is correct hierarchial in case of (3) (4) z, z, y, y, a a genes genes will will be not transcribed be translated
+are
+I is (1) Kingdom, Genus, Species Order, Phylum, Class, Family, 181. Select mitosis the : incorrect statement with reference to
+ned (2) 3) Kingdom, Genus, Kingdom, Genus, Species Species Phylum, Class, Phylum, Class, Order, Family, Family, Order, (1) (2) Splitting All metaphase. the chromosomes of centromere lie occurs at the at anaphase. equator at
+Genus, Kingdom, Species Order, Class, Phylum, Family, 3) Spindle chromosomes. fibres attach to centromere of
+4 Chromosomes decondense at
+ese onic ing DA) n n not of 178. Statement Specialized carry In ultimately 1) appropriate Fatty the StatementI: Given (2) ) (4 the blood. acids light chylomicrons correct Both Both Statement below incorrect incorrect Statement into II: of StatementI and Statement lymphatic answer are the the glycerols two above I I blood. is is from statements into incorrect correct statements, and capillaries I the cannot lymphatic and Statement options but but : Statement be Statement choose Statement called absorbed given vessels II are the lacteals below: correct II most into II and II are is is 182. 183. Which and (1) (2) 4 Natural specific character its Muscular skeletal disorder Tetany of Arthritis- spasms. Myasthenia resulting symptoms skeletal the selection character value, following muscle muscle causing high Inflammed leads dystrophy in ? where weakening value gravis is Ca2* to: progressive a more correct other joints level - - individuals Genetic An match and than degeneration telophase. causing auto paralysis for the disorder immune disease acquire rapid mean of of
+wn 179. Given StatementI: below are two statements: (1) 2 3) Random Stabilising Directional change change change
+ow: ron nost rrect II are 15 S foreign Rheumatoid Autoimmune Statement defense not In appropriate 4) 4) 3) 2) the attack light Statement correct Both Both incorrect Statement incorrect bodies. mechanism self II: of Statement arthritis answer Statement the disorder cells. above I I is is from is recognizes incorrect I a correct statements, is and conditionwhere I the a and condition Statement options but but Statement its choose Statement own given where II body are the cells below correct II body most does I are as is :. 184. 185. Under 4) being (1) (2) 3) If 4) wl (1) the be every length Disruptive 10 2 5 4mnl normal 6.6x the ml ml ml ml approximate 100 10 of of physiological a mlof bp O, DNA change to oxygenated the number lecule tissues. conditions is of blood 1.1 base metres, can in pairs human deliver what ?
+Statement II is (2) 3.3x10 bp
+3) 6.6x 10° bp
+(4) 3.3x 106 bp
+
+===== PAGE BREAK =====
+
+R6
+24
+Section-B (Biology: Zoology) 190. Statements related to human Insulin are given below
+186. acquired Select the immunity. incorrect statement with respect to engineered Which statement(s) Insulin? is/are correct about genetically
+() (2) (1) pathogen. subsequent encounters Primary Anamnestic defense Acquired present response immunity a pathogen encounters response at is the produced is time for non-specific the of is with birth. when first elicited the time. our type same body on of (a) Insulin A-peptide Cpeptide and Pro-hormone were between combined produced them. used and insulin for by separately B-peptide creating treating contain in chains disulphide Diabetes E.coli, extra of stretchof extracted insulin bond was
+extracted from Cattles and Pigs.
+4 encounter. Anamnestic response is due to memory of first (d) for Pro-hormone converting Insulin into a mature needs to and be functional processed
+hormone.
+187. Match List- I with List -II. Some patients develop allergic reactions to
+List-I the foreign insulin.
+List-II
+Choose thee most appropriate answer from the
+(a)Bronchioles ) Dense Regular options given below:
+6) Goblet cell (i) Connective Loose Connective Tissue (1) (2) ( (a), d (b) ) and and (e) (d) only only
+Tissue 3) (b) only
+()Tendons ii) Glandular Tissue (4) )and (d) only
+(d) Adipose Tissue (iv) Ciliated Epithelium
+below Choose the correct answer from the options given 191. Ifa was colour also colour blind female blind, marries what are a man the chances whose mother of her
+progeny having colour blindness?
+(1) (a)-(ii), (b)-(iv), (c)- (i), (d)-() (1) 100%
+) (2) (a)-), (a)-(iv), 6)-(i),()-(ii), (b)- (ii), (¢)-),(G)-(i) (d)- (iv) (3) (2) 25% 50%
+(4) (a)-i), (b)-),)-(iv), (d)-(ii) (4) 75%
+188. (2) sequence (1) c& The & c is d recombination a,c,b, a,d, is 5%, 24% of b b,c these & d and c is genes a 15%, frequency & d on b is & a 29%. linear d between is 9%, What chromosome a &bis the will genes be 20%, the ? a 192. Parathyroid Which () (b (a) Stimulates Decreases Reabsorption Decreases digested of the hormone? food following Ca2t the the of process absorption Ca2+ level are in by of blood not bone renal of the resorption tubules Ca2+ effects from of
+(3) (4) a, d,b, b, c,d a, c Choose options Increases given the most below metabolism appropriate : of carbohydrates answer from the
+) b) and (c) only
+189. Which one of the following statements is correct? (2) (a) and () only
+(1) Increased of the semilunar ventricular valves. pressure causes closing 3 (4) (a) b)(d) and and (e) only (e) only
+(2) 3) The an contraction The due action atrio-ventricular tricuspid to the potential and pressure the node bicuspid to exerted stimulate (AVN) valves generates by atrial open the 193. free Ten medium minutes, (1) from15N? E.coli 80 how cells containing cells many with E.colicells l5N 14N - dsDNA nucleotide. will have are incubated DNA After totally 60 in
+simultaneous contraction of the atria (2) 20 cells
+(4) Blood moves freely from atrium to the ventricle 3) 40 cells
+duringjoint diastole. 4 60 cells
+
+===== PAGE BREAK =====
+
+194. 3) (2) (4) Select (1) the synapse. The Electrical neuron in postsynaptic synapse Chemical Impulse electrical an incorrect electrical membranes into is synapse. transmission current synapses always statement the neurons synapse. other can faster use of flow are regarding acro[s across presynaptic than in directly close that the'electrical a synapses proximity chemical across from and one an 25 198. (a) of Match (cIntra Contraceptive (d) Contraception List-I Diaphragms Pills Lactational Devices List Uterine - I with and List- () (i) (ii) (iv) their Absence Inhibit Implantation Increase sperm il They parturition and List- with respective ovulation cover within respect ovulation II phagocytosis of Menstrual the actions Uterus following to cervix methods and cycle R6 of
+195. Given Statement below I: are two statements: neurotransmitters Choose Amenorrhea the correct answer blocking sperms from the the entry options of given
+Ina particles. passed scrubber through the the exhaust electric from wires the to thermal charge the plant dust is below: (2) (1) (a)-iv),(b)-), (a)-(ii), (b)-(i), (¢)-(ii), ()-0.(d)-(v) (d)- (i)
+Statement II: )(a)-(v), (b)-(), (¢)-(i), (a)- (ii
+precipitator. scrubber Particulate but matter can be (PM removed 2.5) can by not an be removed electrostatic by 199. (4) Match (a)-(ii), List- I with (b)-(iv), List (©)-(), - II. (d)-(ii)
+(1) In appropriate the lightof correct Statement answer the above I is from incorrect statements, the options but choose Statement given the below: most II is List-I (a) (Biological b) Glycogen Globulin Molecules) List-II (Biological (i) Hormone Biocatalyst functions)
+(3) (2) incorrect Both Both StatementI Statement and I and Statement Statement II are correct II are below Choose Steroids Thrombin the correct answer (ii) (iv from Storage Antibody the options product given
+(4) incorrect Statement I is correct but Statement II is (2 (1) a)-(iv), (a)-(ii), (6)-(i),()-(iv),(d)- (b)- (ii), (e)-(),(a)-(i)
+196. cloning Which of vector? the following is not a desirable feature of a ) 4) (a)-(), (a)-(iv), (b)-(iv), (b)-(i), (e)-(ii), ()-(),(d)-(i) (d)-)
+(1) Presence of two or more recognition sites 200. Which of the following is a correct statement ?
+(2) Presence of origin of replication (1) Mycoplasma have DNA, Ribosome and cell
+Presence of a marker gene wall
+(3)
+Presence of single restriction enzyme site (2) Cyanobacteria are a group of autotrophic
+(4)
+Organisms classified under Kingdom
+Monera.
+197. Which of the following statements is not true? 6) 5acteria are exclusively heterotrophic
+1) of Flippers homologous of penguins organs and dolphins are a pair (4 Slime organismns. moulds are saprophytic organisms
+Analogous structures are a result of classified under Kingdom Monera.
+(2) convergent evolution
+(3) Sweet potato and potato 1S an example of - o O o
+analogy
+indicates common ancestry
+Homology
+(4)
