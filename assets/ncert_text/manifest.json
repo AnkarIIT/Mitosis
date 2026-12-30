@@ -1,1 +1,534 @@
-{"bio_ch1":{"file":"assets/ncert_text/bio_ch1.json","title":"The Living World","subject":"Biology","className":"Class 11","words":3095},"bio_ch2":{"file":"assets/ncert_text/bio_ch2.json","title":"Biological Classification","subject":"Biology","className":"Class 11","words":4301},"bio_ch3":{"file":"assets/ncert_text/bio_ch3.json","title":"Plant Kingdom","subject":"Biology","className":"Class 11","words":3859},"bio_ch4":{"file":"assets/ncert_text/bio_ch4.json","title":"Animal Kingdom","subject":"Biology","className":"Class 11","words":4619},"bio_ch5":{"file":"assets/ncert_text/bio_ch5.json","title":"Morphology of Flowering Plants","subject":"Biology","className":"Class 11","words":4456},"bio_ch6":{"file":"assets/ncert_text/bio_ch6.json","title":"Anatomy of Flowering Plants","subject":"Biology","className":"Class 11","words":2156},"bio_ch7":{"file":"assets/ncert_text/bio_ch7.json","title":"Structural Organisation in Animals","subject":"Biology","className":"Class 11","words":2383},"bio_ch8":{"file":"assets/ncert_text/bio_ch8.json","title":"Cell: The Unit of Life","subject":"Biology","className":"Class 11","words":5804},"bio_ch9":{"file":"assets/ncert_text/bio_ch9.json","title":"Biomolecules","subject":"Biology","className":"Class 11","words":5479},"bio_ch10":{"file":"assets/ncert_text/bio_ch10.json","title":"Cell Cycle and Cell Division","subject":"Biology","className":"Class 11","words":3785},"bio_ch13":{"file":"assets/ncert_text/bio_ch13.json","title":"Photosynthesis in Higher Plants","subject":"Biology","className":"Class 11","words":7454},"bio_ch14":{"file":"assets/ncert_text/bio_ch14.json","title":"Respiration in Plants","subject":"Biology","className":"Class 11","words":4675},"bio_ch15":{"file":"assets/ncert_text/bio_ch15.json","title":"Body Fluids and Circulation","subject":"Biology","className":"Class 11","words":4612},"bio_ch17":{"file":"assets/ncert_text/bio_ch17.json","title":"Locomotion and Movement","subject":"Biology","className":"Class 11","words":3769},"bio_ch18":{"file":"assets/ncert_text/bio_ch18.json","title":"Neural Control and Coordination","subject":"Biology","className":"Class 11","words":2527},"bio_ch19":{"file":"assets/ncert_text/bio_ch19.json","title":"Chemical Coordination and Integration","subject":"Biology","className":"Class 11","words":3706},"bio_ch2_12":{"file":"assets/ncert_text/bio_ch2_12.json","title":"Sexual Reproduction in Flowering Plants","subject":"Biology","className":"Class 12","words":7602},"bio_ch3_12":{"file":"assets/ncert_text/bio_ch3_12.json","title":"Human Reproduction","subject":"Biology","className":"Class 12","words":3708},"bio_ch4_12":{"file":"assets/ncert_text/bio_ch4_12.json","title":"Reproductive Health","subject":"Biology","className":"Class 12","words":4069},"bio_ch5_12":{"file":"assets/ncert_text/bio_ch5_12.json","title":"Principles of Inheritance and Variation","subject":"Biology","className":"Class 12","words":7361},"bio_ch6_12":{"file":"assets/ncert_text/bio_ch6_12.json","title":"Molecular Basis of Inheritance","subject":"Biology","className":"Class 12","words":10244},"bio_ch7_12":{"file":"assets/ncert_text/bio_ch7_12.json","title":"Evolution","subject":"Biology","className":"Class 12","words":5004},"bio_ch8_12":{"file":"assets/ncert_text/bio_ch8_12.json","title":"Human Health and Disease","subject":"Biology","className":"Class 12","words":7899},"bio_ch10_12":{"file":"assets/ncert_text/bio_ch10_12.json","title":"Microbes in Human Welfare","subject":"Biology","className":"Class 12","words":4006},"bio_ch11_12":{"file":"assets/ncert_text/bio_ch11_12.json","title":"Biotechnology: Principles and Processes","subject":"Biology","className":"Class 12","words":4653},"bio_ch12_12":{"file":"assets/ncert_text/bio_ch12_12.json","title":"Biotechnology and its Applications","subject":"Biology","className":"Class 12","words":3886},"bio_ch13_12":{"file":"assets/ncert_text/bio_ch13_12.json","title":"Organisms and Populations","subject":"Biology","className":"Class 12","words":5860},"bio_ch14_12":{"file":"assets/ncert_text/bio_ch14_12.json","title":"Ecosystem","subject":"Biology","className":"Class 12","words":3253},"bio_ch15_12":{"file":"assets/ncert_text/bio_ch15_12.json","title":"Biodiversity and Conservation","subject":"Biology","className":"Class 12","words":4407},"chem_ch1":{"file":"assets/ncert_text/chem_ch1.json","title":"Some Basic Concepts of Chemistry","subject":"Chemistry","className":"Class 11","words":13887},"chem_ch2":{"file":"assets/ncert_text/chem_ch2.json","title":"Structure of Atom","subject":"Chemistry","className":"Class 11","words":22690},"phys_ch2":{"file":"assets/ncert_text/phys_ch2.json","title":"Units and Measurements","subject":"Physics","className":"Class 11","words":6971},"phys_ch3":{"file":"assets/ncert_text/phys_ch3.json","title":"Motion in a Straight Line","subject":"Physics","className":"Class 11","words":6089}}
+{
+ "bio_ch1": {
+  "file": "assets/ncert_text/bio_ch1.json",
+  "title": "The Living World",
+  "subject": "Biology",
+  "className": "Class 11",
+  "words": 3095
+ },
+ "bio_ch2": {
+  "file": "assets/ncert_text/bio_ch2.json",
+  "title": "Biological Classification",
+  "subject": "Biology",
+  "className": "Class 11",
+  "words": 4301
+ },
+ "bio_ch3": {
+  "file": "assets/ncert_text/bio_ch3.json",
+  "title": "Plant Kingdom",
+  "subject": "Biology",
+  "className": "Class 11",
+  "words": 3859
+ },
+ "bio_ch4": {
+  "file": "assets/ncert_text/bio_ch4.json",
+  "title": "Animal Kingdom",
+  "subject": "Biology",
+  "className": "Class 11",
+  "words": 4619
+ },
+ "bio_ch5": {
+  "file": "assets/ncert_text/bio_ch5.json",
+  "title": "Morphology of Flowering Plants",
+  "subject": "Biology",
+  "className": "Class 11",
+  "words": 4456
+ },
+ "bio_ch6": {
+  "file": "assets/ncert_text/bio_ch6.json",
+  "title": "Anatomy of Flowering Plants",
+  "subject": "Biology",
+  "className": "Class 11",
+  "words": 2156
+ },
+ "bio_ch7": {
+  "file": "assets/ncert_text/bio_ch7.json",
+  "title": "Structural Organisation in Animals",
+  "subject": "Biology",
+  "className": "Class 11",
+  "words": 2383
+ },
+ "bio_ch8": {
+  "file": "assets/ncert_text/bio_ch8.json",
+  "title": "Cell: The Unit of Life",
+  "subject": "Biology",
+  "className": "Class 11",
+  "words": 5804
+ },
+ "bio_ch9": {
+  "file": "assets/ncert_text/bio_ch9.json",
+  "title": "Biomolecules",
+  "subject": "Biology",
+  "className": "Class 11",
+  "words": 5479
+ },
+ "bio_ch10": {
+  "file": "assets/ncert_text/bio_ch10.json",
+  "title": "Cell Cycle and Cell Division",
+  "subject": "Biology",
+  "className": "Class 11",
+  "words": 3785
+ },
+ "bio_ch13": {
+  "file": "assets/ncert_text/bio_ch13.json",
+  "title": "Photosynthesis in Higher Plants",
+  "subject": "Biology",
+  "className": "Class 11",
+  "words": 7454
+ },
+ "bio_ch14": {
+  "file": "assets/ncert_text/bio_ch14.json",
+  "title": "Respiration in Plants",
+  "subject": "Biology",
+  "className": "Class 11",
+  "words": 4675
+ },
+ "bio_ch15": {
+  "file": "assets/ncert_text/bio_ch15.json",
+  "title": "Body Fluids and Circulation",
+  "subject": "Biology",
+  "className": "Class 11",
+  "words": 4612
+ },
+ "bio_ch17": {
+  "file": "assets/ncert_text/bio_ch17.json",
+  "title": "Locomotion and Movement",
+  "subject": "Biology",
+  "className": "Class 11",
+  "words": 3769
+ },
+ "bio_ch18": {
+  "file": "assets/ncert_text/bio_ch18.json",
+  "title": "Neural Control and Coordination",
+  "subject": "Biology",
+  "className": "Class 11",
+  "words": 2527
+ },
+ "bio_ch19": {
+  "file": "assets/ncert_text/bio_ch19.json",
+  "title": "Chemical Coordination and Integration",
+  "subject": "Biology",
+  "className": "Class 11",
+  "words": 3706
+ },
+ "bio_ch2_12": {
+  "file": "assets/ncert_text/bio_ch2_12.json",
+  "title": "Sexual Reproduction in Flowering Plants",
+  "subject": "Biology",
+  "className": "Class 12",
+  "words": 7602
+ },
+ "bio_ch3_12": {
+  "file": "assets/ncert_text/bio_ch3_12.json",
+  "title": "Human Reproduction",
+  "subject": "Biology",
+  "className": "Class 12",
+  "words": 3708
+ },
+ "bio_ch4_12": {
+  "file": "assets/ncert_text/bio_ch4_12.json",
+  "title": "Reproductive Health",
+  "subject": "Biology",
+  "className": "Class 12",
+  "words": 4069
+ },
+ "bio_ch5_12": {
+  "file": "assets/ncert_text/bio_ch5_12.json",
+  "title": "Principles of Inheritance and Variation",
+  "subject": "Biology",
+  "className": "Class 12",
+  "words": 7361
+ },
+ "bio_ch6_12": {
+  "file": "assets/ncert_text/bio_ch6_12.json",
+  "title": "Molecular Basis of Inheritance",
+  "subject": "Biology",
+  "className": "Class 12",
+  "words": 10244
+ },
+ "bio_ch7_12": {
+  "file": "assets/ncert_text/bio_ch7_12.json",
+  "title": "Evolution",
+  "subject": "Biology",
+  "className": "Class 12",
+  "words": 5004
+ },
+ "bio_ch8_12": {
+  "file": "assets/ncert_text/bio_ch8_12.json",
+  "title": "Human Health and Disease",
+  "subject": "Biology",
+  "className": "Class 12",
+  "words": 7899
+ },
+ "bio_ch10_12": {
+  "file": "assets/ncert_text/bio_ch10_12.json",
+  "title": "Microbes in Human Welfare",
+  "subject": "Biology",
+  "className": "Class 12",
+  "words": 4006
+ },
+ "bio_ch11_12": {
+  "file": "assets/ncert_text/bio_ch11_12.json",
+  "title": "Biotechnology: Principles and Processes",
+  "subject": "Biology",
+  "className": "Class 12",
+  "words": 4653
+ },
+ "bio_ch12_12": {
+  "file": "assets/ncert_text/bio_ch12_12.json",
+  "title": "Biotechnology and its Applications",
+  "subject": "Biology",
+  "className": "Class 12",
+  "words": 3886
+ },
+ "bio_ch13_12": {
+  "file": "assets/ncert_text/bio_ch13_12.json",
+  "title": "Organisms and Populations",
+  "subject": "Biology",
+  "className": "Class 12",
+  "words": 5860
+ },
+ "bio_ch14_12": {
+  "file": "assets/ncert_text/bio_ch14_12.json",
+  "title": "Ecosystem",
+  "subject": "Biology",
+  "className": "Class 12",
+  "words": 3253
+ },
+ "bio_ch15_12": {
+  "file": "assets/ncert_text/bio_ch15_12.json",
+  "title": "Biodiversity and Conservation",
+  "subject": "Biology",
+  "className": "Class 12",
+  "words": 4407
+ },
+ "chem_ch1": {
+  "file": "assets/ncert_text/chem_ch1.json",
+  "title": "Some Basic Concepts of Chemistry",
+  "subject": "Chemistry",
+  "className": "Class 11",
+  "words": 13887
+ },
+ "chem_ch2": {
+  "file": "assets/ncert_text/chem_ch2.json",
+  "title": "Structure of Atom",
+  "subject": "Chemistry",
+  "className": "Class 11",
+  "words": 22690
+ },
+ "phys_ch2": {
+  "file": "assets/ncert_text/phys_ch2.json",
+  "title": "Units and Measurements",
+  "subject": "Physics",
+  "className": "Class 11",
+  "words": 6971
+ },
+ "phys_ch3": {
+  "file": "assets/ncert_text/phys_ch3.json",
+  "title": "Motion in a Straight Line",
+  "subject": "Physics",
+  "className": "Class 11",
+  "words": 6089
+ },
+ "phys_ch4": {
+  "file": "assets/ncert_text/phys_ch4.json",
+  "title": "Motion in a Plane",
+  "subject": "Physics",
+  "className": "Class 11",
+  "words": 11264
+ },
+ "phys_ch5": {
+  "file": "assets/ncert_text/phys_ch5.json",
+  "title": "Laws of Motion",
+  "subject": "Physics",
+  "className": "Class 11",
+  "words": 13382
+ },
+ "phys_ch6": {
+  "file": "assets/ncert_text/phys_ch6.json",
+  "title": "Work, Energy and Power",
+  "subject": "Physics",
+  "className": "Class 11",
+  "words": 11304
+ },
+ "phys_ch7": {
+  "file": "assets/ncert_text/phys_ch7.json",
+  "title": "Systems of Particles and Rotational Motion",
+  "subject": "Physics",
+  "className": "Class 11",
+  "words": 19970
+ },
+ "phys_ch8": {
+  "file": "assets/ncert_text/phys_ch8.json",
+  "title": "Gravitation",
+  "subject": "Physics",
+  "className": "Class 11",
+  "words": 9380
+ },
+ "phys_ch9": {
+  "file": "assets/ncert_text/phys_ch9.json",
+  "title": "Mechanical Properties of Solids",
+  "subject": "Physics",
+  "className": "Class 11",
+  "words": 6350
+ },
+ "phys_ch10": {
+  "file": "assets/ncert_text/phys_ch10.json",
+  "title": "Mechanical Properties of Fluids",
+  "subject": "Physics",
+  "className": "Class 11",
+  "words": 12018
+ },
+ "phys_ch11": {
+  "file": "assets/ncert_text/phys_ch11.json",
+  "title": "Thermal Properties of Matter",
+  "subject": "Physics",
+  "className": "Class 11",
+  "words": 12871
+ },
+ "phys_ch12": {
+  "file": "assets/ncert_text/phys_ch12.json",
+  "title": "Thermodynamics",
+  "subject": "Physics",
+  "className": "Class 11",
+  "words": 10020
+ },
+ "phys_ch13": {
+  "file": "assets/ncert_text/phys_ch13.json",
+  "title": "Kinetic Theory",
+  "subject": "Physics",
+  "className": "Class 11",
+  "words": 8678
+ },
+ "phys_ch14": {
+  "file": "assets/ncert_text/phys_ch14.json",
+  "title": "Oscillations",
+  "subject": "Physics",
+  "className": "Class 11",
+  "words": 8429
+ },
+ "phys_ch15": {
+  "file": "assets/ncert_text/phys_ch15.json",
+  "title": "Waves",
+  "subject": "Physics",
+  "className": "Class 11",
+  "words": 11370
+ },
+ "phys_ch16": {
+  "file": "assets/ncert_text/phys_ch16.json",
+  "title": "Electric Charges and Fields",
+  "subject": "Physics",
+  "className": "Class 12",
+  "words": 19287
+ },
+ "phys_ch17": {
+  "file": "assets/ncert_text/phys_ch17.json",
+  "title": "Electrostatic Potential and Capacitance",
+  "subject": "Physics",
+  "className": "Class 12",
+  "words": 14575
+ },
+ "phys_ch18": {
+  "file": "assets/ncert_text/phys_ch18.json",
+  "title": "Current Electricity",
+  "subject": "Physics",
+  "className": "Class 12",
+  "words": 10538
+ },
+ "phys_ch19": {
+  "file": "assets/ncert_text/phys_ch19.json",
+  "title": "Moving Charges and Magnetism",
+  "subject": "Physics",
+  "className": "Class 12",
+  "words": 12117
+ },
+ "phys_ch20": {
+  "file": "assets/ncert_text/phys_ch20.json",
+  "title": "Magnetism and Matter",
+  "subject": "Physics",
+  "className": "Class 12",
+  "words": 6550
+ },
+ "phys_ch21": {
+  "file": "assets/ncert_text/phys_ch21.json",
+  "title": "Electromagnetic Induction",
+  "subject": "Physics",
+  "className": "Class 12",
+  "words": 8351
+ },
+ "phys_ch22": {
+  "file": "assets/ncert_text/phys_ch22.json",
+  "title": "Alternating Current",
+  "subject": "Physics",
+  "className": "Class 12",
+  "words": 9083
+ },
+ "phys_ch23": {
+  "file": "assets/ncert_text/phys_ch23.json",
+  "title": "Electromagnetic Waves",
+  "subject": "Physics",
+  "className": "Class 12",
+  "words": 5859
+ },
+ "phys_ch24": {
+  "file": "assets/ncert_text/phys_ch24.json",
+  "title": "Ray Optics and Optical Instruments",
+  "subject": "Physics",
+  "className": "Class 12",
+  "words": 12656
+ },
+ "phys_ch25": {
+  "file": "assets/ncert_text/phys_ch25.json",
+  "title": "Wave Optics",
+  "subject": "Physics",
+  "className": "Class 12",
+  "words": 7513
+ },
+ "phys_ch26": {
+  "file": "assets/ncert_text/phys_ch26.json",
+  "title": "Dual Nature of Radiation and Matter",
+  "subject": "Physics",
+  "className": "Class 12",
+  "words": 7177
+ },
+ "phys_ch27": {
+  "file": "assets/ncert_text/phys_ch27.json",
+  "title": "Atoms",
+  "subject": "Physics",
+  "className": "Class 12",
+  "words": 7051
+ },
+ "phys_ch28": {
+  "file": "assets/ncert_text/phys_ch28.json",
+  "title": "Nuclei",
+  "subject": "Physics",
+  "className": "Class 12",
+  "words": 7324
+ },
+ "phys_ch29": {
+  "file": "assets/ncert_text/phys_ch29.json",
+  "title": "Semiconductor Electronics",
+  "subject": "Physics",
+  "className": "Class 12",
+  "words": 8249
+ },
+ "chem_ch3": {
+  "file": "assets/ncert_text/chem_ch3.json",
+  "title": "Classification of Elements and Periodicity in Properties",
+  "subject": "Chemistry",
+  "className": "Class 11",
+  "words": 11553
+ },
+ "chem_ch4": {
+  "file": "assets/ncert_text/chem_ch4.json",
+  "title": "Chemical Bonding and Molecular Structure",
+  "subject": "Chemistry",
+  "className": "Class 11",
+  "words": 15200
+ },
+ "chem_ch6": {
+  "file": "assets/ncert_text/chem_ch6.json",
+  "title": "Thermodynamics",
+  "subject": "Chemistry",
+  "className": "Class 11",
+  "words": 15191
+ },
+ "chem_ch7": {
+  "file": "assets/ncert_text/chem_ch7.json",
+  "title": "Equilibrium",
+  "subject": "Chemistry",
+  "className": "Class 11",
+  "words": 28155
+ },
+ "chem_ch8": {
+  "file": "assets/ncert_text/chem_ch8.json",
+  "title": "Redox Reactions",
+  "subject": "Chemistry",
+  "className": "Class 11",
+  "words": 10866
+ },
+ "chem_ch12": {
+  "file": "assets/ncert_text/chem_ch12.json",
+  "title": "Organic Chemistry: Some Basic Principles and Techniques",
+  "subject": "Chemistry",
+  "className": "Class 11",
+  "words": 15176
+ },
+ "chem_ch13": {
+  "file": "assets/ncert_text/chem_ch13.json",
+  "title": "Hydrocarbons",
+  "subject": "Chemistry",
+  "className": "Class 11",
+  "words": 13016
+ },
+ "chem_ch16": {
+  "file": "assets/ncert_text/chem_ch16.json",
+  "title": "Solutions",
+  "subject": "Chemistry",
+  "className": "Class 12",
+  "words": 12434
+ },
+ "chem_ch17": {
+  "file": "assets/ncert_text/chem_ch17.json",
+  "title": "Electrochemistry",
+  "subject": "Chemistry",
+  "className": "Class 12",
+  "words": 11897
+ },
+ "chem_ch18": {
+  "file": "assets/ncert_text/chem_ch18.json",
+  "title": "Chemical Kinetics",
+  "subject": "Chemistry",
+  "className": "Class 12",
+  "words": 9619
+ },
+ "chem_ch22": {
+  "file": "assets/ncert_text/chem_ch22.json",
+  "title": "The d- and f-Block Elements",
+  "subject": "Chemistry",
+  "className": "Class 12",
+  "words": 13195
+ },
+ "chem_ch23": {
+  "file": "assets/ncert_text/chem_ch23.json",
+  "title": "Coordination Compounds",
+  "subject": "Chemistry",
+  "className": "Class 12",
+  "words": 8904
+ },
+ "chem_ch24": {
+  "file": "assets/ncert_text/chem_ch24.json",
+  "title": "Haloalkanes and Haloarenes",
+  "subject": "Chemistry",
+  "className": "Class 12",
+  "words": 8941
+ },
+ "chem_ch25": {
+  "file": "assets/ncert_text/chem_ch25.json",
+  "title": "Alcohols, Phenols and Ethers",
+  "subject": "Chemistry",
+  "className": "Class 12",
+  "words": 7906
+ },
+ "chem_ch26": {
+  "file": "assets/ncert_text/chem_ch26.json",
+  "title": "Aldehydes, Ketones and Carboxylic Acids",
+  "subject": "Chemistry",
+  "className": "Class 12",
+  "words": 7462
+ },
+ "chem_ch27": {
+  "file": "assets/ncert_text/chem_ch27.json",
+  "title": "Amines",
+  "subject": "Chemistry",
+  "className": "Class 12",
+  "words": 5865
+ },
+ "chem_ch28": {
+  "file": "assets/ncert_text/chem_ch28.json",
+  "title": "Biomolecules",
+  "subject": "Chemistry",
+  "className": "Class 12",
+  "words": 7087
+ }
+}
