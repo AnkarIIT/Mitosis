@@ -19,6 +19,7 @@ import 'core/services/notification_service.dart';
 import 'core/theme/app_theme.dart';
 import 'core/theme/app_colors.dart';
 import 'core/constants/starter_flashcards.dart';
+import 'core/utils/app_logger.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -49,7 +50,7 @@ void main() async {
       onTimeout: () => debugPrint('⚠️ Notification Service Timeout'),
     );
   } catch (e) {
-    debugPrint('❌ Initialization Error: $e');
+    AppLog.e('Notification service init failed', e);
   }
 
   final container = ProviderContainer();
@@ -60,7 +61,7 @@ void main() async {
     container.read(onboardingCompleteProvider.notifier).state =
         prefs.getBool('onboarding_complete') ?? false;
   } catch (e) {
-    debugPrint('❌ Onboarding preload failed: $e');
+    AppLog.w('Onboarding flag preload failed', e);
   }
 
   // Load any Cloud Config saved via Settings > Cloud Configuration. Nothing
@@ -70,7 +71,7 @@ void main() async {
   try {
     await AppConfig.initLocalConfig();
   } catch (e) {
-    debugPrint('❌ Local cloud config load failed: $e');
+    AppLog.w('Local cloud config load failed', e);
   }
 
   // Crash reporting is opt-in via build define (no DSN in repo). Without a
@@ -86,6 +87,10 @@ void main() async {
         options.dsn = sentryDsn;
         options.tracesSampleRate = 1.0;
         options.attachStacktrace = true;
+        // PII-safe by default: user emails/chat prompts must not ride along
+        // in crash payloads.
+        options.sendDefaultPii = false;
+        AppLog.attachSentry();
       },
       appRunner: () => runApp(
         UncontrolledProviderScope(container: container, child: const MyApp()),
@@ -123,7 +128,7 @@ Future<void> _initSupabaseBackground(ProviderContainer container) async {
     container.read(bootstrapStatusProvider.notifier).state =
         BootstrapStatus.cloudUnavailable;
   } catch (e) {
-    debugPrint('❌ Supabase init failed: $e');
+    AppLog.w('Supabase init failed — continuing offline', e);
     container.read(bootstrapStatusProvider.notifier).state =
         BootstrapStatus.cloudUnavailable;
   }
@@ -135,7 +140,7 @@ Future<void> _backgroundInit(ProviderContainer container) async {
   try {
     await NotificationService().ensureDailyReminderScheduled();
   } catch (e) {
-    debugPrint('❌ Daily nudge re-assert failed: $e');
+    AppLog.w('Daily nudge re-assert failed', e);
   }
 
   try {
@@ -155,7 +160,7 @@ Future<void> _backgroundInit(ProviderContainer container) async {
 
     debugPrint('Background seeding complete');
   } catch (e) {
-    debugPrint('Background seeding failed: $e');
+    AppLog.e('Background seeding failed', e);
   }
 
   // Cloud content sync is optional and OFF by default.
@@ -172,7 +177,7 @@ Future<void> _backgroundInit(ProviderContainer container) async {
         debugPrint('Content catalog sync complete');
       }
     } catch (e) {
-      debugPrint('Content catalog sync failed: $e');
+      AppLog.e('Content catalog sync failed', e);
     }
   }
 }

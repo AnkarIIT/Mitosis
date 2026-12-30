@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import '../config/app_config.dart';
 import '../models/chat_context.dart';
+import '../utils/app_logger.dart';
 
 /// Where a [GeminiProxyResult] came from.
 enum GeminiProxySource {
@@ -209,7 +210,7 @@ class GeminiProxyService {
         GeminiProxySource.error,
       );
     } catch (e) {
-      debugPrint('❌ gemini-proxy unreachable: $e');
+      AppLog.w('gemini-proxy unreachable — continuing offline', e);
       return const GeminiProxyResult('', GeminiProxySource.offline);
     }
   }

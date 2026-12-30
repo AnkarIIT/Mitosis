@@ -3,6 +3,7 @@ import 'package:flutter/foundation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../database/drift_database.dart' as db;
+import '../utils/app_logger.dart';
 
 /// One page of catalog rows as returned by the remote.
 typedef CatalogPage = List<Map<String, dynamic>>;
@@ -381,7 +382,7 @@ class ContentSyncService {
     } catch (error) {
       partial = true;
       _addDiagnostic(diagnostics, 'sync aborted: ${error.runtimeType}');
-      debugPrint('🌐 Content sync failed: $error');
+      AppLog.e('Content catalog sync failed', error);
     }
 
     if (skipped > 0) {
