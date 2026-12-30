@@ -336,6 +336,27 @@ class AuthService {
     await deleteCloudAccountBySupabaseId(supabaseId);
   }
 
+  /// Verifies [password] against the stored hash for [userId], for
+  /// re-authentication before a destructive action such as account deletion.
+  Future<({bool ok, String message})> verifyPasswordForUser(
+    int userId,
+    String password,
+  ) async {
+    final user = await _db.getUserById(userId);
+    if (user == null) {
+      return (ok: false, message: 'Account not found.');
+    }
+    final hash = user.passwordHash;
+    if (hash == null || hash.isEmpty || hash == kGooglePasswordSentinel) {
+      return (
+        ok: false,
+        message: 'This account has no local password to confirm.',
+      );
+    }
+    final ok = _verifyPassword(password, hash);
+    return (ok: ok, message: ok ? 'Confirmed.' : 'Incorrect password.');
+  }
+
   /// Deletes the caller's cloud account via the `delete-account` Edge Function.
   ///
   /// Returns `true` when the cloud account was removed, `false` when the

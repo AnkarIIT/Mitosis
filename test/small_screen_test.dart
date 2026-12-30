@@ -250,4 +250,9 @@ class _FakeAuthNotifier extends StateNotifier<AuthState>
   Future<({bool success, String message})> deleteAccount() async {
     return (success: true, message: 'deleted');
   }
+
+  @override
+  Future<({bool success, String message})> deleteAccountReauth(
+    String password,
+  ) => deleteAccount();
 }

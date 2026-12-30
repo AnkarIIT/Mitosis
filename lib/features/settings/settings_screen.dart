@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/providers/providers.dart';
 import '../../core/config/app_config.dart';
 import '../../core/constants/feature_flags.dart';
+import '../../core/services/auth_service.dart' show kGooglePasswordSentinel;
 
 import '../../core/services/biometric_service.dart';
 
@@ -465,39 +466,20 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
   }
 
   void _showDeleteAccountConfirmation() {
-    showDialog(
+    // Re-authentication before an irreversible action: password accounts must
+    // re-enter their password; federated/guest accounts type DELETE. The
+    // Edge Function's own contract says the UI owns this check.
+    final user = ref.read(authProvider).user;
+    final hasLocalPassword = user != null &&
+        user.passwordHash != null &&
+        user.passwordHash!.isNotEmpty &&
+        user.passwordHash != kGooglePasswordSentinel;
+    showDialog<void>(
       context: context,
-      builder: (context) => AlertDialog(
-        title: const Text('Delete Account?'),
-        content: const Text(
-          'This will permanently delete your account and all associated data. This action is IRREVERSIBLE.',
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => context.pop(),
-            child: const Text('CANCEL'),
-          ),
-          TextButton(
-            onPressed: () async {
-              final messenger = ScaffoldMessenger.of(context);
-              final res = await ref.read(authProvider.notifier).deleteAccount();
-              if (!context.mounted) return;
-              if (res.success) {
-                context.pop();
-                messenger.showSnackBar(SnackBar(content: Text(res.message)));
-              } else {
-                context.pop();
-                messenger.showSnackBar(
-                  SnackBar(content: Text('Error: ${res.message}')),
-                );
-              }
-            },
-            style: TextButton.styleFrom(
-              foregroundColor: AdaptiveColors.error(context),
-            ),
-            child: const Text('DELETE PERMANENTLY'),
-          ),
-        ],
+      builder: (dialogContext) => _DeleteAccountDialog(
+        hasLocalPassword: hasLocalPassword,
+        onDelete: (password) =>
+            ref.read(authProvider.notifier).deleteAccountReauth(password),
       ),
     );
   }
@@ -1152,6 +1134,146 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         ),
       ),
       child: Column(children: children),
+    );
+  }
+}
+
+/// Re-authentication gate for account deletion.
+///
+/// Password accounts re-enter their password (verified against the stored
+/// PBKDF2 hash before anything is deleted); accounts without a local password
+/// (guest/federated) type DELETE as the friction step. A failed verification
+/// keeps the dialog open with the reason, so an irreversible delete never runs
+/// on a guessed or wrong credential.
+class _DeleteAccountDialog extends StatefulWidget {
+  const _DeleteAccountDialog({
+    required this.hasLocalPassword,
+    required this.onDelete,
+  });
+
+  final bool hasLocalPassword;
+  final Future<({bool success, String message})> Function(String password)
+      onDelete;
+
+  @override
+  State<_DeleteAccountDialog> createState() => _DeleteAccountDialogState();
+}
+
+class _DeleteAccountDialogState extends State<_DeleteAccountDialog> {
+  final TextEditingController _controller = TextEditingController();
+  String? _error;
+  bool _busy = false;
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  bool get _canSubmit {
+    if (_busy) return false;
+    final text = _controller.text.trim();
+    if (widget.hasLocalPassword) return text.isNotEmpty;
+    return text.toUpperCase() == 'DELETE';
+  }
+
+  Future<void> _confirm() async {
+    if (!_canSubmit) return;
+    setState(() {
+      _busy = true;
+      _error = null;
+    });
+    final messenger = ScaffoldMessenger.of(context);
+    final res = await widget.onDelete(_controller.text.trim());
+    if (!mounted) return;
+    if (res.success) {
+      messenger.showSnackBar(SnackBar(content: Text(res.message)));
+      Navigator.of(context).pop();
+      return;
+    }
+    // Keep the dialog open so the user can retry; an irreversible delete must
+    // not proceed after a wrong credential.
+    setState(() {
+      _busy = false;
+      _error = res.message;
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AlertDialog(
+      title: const Text('Delete Account?'),
+      content: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Text('This permanently deletes:'),
+            const SizedBox(height: 6),
+            const Text(
+              '• All study data on this device — attempts, DPPs, flashcards, '
+              'progress\n'
+              '• Your cloud account and its data, if linked\n'
+              '• Your consent records',
+              style: TextStyle(fontSize: 13, height: 1.45),
+            ),
+            const SizedBox(height: 10),
+            Text(
+              'This action is IRREVERSIBLE and cannot be undone.',
+              style: TextStyle(
+                fontSize: 13,
+                fontWeight: FontWeight.w700,
+                color: AdaptiveColors.error(context),
+              ),
+            ),
+            const SizedBox(height: 14),
+            TextField(
+              controller: _controller,
+              autofocus: true,
+              obscureText: widget.hasLocalPassword,
+              autocorrect: false,
+              enableSuggestions: false,
+              onChanged: (_) => setState(() {}),
+              onSubmitted: (_) => _confirm(),
+              decoration: InputDecoration(
+                labelText: widget.hasLocalPassword
+                    ? 'Confirm your password to continue'
+                    : 'Type DELETE to continue',
+                border: const OutlineInputBorder(),
+              ),
+            ),
+            if (_error != null) ...[
+              const SizedBox(height: 8),
+              Text(
+                _error!,
+                style: TextStyle(
+                  fontSize: 12.5,
+                  color: AdaptiveColors.error(context),
+                ),
+              ),
+            ],
+          ],
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: _busy ? null : () => Navigator.of(context).pop(),
+          child: const Text('CANCEL'),
+        ),
+        TextButton(
+          onPressed: _canSubmit ? _confirm : null,
+          style: TextButton.styleFrom(
+            foregroundColor: AdaptiveColors.error(context),
+          ),
+          child: _busy
+              ? const SizedBox(
+                  width: 16,
+                  height: 16,
+                  child: CircularProgressIndicator(strokeWidth: 2),
+                )
+              : const Text('DELETE PERMANENTLY'),
+        ),
+      ],
     );
   }
 }

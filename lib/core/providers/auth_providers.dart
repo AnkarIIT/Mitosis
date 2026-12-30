@@ -290,6 +290,33 @@ class AuthNotifier extends StateNotifier<AuthState> {
     state = AuthState(status: AuthStatus.unauthenticated);
   }
 
+  /// Deletes the account only after re-authenticating with [password] when the
+  /// signed-in account has a local password. Federated/guest accounts carry no
+  /// local password and delete without a second factor. A wrong password
+  /// returns success=false with the verifier's message so the UI can re-prompt
+  /// instead of performing an irreversible delete.
+  Future<({bool success, String message})> deleteAccountReauth(
+    String password,
+  ) async {
+    final user = state.user;
+    if (user == null) {
+      return (success: false, message: 'No account is signed in.');
+    }
+    final hash = user.passwordHash;
+    final hasLocalPassword =
+        hash != null && hash.isNotEmpty && hash != kGooglePasswordSentinel;
+    if (hasLocalPassword) {
+      final verify = await _authService.verifyPasswordForUser(
+        user.id,
+        password,
+      );
+      if (!verify.ok) {
+        return (success: false, message: verify.message);
+      }
+    }
+    return deleteAccount();
+  }
+
   /// Permanently deletes the account.
   ///
   /// Ordering is deliberate and load-bearing:
