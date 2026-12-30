@@ -1392,41 +1392,56 @@ class _CbtTestScreenState extends ConsumerState<CbtTestScreen>
           value: SystemUiOverlayStyle.light,
           child: Scaffold(
             backgroundColor: NtaExamColors.surface,
-            body: Column(
-              children: [
-                // 1. Thin navy strip with the Home link.
-                Container(
-                  color: NtaExamColors.navy,
-                  child: SafeArea(bottom: false, child: _buildTopBar(context)),
-                ),
-                // 2. White logo band.
-                _buildLogoBand(context),
-                // 3. Candidate strip: photo, identity, subject, clock.
-                _buildCandidateStrip(context),
-                // 4. Section tabs (an addition — the reference paper was a
-                //    single-section JEE paper, NEET needs them).
-                _buildSectionBar(context),
-                if (_violations > 0) _buildViolationBanner(context),
-                Expanded(
-                  child: _phase == _SessionPhase.break_
-                      ? _buildBreakView()
-                      : LayoutBuilder(
-                          builder: (context, constraints) => _buildQuestionArea(
-                            context,
-                            isWide: constraints.maxWidth >= 760,
-                          ),
-                        ),
-                ),
-                // 5. Copyright strip.
-                Container(
-                  color: NtaExamColors.navy,
-                  child: SafeArea(
-                    top: false,
-                    minimum: const EdgeInsets.only(bottom: 2),
-                    child: _buildFooterBar(),
+            body: MediaQuery(
+              // Exam chrome uses fixed-height strips (30px navy bars, logo
+              // band, candidate strip); at OS font scales above 1.3 they clip
+              // and overflow. Clamp the text scale inside the exam screen
+              // only — the rest of the app keeps the user's full OS setting.
+              data: MediaQuery.of(context).copyWith(
+                textScaler: MediaQuery.textScalerOf(
+                  context,
+                ).clamp(maxScaleFactor: 1.3),
+              ),
+              child: Column(
+                children: [
+                  // 1. Thin navy strip with the Home link.
+                  Container(
+                    color: NtaExamColors.navy,
+                    child: SafeArea(
+                      bottom: false,
+                      child: _buildTopBar(context),
+                    ),
                   ),
-                ),
-              ],
+                  // 2. White logo band.
+                  _buildLogoBand(context),
+                  // 3. Candidate strip: photo, identity, subject, clock.
+                  _buildCandidateStrip(context),
+                  // 4. Section tabs (an addition — the reference paper was a
+                  //    single-section JEE paper, NEET needs them).
+                  _buildSectionBar(context),
+                  if (_violations > 0) _buildViolationBanner(context),
+                  Expanded(
+                    child: _phase == _SessionPhase.break_
+                        ? _buildBreakView()
+                        : LayoutBuilder(
+                            builder: (context, constraints) =>
+                                _buildQuestionArea(
+                                  context,
+                                  isWide: constraints.maxWidth >= 760,
+                                ),
+                          ),
+                  ),
+                  // 5. Copyright strip.
+                  Container(
+                    color: NtaExamColors.navy,
+                    child: SafeArea(
+                      top: false,
+                      minimum: const EdgeInsets.only(bottom: 2),
+                      child: _buildFooterBar(),
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
         ),

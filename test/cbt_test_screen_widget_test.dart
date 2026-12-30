@@ -514,6 +514,35 @@ void main() {
     expect(cp.remainingSecondsAt(DateTime.now()), greaterThan(25 * 60));
     expect(cp.config.totalDurationSeconds, 30 * 60);
   });
+
+  testWidgets('exam renders without exceptions at a large OS text scale',
+      (tester) async {
+    // Fixed-height exam chrome (30px navy strips, logo band, candidate strip)
+    // clips/overflows at big font scales; the screen clamps its text scaler.
+    tester.platformDispatcher.textScaleFactorTestValue = 2.0;
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+
+    await _pumpCbt(tester);
+
+    expect(tester.takeException(), isNull);
+    expect(find.text('Question 1:'), findsOneWidget);
+    expect(find.text('SAVE & NEXT'), findsOneWidget);
+  });
+
+  testWidgets('palette chips meet the 44dp minimum touch target',
+      (tester) async {
+    await _pumpCbt(tester);
+
+    final chips = find.byWidgetPredicate(
+      (w) =>
+          w is SizedBox &&
+          w.height != null &&
+          w.height! >= 44 &&
+          w.width != null &&
+          w.width! >= 40,
+    );
+    expect(chips, findsWidgets);
+  });
 }
 
 /// Builds a v3 checkpoint whose questions no longer exist in `questionPool`,

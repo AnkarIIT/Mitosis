@@ -511,7 +511,9 @@ class NtaQuestionPalette extends StatelessWidget {
             for (final index in section.indices)
               SizedBox(
                 width: chipWidth,
-                height: 38,
+                // 44dp: the app's own minimum touch target. The visual chip
+                // stays NTA-dense; only the tappable box grows.
+                height: 44,
                 child: _PaletteChip(
                   index: index,
                   state: ntaPaletteStateFor(
@@ -727,53 +729,58 @@ class _PaletteChip extends StatelessWidget {
     final foreground = NtaPaletteColors.foreground(state);
     return Opacity(
       opacity: enabled ? 1 : 0.45,
-      child: Material(
-        color: fill,
-        borderRadius: BorderRadius.circular(4),
-        child: InkWell(
-          onTap: onTap,
+      child: Semantics(
+        button: true,
+        enabled: enabled,
+        label: 'Question ${index + 1}, ${NtaPaletteColors.label(state)}',
+        child: Material(
+          color: fill,
           borderRadius: BorderRadius.circular(4),
-          child: Stack(
-            children: [
-              Container(
-                alignment: Alignment.center,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(4),
-                  border: Border.all(
-                    color: isCurrent
-                        ? NtaExamColors.navy
-                        : Colors.white.withValues(alpha: 0.9),
-                    width: isCurrent ? 2 : 1,
-                  ),
-                ),
-                child: Text(
-                  '${index + 1}'.padLeft(2, '0'),
-                  style: TextStyle(
-                    fontSize: 11.5,
-                    fontWeight: FontWeight.w700,
-                    color: foreground,
-                    fontFeatures: const [FontFeature.tabularFigures()],
-                  ),
-                ),
-              ),
-              if (state == NtaPaletteState.answeredMarked)
-                Positioned(
-                  right: 2,
-                  bottom: 2,
-                  child: Container(
-                    padding: const EdgeInsets.all(1),
-                    decoration: const BoxDecoration(
-                      color: Colors.white,
-                      shape: BoxShape.circle,
+          child: InkWell(
+            onTap: onTap,
+            borderRadius: BorderRadius.circular(4),
+            child: Stack(
+              children: [
+                Container(
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(4),
+                    border: Border.all(
+                      color: isCurrent
+                          ? NtaExamColors.navy
+                          : Colors.white.withValues(alpha: 0.9),
+                      width: isCurrent ? 2 : 1,
                     ),
-                    child: const Icon(
-                      Icons.check,
-                      size: 8,
-                      color: NtaPaletteColors.answered,
+                  ),
+                  child: Text(
+                    '${index + 1}'.padLeft(2, '0'),
+                    style: TextStyle(
+                      fontSize: 11.5,
+                      fontWeight: FontWeight.w700,
+                      color: foreground,
+                      fontFeatures: const [FontFeature.tabularFigures()],
                     ),
                   ),
                 ),
-            ],
+                if (state == NtaPaletteState.answeredMarked)
+                  Positioned(
+                    right: 2,
+                    bottom: 2,
+                    child: Container(
+                      padding: const EdgeInsets.all(1),
+                      decoration: const BoxDecoration(
+                        color: Colors.white,
+                        shape: BoxShape.circle,
+                      ),
+                      child: const Icon(
+                        Icons.check,
+                        size: 8,
+                        color: NtaPaletteColors.answered,
+                      ),
+                    ),
+                  ),
+              ],
+            ),
           ),
         ),
       ),
