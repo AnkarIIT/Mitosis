@@ -7,6 +7,7 @@ import '../models/question_model.dart';
 import '../models/learning_recommendation.dart';
 import '../services/question_history_service.dart';
 import '../services/mastery_service.dart';
+import 'exam_engine_service.dart';
 
 /// NEET high-yield chapter weights based on PYQ analysis (questions per year).
 /// Higher weight = more likely to appear in NEET, so we boost these chapters.
@@ -456,7 +457,12 @@ class DppEngine {
     DppConfig config,
     Set<String> excludedIds,
   ) async {
-    final all = await _questionRepo.getAllQuestionsFromDb();
+    // Answer-review gate: only questions whose stored correctAnswer resolves
+    // to one of their options can be served, so a garbled or bad row can never
+    // be graded against. validatePool also drops empty text / <2 options.
+    final all = ExamEngineService.validatePool(
+      await _questionRepo.getAllQuestionsFromDb(),
+    );
     var pool = all
         .where(
           (q) => config.subjects.any(

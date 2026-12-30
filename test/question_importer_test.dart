@@ -143,6 +143,23 @@ void main() {
       );
     });
 
+    test('rejects a row whose correctAnswer matches no option', () {
+      final rows = [
+        {
+          'questionText': 'Ungradable',
+          'options': ['A', 'B'],
+          'correctAnswer': 'NotAnOption',
+        },
+      ];
+      final (questions, result) = QuestionImporter().buildQuestions(rows);
+      expect(questions, isEmpty);
+      expect(result.imported, 0);
+      expect(
+        result.errors.any((e) => e.contains('does not match any option')),
+        isTrue,
+      );
+    });
+
     test('dedupes within a batch using normalized text', () {
       final rows = [
         {

@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart';
 
 import '../models/question_model.dart';
+import '../utils/answer_normalizer.dart';
 
 /// Top-level helper function for compute isolate execution.
 Set<String> _normalizeBatch(List<String> texts) {
@@ -192,6 +193,14 @@ class QuestionImporter {
       final options = _parseOptions(normalized);
       if (options.length < 2) {
         errors.add('Row $rowNumber: needs at least 2 options.');
+        continue;
+      }
+
+      // Answer-review at the source: a row whose correctAnswer resolves to no
+      // option can never be graded, so reject it here rather than let it reach
+      // the bank and mis-grade every student.
+      if (AnswerNormalizer.optionIndexIn(correctAnswer, options) == null) {
+        errors.add('Row $rowNumber: correctAnswer does not match any option.');
         continue;
       }
 

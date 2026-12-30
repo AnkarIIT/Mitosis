@@ -5,6 +5,7 @@ import '../models/question_model.dart';
 import '../services/question_history_service.dart';
 import '../services/mastery_service.dart';
 import '../services/gemini_chat_service.dart';
+import 'exam_engine_service.dart';
 
 /// NEET high-yield chapter weights based on PYQ analysis (questions per year).
 /// Higher weight = more likely to appear in NEET, so we boost these chapters.
@@ -98,7 +99,11 @@ class UnifiedQuestionPoolService {
 
   /// Builds the candidate pool with all filters applied.
   Future<List<Question>> _buildPool(QuestionRequest request) async {
-    final all = await _questionRepo.getAllQuestionsFromDb();
+    // Answer-review gate: serve only questions whose correctAnswer resolves to
+    // an option (ExamEngineService.validatePool).
+    final all = ExamEngineService.validatePool(
+      await _questionRepo.getAllQuestionsFromDb(),
+    );
     var pool = all.where((q) => request.subjects.contains(q.subject)).toList();
 
     // Apply chapter/topic filters
