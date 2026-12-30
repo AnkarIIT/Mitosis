@@ -4,7 +4,7 @@ A free, offline-first NEET preparation beta for Android and web, built with
 Flutter. The current public-safe scope is local study: quizzes, DPPs, CBT
 practice, flashcards, review, and user-imported study PDFs.
 
-NEET Mitos helps you practice for the NEET-UG exam with Daily Practice Papers (DPPs), topic-wise mock tests, full-length CBT mocks, flashcards, an AI tutor, and a personalized daily study plan across Biology, Chemistry, and Physics.
+NEET Mitos helps you practice for the NEET-UG exam with Daily Practice Papers (DPPs), topic-wise mock tests, full-length CBT mocks, flashcards, an experimental (local-only) AI tutor, and a personalized daily study plan across Biology, Chemistry, and Physics.
 
 ## Features
 
@@ -71,11 +71,17 @@ flutter build apk --release --split-per-abi --dart-define-from-file=.dart-define
 flutter build web --dart-define-from-file=.dart-defines.local.json
 ```
 
+Release APK builds require release signing credentials in `android/key.properties`
+(gitignored); the build **fails fast** if they are absent rather than silently
+falling back to the public debug key. See [docs/RELEASE.md](docs/RELEASE.md).
+For the local beta the `--dart-define-from-file` cloud/AI defines are optional —
+with none supplied the app builds in guest/local mode.
+
 ## Testing & Quality
 
 ```bash
 dart analyze lib test      # application/test sources
-flutter test               # 477 tests (unit + widget), all passing
+flutter test               # full unit + widget suite, all passing
 dart format --set-exit-if-changed .
 ```
 

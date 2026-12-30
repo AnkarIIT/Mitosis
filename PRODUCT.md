@@ -20,7 +20,7 @@ The app supports a study loop of deciding what to do, studying, practicing, lear
 
 ## Operating Context
 
-Students use the app for learning and revision with study materials, question practice, tests, flashcards, and spaced repetition. The repository documents Android and web as product targets and includes Flutter Android, iOS, and web targets.
+Students use the app for learning and revision with study materials, question practice, tests, flashcards, and spaced repetition. The repository documents Android and web as product targets and includes Flutter Android, iOS, and web targets. The current release is a controlled local beta: study is offline-first and stored locally, cloud sync and the remote AI proxy are disabled by default, and any AI-assisted feature requires an explicitly configured backend that the user has reviewed and enabled.
 
 ## Capabilities and Constraints
 

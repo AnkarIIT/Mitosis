@@ -305,8 +305,9 @@ flutter build apk --release --split-per-abi  # Production
 | Flag | Default | Description |
 |------|---------|-------------|
 | `enableCloudAuth` | `isCloudAuthConfigured` | Supabase email/password when credentials are present |
-| `enableCloudSync` | `false` | Reserved for the unreleased user-data sync rollout |
-| `enableAiProxy` | `false` | Reserved for the unreleased, rate-limited AI edge function |
+| `enableTwoFactor` | `true` (`ENABLE_TWO_FACTOR`) | 2FA toggle; Supabase local sign-in handles its own 2FA, pinnable per environment |
+| `enableCloudSync` | `false` (`ENABLE_CLOUD_SYNC`) | Reserved for the unreleased user-data sync rollout |
+| `enableAiProxy` | `false` (`ENABLE_AI_PROXY`) | Reserved for the unreleased, rate-limited AI edge function |
 
 ---
 
